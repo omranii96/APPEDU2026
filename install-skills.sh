@@ -22,6 +22,8 @@ LIST_ONLY=0; [ "${1:-}" = "--list" ] && LIST_ONLY=1
 TARGET="${1:-$HOME/.claude/skills}"
 shift 2>/dev/null || true
 WANTED=" $* "   # catégories demandées (vide = toutes)
+# Skills écartés : consacrés uniquement aux réseaux sociaux.
+EXCLUDE_SKILLS=" youtube-stats social short-video-distribution content-engine influencer-marketing "
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
@@ -41,7 +43,7 @@ REPOS=(
   "socle:anthropics/skills"
   "socle:anthropics/knowledge-work-plugins|design/skills product-management/skills productivity/skills operations/skills data/skills customer-support/skills marketing/skills partner-built/brand-voice"
   "socle:obra/superpowers"
-  "socle:affaan-m/everything-claude-code|skills/accessibility skills/article-writing skills/brand-* skills/change-impact skills/competitive-* skills/content-engine skills/dashboard-builder skills/deep-research skills/design-system skills/docs-governance skills/fal-ai-media skills/frontend-design-direction skills/frontend-slides skills/google-workspace-ops skills/jira-integration skills/knowledge-ops skills/manim-video skills/market-research skills/marketing-campaign skills/motion-* skills/plan-canvas skills/project-flow-ops skills/remotion-video-creation skills/research-ops skills/seo skills/short-video-distribution skills/tasteforge-video skills/team-builder skills/ui-canvas skills/ui-demo skills/video-editing skills/videodb"
+  "socle:affaan-m/everything-claude-code|skills/accessibility skills/article-writing skills/brand-* skills/change-impact skills/competitive-* skills/dashboard-builder skills/deep-research skills/design-system skills/docs-governance skills/fal-ai-media skills/frontend-design-direction skills/frontend-slides skills/google-workspace-ops skills/jira-integration skills/knowledge-ops skills/manim-video skills/market-research skills/marketing-campaign skills/motion-* skills/plan-canvas skills/project-flow-ops skills/remotion-video-creation skills/research-ops skills/seo skills/tasteforge-video skills/team-builder skills/ui-canvas skills/ui-demo skills/video-editing skills/videodb"
   # --- Plugins déjà actifs sur ton compte claude.ai  [catégorie : compte] ---
   "compte:ziazon/zizi-skills"
   "compte:khadinakbarlabs/chrome-extension-builder-plugin"
@@ -156,6 +158,7 @@ for entry in "${REPOS[@]}"; do
     src="$(dirname "$skill_md")"
     name="$(basename "$src")"
     [ "$src" = "$dir" ] && name="$(basename "$repo")"   # SKILL.md à la racine du dépôt
+    [[ "$EXCLUDE_SKILLS" == *" $name "* ]] && continue
     if [ -e "$TARGET/$name" ]; then skipped=$((skipped+1)); continue; fi
     cp -r "$src" "$TARGET/$name" && rm -rf "$TARGET/$name/.git" && installed=$((installed+1))
   done < <(find "${roots[@]}" -name SKILL.md -not -path '*/.git/*' \

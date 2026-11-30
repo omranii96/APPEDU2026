@@ -23,16 +23,12 @@ Légende des notes : 🔑 = demande une clé d'API ou un compte payant · 🖥�
 | https://github.com/alissonsleal/emil-animation-roast | commande `/emil-roast` : critique franche de tes animations |
 | https://github.com/pbakaus/impeccable | `impeccable` : boîte à outils de design (critique, audit, polish, animate, typeset…) + 5 agents |
 
-### 1.2 Sur ton compte claude.ai (136 skills actifs)
+### 1.2 Sur ton compte claude.ai (131 skills professionnels)
 
 **Skills Anthropic intégrés** (rien à télécharger, ils sont fournis par Claude) : `docs`, `docx`, `pptx`, `xlsx`, `pdf`,
 `google-workspace`, `deep-research`, `skill-creator`, `computer-use`, `chrome-browser`, `built-in-browser`,
 `import-memory`, `morning`. Les versions ouvertes de `docx`/`pptx`/`xlsx`/`pdf` et d'autres sont dans
 https://github.com/anthropics/skills.
-
-**Tes skills personnels** (créés ou importés par toi, pas d'URL publique — à exporter depuis claude.ai, Réglages → Skills) :
-- `ugc-djerba` : chaîne de contenu viral voyage pour Djerba (tendances → plan → vidéos Higgsfield → Meta Ads → comparatif de coûts)
-- `higgsfield-content-factory` : chaîne de contenu UGC en 5 formats avec Higgsfield
 
 **Plugins de l'annuaire Anthropic activés sur ton compte :**
 
@@ -47,10 +43,9 @@ https://github.com/anthropics/skills.
 | shopify-polaris | https://github.com/narutorabby/shopify-polaris-claude-plugin | Composants Shopify Polaris |
 | liquid-skills | https://github.com/Shopify/liquid-skills | Thèmes Shopify Liquid |
 | ecom | https://github.com/kgelster/awesome-ecom-skills | Landing pages e-commerce, SEO, catalogue Shopify |
-| instagram | (annuaire Anthropic, pas de dépôt public trouvé) | Gestion des commentaires et messages Instagram |
 
 **Connecteurs (pas des skills, mais utiles) :** Higgsfield (génération d'images, vidéos, voix, avatars, montage),
-Claude Docs, Asana, football-data.
+Claude Docs, Asana.
 
 ### 1.3 Déclaré dans ce dépôt (`.claude/settings.json`)
 
@@ -165,7 +160,7 @@ Claude Docs, Asana, football-data.
 | https://github.com/LottieFiles/motion-design-skill | Principes de motion design appliqués aux animations Lottie | |
 | https://github.com/heygen-com/hyperframes | HyperFrames (HeyGen) : vidéo générée à partir de HTML/CSS/GSAP, ~20 skills | 🖥️ ffmpeg |
 | https://github.com/remotion-dev/skills | Skills officiels Remotion (vidéo en React) | ⚠️ Remotion : licence payante au-delà d'une petite équipe |
-| https://github.com/megomaged/claude-motion-studio | Studio de motion design : typographie animée, sous-titres arabes/RTL, synchro voix, scripts After Effects, export Instagram | |
+| https://github.com/megomaged/claude-motion-studio | Studio de motion design : typographie animée, sous-titres arabes/RTL, synchro voix, scripts After Effects, export vertical (formats courts) | |
 | https://github.com/Sunwood-ai-labs/hyperframes-motion-reel-skill | Showreel synchronisé sur la musique (HyperFrames, GSAP, SVG) | |
 | https://github.com/imMamdouhaboammar/motion-graphics-skills | ~65 skills : direction de création (`motion-director`, `motion-studio`), charte de marque (`brand-intake`), films de lancement, explicatifs style Vox, titres 3D, Lottie, export Reels, revue vidéo… | ⚠️ licence propriétaire : utilisé avec l'accord de l'auteur ; à ne pas republier dans un dépôt public |
 | https://github.com/frankxai/awesome-motion-design-agent-skills | Liste (pas des skills) : GSAP, Motion, Remotion, Lottie, Rive | Pour aller plus loin |
@@ -215,7 +210,7 @@ Claude Docs, Asana, football-data.
 - https://github.com/zhuyansen/awesome-claude-design-skills — design, noté côté sécurité
 - https://github.com/zhuyansen/awesome-claude-video-skills — vidéo, noté côté sécurité
 - https://github.com/frankxai/awesome-motion-design-agent-skills — motion design
-- https://github.com/wilwaldon/Claude-Code-Video-Toolkit — vidéo : Remotion, Manim, capture d'écran, YouTube, ffmpeg
+- https://github.com/wilwaldon/Claude-Code-Video-Toolkit — vidéo : Remotion, Manim, capture d'écran, ffmpeg
 - https://github.com/minicoursegenerator/skills-for-course-creators — formation
 - https://awesomeclaude.ai/awesome-claude-skills — annuaire web avec commandes d'installation
 
