@@ -183,7 +183,6 @@ Claude Docs, Asana, football-data.
 | https://github.com/Maartenlouis/elevenlabs-remotion-skill | Voix off par scène pour Remotion, presets de personnages, dictionnaire de prononciation | 🔑 ElevenLabs |
 | https://github.com/deenukhan/story-animator | Idée → histoire animée 2D commentée, entièrement dessinée en code | 🔑 ElevenLabs |
 | https://github.com/ashafizullah/promo-video-creator | Vidéos promotionnelles Remotion avec voix off | 🔑 ElevenLabs |
-| https://github.com/wilwaldon/Claude-Code-Video-Toolkit | Kit vidéo : Remotion, Manim, capture d'écran, extraits YouTube, post-production ffmpeg | |
 | https://github.com/digitalsamba/claude-code-video-toolkit | Kit vidéo avec commande `/record-demo` | |
 | https://github.com/zhuyansen/awesome-claude-video-skills | Liste (pas des skills) : 180 dépôts vidéo classés et notés | Pour aller plus loin |
 
@@ -216,6 +215,7 @@ Claude Docs, Asana, football-data.
 - https://github.com/zhuyansen/awesome-claude-design-skills — design, noté côté sécurité
 - https://github.com/zhuyansen/awesome-claude-video-skills — vidéo, noté côté sécurité
 - https://github.com/frankxai/awesome-motion-design-agent-skills — motion design
+- https://github.com/wilwaldon/Claude-Code-Video-Toolkit — vidéo : Remotion, Manim, capture d'écran, YouTube, ffmpeg
 - https://github.com/minicoursegenerator/skills-for-course-creators — formation
 - https://awesomeclaude.ai/awesome-claude-skills — annuaire web avec commandes d'installation
 
@@ -227,7 +227,7 @@ Claude Docs, Asana, football-data.
 
 ```bash
 git clone -b claude/beautiful-goodall-uqbyi8 https://github.com/omranii96/APPEDU2026.git && cd APPEDU2026
-./install-skills.sh --list                         # voir les 89 dépôts par catégorie
+./install-skills.sh --list                         # voir les 88 dépôts par catégorie
 ./install-skills.sh ~/.claude/skills design video voix   # seulement certaines catégories
 ./install-skills.sh                                # tout (≈ 1 250 skills) dans ~/.claude/skills
 ```

@@ -114,7 +114,6 @@ REPOS=(
   "video:Maartenlouis/elevenlabs-remotion-skill"
   "video:deenukhan/story-animator"
   "video:ashafizullah/promo-video-creator"
-  "video:wilwaldon/Claude-Code-Video-Toolkit"
   "video:digitalsamba/claude-code-video-toolkit"
   "video:Ranguana/walkthrough-video"
   "video:danil-lashin/product-walkthrough-video"
