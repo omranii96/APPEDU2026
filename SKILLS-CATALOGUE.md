@@ -226,7 +226,7 @@ Claude Docs, Asana, football-data.
 ### Option 1 — le script (recommandé)
 
 ```bash
-git clone https://github.com/omranii96/APPEDU2026.git && cd APPEDU2026
+git clone -b claude/beautiful-goodall-uqbyi8 https://github.com/omranii96/APPEDU2026.git && cd APPEDU2026
 ./install-skills.sh --list                         # voir les 88 dépôts par catégorie
 ./install-skills.sh ~/.claude/skills design video voix   # seulement certaines catégories
 ./install-skills.sh                                # tout (≈ 1 250 skills) dans ~/.claude/skills
