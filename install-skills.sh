@@ -106,6 +106,7 @@ REPOS=(
   "motion:LottieFiles/motion-design-skill"
   "motion:heygen-com/hyperframes"
   "motion:remotion-dev/skills"
+  "motion:imMamdouhaboammar/motion-graphics-skills|skills"   # licence propriétaire : usage avec accord de l'auteur
   "motion:megomaged/claude-motion-studio"
   "motion:Sunwood-ai-labs/hyperframes-motion-reel-skill"
   # --- Vidéo / démos produit  [catégorie : video] ---

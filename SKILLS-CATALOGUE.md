@@ -167,7 +167,7 @@ Claude Docs, Asana, football-data.
 | https://github.com/remotion-dev/skills | Skills officiels Remotion (vidéo en React) | ⚠️ Remotion : licence payante au-delà d'une petite équipe |
 | https://github.com/megomaged/claude-motion-studio | Studio de motion design : typographie animée, sous-titres arabes/RTL, synchro voix, scripts After Effects, export Instagram | |
 | https://github.com/Sunwood-ai-labs/hyperframes-motion-reel-skill | Showreel synchronisé sur la musique (HyperFrames, GSAP, SVG) | |
-| https://github.com/imMamdouhaboammar/motion-graphics-skills | Direction de création + production motion (HyperFrames) | ⚠️ licence propriétaire « tous droits réservés » : non inclus dans le script |
+| https://github.com/imMamdouhaboammar/motion-graphics-skills | ~65 skills : direction de création (`motion-director`, `motion-studio`), charte de marque (`brand-intake`), films de lancement, explicatifs style Vox, titres 3D, Lottie, export Reels, revue vidéo… | ⚠️ licence propriétaire : utilisé avec l'accord de l'auteur ; à ne pas republier dans un dépôt public |
 | https://github.com/frankxai/awesome-motion-design-agent-skills | Liste (pas des skills) : GSAP, Motion, Remotion, Lottie, Rive | Pour aller plus loin |
 
 ## 11. Vidéo et démos produit
@@ -227,7 +227,7 @@ Claude Docs, Asana, football-data.
 
 ```bash
 git clone -b claude/beautiful-goodall-uqbyi8 https://github.com/omranii96/APPEDU2026.git && cd APPEDU2026
-./install-skills.sh --list                         # voir les 88 dépôts par catégorie
+./install-skills.sh --list                         # voir les 89 dépôts par catégorie
 ./install-skills.sh ~/.claude/skills design video voix   # seulement certaines catégories
 ./install-skills.sh                                # tout (≈ 1 250 skills) dans ~/.claude/skills
 ```
