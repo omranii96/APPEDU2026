@@ -7,11 +7,16 @@
 #   ./install-skills.sh ~/.claude/skills design video voix
 #                                                    -> seulement ces catégories
 #   ./install-skills.sh --list                       -> liste les dépôts par catégorie
+#   NAMESPACE=1 ./install-skills.sh ~/.claude/skill-library
+#                                                    -> mode bibliothèque (pour skill-router) :
+#                                                       un sous-dossier par dépôt, rien n'est écrasé
+#                                                       et Claude ne charge pas ce dossier seul.
 #
-# Catégories : fournis socle compte design diagrammes projet itsm data formation
-#              motion video voix images
-# Tout installer représente environ 1 250 skills : Claude lit la description de chacun,
-# donc mieux vaut n'installer dans un projet que les catégories dont il a besoin.
+# Catégories : fournis socle compte methode design diagrammes projet itsm data formation
+#              motion video voix images finance automatisation
+# Tout installer représente plus de 2 800 skills : Claude lit la description de chaque skill
+# installé dans ~/.claude/skills, donc n'y mettre que l'essentiel et ranger le reste dans la
+# bibliothèque, où le skill skill-router va chercher les meilleurs à chaque demande.
 #
 # Le script clone chaque dépôt, cherche les dossiers qui contiennent un SKILL.md,
 # et copie chacun d'eux dans le dossier cible. Un skill déjà présent n'est jamais écrasé.
@@ -22,6 +27,7 @@ LIST_ONLY=0; [ "${1:-}" = "--list" ] && LIST_ONLY=1
 TARGET="${1:-$HOME/.claude/skills}"
 shift 2>/dev/null || true
 WANTED=" $* "   # catégories demandées (vide = toutes)
+NAMESPACE="${NAMESPACE:-0}"
 # Skills écartés : consacrés uniquement aux réseaux sociaux.
 EXCLUDE_SKILLS=" youtube-stats social short-video-distribution content-engine influencer-marketing "
 WORK="$(mktemp -d)"
@@ -44,6 +50,10 @@ REPOS=(
   "socle:anthropics/knowledge-work-plugins|design/skills product-management/skills productivity/skills operations/skills data/skills customer-support/skills marketing/skills partner-built/brand-voice"
   "socle:obra/superpowers"
   "socle:affaan-m/everything-claude-code|skills/accessibility skills/article-writing skills/brand-* skills/change-impact skills/competitive-* skills/dashboard-builder skills/deep-research skills/design-system skills/docs-governance skills/fal-ai-media skills/frontend-design-direction skills/frontend-slides skills/google-workspace-ops skills/jira-integration skills/knowledge-ops skills/manim-video skills/market-research skills/marketing-campaign skills/motion-* skills/plan-canvas skills/project-flow-ops skills/remotion-video-creation skills/research-ops skills/seo skills/tasteforge-video skills/team-builder skills/ui-canvas skills/ui-demo skills/video-editing skills/videodb"
+  # --- Méthode de travail (prompts, réflexion, bonnes pratiques)  [catégorie : methode] ---
+  "methode:ndpvt-web/prompt-improver"
+  "methode:multica-ai/andrej-karpathy-skills|skills"
+  "methode:haddock-development/claude-reflect-system"   # skill /reflect manuel ; son hook automatique n'est pas installé
   # --- Plugins déjà actifs sur ton compte claude.ai  [catégorie : compte] ---
   "compte:ziazon/zizi-skills"
   "compte:khadinakbarlabs/chrome-extension-builder-plugin"
@@ -74,7 +84,7 @@ REPOS=(
   "diagrammes:robonuggets/excalidraw-skill"
   # --- Direction de projet / PMO / produit / conseil / conduite du changement  [catégorie : projet] ---
   "projet:borghei/Claude-Skills|project-management workflow"
-  "projet:alirezarezvani/claude-skills|project-management/skills product-team/skills c-level-advisor/skills/change-management research-ops/skills business-operations/skills markdown-html/skills video/skills"
+  "projet:alirezarezvani/claude-skills"
   "projet:deanpeters/Product-Manager-Skills|skills"
   "projet:product-on-purpose/pm-skills|skills"
   "projet:phuryn/pm-skills"
@@ -92,7 +102,7 @@ REPOS=(
   "itsm:jschuller/mcp-server-servicenow"
   "itsm:Farzizzz/it-sys-eng-skills"
   "itsm:grandcamel/JIRA-Assistant-Skills"
-  "itsm:jeffallan/claude-skills|plugin/skills/atlassian-mcp"
+  "itsm:Jeffallan/claude-skills|plugin/skills"
   "itsm:langpingxue/atlassian-skills"
   # --- Analyse de données / BI  [catégorie : data] ---
   "data:Anandhuvimalan/powerbi-analyst-skill"
@@ -109,6 +119,7 @@ REPOS=(
   "motion:heygen-com/hyperframes"
   "motion:remotion-dev/skills"
   "motion:imMamdouhaboammar/motion-graphics-skills|skills"   # licence propriétaire : usage avec accord de l'auteur
+  "motion:IskakovDamir/apple-motion|skill"
   "motion:megomaged/claude-motion-studio"
   "motion:Sunwood-ai-labs/hyperframes-motion-reel-skill"
   # --- Vidéo / démos produit  [catégorie : video] ---
@@ -133,6 +144,10 @@ REPOS=(
   "images:AntonioCardenas/generate-nanobanana"
   "images:AgriciDaniel/banana-claude"
   "images:omkamal/claude-skills"
+  # --- Finance / trading / marchés  [catégorie : finance] ---
+  "finance:tradermonty/claude-trading-skills|skills"
+  # --- Automatisation d'applications via Composio (Jira, Slack, Notion, ServiceNow…)  [catégorie : automatisation] ---
+  "automatisation:ComposioHQ/awesome-claude-skills"
 )
 
 if [ "$LIST_ONLY" = 1 ]; then printf '%s\n' "${REPOS[@]}" | cut -d'|' -f1 | sed -E 's|^([a-z]+):|\1\thttps://github.com/|'; exit 0; fi
@@ -159,8 +174,10 @@ for entry in "${REPOS[@]}"; do
     name="$(basename "$src")"
     [ "$src" = "$dir" ] && name="$(basename "$repo")"   # SKILL.md à la racine du dépôt
     [[ "$EXCLUDE_SKILLS" == *" $name "* ]] && continue
-    if [ -e "$TARGET/$name" ]; then skipped=$((skipped+1)); continue; fi
-    cp -r "$src" "$TARGET/$name" && rm -rf "$TARGET/$name/.git" && installed=$((installed+1))
+    dest="$TARGET/$name"; [ "$NAMESPACE" = 1 ] && dest="$TARGET/${repo//\//__}/$name"
+    if [ -e "$dest" ]; then skipped=$((skipped+1)); continue; fi
+    mkdir -p "$(dirname "$dest")"
+    cp -r "$src" "$dest" && rm -rf "$dest/.git" && installed=$((installed+1))
   done < <(find "${roots[@]}" -name SKILL.md -not -path '*/.git/*' \
              -not -path '*/test*' -not -path '*/example*' -not -path '*/fixtures/*' \
              -not -path '*/node_modules/*' -not -path '*/i18n/*' -not -path '*/skills-i18n/*' \

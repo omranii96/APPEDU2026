@@ -1,9 +1,14 @@
 # Catalogue de skills Claude — direction de projets, design, ITSM/ESM, UX, motion, vidéo, voix, formation
 
-Mis à jour le 30/11/2026. **Chaque lien GitHub a été vérifié** (le dépôt existe). Les descriptions viennent
+Mis à jour le 02/12/2026. **Chaque lien GitHub a été vérifié** (le dépôt existe). Les descriptions viennent
 des dépôts eux-mêmes ou de leur page de présentation ; je n'ai pas testé chaque skill en situation réelle.
 
 **Pour tout installer ailleurs :** utilise le script [`install-skills.sh`](install-skills.sh) (voir la fin du document).
+
+**Choix automatique du meilleur skill :** le skill [`skill-router`](.claude/skills/skill-router/SKILL.md) cherche,
+à chaque demande, les meilleurs skills parmi ~2 900 (actifs, plugins et bibliothèque `~/.claude/skill-library`),
+les annonce, les charge et les applique. Un hook (`.claude/hooks/skill-router-reminder.sh`) et `CLAUDE.md`
+imposent son usage à chaque message dans ce projet.
 
 Légende des notes : 🔑 = demande une clé d'API ou un compte payant · 🖥️ = demande un logiciel installé
 (ffmpeg, draw.io, Python…) · ⚠️ = point d'attention.
@@ -108,7 +113,7 @@ Claude Docs, Asana.
 | Dépôt | Ce qu'il apporte | Notes |
 |---|---|---|
 | https://github.com/borghei/Claude-Skills | Section `project-management` : senior-pm (santé de portefeuille, RAG, risques, capacité, cartographie des parties prenantes, RACI, rapports de direction), agile-coach, discovery, stratégie | Très grosse collection (~400) |
-| https://github.com/alirezarezvani/claude-skills | Gestion de projet, équipe produit, conduite du changement (ADKAR), modèles Jira/Confluence, opérations, conseil de direction | ~500 skills |
+| https://github.com/alirezarezvani/claude-skills | ~400 skills : gestion de projet, équipe produit, conduite du changement (ADKAR), modèles Jira/Confluence, opérations, conseil de direction, marketing, ingénierie, qualité/conformité | Installé en entier |
 | https://github.com/deanpeters/Product-Manager-Skills | ~100 skills produit : PRD, user stories, story mapping, animation d'ateliers, cartographie des parties prenantes, SWOT, planification de sprint | |
 | https://github.com/product-on-purpose/pm-skills | 68 skills produit (Triple Diamond, Design Sprint, Foundation Sprint) + 6 sous-agents + exemples | |
 | https://github.com/phuryn/pm-skills | ~70 skills : exécution, discovery, stratégie produit, études de marché, go-to-market, data | |
@@ -130,7 +135,7 @@ Claude Docs, Asana.
 | https://github.com/jschuller/mcp-server-servicenow | Serveur MCP ServiceNow (tables, CMDB, schéma) + 4 skills guidés | 🔑 ServiceNow |
 | https://github.com/Farzizzz/it-sys-eng-skills | 24 skills IT dont `jsm-service-desk` (types de demandes, files, SLA, automatisations) | |
 | https://github.com/grandcamel/JIRA-Assistant-Skills | Jira et Jira Service Management : base de connaissances, SLA, files d'attente | 🔑 Jira |
-| https://github.com/jeffallan/claude-skills (`atlassian-mcp`) | Requêtes JQL/CQL, tickets, sprints via le MCP Atlassian | 🔑 Atlassian |
+| https://github.com/Jeffallan/claude-skills | 71 skills, surtout développement (langages, frameworks, architecture, tests) ; dont `atlassian-mcp` : requêtes JQL/CQL, tickets, sprints via le MCP Atlassian | 🔑 Atlassian pour atlassian-mcp |
 | https://github.com/langpingxue/atlassian-skills | Jira, Confluence, Bitbucket : tableaux, sprints | 🔑 Atlassian |
 
 ## 8. Analyse de données et tableaux de bord
@@ -160,6 +165,7 @@ Claude Docs, Asana.
 | https://github.com/LottieFiles/motion-design-skill | Principes de motion design appliqués aux animations Lottie | |
 | https://github.com/heygen-com/hyperframes | HyperFrames (HeyGen) : vidéo générée à partir de HTML/CSS/GSAP, ~20 skills | 🖥️ ffmpeg |
 | https://github.com/remotion-dev/skills | Skills officiels Remotion (vidéo en React) | ⚠️ Remotion : licence payante au-delà d'une petite équipe |
+| https://github.com/IskakovDamir/apple-motion | `apple-motion` : vidéos Remotion au rythme des récaps Apple (typographie animée, ressorts, transitions, synchro voix/musique), avec des réglages mesurés sur de vraies vidéos | 🖥️ Remotion (⚠️ licence payante au-delà d'une petite équipe) |
 | https://github.com/megomaged/claude-motion-studio | Studio de motion design : typographie animée, sous-titres arabes/RTL, synchro voix, scripts After Effects, export vertical (formats courts) | |
 | https://github.com/Sunwood-ai-labs/hyperframes-motion-reel-skill | Showreel synchronisé sur la musique (HyperFrames, GSAP, SVG) | |
 | https://github.com/imMamdouhaboammar/motion-graphics-skills | ~65 skills : direction de création (`motion-director`, `motion-studio`), charte de marque (`brand-intake`), films de lancement, explicatifs style Vox, titres 3D, Lottie, export Reels, revue vidéo… | ⚠️ licence propriétaire : utilisé avec l'accord de l'auteur ; à ne pas republier dans un dépôt public |
@@ -201,10 +207,30 @@ Claude Docs, Asana.
 | https://github.com/omkamal/claude-skills | Contient `nano-banana-illustrator` (illustrations via Gemini) | 🔑 Google AI |
 | https://github.com/zhuyansen/awesome-ai-image-skills | Liste (pas des skills) : génération et retouche d'images | Pour aller plus loin |
 
-## 14. Grandes listes pour découvrir d'autres skills
+## 14. Méthode de travail, prompts et qualité
+
+| Dépôt | Ce qu'il apporte | Notes |
+|---|---|---|
+| https://github.com/ndpvt-web/prompt-improver | `prompt-improver` : transforme une demande floue en prompt clair, précis et argumenté (méthode « aristotélicienne ») | |
+| https://github.com/multica-ai/andrej-karpathy-skills | `karpathy-guidelines` : règles contre les erreurs courantes des IA en code (pas de sur-complexité, changements ciblés, hypothèses explicites, critères de réussite vérifiables) | |
+| https://github.com/haddock-development/claude-reflect-system | `reflect` : analyse la conversation, repère tes corrections et préférences, propose d'améliorer les skills ; + `python-project-creator` | ⚠️ Son mode automatique (hook de fin de session qui modifie les skills seul) n'est **pas** activé ; usage manuel avec `/reflect` |
+
+## 15. Finance et marchés
+
+| Dépôt | Ce qu'il apporte | Notes |
+|---|---|---|
+| https://github.com/tradermonty/claude-trading-skills | 74 skills : analyse de marchés actions, screeners, analyse technique et fondamentale, backtests, suivi de portefeuille | ⚠️ Pas des conseils financiers ; certains demandent une clé de données de marché 🔑 |
+
+## 16. Automatisation d'applications
+
+| Dépôt | Ce qu'il apporte | Notes |
+|---|---|---|
+| https://github.com/ComposioHQ/awesome-claude-skills | 863 skills, dont 831 `<app>-automation` (Jira, Slack, Notion, ServiceNow, HubSpot, Google Workspace…) + quelques skills de documents et d'outils | 🔑 Les skills `*-automation` passent par le service Composio (compte et connexion requis) |
+
+## 17. Grandes listes pour découvrir d'autres skills
 
 - https://github.com/VoltAgent/awesome-agent-skills — plus de 1 000 skills, dont ceux des équipes officielles
-- https://github.com/travisvn/awesome-claude-skills — officiels et communauté séparés
+- https://github.com/travisvn/awesome-claude-skills — officiels et communauté séparés (liste, pas de skills à installer)
 - https://github.com/BehiSecc/awesome-claude-skills — par catégorie
 - https://github.com/karanb192/awesome-claude-skills — 50+ skills vérifiés
 - https://github.com/zhuyansen/awesome-claude-design-skills — design, noté côté sécurité
@@ -222,16 +248,24 @@ Claude Docs, Asana.
 
 ```bash
 git clone -b claude/beautiful-goodall-uqbyi8 https://github.com/omranii96/APPEDU2026.git && cd APPEDU2026
-./install-skills.sh --list                         # voir les 88 dépôts par catégorie
-./install-skills.sh ~/.claude/skills design video voix   # seulement certaines catégories
-./install-skills.sh                                # tout (≈ 1 250 skills) dans ~/.claude/skills
+./install-skills.sh --list                                   # voir les 94 dépôts par catégorie
+./install-skills.sh ~/.claude/skills methode                 # l'essentiel, chargé en permanence
+bash .claude/skills/skill-router/scripts/setup.sh            # bibliothèque complète + index pour skill-router
 ```
 
-Catégories : `fournis socle compte design diagrammes projet itsm data formation motion video voix images`.
+Catégories : `fournis socle compte methode design diagrammes projet itsm data formation motion video voix images finance automatisation`.
 
-⚠️ **Tout installer d'un coup est déconseillé.** Claude lit la description de chaque skill installé pour choisir
-lequel utiliser ; avec plus de 1 000 skills il devient plus lent et se trompe plus souvent. Installe plutôt,
-projet par projet, les catégories utiles (`./install-skills.sh ./.claude/skills itsm projet`).
+**Organisation recommandée :**
+- `~/.claude/skills` : seulement l'essentiel (catégorie `methode`, plus les skills que tu utilises tous les jours) ;
+- `~/.claude/skill-library` : tout le reste (≈ 2 750 skills), rangé par dépôt et **non chargé** par Claude ;
+  `skill-router` y cherche les meilleurs à chaque demande et ne lit que ceux-là.
+
+⚠️ Ne mets pas tout dans `~/.claude/skills` : Claude lit la description de chaque skill installé là, et au-delà
+de quelques centaines il devient plus lent et se trompe plus souvent.
+
+**Pour que le choix automatique marche dans un autre projet**, copie `.claude/skills/skill-router` dans
+`~/.claude/skills/`, `install-skills.sh` dans `~/.claude/`, et ajoute le hook de `.claude/settings.json`
+(avec le script `.claude/hooks/skill-router-reminder.sh`) à ton `~/.claude/settings.json`.
 
 ### Option 2 — en tant que plugins Claude Code
 
@@ -248,7 +282,7 @@ obra/superpowers, affaan-m/everything-claude-code, pbakaus/impeccable, Leonxlnx/
 nextlevelbuilder/ui-ux-pro-max-skill, greensock/gsap-skills, heygen-com/hyperframes, coreyhaines31/marketingskills,
 deanpeters/Product-Manager-Skills, phuryn/pm-skills, product-on-purpose/pm-skills, borghei/Claude-Skills,
 alirezarezvani/claude-skills, rampstackco/claude-skills, mohitagw15856/pm-claude-skills, bouob/sysadmin-skills,
-Farzizzz/it-sys-eng-skills, grandcamel/JIRA-Assistant-Skills, jeffallan/claude-skills, jschuller/mcp-server-servicenow,
+Farzizzz/it-sys-eng-skills, grandcamel/JIRA-Assistant-Skills, Jeffallan/claude-skills, multica-ai/andrej-karpathy-skills, jschuller/mcp-server-servicenow,
 southleft/skills-for-figma, schudarin/chudarin-design-skills, cathrynlavery/diagram-design,
 axtonliu/axton-obsidian-visual-skills, rhuss/cc-slidev, Mosapmohamd/course-training-skills,
 DogInfantry/claude-skill-management-consultant-B1, Ranguana/walkthrough-video, danil-lashin/product-walkthrough-video,

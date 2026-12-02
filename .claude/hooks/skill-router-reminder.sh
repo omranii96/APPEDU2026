@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Hook UserPromptSubmit : à chaque message de l'utilisateur, impose à Claude de passer par skill-router :
+# analyser le besoin, comparer les skills candidats, choisir le meilleur ou une combinaison
+# (le meilleur de chacun), les annoncer, les charger réellement et les appliquer complètement.
+cat <<'JSON'
+{"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": "Règle de l'utilisateur, à appliquer à CHAQUE demande avant de répondre : utilise le skill skill-router (outil Skill, nom « skill-router »). 1) Analyse le besoin réel : livrable, domaine métier, outils imposés, contraintes. 2) Cherche les candidats par angle (find_skills.py, liste choix-par-domaine.md, skills actifs). 3) Compare les candidats au besoin : ce que chacun apporte, ses limites, s'il est faisable ici (clés, logiciels), la fiabilité de sa source. 4) Choisis le meilleur skill, ou plusieurs à la fois quand le besoin a plusieurs facettes, en prenant le meilleur de chacun (par ex. la structure de l'un, l'expertise métier d'un autre, le contrôle qualité d'un troisième), sans doublon. 5) Annonce en une ligne : « Skills : x (rôle) + y (rôle) — pourquoi ». 6) Appelle-les réellement (outil Skill pour les actifs, lecture complète du SKILL.md pour ceux de la bibliothèque) et applique chacun complètement à l'étape où il sert ; ne te contente pas de les nommer. Pour une demande triviale : « Skills : aucun nécessaire »."}}
+JSON
