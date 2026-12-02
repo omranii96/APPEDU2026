@@ -26,38 +26,44 @@ canvas{height:100vh;max-width:100vw;aspect-ratio:9/16;object-fit:contain;cursor:
 const CONFIG = {
   brand: 'DEPART',
   brandSub: 'TRAVEL SERVICES',
-  destinations: [
-    { name: 'PARIS',    lat: 48.86, lon: 2.35 },
-    { name: 'ISTANBUL', lat: 41.01, lon: 28.98 },
-    { name: 'DUBAÏ',    lat: 25.20, lon: 55.27 },
-    { name: 'BALI',     lat: -8.40, lon: 115.19 },
-    { name: 'TOKYO',    lat: 35.68, lon: 139.69 },
-    { name: 'NEW YORK', lat: 40.71, lon: -74.00 },
+  // d'où partent les voyageurs (arcs de vol qui convergent vers la Tunisie)
+  origins: [
+    { lat: 48.86, lon: 2.35 },   // Paris
+    { lat: 40.42, lon: -3.70 },  // Madrid
+    { lat: 41.90, lon: 12.50 },  // Rome
+    { lat: 52.52, lon: 13.40 },  // Berlin
+    { lat: 45.46, lon: 9.19 },   // Milan
+    { lat: 41.39, lon: 2.17 },   // Barcelone
   ],
+  tunisia: { lat: 34.0, lon: 9.5 },
+  // tampons : du nord au sud, le meilleur en dernier
+  stamps: ['CARTHAGE', 'EL JEM', 'MATMATA', 'TATAOUINE', 'KSAR GHILANE', 'SAHARA'],
   services: [
-    { label: "BILLETS D'AVION",   icon: 'plane' },
-    { label: 'HÔTELS',            icon: 'bed' },
-    { label: 'VOYAGES ORGANISÉS', icon: 'suitcase' },
-    { label: 'VISAS',             icon: 'passport' },
+    { label: 'LICENSED GUIDES',   icon: 'guide' },
+    { label: 'OUR OWN FLEET',     icon: 'car' },
+    { label: 'HOTEL PICKUP',      icon: 'pin' },
+    { label: 'TAILOR-MADE TRIPS', icon: 'compass' },
   ],
-  cta: 'RÉSERVE TON DÉPART  ·  LIEN EN BIO',
+  passScramble: ['CARTHAGE', 'DOUGGA', 'KAIROUAN', 'EL JEM', 'TOZEUR', 'DOUZ', 'MATMATA', 'TATAOUINE', 'KSAR GHILANE'],
+  passFinal: 'SAHARA',
+  cta: 'COMMENTE OU CONTACTE-NOUS POUR RÉSERVER',
 };
 
 // Sous-titres (= texte de la voix off)
 const CAPS = [
-  { a: 0.35, b: 2.55, t: 'Attends… ne bouge pas.', em: ['BOUGE'] },
-  { a: 3.30, b: 5.50, t: 'Quelque part, en ce moment même…', em: [] },
-  { a: 5.70, b: 8.20, t: "une porte s'ouvre. Et elle porte TON nom.", em: ['TON', 'NOM'] },
-  { a: 8.90, b: 12.0, t: "Le monde entier t'appelle.", em: ['MONDE'] },
-  { a: 12.4, b: 17.2, t: 'Plus vite. Plus loin. Encore plus loin.', em: ['LOIN'] },
-  { a: 18.7, b: 20.2, t: "On t'a menti.", em: ['MENTI'] },
-  { a: 20.8, b: 22.9, t: "Le monde n'est pas grand…", em: ['GRAND'] },
-  { a: 23.4, b: 25.75, t: 'Il est…', em: [] },
-  { a: 30.8, b: 33.6, t: 'Toi, tu rêves.', em: ['RÊVES'] },
-  { a: 34.0, b: 38.5, t: "Nous, on s'occupe de TOUT le reste.", em: ['TOUT'] },
-  { a: 43.5, b: 45.9, t: 'DÉPART !', em: ['DÉPART'] },
-  { a: 46.3, b: 48.7, t: 'Ton prochain départ commence ici.', em: ['DÉPART'] },
-  { a: 49.0, b: 51.4, t: "Le reste… c'est toi qui l'écris.", em: ['TOI'] },
+  { a: 0.35, b: 2.60, t: 'Tu crois connaître la Tunisie ?', em: ['TUNISIE'] },
+  { a: 3.30, b: 5.50, t: 'Ferme les yeux. Embarque.', em: ['EMBARQUE'] },
+  { a: 5.70, b: 8.20, t: "Direction : une Tunisie que tu n'as jamais vue.", em: ['JAMAIS'] },
+  { a: 8.90, b: 12.0, t: 'Le monde entier vient la vivre.', em: ['VIVRE'] },
+  { a: 12.4, b: 17.2, t: "Plus loin. Plus au sud. Jusqu'au Sahara.", em: ['SAHARA'] },
+  { a: 18.7, b: 20.2, t: "On t'a vendu des plages.", em: ['PLAGES'] },
+  { a: 20.8, b: 22.9, t: 'La mer ? Magnifique. Mais…', em: ['MAGNIFIQUE'] },
+  { a: 23.4, b: 25.75, t: '…la Tunisie, c’est aussi ça.', em: ['ÇA'] },
+  { a: 30.8, b: 33.6, t: 'Nous, on ne revend pas.', em: ['REVEND'] },
+  { a: 34.0, b: 38.5, t: 'On opère. Nos guides. Nos véhicules. Ton voyage.', em: ['OPÈRE'] },
+  { a: 43.5, b: 45.9, t: "Don't just visit. Live it.", em: ['LIVE'] },
+  { a: 46.3, b: 48.7, t: 'On ne visite pas la Tunisie…', em: ['VISITE'] },
+  { a: 49.0, b: 51.4, t: '…on la vit.', em: ['VIT'] },
 ];
 
 // ---------- constantes ----------
@@ -66,8 +72,8 @@ const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 const D2R = Math.PI / 180, TAU = Math.PI * 2;
 const C = {
-  night: '#05081A', navy: '#0B1238', deep: '#141C55', orange: '#FF6A2B',
-  gold: '#FFC145', cream: '#FFF3DC', pink: '#FF3D7F', cyan: '#38E1FF',
+  night: '#05081A', navy: '#0E1A33', deep: '#141C55', orange: '#FF6B4A',
+  gold: '#FFC83D', cream: '#FFF6E5', pink: '#255DE9', cyan: '#25ABF3',
 };
 
 // ---------- utilitaires ----------
@@ -163,7 +169,7 @@ function makePass() {
   g.restore();
   g.textBaseline = 'middle';
   g.fillStyle = C.cream; g.font = '48px Bebas'; g.fillText("CARTE D'EMBARQUEMENT", 36, 50);
-  g.fillStyle = C.gold; g.font = '30px Bebas'; g.textAlign = 'right'; g.fillText('BOARDING PASS · DP-001', PW - 36, 50);
+  g.fillStyle = C.gold; g.font = '30px Bebas'; g.textAlign = 'right'; g.fillText('BOARDING PASS  DP-001', PW - 36, 50);
   g.textAlign = 'left'; g.textBaseline = 'alphabetic';
   const sx = 630;
   g.strokeStyle = 'rgba(11,18,56,.35)'; g.setLineDash([10, 10]); g.lineWidth = 3;
@@ -284,7 +290,7 @@ function sceneHook(t) {
   const py = lerp(PASS_Y - PH, PASS_Y + 24, stepped);
   ctx.save(); ctx.beginPath(); ctx.rect(0, PASS_Y + 2, W, H); ctx.clip();
   ctx.shadowColor = 'rgba(255,120,50,.35)'; ctx.shadowBlur = 60;
-  drawPass(PASS_X + jit, py, 'PARTOUT');
+  drawPass(PASS_X + jit, py, 'TUNISIE');
   ctx.restore();
   ctx.restore();
   // ARRÊTE-TOI.
@@ -388,7 +394,7 @@ function sceneRunway(t) {
   const v = Math.round(clamp(lt / 3.1) * 290);
   const alt = Math.round(P(t, 6.0, 8.4) * 35000 / 10) * 10;
   const ha = P(t, 3.4, 3.8) * (1 - P(t, 8.0, 8.3));
-  hudText(['VOL DP-001 → PARTOUT', `VITESSE   ${String(v).padStart(3, '0')} KM/H`, `ALTITUDE  ${String(alt).padStart(5, '0')} FT`], 70, 320, ha);
+  hudText(['VOL DP-001 → TUNISIA', `VITESSE   ${String(v).padStart(3, '0')} KM/H`, `ALTITUDE  ${String(alt).padStart(5, '0')} FT`], 70, 320, ha);
   if (pitch > 0.05) hudText(['▲ DÉCOLLAGE'], W - 70, 320, ha * (0.6 + 0.4 * Math.sin(t * 14)), 'right');
   const wf = P(t, 8.1, 8.45);
   if (wf > 0) { ctx.fillStyle = `rgba(255,248,235,${wf})`; ctx.fillRect(0, 0, W, H); }
@@ -485,11 +491,10 @@ function slerpLL(a, b, s) {
 // =====================================================================
 // SCÈNE 3 — LE MONDE EXPLOSE (8.5 → 17.5 s)
 // =====================================================================
-const DEST = CONFIG.destinations;
+const ORI = CONFIG.origins, TUN = CONFIG.tunisia;
 const STAMP_T = [10.2, 11.4, 12.6, 13.8, 15.0, 16.2];
-const UNW = (() => { const out = []; let prev = -60; for (const d of DEST) { let l = d.lon; while (l < prev) l += 360; out.push(l); prev = l; } return out; })();
-const LON_KEYS = [[8.5, UNW[0] - 70], ...DEST.map((d, i) => [STAMP_T[i] - 0.25, UNW[i]]), [17.5, UNW[UNW.length - 1] + 35], [21, UNW[UNW.length - 1] + 110]];
-const LAT_KEYS = [[8.5, 10], ...DEST.map((d, i) => [STAMP_T[i] - 0.25, d.lat * 0.65]), [17.5, 15], [21, 10]];
+const LON_KEYS = [[8.5, -55], [10.0, TUN.lon - 4], [17.5, TUN.lon + 6], [21, TUN.lon + 40]];
+const LAT_KEYS = [[8.5, 5], [10.0, 30], [17.5, 26], [21, 12]];
 function keyAt(keys, t) {
   if (t <= keys[0][0]) return keys[0][1];
   for (let i = 0; i < keys.length - 1; i++) {
@@ -498,8 +503,8 @@ function keyAt(keys, t) {
   }
   return keys[keys.length - 1][1];
 }
-const STAMP_POS = [[300, 560, -12], [790, 610, 10], [250, 1050, 8], [820, 1030, -9], [540, 470, 4], [560, 1190, -6]];
-const STAMP_INK = ['#FF6A2B', '#FFC145', '#38E1FF', '#FF3D7F', '#FFC145', '#FF6A2B'];
+const STAMP_POS = [[290, 560, -12], [800, 590, 10], [250, 1045, 8], [830, 1040, -9], [215, 805, 5], [560, 1190, -6]];
+const STAMP_INK = ['#FF6B4A', '#FFC83D', '#25ABF3', '#FF6B4A', '#25ABF3', '#FFC83D'];
 const STAMPS = [];
 function makeStamp(name, i) {
   const c = mk(460, 300), g = c.getContext('2d'), ink = STAMP_INK[i];
@@ -509,13 +514,13 @@ function makeStamp(name, i) {
     g.lineWidth = 9; rr(g, -200, -110, 400, 220, 26); g.stroke();
     g.lineWidth = 3; rr(g, -184, -94, 368, 188, 16); g.stroke();
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(name, 0, 4);
-    g.font = '32px Bebas'; g.fillText('★ DEPART ★ 2026 ★', 0, -64); g.fillText('ENTRÉE · ARRIVAL', 0, 68);
+    g.font = '32px Bebas'; g.fillText('★ TUNISIA ★', 0, -64); g.fillText('DEPART TRAVEL', 0, 68);
   } else {
     g.lineWidth = 9; g.beginPath(); g.arc(0, 0, 138, 0, TAU); g.stroke();
     g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 120, 0, TAU); g.stroke();
     let f2 = Math.min(fs, 74); g.font = `${f2}px Anton`; while (g.measureText(name).width > 210 && f2 > 30) { f2 -= 3; g.font = `${f2}px Anton`; }
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(name, 0, 2);
-    g.font = '30px Bebas'; g.fillText('DEPART · VISA', 0, -66); g.fillText('✈ 02.12.26 ✈', 0, 66);
+    g.font = '30px Bebas'; g.fillText('TUNISIA', 0, -66); g.fillText('★  ★  ★', 0, 66);
   }
   // usure de l'encre
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'destination-out';
@@ -538,39 +543,50 @@ function sceneGlobe(t) {
   const cx = 540, cy = 860;
   const lon0 = keyAt(LON_KEYS, t) * D2R, lat0 = keyAt(LAT_KEYS, t) * D2R;
   drawGlobe(cx, cy, R, lon0, lat0);
-  // arcs de vol
+  // arcs de vol : le monde converge vers la Tunisie
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
-  for (let i = 1; i < DEST.length; i++) {
-    const q = E.inOutCubic(P(t, STAMP_T[i - 1] + 0.1, STAMP_T[i] - 0.05));
+  for (let i = 0; i < ORI.length; i++) {
+    const q = E.inOutCubic(P(t, STAMP_T[i] - 0.95, STAMP_T[i] - 0.02));
     if (q <= 0) continue;
     const N = 50, pts = [];
     for (let k = 0; k <= N * q; k++) {
-      const s = k / N, ll = slerpLL(DEST[i - 1], DEST[i], s), h = 1 + 0.22 * Math.sin(Math.PI * s);
+      const sx = k / N, ll = slerpLL(ORI[i], TUN, sx), h = 1 + 0.25 * Math.sin(Math.PI * sx);
       const p = proj(ll.la, ll.lo, lon0, lat0);
       const hidden = p.z < 0 && Math.hypot(p.x * h, p.y * h) < 1;
       pts.push({ x: cx + p.x * R * h, y: cy - p.y * R * h, hidden });
     }
+    const fade = q >= 1 ? 0.45 : 1;
     ctx.lineWidth = 5;
     for (let k = 1; k < pts.length; k++) {
       if (pts[k].hidden || pts[k - 1].hidden) continue;
-      ctx.strokeStyle = `rgba(255,193,69,${0.25 + 0.75 * (k / pts.length)})`;
+      ctx.strokeStyle = `rgba(255,200,61,${fade * (0.25 + 0.75 * (k / pts.length))})`;
       ctx.beginPath(); ctx.moveTo(pts[k - 1].x, pts[k - 1].y); ctx.lineTo(pts[k].x, pts[k].y); ctx.stroke();
     }
+    const o = pts[0]; if (o && !o.hidden) { ctx.fillStyle = 'rgba(37,171,243,.9)'; ctx.beginPath(); ctx.arc(o.x, o.y, 5, 0, TAU); ctx.fill(); }
     const hd = pts[pts.length - 1];
-    if (q < 1 && hd && !hd.hidden) { glow(hd.x, hd.y, 40, '255,230,170', 0.9); }
+    if (q < 1 && hd && !hd.hidden) glow(hd.x, hd.y, 40, '255,230,170', 0.9);
   }
   ctx.restore();
-  // marqueurs villes
-  DEST.forEach((d, i) => {
-    if (t < STAMP_T[i] - 0.3) return;
-    const p = proj(d.lat * D2R, d.lon * D2R, lon0, lat0); if (p.z < 0.05) return;
-    const x = cx + p.x * R, y = cy - p.y * R, u = ((((t - STAMP_T[i]) % 1.2) + 1.2) % 1.2) / 1.2;
-    ctx.strokeStyle = `rgba(255,106,43,${1 - u})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 8 + u * 40, 0, TAU); ctx.stroke();
-    ctx.fillStyle = C.cream; ctx.beginPath(); ctx.arc(x, y, 6, 0, TAU); ctx.fill();
-  });
+  // la Tunisie
+  if (t > 9.6) {
+    const p = proj(TUN.lat * D2R, TUN.lon * D2R, lon0, lat0);
+    if (p.z > 0.05) {
+      const x = cx + p.x * R, y = cy - p.y * R, la = P(t, 9.6, 10.0);
+      let hit = 0; STAMP_T.forEach(st => { if (t >= st) hit = Math.max(hit, Math.exp(-(t - st) * 5)); });
+      for (let k = 0; k < 2; k++) {
+        const u = ((t * 0.9 + k * 0.5) % 1);
+        ctx.strokeStyle = `rgba(255,107,74,${la * (1 - u)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 10 + u * 60, 0, TAU); ctx.stroke();
+      }
+      glow(x, y, 60 + hit * 90, '255,200,61', la * (0.5 + hit * 0.5));
+      ctx.fillStyle = C.cream; ctx.beginPath(); ctx.arc(x, y, 8 + hit * 4, 0, TAU); ctx.fill();
+      ctx.save(); ctx.globalAlpha = la; ctx.font = '46px Bebas'; ctx.letterSpacing = '8px'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(5,8,26,.9)'; ctx.strokeText('TUNISIA', x + 26, y + 2); ctx.fillStyle = C.cream; ctx.fillText('TUNISIA', x + 26, y + 2);
+      ctx.restore();
+    }
+  }
   // tampons
   const out = P(t, 16.9, 17.5);
-  DEST.forEach((d, i) => {
+  CONFIG.stamps.forEach((d, i) => {
     if (t < STAMP_T[i]) return;
     const u = P(t, STAMP_T[i], STAMP_T[i] + 0.16);
     const [x, y, rot] = STAMP_POS[i];
@@ -595,7 +611,7 @@ function sceneGlobe(t) {
   const ca = P(t, 9.4, 9.8) * (1 - out);
   ctx.save(); ctx.globalAlpha = ca; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.font = '40px Bebas'; ctx.letterSpacing = '10px'; ctx.fillStyle = 'rgba(255,243,220,.75)';
-  ctx.fillText('DESTINATIONS', 540, 318);
+  ctx.fillText('EXPERIENCES', 540, 318);
   ctx.letterSpacing = '0px';
   const inf = t > 16.75;
   ctx.font = inf ? "92px 'DejaVu Sans'" : '92px Anton'; ctx.fillStyle = inf ? C.gold : C.cream;
@@ -758,35 +774,68 @@ function drawCloudWorld(t) {
   }
   ctx.globalAlpha = 1;
 }
-const BLD = []; { const r = rng(33); for (const layer of [0, 1]) { let x = -30; while (x < W + 30) { const w = 60 + r() * 110; BLD.push({ layer, x, w, h: layer ? 260 + r() * 520 : 420 + r() * 700, seed: r() * 1000, ant: r() > 0.7 }); x += w + (layer ? 4 : 10); } } }
-function drawCity(t) {
-  fillV([[0, '#02041a'], [0.45, '#0d1450'], [0.75, '#3a1d6e'], [1, '#ff5a6e']], 0, 1700);
-  drawStars(t, 0.9, 2);
-  glow(810, 540, 260, '255,240,210', 0.35);
-  ctx.fillStyle = '#fff4dc'; ctx.beginPath(); ctx.arc(810, 540, 78, 0, TAU); ctx.fill();
-  ctx.fillStyle = 'rgba(13,20,80,.25)'; ctx.beginPath(); ctx.arc(790, 525, 14, 0, TAU); ctx.arc(835, 565, 10, 0, TAU); ctx.fill();
-  // avion
-  const px = -100 + ((t - 23.5) * 160), py = 720 - (t - 23.5) * 25, bl = Math.floor(t * 3) % 2;
-  ctx.fillStyle = bl ? '#ff3b3b' : '#ffffff'; ctx.beginPath(); ctx.arc(px, py, 5, 0, TAU); ctx.fill();
-  for (const b of BLD) {
-    const top = H - b.h;
-    ctx.fillStyle = b.layer === 0 ? '#0b0f30' : '#050716';
-    ctx.fillRect(b.x, top, b.w, b.h);
-    if (b.ant) { ctx.fillRect(b.x + b.w / 2 - 2, top - 60, 4, 60); if (Math.floor(t * 2 + b.seed) % 2) { ctx.fillStyle = '#ff3b3b'; ctx.beginPath(); ctx.arc(b.x + b.w / 2, top - 62, 5, 0, TAU); ctx.fill(); } }
-    const cols = Math.floor((b.w - 16) / 18), rows = Math.floor((b.h - 30) / 28);
-    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-      const hsh = hash(b.seed + i * 17.3 + j * 91.7);
-      if (hsh < 0.52) continue;
-      const tw = hash(b.seed + i * 3 + j * 7 + Math.floor(t * 1.5)) > 0.97 ? 0.3 : 1;
-      ctx.fillStyle = hsh > 0.9 ? `rgba(120,220,255,${0.8 * tw})` : `rgba(255,${190 + Math.floor(hsh * 50)},120,${(b.layer ? 0.9 : 0.55) * tw})`;
-      ctx.fillRect(b.x + 10 + i * 18, top + 16 + j * 28, 9, 13);
+const SKY = []; { const r = rng(77); for (let i = 0; i < 750; i++) { const band = r() < 0.6; let x, y; if (band) { const k = r(); x = k * W * 1.3 - 100; y = 1000 - k * 800 + (r() + r() + r() - 1.5) * 170; } else { x = r() * W; y = r() * 1200; } STAR_SKY_PUSH(x, y, r); } }
+function STAR_SKY_PUSH(x, y, r) { SKY.push({ x, y, s: r() * 2.2 + 0.4, p: r() * TAU, c: r() }); }
+function duneY(layer, x) {
+  const base = [1190, 1310, 1470, 1660][layer], a = [55, 85, 115, 150][layer];
+  return base - a * (0.6 * Math.sin(x * 0.004 * (1 + layer * 0.3) + layer * 1.7) + 0.4 * Math.sin(x * 0.009 + layer * 3.1));
+}
+function dunePath(layer, dy = 0) {
+  ctx.beginPath(); ctx.moveTo(-30, H + 50);
+  for (let x = -30; x <= W + 30; x += 20) ctx.lineTo(x, duneY(layer, x) + dy);
+  ctx.lineTo(W + 30, H + 50); ctx.closePath();
+}
+function camel(x, y, s, ph) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = '#07050e'; ctx.strokeStyle = '#07050e';
+  ctx.beginPath(); ctx.ellipse(0, -34, 26, 12, 0, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(-2, -46, 12, 9, 0, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(20, -40); ctx.quadraticCurveTo(34, -42, 36, -60); ctx.lineTo(45, -62); ctx.lineTo(47, -55); ctx.lineTo(39, -53); ctx.quadraticCurveTo(37, -32, 22, -28); ctx.closePath(); ctx.fill();
+  ctx.lineWidth = 4; ctx.lineCap = 'round';
+  for (const [lx, o] of [[-18, 0], [-12, Math.PI], [14, Math.PI], [20, 0]]) { const sw = Math.sin(ph + o) * 5; ctx.beginPath(); ctx.moveTo(lx, -26); ctx.lineTo(lx + sw, 0); ctx.stroke(); }
+  ctx.restore();
+}
+function drawDesert(t) {
+  fillV([[0, '#03061a'], [0.45, '#0E1A33'], [0.7, '#2a2160'], [0.85, '#6b3a6e'], [1, '#FF6B4A']], 0, 1260);
+  ctx.save(); ctx.translate(540, 620); ctx.rotate(-0.6);
+  const mg = ctx.createLinearGradient(0, -200, 0, 200); mg.addColorStop(0, 'rgba(120,140,255,0)'); mg.addColorStop(0.5, 'rgba(200,180,255,.17)'); mg.addColorStop(1, 'rgba(120,140,255,0)');
+  ctx.fillStyle = mg; ctx.fillRect(-1300, -200, 2600, 400); ctx.restore();
+  for (const st of SKY) {
+    ctx.globalAlpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 3 + st.p));
+    ctx.fillStyle = st.c > 0.85 ? '#FFC83D' : st.c > 0.7 ? '#bfe6ff' : '#ffffff';
+    ctx.fillRect(st.x, st.y, st.s, st.s);
+  }
+  ctx.globalAlpha = 1;
+  const ss = P(t, 24.9, 25.3);
+  if (ss > 0 && ss < 1) { ctx.strokeStyle = `rgba(255,255,255,${1 - ss})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(260 + ss * 420, 260 + ss * 180); ctx.lineTo(200 + ss * 420, 234 + ss * 180); ctx.stroke(); }
+  glow(830, 400, 240, '255,246,229', 0.3);
+  ctx.fillStyle = '#FFF6E5'; ctx.beginPath(); ctx.arc(830, 400, 56, 0, TAU); ctx.fill();
+  const cols = ['#3b2b5e', '#2a1d48', '#191130', '#0b0818'];
+  for (let L = 0; L < 4; L++) {
+    dunePath(L); ctx.fillStyle = cols[L]; ctx.fill();
+    ctx.strokeStyle = L < 2 ? 'rgba(255,190,150,.35)' : 'rgba(255,246,229,.12)'; ctx.lineWidth = 3;
+    ctx.beginPath(); for (let x = -30; x <= W + 30; x += 20) (x === -30 ? ctx.moveTo(x, duneY(L, x)) : ctx.lineTo(x, duneY(L, x))); ctx.stroke();
+    if (L === 0) for (let k = 0; k < 5; k++) { const x = 90 + k * 64 + (t - 23.5) * 26; camel(x, duneY(0, x) + 2, 0.75, t * 6 + k); }
+    if (L === 2) { // campement
+      const fx = 520, fy = duneY(2, fx);
+      glow(fx, fy - 30, 260, '255,160,80', 0.35 + 0.05 * Math.sin(t * 17));
+      for (const [tx, tw] of [[330, 110], [430, 90], [640, 100]]) {
+        const ty = duneY(2, tx);
+        ctx.fillStyle = '#120c22'; ctx.beginPath(); ctx.moveTo(tx - tw / 2, ty + 4); ctx.lineTo(tx, ty - tw * 0.62); ctx.lineTo(tx + tw / 2, ty + 4); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = `rgba(255,200,61,${0.75 + 0.15 * Math.sin(t * 9 + tx)})`; ctx.beginPath(); ctx.moveTo(tx - tw * 0.12, ty + 4); ctx.lineTo(tx, ty - tw * 0.3); ctx.lineTo(tx + tw * 0.12, ty + 4); ctx.closePath(); ctx.fill();
+      }
+      for (let k = 0; k < 5; k++) {
+        const fl = 20 + 14 * Math.abs(Math.sin(t * 13 + k * 1.3));
+        ctx.fillStyle = k % 2 ? '#FFC83D' : '#FF6B4A';
+        ctx.beginPath(); ctx.moveTo(fx - 12 + k * 6, fy); ctx.lineTo(fx - 8 + k * 5, fy - fl); ctx.lineTo(fx - 2 + k * 5, fy); ctx.closePath(); ctx.fill();
+      }
+      for (let k = 0; k < 14; k++) { const u = (t * 0.7 + hash(k)) % 1; ctx.fillStyle = `rgba(255,200,61,${1 - u})`; ctx.fillRect(fx + Math.sin(k * 7 + t * 2) * 24 * u, fy - 20 - u * 200, 3, 3); }
     }
   }
 }
 const TEAR = []; { const r = rng(44); for (let x = -40; x <= W + 40; x += 36) TEAR.push([x, 960 + (r() - 0.5) * 90]); }
 function sceneClouds(t) {
   const o = E.inOutCubic(P(t, 24.6, 25.45)) * 1300;
-  if (o > 0) drawCity(t);
+  if (o > 0) drawDesert(t);
   if (o >= 1300) return;
   for (const side of [-1, 1]) {
     ctx.save(); ctx.translate(0, side * o);
@@ -832,28 +881,25 @@ function sceneInfini(t) {
     return;
   }
   const lt = t - 26.6;
-  const fit = (() => { ctx.font = '400px Anton'; return Math.min(1, 940 / ctx.measureText('INFINI').width); })();
+  const WORD = 'SAHARA';
+  const fit = (() => { ctx.font = '400px Anton'; return Math.min(1, 940 / ctx.measureText(WORD).width); })();
   const fs = 400 * fit;
   const s0 = lerp(2.8, 1, E.outExpo(P(t, 26.6, 27.2))) * (1 + Math.max(0, t - 27.2) * 0.03);
   // centre de zoom : la 4e lettre (le second "I")
   ctx.font = `${fs}px Anton`;
-  const full = ctx.measureText('INFINI').width, pre = ctx.measureText('INF').width, iw = ctx.measureText('I').width;
+  const full = ctx.measureText(WORD).width, pre = ctx.measureText(WORD.slice(0, 3)).width, iw = ctx.measureText(WORD[3]).width;
   const zx = 540 - full / 2 + pre + iw / 2, zy = 900;
   const zoom = 1 + E.inExpo(P(t, 29.75, 30.5)) * 40;
   drawGalaxy(ctx, t, 540, 900, 1 + lt * 0.05, 0.38);
-  // trait de lumière en ∞
+  // filé d'étoiles (pose longue au-dessus du désert)
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
-  for (let tr = 0; tr < 2; tr++) {
-    const head = lt * 2.6 + tr * Math.PI, a = 470;
-    for (let k = 0; k < 60; k++) {
-      const s1 = head - (k / 60) * 2.6, s2 = head - ((k + 1) / 60) * 2.6;
-      const pt = s => { const d = 1 + Math.sin(s) ** 2; return [540 + (a * Math.cos(s)) / d, 900 + (a * Math.sin(s) * Math.cos(s)) / d]; };
-      const [x1, y1] = pt(s1), [x2, y2] = pt(s2);
-      ctx.strokeStyle = tr ? `rgba(255,61,127,${0.9 * (1 - k / 60)})` : `rgba(255,193,69,${0.9 * (1 - k / 60)})`;
-      ctx.lineWidth = 10 * (1 - k / 60) + 1; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-    }
+  for (let i = 0; i < 80; i++) {
+    const r = 90 + hash(i) * 1350, a0 = hash(i + 50) * TAU + lt * 0.22, len = (0.2 + hash(i + 9) * 0.7) * clamp(lt / 1.4);
+    ctx.strokeStyle = `rgba(${hash(i + 3) > 0.75 ? '255,200,61' : '205,220,255'},${0.18 + 0.4 * hash(i + 4)})`;
+    ctx.lineWidth = 1 + hash(i + 6) * 2.5; ctx.beginPath(); ctx.arc(540, 260, r, a0, a0 + len); ctx.stroke();
   }
   ctx.restore();
+  ctx.save(); ctx.translate(0, 260); for (let L = 2; L < 4; L++) { dunePath(L); ctx.fillStyle = L === 2 ? '#0c0918' : '#040309'; ctx.fill(); } ctx.restore();
   // texte rempli de galaxie
   OFFG.setTransform(1, 0, 0, 1, 0, 0); OFFG.globalCompositeOperation = 'source-over'; OFFG.clearRect(0, 0, W, H);
   OFFG.fillStyle = '#0b0a2a'; OFFG.fillRect(0, 0, W, H);
@@ -861,11 +907,11 @@ function sceneInfini(t) {
   OFFG.globalCompositeOperation = 'destination-in';
   OFFG.translate(zx, zy); OFFG.scale(s0 * zoom, s0 * zoom); OFFG.translate(-zx, -zy);
   OFFG.font = `${fs}px Anton`; OFFG.textAlign = 'center'; OFFG.textBaseline = 'middle'; OFFG.fillStyle = '#fff';
-  OFFG.fillText('INFINI', 540, 900);
+  OFFG.fillText(WORD, 540, 900);
   ctx.drawImage(OFF, 0, 0);
   ctx.save(); ctx.translate(zx, zy); ctx.scale(s0 * zoom, s0 * zoom); ctx.translate(-zx, -zy);
   ctx.font = `${fs}px Anton`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.strokeStyle = 'rgba(255,193,69,.9)'; ctx.lineWidth = 3; ctx.strokeText('INFINI', 540, 900);
+  ctx.strokeStyle = 'rgba(255,200,61,.9)'; ctx.lineWidth = 3; ctx.strokeText(WORD, 540, 900);
   ctx.restore();
   const wf = P(t, 30.2, 30.48);
   if (wf > 0) { ctx.fillStyle = `rgba(255,250,240,${wf})`; ctx.fillRect(0, 0, W, H); }
@@ -915,6 +961,22 @@ function iconPath(g, kind) {
     g.moveTo(-14, -26); g.lineTo(-14, -40); g.lineTo(14, -40); g.lineTo(14, -26);
     g.moveTo(-18, -26); g.lineTo(-18, 36); g.moveTo(18, -26); g.lineTo(18, 36);
     g.moveTo(-26, 44); g.arc(-26, 42, 3, 0, TAU); g.moveTo(32, 42); g.arc(26, 42, 3, 0, TAU);
+  } else if (kind === 'guide') {
+    g.moveTo(-2, -26); g.arc(-16, -26, 14, 0, TAU);
+    g.moveTo(-44, 40); g.quadraticCurveTo(-44, 0, -16, 0); g.quadraticCurveTo(12, 0, 12, 40);
+    g.moveTo(28, 40); g.lineTo(28, -40); g.lineTo(48, -31); g.lineTo(28, -22);
+  } else if (kind === 'car') {
+    g.moveTo(-40, -8); g.lineTo(-28, -32); g.lineTo(22, -32); g.lineTo(34, -8); g.lineTo(44, -6); g.lineTo(44, 16); g.lineTo(-46, 16); g.lineTo(-46, -8); g.closePath();
+    g.moveTo(-18, -40); g.lineTo(20, -40);
+    g.moveTo(-14, 22); g.arc(-24, 22, 10, 0, TAU); g.moveTo(36, 22); g.arc(26, 22, 10, 0, TAU);
+    g.moveTo(-4, -32); g.lineTo(-4, -8);
+  } else if (kind === 'pin') {
+    g.moveTo(0, 44); g.bezierCurveTo(-12, 22, -32, 6, -32, -12); g.arc(0, -12, 32, Math.PI, 0); g.bezierCurveTo(32, 6, 12, 22, 0, 44);
+    g.moveTo(10, -12); g.arc(0, -12, 10, 0, TAU);
+  } else if (kind === 'compass') {
+    g.moveTo(40, 0); g.arc(0, 0, 40, 0, TAU);
+    g.moveTo(0, -30); g.lineTo(9, 0); g.lineTo(0, 30); g.lineTo(-9, 0); g.closePath();
+    g.moveTo(0, -48); g.lineTo(0, -40); g.moveTo(48, 0); g.lineTo(40, 0); g.moveTo(0, 48); g.lineTo(0, 40); g.moveTo(-48, 0); g.lineTo(-40, 0);
   } else if (kind === 'passport') {
     g.moveTo(-24, -42); g.lineTo(24, -42); g.arcTo(32, -42, 32, -34, 8); g.lineTo(32, 34); g.arcTo(32, 42, 24, 42, 8);
     g.lineTo(-24, 42); g.arcTo(-32, 42, -32, 34, 8); g.lineTo(-32, -34); g.arcTo(-32, -42, -24, -42, 8);
@@ -1102,7 +1164,7 @@ function drawLogo(t) {
 }
 function sceneFinale(t) {
   const bg = ctx.createRadialGradient(540, 820, 0, 540, 820, 1300);
-  bg.addColorStop(0, '#1b2580'); bg.addColorStop(0.55, '#0a0f3a'); bg.addColorStop(1, '#03051a');
+  bg.addColorStop(0, '#255DE9'); bg.addColorStop(0.5, '#12245e'); bg.addColorStop(1, '#0E1A33');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   drawStars(t, 0.8, 4);
   // rayons
@@ -1118,23 +1180,23 @@ function sceneFinale(t) {
   if (t > 46.35) {
     const fu = E.outBack(P(t, 46.4, 47.0));
     const scr = P(t, 47.0, 48.5);
-    let vers = 'PARTOUT';
-    if (scr > 0 && scr < 1) { const cnt = Math.floor(22 * E.outCubic(scr)); vers = DEST[cnt % DEST.length].name; }
-    if (t >= 48.5) vers = '???';
+    let vers = 'TUNISIE';
+    if (scr > 0 && scr < 1) { const cnt = Math.floor(22 * E.outCubic(scr)); vers = CONFIG.passScramble[cnt % CONFIG.passScramble.length]; }
+    if (t >= 48.5) vers = CONFIG.passFinal;
     const land = t >= 48.5 ? 1 - P(t, 48.5, 49.1) : 0;
     ctx.save(); ctx.translate(540, 860); ctx.scale(1, Math.max(0.001, fu)); ctx.translate(-540, -860);
     ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20;
     drawPass(90, 640, vers, t >= 48.5 ? C.pink : C.orange, P(t, 47.2, 47.5));
     ctx.restore();
-    if (land > 0) { ctx.strokeStyle = `rgba(255,61,127,${land})`; ctx.lineWidth = 6; rr(ctx, 110, 860, 300, 96, 14); ctx.stroke(); }
+    if (land > 0) { ctx.font = '58px Anton'; const bw = ctx.measureText(vers).width + 40; ctx.strokeStyle = `rgba(37,93,233,${land})`; ctx.lineWidth = 6; rr(ctx, 106, 862, bw, 92, 14); ctx.stroke(); }
   }
   // CTA
   if (t > 48.7) {
     const u = E.outBack(P(t, 48.7, 49.15)), pulse = 1 + 0.03 * Math.sin((t - 48.7) * 7);
     ctx.save(); ctx.translate(540, 1170); ctx.scale(u * pulse, u * pulse);
-    ctx.font = '46px Anton'; const tw = ctx.measureText(CONFIG.cta).width + 110;
-    const pg = ctx.createLinearGradient(-tw / 2, 0, tw / 2, 0); pg.addColorStop(0, C.orange); pg.addColorStop(1, C.pink);
-    ctx.shadowColor = 'rgba(255,90,80,.6)'; ctx.shadowBlur = 40;
+    let cfs = 46; ctx.font = `${cfs}px Anton`; while (ctx.measureText(CONFIG.cta).width > 860 && cfs > 30) { cfs -= 2; ctx.font = `${cfs}px Anton`; } const tw = ctx.measureText(CONFIG.cta).width + 100;
+    const pg = ctx.createLinearGradient(-tw / 2, 0, tw / 2, 0); pg.addColorStop(0, C.orange); pg.addColorStop(1, '#FF8F5E');
+    ctx.shadowColor = 'rgba(255,107,74,.6)'; ctx.shadowBlur = 40;
     rr(ctx, -tw / 2, -46, tw, 92, 46); ctx.fillStyle = pg; ctx.fill(); ctx.shadowBlur = 0;
     ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(CONFIG.cta, 0, 3);
     ctx.restore();
@@ -1220,7 +1282,7 @@ function render(t) {
 async function init() {
   await Promise.all(['170px Anton', '40px Bebas', "30px 'JetBrains Mono'"].map(f => document.fonts.load(f)));
   PASS = makePass(); GLITCH_TXT = makeGlitchText(); PUFF = makePuff(); PUFF_SH = makePuffShade();
-  DEST.forEach((d, i) => STAMPS.push(makeStamp(d.name, i)));
+  CONFIG.stamps.forEach((d, i) => STAMPS.push(makeStamp(d, i)));
   OFF = mk(W, H); OFFG = OFF.getContext('2d');
   LOGO = mk(1100, 700); LOGOG = LOGO.getContext('2d');
   for (let k = 0; k < 6; k++) {
