@@ -1,9 +1,9 @@
-"""Bande-son synthétisée (musique + bruitages), calée sur la timeline de index.html.
+"""Bande-son synthétisée (musique + bruitages), calée sur la timeline de index.html (reel GPS, prise en charge à l hôtel).
 Sortie : audio/soundtrack.wav (44.1 kHz, stéréo)."""
 import numpy as np, wave, os
 
 SR = 44100
-DUR = 52.0
+DUR = 50.0
 N = int(SR * DUR)
 rng = np.random.default_rng(42)
 BEAT = 0.6  # 100 BPM
@@ -218,141 +218,195 @@ def groove(t0, t1, kick_g=0.9, bass_g=0.35, hats=True, claps=True, pad_g=0.10):
         i += 1
 
 
-# ================= TIMELINE =================
-# HOOK
-for b in (0.12, 0.40, 1.12, 1.40, 2.12, 2.40):
-    add(sfx, b, heartbeat(1.0 if b % 1 < 0.3 else 0.7))
-add(music, 0.0, pad_chord([45, 52], 3.2, 0.07, 500, 1.2, 0.4))
-add(sfx, 0.22, glitch(0.5, 0.28), pan=0.2)
-for g in (1.25, 1.83):
-    add(sfx, g, glitch(0.12, 0.18), pan=-0.3)
-prev = -1
-for f in range(int(0.55 * 30), int(2.05 * 30) + 1):
+# ================= TIMELINE (reel GPS) =================
+PROG = [[48, 52, 55, 60], [55, 59, 62], [57, 60, 64], [53, 57, 60, 65]]  # C G Am F, plus lumineux
+BASS = [48, 43, 45, 41]
+
+
+def P(t, a, b):
+    return min(1.0, max(0.0, (t - a) / (b - a)))
+
+
+def ioc(x):
+    return 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
+
+
+def time_at(q, a, b):
+    """instant où inOutCubic(P(t,a,b)) atteint q"""
+    lo, hi = a, b
+    for _ in range(40):
+        m = (lo + hi) / 2
+        if ioc(P(m, a, b)) < q:
+            lo = m
+        else:
+            hi = m
+    return lo
+
+
+def buzz(d, gain=0.5):
+    tb = tt(d)
+    v = np.sign(np.sin(2 * np.pi * 170 * tb)) * 0.5 + np.sin(2 * np.pi * 85 * tb)
+    return fft_filter(v, hi=900) * np.minimum(1, tb / 0.01) * np.minimum(1, (d - tb) / 0.02) * gain
+
+
+def beep(f, d=0.09, gain=0.25):
+    tb = tt(d)
+    return (np.sin(2 * np.pi * f * tb) + 0.2 * np.sin(4 * np.pi * f * tb)) * np.minimum(1, tb / 0.004) * np.minimum(1, (d - tb) / 0.015) * gain
+
+
+def engine(d, f0, f1, gain=0.4):
+    tb = tt(d)
+    f = np.linspace(f0, f1, len(tb))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    v = np.sign(np.sin(ph)) * 0.4 + np.sin(ph * 0.5) + 0.3 * noise(d)
+    return fft_filter(v, hi=700) * gain * np.minimum(1, tb / 0.15) * np.minimum(1, (d - tb) / 0.3)
+
+
+def step(gain=0.25):
+    d = 0.08
+    return fft_filter(noise(d), 200, 2500) * env_exp(d, 0.02) * gain
+
+
+def chime(notes, gain=0.12, gap=0.09):
+    out = np.zeros(int((len(notes) * gap + 1.6) * SR))
+    for k, n in enumerate(notes):
+        b = bell(note(n), 1.4, gain)
+        i = int(k * gap * SR)
+        out[i:i + len(b)] += b[:len(out) - i]
+    return out
+
+
+# --- 0 → 3.2 : réveil, vibration, notification
+add(music, 0.0, pad_chord([48, 55, 64], 3.4, 0.07, 1200, 1.0, 0.5))
+for b in (0.45, 0.95):
+    add(sfx, b, buzz(0.32, 0.55))
+add(sfx, 0.5, chime([84, 88], 0.16, 0.12))
+for b in (0.0, 0.6, 1.2, 1.8):
+    add(sfx, b + 0.3, tick(3200, 0.05), pan=0.4)
+add(sfx, 2.28, click(0.4))
+add(sfx, 2.45, whoosh(0.5, 0.35))
+add(sfx, 2.55, riser(0.65, 200, 3000, 0.6))
+add(sfx, 3.2, boom(1.8, 0.9))
+
+# --- 3.2 → 12.5 : suivi GPS
+groove(3.2, 11.6, kick_g=0.85, pad_g=0.09)
+prev = 5
+for f in range(int(3.4 * 30), int(11.6 * 30)):
     t = f / 30
-    pp = min(1, max(0, (t - 0.55) / 1.5))
-    st = int((1 - (1 - pp) ** 3) * 26)
-    if st != prev:
-        add(sfx, t, click(0.35), pan=rng.uniform(-0.3, 0.3))
-        prev = st
-add(sfx, 2.2, riser(0.8, 200, 2400, 0.55))
+    eta = max(1, int(np.ceil(5 * (1 - ioc(P(t, 3.4, 11.6))))))
+    if eta != prev:
+        add(sfx, t, beep(1320, 0.07, 0.18), pan=0.3)
+        add(sfx, t + 0.08, beep(1760, 0.08, 0.15), pan=0.3)
+        prev = eta
+add(sfx, 3.35, whoosh(0.5, 0.35, up=False))
+add(sfx, 11.6, chime([79, 84, 88, 91], 0.14, 0.07))
+add(sfx, 11.6, thud(0.7))
+add(music, 11.6, pad_chord([53, 57, 60, 65], 1.2, 0.08, 2500, 0.05, 0.4))
+add(sfx, 11.95, riser(0.55, 300, 4000, 0.7))
+add(sfx, 12.5, whoosh(0.7, 0.5))
 
-# PISTE + DÉCOLLAGE + HYPERESPACE
-d = 5.5
-t = tt(d)
-brown = np.cumsum(noise(d))
-brown = fft_filter(brown - np.convolve(brown, np.ones(4410) / 4410, 'same'), hi=400)
-brown /= np.abs(brown).max()
-eng = brown * 0.8 + osc(60 + 90 * (t / d) ** 1.5, d, 'saw') * 0.12 + osc(120 + 180 * (t / d) ** 1.5, d, 'saw') * 0.05
-eng = fft_filter(eng, hi=900) * np.minimum(1, t / 0.4) * (0.4 + 0.6 * (t / d)) * np.minimum(1, (d - t) / 0.3)
-add(sfx, 3.0, eng, 0.55)
-add(sfx, 3.0, whoosh(0.6, 0.5, up=False))
-add(music, 3.0, pad_chord([45, 52, 57], 3.6, 0.06, 900, 1.0, 0.5))
-add(sfx, 5.9, whoosh(1.2, 0.6))
-add(sfx, 6.1, thud(0.6))
-add(sfx, 6.5, riser(1.95, 120, 3000, 0.9))
-add(music, 6.6, pad_chord([57, 64, 69], 1.9, 0.08, 3000, 1.6, 0.1))
+# --- 12.5 → 18 : prise en charge à l'hôtel
+add(sfx, 12.5, engine(1.6, 60, 38, 0.45), pan=-0.3)
+add(sfx, 13.85, fft_filter(sweep_noise(0.25, 2500, 1800), 1500, 4000) * 0.1)
+add(sfx, 14.0, thud(0.8))
+add(sfx, 14.0, engine(2.4, 32, 32, 0.18))
+add(sfx, 14.3, click(0.5), pan=0.2)
+for k in range(6):
+    add(sfx, 14.35 + k * 0.22, step(0.22), pan=0.25 - k * 0.05)
+add(sfx, 15.5, click(0.35))
+add(sfx, 16.15, thud(0.75))
+add(sfx, 16.4, engine(1.6, 40, 95, 0.5), pan=0.3)
+add(sfx, 16.6, whoosh(1.0, 0.4))
+groove(12.6, 17.4, kick_g=0.7, bass_g=0.3, claps=False, pad_g=0.08)
+add(sfx, 17.5, whoosh(0.6, 0.5, up=False))
 
-# MONDE (groove)
-add(sfx, 8.45, boom(2.4, 1.0))
-groove(8.4, 16.2)
-for i, ts in enumerate([10.2, 11.4, 12.6, 13.8, 15.0, 16.2]):
-    add(sfx, ts, thud(1.0), pan=[-0.4, 0.4, -0.4, 0.4, 0.0, 0.0][i])
-    add(sfx, ts, bell(note(81 + [0, 3, 7, 10, 12, 15][i]), 1.2, 0.08), pan=[-0.4, 0.4, -0.4, 0.4, 0.0, 0.0][i])
-add(sfx, 16.75, glitch(0.3, 0.2))
-add(sfx, 16.8, whoosh(1.0, 0.4, up=False))
+# --- 18 → 31 : itinéraire
+add(sfx, 18.05, boom(1.6, 0.7))
+groove(18.0, 27.4, kick_g=0.85, pad_g=0.1)
+def stops_times(coords, names, a, b):
+    import math
+    pts = [(lo * 124.3, -la * 150) for la, lo in coords]
+    L = [0]
+    for i in range(1, len(pts)):
+        L.append(L[-1] + math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]))
+    return [time_at(L[i] / L[-1], a, b) for i in range(1, len(pts)) if names[i]]
+N_C = [(36.40, 10.61), (35.83, 10.60), (35.30, 10.71), (34.74, 10.70), (33.88, 10.10), (33.54, 9.97), (33.46, 9.02)]
+N_N = [1, 0, 1, 0, 0, 1, 1]
+S_C = [(33.82, 10.86), (33.66, 10.98), (33.50, 11.00), (33.35, 10.50), (32.93, 10.45), (32.99, 9.64)]
+S_N = [1, 0, 0, 0, 1, 1]
+add(sfx, 19.1, beep(988, 0.1, 0.2))
+add(sfx, 19.4, whoosh(0.8, 0.25))
+for k, ts in enumerate(stops_times(N_C, N_N, 19.4, 23.6)):
+    add(sfx, ts, bell(note([76, 79, 83, 86][k]), 1.2, 0.12), pan=0.3)
+    add(sfx, ts, click(0.3))
+add(sfx, 23.6, bell(note(88), 1.5, 0.1))
+add(sfx, 23.6, beep(988, 0.1, 0.2), pan=-0.3)
+for k, ts in enumerate(stops_times(S_C, S_N, 23.9, 27.3)):
+    add(sfx, ts, bell(note([74, 77, 81][k]), 1.2, 0.12), pan=-0.3)
+    add(sfx, ts, click(0.3))
+# nuit au Sahara
+add(sfx, 27.55, whoosh(0.9, 0.35, up=False))
+add(sfx, 27.6, boom(2.6, 0.8))
+add(music, 27.6, pad_chord([45, 52, 57, 60, 64, 71], 3.3, 0.12, 2200, 0.3, 0.8))
+for k in range(14):
+    add(sfx, 27.8 + k * 0.2, bell(note([88, 91, 93, 95, 100][k % 5]), 1.0, 0.035), pan=float(np.sin(k)) * 0.6)
+add(sfx, 28.0, chime([72, 76], 0.1))
+add(sfx, 28.3, chime([74, 79], 0.1))
+add(sfx, 28.6, thud(0.5))
+add(sfx, 30.15, riser(0.85, 200, 4000, 0.8))
+add(sfx, 30.95, boom(1.4, 0.7))
 
-# ŒIL
-add(music, 16.2, pad_chord([45, 48, 52, 59], 4.4, 0.09, 700, 1.0, 0.6))
-d = 2.0
-rev = fft_filter(noise(d), hi=1500) * (tt(d) / d) ** 3 * 0.35
-add(sfx, 16.9, rev)
-add(sfx, 18.7, boom(1.6, 0.45))
-add(sfx, 20.12, thud(0.5))
+# --- 31 → 37.6 : paiement sans contact, confirmation
+groove(31.0, 34.2, kick_g=0.6, bass_g=0.3, claps=False, pad_g=0.07)
+add(sfx, 31.05, whoosh(0.6, 0.35))
+add(sfx, 31.9, whoosh(0.7, 0.4, up=False))
+add(sfx, 32.6, beep(1000, 0.18, 0.3))
+add(sfx, 32.6, thud(0.5))
+add(sfx, 33.3, beep(1400, 0.09, 0.28))
+add(sfx, 33.41, beep(1870, 0.16, 0.28))
+add(sfx, 33.35, whoosh(0.5, 0.35))
+add(sfx, 34.0, whoosh(0.5, 0.4))
+add(sfx, 34.25, boom(1.4, 0.8))
+add(sfx, 34.3, chime([72, 76, 79, 84, 88], 0.14, 0.06))
+for k in range(30):
+    add(sfx, 34.35 + rng.uniform(0, 1.6), tick(rng.uniform(2500, 5000), 0.05), pan=rng.uniform(-0.8, 0.8))
+for i in range(4):
+    add(sfx, 35.0 + i * 0.22, click(0.3), pan=0.2)
+groove(34.25, 37.2, kick_g=0.9, pad_g=0.1)
+add(sfx, 37.1, whoosh(0.7, 0.5, up=False))
 
-# COUCHER DE SOLEIL / HUBLOT
-add(music, 20.45, pad_chord([53, 57, 60, 64], 1.6, 0.10, 2000, 0.4, 0.4))
-add(music, 21.9, pad_chord([48, 52, 55, 59], 1.8, 0.10, 2000, 0.3, 0.6))
-d = 3.2
-oc = fft_filter(noise(d), hi=700) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.5 * tt(d))) * np.minimum(1, tt(d) / 0.4) * np.minimum(1, (d - tt(d)) / 0.4)
-add(sfx, 20.45, oc, 0.35, pan=-0.2)
-add(sfx, 20.45, whoosh(0.6, 0.35, up=False))
-for k, n in enumerate([76, 79, 83, 86, 88]):
-    add(sfx, 20.9 + k * 0.3, bell(note(n), 1.4, 0.05), pan=-0.6 + k * 0.3)
-add(sfx, 22.85, riser(0.75, 300, 2500, 0.5))
+# --- 37.6 → 43.5 : avis
+prev = -1
+for f in range(int(37.9 * 30), int(39.6 * 30)):
+    t = f / 30
+    v = int(50 * (1 - (1 - P(t, 37.9, 39.6)) ** 3))
+    if v != prev:
+        add(sfx, t, tick(2000 + v * 30, 0.12), pan=rng.uniform(-0.3, 0.3))
+        prev = v
+add(sfx, 37.9, riser(1.7, 200, 2500, 0.5))
+add(sfx, 39.6, boom(1.6, 0.9))
+for i in range(5):
+    add(sfx, 38.6 + i * 0.22, bell(note([72, 76, 79, 84, 88][i]), 1.0, 0.12), pan=(i - 2) * 0.2)
+add(sfx, 40.0, thud(0.6))
+groove(39.6, 43.1, kick_g=0.85, pad_g=0.1)
+add(sfx, 42.6, riser(1.05, 150, 5000, 0.9))
 
-# NUAGES → DÉCHIRURE → VILLE
-d = 2.5
-wind = sweep_noise(d, 800, 2500) * np.minimum(1, tt(d) / 0.2) * np.minimum(1, (d - tt(d)) / 0.6)
-add(sfx, 23.5, wind, 0.4, pan=0.2)
-add(music, 23.5, pad_chord([55, 59, 62, 67], 2.5, 0.08, 1600, 0.2, 0.6))
-d = 0.9
-rip = fft_filter(noise(d), lo=700, hi=6000)
-am = (rng.random(int(d * SR) // 200 + 1) > 0.4).repeat(200)[:int(d * SR)] * (0.5 + 0.5 * rng.random(int(d * SR) // 200 + 1).repeat(200)[:int(d * SR)])
-add(sfx, 24.6, rip * am * np.sin(np.pi * tt(d) / d) * 0.9)
-add(sfx, 24.6, thud(0.4))
-# 26.0 → 26.6 : SILENCE ABSOLU
-add(sfx, 26.2, osc(np.geomspace(900, 3000, int(0.4 * SR)), 0.4) * (tt(0.4) / 0.4) ** 2 * 0.06)
-
-# INFINI
-add(sfx, 26.6, boom(3.0, 1.15))
-add(music, 26.6, pad_chord([45, 52, 57, 60, 64, 71], 3.9, 0.13, 3500, 0.05, 1.0))
-for k in range(24):
-    n = [69, 72, 76, 79, 81, 84][k % 6] + (12 if k >= 12 else 0)
-    add(sfx, 26.7 + k * 0.125, bell(note(n), 0.9, 0.04), pan=np.sin(k * 0.9) * 0.7)
-add(sfx, 29.7, riser(0.78, 200, 4000, 0.8))
-
-# SERVICES (groove)
-add(sfx, 30.45, boom(1.4, 0.6))
-groove(30.6, 38.4, kick_g=0.85, pad_g=0.09)
-for i, nt in enumerate([32.378, 33.931, 34.894, 36.365]):
-    add(sfx, nt, bell(note(84 + [0, 4, 7, 12][i]), 1.0, 0.10), pan=[-0.5, 0.5, -0.5, 0.5][i])
-    add(sfx, nt, thud(0.45))
-add(sfx, 31.0, whoosh(0.9, 0.3))
-add(sfx, 38.6, whoosh(0.95, 0.6, up=False))
-
-# COMPTE À REBOURS
-add(sfx, 39.5, sweep_noise(3.85, 500, 1200) * 0.12 * np.minimum(1, tt(3.85) / 0.3))
-for ts, n in ((39.6, 0), (40.5, 2), (41.4, 5)):
-    add(sfx, ts, boom(0.9, 0.75))
-    add(sfx, ts, bell(note(69 + n), 0.8, 0.12))
-for k in range(int((43.3 - 39.6) / 0.15)):
-    add(sfx, 39.6 + k * 0.15, tick(2600 if k % 2 else 2200, 0.08 + 0.1 * k / 25))
-add(sfx, 41.6, riser(1.75, 150, 5000, 1.0))
-add(music, 41.4, pad_chord([55, 59, 62, 67], 1.95, 0.09, 3000, 1.5, 0.05))
-
-# LOGO
-add(sfx, 43.35, boom(3.2, 1.25))
-add(music, 43.35, pad_chord([45, 52, 57, 60, 64], 2.8, 0.14, 4000, 0.02, 1.2))
+# --- 43.5 → 50 : logo, promesse, appel à l'action
+add(sfx, 43.65, boom(3.0, 1.2))
+add(music, 43.65, pad_chord([48, 55, 60, 64, 67], 2.0, 0.13, 4000, 0.02, 1.0))
 for i in range(6):
-    add(sfx, 43.45 + i * 0.08, thud(0.45), pan=-0.5 + i * 0.2)
-add(sfx, 43.95, whoosh(0.8, 0.5), pan=0.3)
-for k, n in enumerate([88, 91, 95, 100]):
-    add(sfx, 45.0 + k * 0.12, bell(note(n), 1.2, 0.06), pan=-0.4 + k * 0.27)
-
-# FINALE
-groove(46.2, 51.0, kick_g=0.55, bass_g=0.25, claps=False, pad_g=0.08)
-add(sfx, 46.4, whoosh(0.6, 0.35))
-prev = -1
-for f in range(int(47.0 * 30), int(48.5 * 30)):
-    t = f / 30
-    scr = (t - 47.0) / 1.5
-    c = int(22 * (1 - (1 - scr) ** 3))
-    if c != prev:
-        add(sfx, t, tick(1800, 0.14), pan=rng.uniform(-0.3, 0.3))
-        prev = c
-add(sfx, 48.5, thud(0.9))
-add(sfx, 48.5, bell(note(76), 1.0, 0.08))
-add(sfx, 48.7, whoosh(0.45, 0.3))
-add(music, 51.0, pad_chord([45, 52, 57], 1.0, 0.07, 800, 0.1, 0.8))
-for b in (51.55, 51.83):
-    add(sfx, b, heartbeat(0.8))
+    add(sfx, 43.6 + i * 0.07, tick(2400 + i * 300, 0.12), pan=(i - 2.5) * 0.15)
+add(sfx, 44.2, whoosh(0.6, 0.35))
+add(sfx, 44.6, bell(note(84), 1.2, 0.08))
+add(sfx, 45.4, thud(0.6))
+add(sfx, 45.4, chime([79, 84], 0.12))
+groove(45.4, 49.6, kick_g=0.6, bass_g=0.25, claps=False, pad_g=0.08)
 
 # ================= MIXAGE =================
 music = fft_filter(music, lo=30)
-mix = music * 0.9 + sfx * 0.8
-# réverbe légère
-ir_d = 1.8
-ir = noise(ir_d) * np.exp(-tt(ir_d) / 0.45)
+mix = music * 0.85 + sfx * 0.85
+ir_d = 1.6
+ir = noise(ir_d) * np.exp(-tt(ir_d) / 0.4)
 ir = fft_filter(ir, hi=5000)
 ir /= np.sqrt((ir ** 2).sum())
 L = 1 << int(np.ceil(np.log2(N + len(ir))))
@@ -360,17 +414,9 @@ wet = np.zeros_like(mix)
 for ch in range(2):
     irc = np.roll(ir, 37 * ch)
     wet[:, ch] = np.fft.irfft(np.fft.rfft(mix[:, ch], L) * np.fft.rfft(irc, L), L)[:N]
-mix = mix + wet * 0.22
-# silence absolu 26.0 → 26.6 (avec fondus courts)
+mix = mix + wet * 0.2
 t = np.arange(N) / SR
-gate = 1 - np.clip((t - 25.75) / 0.25, 0, 1) * (t < 26.2) - (t >= 26.2) * np.clip((26.65 - t) / 0.45, 0, 1)
-gate = np.where((t > 26.0) & (t < 26.2), 0, gate)
-mix[:, 0] *= np.clip(gate, 0, 1)
-mix[:, 1] *= np.clip(gate, 0, 1)
-# la petite étoile reste audible pendant le silence
-star_i = int(26.2 * SR)
-# fondu de fin
-mix *= np.clip((DUR - 0.05 - t) / 0.6, 0, 1)[:, None]
+mix *= np.clip((DUR - 0.05 - t) / 0.8, 0, 1)[:, None]
 mix = np.tanh(mix * 1.1)
 mix /= np.abs(mix).max() / 0.95
 
