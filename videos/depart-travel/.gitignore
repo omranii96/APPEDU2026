@@ -7,3 +7,7 @@ out/_parts/
 out/stills/
 out/silent*.mp4
 out/*.log
+out/stills*/
+# v1 (concept générique, remplacé par la v2 fidèle au métier)
+out/final_v1.mp4
+out/qa/loop_check.mp4

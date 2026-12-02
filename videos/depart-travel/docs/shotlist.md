@@ -1,22 +1,22 @@
-# Shotlist — 1080×1920, 30 i/s, 45 s, 120 BPM
+# Shotlist v2 : 1080×1920, 30 i/s, 45 s, 120 BPM
 
-| # | Temps | Image | Caméra / mouvement | Texte à l'écran | Son |
-|---|---|---|---|---|---|
-| 1 | 0,00–2,05 | Noir, pouls orange. CHUT. en Anton géant | Une carte d'embarquement traverse en diagonale (lame), l'écran se fend en deux, la lumière passe par la fente, les moitiés s'écartent | CHUT. · sous-titre « Chut… ne bouge pas. » | battement de cœur 0,1 · whoosh 0,7 · déchirure 0,9 |
-| 2 | 1,5–6,4 | Panneau des départs à palettes, 10 lignes | Poussée lente, flips en cascade | DÉPARTS · villes · à 4,6 s toutes les heures deviennent « RESTÉ » | cliquetis palettes 1,6 · 4,6 |
-| 3 | 5,6–6,4 | Les lignes s'effondrent en une rangée géante **PAS TOI** | Impact + secousse à 6,1 | PAS TOI (TOI en orange) | cliquetis · boom 6,1 |
-| 4 | 6,45–7,3 | Zoom dans le O de TOI | Zoom exponentiel, le O devient un hublot | — | whoosh zoom 6,5 |
-| 5 | 7,3–8,9 | Hublot d'avion, rideau qui se lève | Zoom continu | UN BILLET. | ding cabine 7,4 |
-| 6 | 8,9–10,5 | Façade d'hôtel de nuit, néon HÔTEL, rideaux qui s'ouvrent | Zoom continu | UN HÔTEL. | carte d'hôtel 9,0 |
-| 7 | 10,5–12,1 | Plage vue du ciel, parasols, écume | Zoom continu dans le reflet du soleil | UNE PLAGE. | vagues 10,5 |
-| 8 | 12,1–14,0 | Le soleil grossit puis implose en un point | Ralentit, silence avant le choc | Et soudain… | riser 4,2→14 |
-| 9 | 14,0–21,5 | La carte du monde se déplie en origami, routes 1, 2, 4… 512, compteur → ∞ | Secousse, dézoom continu | TOUT S'OUVRE ! · DESTINATIONS 1→∞ | boom 14,0 · drop musique |
-| 10 | 21,5–22,0 | Image gelée, désaturée | Arrêt total | — | silence total |
-| 11 | 22,0–25,3 | Fond papier : la carte d'embarquement sort d'une fente | Impression, tampon | LE BILLET ? FAIT. · BILLETTERIE | tampon 23,9 |
-| 12 | 25,3–28,6 | Carte de chambre, porte qui s'ouvre sur une piscine | Ouverture de porte en perspective | L'HÔTEL ? FAIT. · HÔTELS | carte d'hôtel 25,9 · tampon 27,3 |
-| 13 | 28,6–31,7 | Itinéraire pointillé, épingles, avion qui suit | Tracé | LE VOYAGE ? FAIT. · SÉJOURS & CIRCUITS | whoosh 28,8 · tampon 30,8 |
-| 14 | 31,7–32,4 | La page se déchire et tombe | Deux moitiés qui chutent | — | déchirure 31,8 |
-| 15 | 32,0–38,0 | Nuit, étoiles, un avion trace une traînée | Calme, lent | Le secret ? · Tu n'as rien à organiser. · On s'occupe de **tout**. · Toi… tu pars. | vagues lointaines, nappe |
-| 16 | 37,9–39,0 | Le D géant arrive puis s'ouvre en deux portes | Portes, piste lumineuse qui fonce | — | whoosh 38,5 |
-| 17 | 39,0–43,3 | Les lettres DEPART arrivent depuis le point de fuite, TRAVEL SERVICES | Atterrissage | Départ. · RÉSERVE TON DÉPART · LIEN EN BIO | boom 39,75 · carillon 40,2 |
-| 18 | 43,3–45,0 | La carte d'embarquement « PASSAGER : TOI · PORTE : MAINTENANT » repart en lame | Sortie diagonale, noir (boucle vers 0) | — | whoosh 44,3 |
+| # | Temps | Image | Texte à l'écran | Son |
+|---|---|---|---|---|
+| 1 | 0,00–2,05 | Noir, pouls jaune, CHUT. ; le pass d'excursion traverse en lame, l'écran se fend | CHUT. ; sous-titre « Chut… ne bouge pas. » | cœur 0,0 ; whoosh 0,9 ; déchirure 0,9 |
+| 2 | 1,5–4,6 | Panneau DEPARTURES : 8 villes de départ (nord puis sud), la colonne TO tourne en boucle | DEPARTURES, FROM, TO ; « Du nord au sud, une seule destination… » | palettes 1,6 ; riser 4,2 → 14 |
+| 3 | 4,6–5,5 | Toute la colonne TO tombe sur SAHARA (jaune) | « …le Sahara. » | palettes 4,6 |
+| 4 | 5,5–6,45 | Les lignes s'effondrent en AND YOU géant | AND YOU ; « Et toi ? » | palettes 5,6 ; boom 6,1 |
+| 5 | 6,45–8,9 | Zoom dans le O, qui devient la vitre d'un 4x4 ; la vitre poussiéreuse descend | 4X4. | whoosh 6,9 ; moteur 7,4 |
+| 6 | 8,9–10,5 | Camp du désert au crépuscule, la porte de la tente s'ouvre | DESERT CAMP. | rafale de vent 9,1 |
+| 7 | 10,5–12,1 | L'oasis de Ksar Ghilane vue du ciel, traces de 4x4, palmiers, la source | THE OASIS. | eau 10,5 |
+| 8 | 12,1–14,0 | Le reflet du soleil grossit puis implose | « Et soudain… » | fin du riser |
+| 9 | 14,0–21,5 | La Tunisie en points ; routes depuis les 8 villes, lieux réels ; compteur 1 → 11 DAYS, + TAILOR-MADE | TOUTE LA TUNISIE. | boom 14,0 ; tampon 14,4 ; drop musique |
+| 10 | 21,5–22,0 | Image gelée | — | silence |
+| 11 | 22,0–25,3 | Fond crème : le 4x4 entre dans la poussière | THE 4X4? OUR OWN FLEET, tampon OURS. | moteur 23,0 ; tampon 24,0 |
+| 12 | 25,3–28,6 | Badge de guide agréé, langues FR EN DE IT ES AR | THE GUIDE? LICENSED NATIONAL GUIDES, tampon OURS. | badge 25,7 ; tampon 27,5 |
+| 13 | 28,6–31,7 | Itinéraire pointillé TUNIS, KAIROUAN, TOZEUR, DOUZ | THE ROUTE? FROM NORTH TO SOUTH, tampon TAILOR-MADE | whoosh 28,3 ; tampon 31,0 |
+| 14 | 31,7–32,4 | La page se déchire | — | déchirure 31,7 |
+| 15 | 32,0–38,0 | Nuit au désert, étoiles filantes, tente et lanterne | « Le secret ? » « Une famille, depuis 2019. » « On ne visite pas la Tunisie… » « On la vit. » | vent de nuit |
+| 16 | 37,9–39,0 | Le D géant s'ouvre en deux portes sur la piste du désert | — | whoosh 38,0 et 38,75 |
+| 17 | 39,0–43,5 | DEPART arrive du point de fuite ; TRAVEL SERVICES ; LOCAL AGENCY IN TUNISIA ; promesse ; CTA | « Don't just visit Tunisia. Live it. » ; COMMENTE OU CONTACTE-NOUS POUR RÉSERVER ; @depart_travel_services ; « Départ. » | boom 39,7 ; carillon 40,2 |
+| 18 | 43,5–45,0 | Le pass repart en lame, fondu au noir (boucle vers 0) | — | whoosh 44,05 |

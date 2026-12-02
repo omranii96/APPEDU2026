@@ -1,20 +1,34 @@
-# Voix du Passeur — à générer quand le compte Higgsfield aura des crédits
+# Voix off : à générer en une seule prise (règle de la fiche agence)
 
-Modèle : ElevenLabs v4 (`elevenlabs_v4`), voix préréglée « Callum », stability 0,3. Une réplique par génération,
-pour caler chaque ligne sur l'image. Coût estimé : ~0,23 crédit par ligne, ~2 crédits au total.
-Ligne 1 déjà générée : `audio/raw/vo1.mp3` (et utilisée dans le mixage).
+Fiche DTS :
+- voix par défaut « Manche Tourisme » ;
+- une seule prise ;
+- prononciation française pure ;
+- sous-titres.
 
-| # | Instant | Texte (balises de jeu ElevenLabs) |
+Le texte ci-dessous se dit d'un trait, avec des pauses. Une fois la prise enregistrée, on la découpe aux silences pour caler chaque
+réplique sur son instant.
+
+La v1 utilisait la voix « Callum » pour la ligne 1. Elle est retirée du mixage, car elle n'est pas la voix de la marque.
+Les sous-titres portent le texte en attendant.
+
+Le compte Higgsfield n'a plus de crédits : la génération est en attente d'une recharge.
+
+| # | Instant | Réplique |
 |---|---|---|
-| 1 | 0,25 | `[whispers] Chut… Ne bouge pas.` ✅ |
-| 2 | 2,2 | `[whispers] Chaque jour, des millions de gens rêvent de partir… [sighs] et ils restent.` |
-| 3 | 5,9 | `[mischievously] Pas toi.` |
-| 4 | 7,3 | `[excited, speeding up] Un billet. Un hôtel. Une plage. Et soudain…` (à découper : 7,35 · 8,95 · 10,55 · 12,3) |
-| 5 | 14,0 | `[shouting] TOUT S'OUVRE !` |
-| 6 | 22,0 | `[playfully, fast] Le billet ? Fait. L'hôtel ? Fait. Le voyage ? Fait.` (découper : 22,05 · 25,35 · 28,65) |
-| 7 | 32,4 | `[whispers] Le secret ? Tu n'as rien à organiser.` |
-| 8 | 35,05 | `[softly] On s'occupe de tout. [chuckles] Toi… tu pars.` |
-| 9 | 41,0 | `[whispers intensely] Départ.` |
+| 1 | 0,25 | Chut… ne bouge pas. |
+| 2 | 2,2 | Du nord au sud, une seule destination… |
+| 3 | 4,6 | …le Sahara. |
+| 4 | 5,75 | Et toi ? |
+| 5 | 7,35 ; 8,95 ; 10,55 | Un 4x4. Un camp dans le désert. Une oasis. |
+| 6 | 12,3 | Et soudain… |
+| 7 | 14,0 | Toute la Tunisie ! |
+| 8 | 22,05 ; 25,35 ; 28,65 | Le 4x4 ? Le nôtre. Le guide ? Le nôtre. L'itinéraire ? Sur mesure. |
+| 9 | 32,4 | Le secret ? Une famille, depuis 2019. |
+| 10 | 35,05 | On ne visite pas la Tunisie… on la vit. |
+| 11 | 41,0 | Départ. |
 
-Après génération : ajouter chaque fichier dans `audio/cues.json` (tag `voice`), baisser la musique de 4 dB sous la voix,
-relancer `mix_cues.py`, puis l'assemblage ffmpeg.
+Après génération :
+1. Ajouter chaque morceau dans `audio/cues.json` (tag `voice`).
+2. Baisser la musique de 4 dB sous la voix.
+3. Relancer `mix_cues.py --limit`, puis l'assemblage ffmpeg.

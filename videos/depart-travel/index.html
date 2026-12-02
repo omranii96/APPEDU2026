@@ -1,5 +1,7 @@
 <!doctype html>
-<!-- DEPART TRAVEL SERVICES — film de 45 s, 1080x1920. window.seek(t) peint l'image exacte de l'instant t. -->
+<!-- DEPART TRAVEL SERVICES : film de 45 s, 1080x1920. window.seek(t) peint l'image exacte de l'instant t.
+     Contenu fidèle à la fiche agence (dts-agence) : Sahara au départ du nord ET du sud, flotte et guides agréés
+     de l'agence, sur-mesure, excursions d'une journée au Grand Tour de 11 jours. Aucun prix, aucun numéro. -->
 <meta charset="utf-8">
 <style>
 @font-face{font-family:"Anton";src:url(assets/fonts/Anton.ttf)}
@@ -7,31 +9,38 @@
 @font-face{font-family:"Instrument Serif";font-style:normal;src:url(assets/fonts/InstrumentSerif.ttf)}
 @font-face{font-family:"Space Grotesk";font-weight:500;src:url(assets/fonts/SpaceGrotesk-500.ttf)}
 @font-face{font-family:"Space Grotesk";font-weight:700;src:url(assets/fonts/SpaceGrotesk-700.ttf)}
-html,body{margin:0;background:#07090F}canvas{display:block}
+html,body{margin:0;background:#0E1A33}canvas{display:block}
 </style>
 <canvas id="c" width="1080" height="1920"></canvas>
 <script src="lib/motion.js"></script>
 <script>
-// ───────────────────────── À ADAPTER PAR L'AGENCE ─────────────────────────
+// ───────────────────────── CONTENU (fiche agence, faits vérifiés) ─────────────────────────
 const CFG = {
-  brand: 'DEPART', brandSub: 'TRAVEL SERVICES',
-  services: ['BILLETTERIE', 'HÔTELS', 'SÉJOURS & CIRCUITS'],
-  pins: ['ISTANBUL', 'DUBAÏ', 'PARIS', 'LE CAIRE'],            // destinations montrées (à confirmer)
-  origin: [10.18, 36.8],                                        // point de départ sur la carte (lon, lat) : Tunis
-  cta: 'RÉSERVE TON DÉPART', ctaSub: 'LIEN EN BIO',
-  cities: ['ISTANBUL','PARIS','DUBAÏ','LE CAIRE','ROME','MADRID','LONDRES','MARRAKECH','BANGKOK','NEW YORK',
-           'BARCELONE','ZANZIBAR','MALDIVES','LISBONNE','ATHÈNES','TOKYO','PRAGUE','SÉVILLE','AMSTERDAM','BALI'],
+  brand: 'DEPART', brandSub: 'TRAVEL SERVICES', tagline: 'LOCAL AGENCY IN TUNISIA',
+  promise: ["Don't just visit Tunisia.", 'Live it.'],
+  cta: 'COMMENTE OU CONTACTE-NOUS', ctaSub: 'POUR RÉSERVER', handle: '@depart_travel_services',
+  // villes de départ du Sahara : le nord ET le sud (fiche, section 4)
+  bases: [['TUNIS',10.18,36.80],['HAMMAMET',10.61,36.40],['SOUSSE',10.64,35.83],['NABEUL',10.73,36.45],
+          ['DJERBA',10.86,33.87],['ZARZIS',11.11,33.50],['TOZEUR',8.13,33.92],['DOUZ',9.02,33.46]],
+  // lieux des excursions et circuits de l'agence : [nom, lon, lat, côté de l'étiquette]
+  places: [['KSAR GHILANE',9.62,32.99,'l'],['CHENINI',10.26,32.91,'r'],['MATMATA',10.0,33.54,'u'],['DOUZ',9.02,33.46,'l'],
+           ['DJERBA',10.86,33.87,'r'],['ZARZIS',11.11,33.50,'r'],['TOZEUR',8.13,33.92,'l'],['KAIROUAN',10.10,35.68,'l'],
+           ['EL JEM',10.71,35.30,'r'],['SOUSSE',10.64,35.83,'r'],['HAMMAMET',10.61,36.40,'r'],['DOUGGA',9.22,36.42,'l'],
+           ['TUNIS',10.18,36.80,'r']],
+  route: [['TUNIS',620,620],['KAIROUAN',540,860],['TOZEUR',220,1080],['DOUZ',470,1300]],
+  languages: ['FR','EN','DE','IT','ES','AR'],
 };
-// ──────────────────────────────────────────────────────────────────────────
+// ───────────────────────────────────────────────────────────────────────────────────────
 
 const { spring, clamp, rng } = window.Motion;
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const W = 1080, H = 1920, DUR = 45, CX = 500;          // CX : centre optique (15 % de droite réservés à l'UI)
-const C = { ink: '#07090F', navy: '#0C1222', cream: '#F2EBDD', paper: '#F4EDE0', white: '#FFFCF5',
-            orange: '#FF5B1F', sea: '#16BFAE', dim: '#596070', tile: '#161A24' };
+// charte DTS : bleu #255DE9, jaune #FFC83D, crème #FFF6E5, encre #0E1A33, corail #FF6B4A, bleu ciel #25ABF3
+const C = { ink: '#0E1A33', cream: '#FFF6E5', paper: '#FFF6E5', white: '#FFFFFF', acc: '#FFC83D', blue: '#255DE9',
+            coral: '#FF6B4A', sky: '#25ABF3', dim: '#7F8BA8', tile: '#0A1328', flip: '#1A2A55' };
 ['400 10px "Anton"', 'italic 400 10px "Instrument Serif"', '400 10px "Instrument Serif"',
  '500 10px "Space Grotesk"', '700 10px "Space Grotesk"', '800 10px "JetBrains Mono"']
-  .forEach(f => document.fonts.load(f, 'AÉÊÏ0∞'));
+  .forEach(f => document.fonts.load(f, 'AÉÊÏ0'));
 
 // ── utilitaires ──
 const seg = (t, a, b) => clamp((t - a) / (b - a));
@@ -66,6 +75,7 @@ function shake(t, hits) {
   }
   return [x, y];
 }
+const rgbaAcc = a => `rgba(255,200,61,${a})`;
 
 // ── grain précalculé (déterministe) ──
 const grain = document.createElement('canvas'); grain.width = grain.height = 256;
@@ -80,24 +90,25 @@ function drawGrain(t) {
 }
 function vignette(a = 0.55) {
   const gr = g.createRadialGradient(CX, 960, 500, CX, 960, 1250);
-  gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(0,0,0,${a})`);
+  gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(4,8,20,${a})`);
   g.fillStyle = gr; g.fillRect(0, 0, W, H);
 }
 
-// ── sous-titres « voix du Passeur » : apparition mot par mot ──
+// ── sous-titres de la voix : apparition mot par mot ──
 const WHISPERS = [
   { a: 0.25, b: 1.85, s: 'Chut… ne bouge pas.' },
-  { a: 2.2, b: 4.5, s: 'Chaque jour, des millions de gens rêvent de partir…' },
-  { a: 4.6, b: 5.5, s: '…et ils restent.' },
+  { a: 2.2, b: 4.45, s: 'Du nord au sud, une seule destination…' },
+  { a: 4.6, b: 5.45, s: '…le Sahara.', hi: ['Sahara.'] },
+  { a: 5.75, b: 6.35, s: 'Et toi ?', px: 92 },
   { a: 12.3, b: 13.7, s: 'Et soudain…', y: 600, px: 150, color: C.ink },
-  { a: 32.4, b: 33.25, s: 'Le secret ?', y: 760, px: 96 },
-  { a: 33.4, b: 34.9, s: "Tu n'as rien à organiser.", y: 900, px: 96 },
-  { a: 35.05, b: 36.4, s: "On s'occupe de tout.", y: 900, px: 96, hi: ['tout.'] },
-  { a: 36.6, b: 37.85, s: 'Toi… tu pars.', y: 900, px: 110, hi: ['pars.'] },
-  { a: 41.0, b: 42.9, s: 'Départ.', y: 1100, px: 84 },
+  { a: 32.4, b: 33.25, s: 'Le secret ?', y: 780, px: 112 },
+  { a: 33.4, b: 34.9, s: 'Une famille, depuis 2019.', y: 900, px: 104, hi: ['2019.'] },
+  { a: 35.05, b: 36.4, s: 'On ne visite pas la Tunisie…', y: 900, px: 100 },
+  { a: 36.6, b: 37.85, s: 'On la vit.', y: 900, px: 150, hi: ['vit.'] },
+  { a: 41.0, b: 42.9, s: 'Départ.', y: 1600, px: 80 },
 ];
 function whisper(t, w) {
-  const { a, b, s, y = 1420, px = 64, hi = [], color = C.cream } = w;
+  const { a, b, s, y = 1420, px = 74, hi = [], color = C.cream } = w;
   if (t < a || t > b + 0.4) return;
   const words = s.split(' '), n = words.length, step = Math.min(0.16, (b - a) * 0.55 / n);
   g.save(); g.font = F(px, 'Instrument Serif', 'italic'); g.letterSpacing = '0px';
@@ -113,41 +124,40 @@ function whisper(t, w) {
     for (const o of ln) {
       const p = sp(t - a - i * step, 260, 26), blur = (1 - clamp(p)) * 10;
       g.globalAlpha = clamp(p) * out; g.filter = blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : 'none';
-      g.fillStyle = hi.includes(o.wd) ? C.orange : color;
+      g.fillStyle = hi.includes(o.wd) ? C.acc : color;
       g.fillText(o.wd, x, yy + (1 - p) * 26); x += o.ww + sw; i++;
     }
   });
   g.restore();
 }
 
-// ── carte d'embarquement (réutilisée : lame, impression, fin) ──
-function boardingPass(w, h, o = {}) {
-  const { from = 'ICI', to = 'AILLEURS', pass = 'TOI', gate = 'MAINTENANT', seat = '12A' } = o;
+// ── le pass d'excursion (lame d'ouverture et de fin) ──
+function boardingPass(w, h) {
   g.save(); g.translate(-w / 2, -h / 2);
   g.fillStyle = C.white; rr(0, 0, w, h, 18); g.fill();
   const stub = w * 0.72;
-  g.fillStyle = C.orange; rr(0, 0, w, h * 0.2, [18, 18, 0, 0]); g.fill();
+  g.fillStyle = C.acc; rr(0, 0, w, h * 0.2, [18, 18, 0, 0]); g.fill();
   txt(CFG.brand, 28, h * 0.145, { px: h * 0.11, align: 'left', color: C.ink, ls: 2 });
-  txt("CARTE D'EMBARQUEMENT", stub - 24, h * 0.13, { px: h * 0.05, fam: 'Space Grotesk', weight: 700, align: 'right', color: C.ink, ls: 2 });
-  const lab = (l, v, x, y, big) => { txt(l, x, y, { px: h * 0.045, fam: 'Space Grotesk', weight: 500, align: 'left', color: C.dim, ls: 2 });
-    txt(v, x, y + h * (big ? 0.15 : 0.11), { px: h * (big ? 0.14 : 0.095), align: 'left', color: C.ink, ls: 1 }); };
-  lab('DE', from, 28, h * 0.32, true); lab('VERS', to, w * 0.3, h * 0.32, true);
-  lab('PASSAGER', pass, 28, h * 0.66); lab('PORTE', gate, w * 0.3, h * 0.66); lab('SIÈGE', seat, w * 0.58, h * 0.66);
-  g.strokeStyle = '#C9C1B2'; g.lineWidth = 3; g.setLineDash([10, 9]);
+  txt('EXCURSION PASS', stub - 24, h * 0.13, { px: h * 0.05, fam: 'Space Grotesk', weight: 700, align: 'right', color: C.ink, ls: 2 });
+  const lab = (l, v, x, y, big, mw) => { txt(l, x, y, { px: h * 0.045, fam: 'Space Grotesk', weight: 500, align: 'left', color: '#6B7690', ls: 2 });
+    const vp = h * (big ? 0.14 : 0.095); txt(v, x, y + h * (big ? 0.15 : 0.11), { px: fit(v, mw, vp, 'Anton', '', '', 1), align: 'left', color: C.ink, ls: 1 }); };
+  lab('FROM', 'NORTH / SOUTH', 28, h * 0.32, true, stub * 0.5); lab('TO', 'SAHARA', stub * 0.56, h * 0.32, true, stub * 0.4);
+  lab('PASSENGER', 'YOU', 28, h * 0.66, false, 200); lab('DEPARTURE', 'NOW', w * 0.3, h * 0.66, false, 180); lab('VEHICLE', '4X4', w * 0.52, h * 0.66, false, 150);
+  g.strokeStyle = '#D9D2C3'; g.lineWidth = 3; g.setLineDash([10, 9]);
   g.beginPath(); g.moveTo(stub, h * 0.24); g.lineTo(stub, h - 14); g.stroke(); g.setLineDash([]);
   const r = rng(5); g.fillStyle = C.ink;
   for (let x = stub + 26; x < w - 24;) { const bw = 2 + Math.floor(r() * 7); g.fillRect(x, h * 0.32, bw, h * 0.56); x += bw + 3 + Math.floor(r() * 6); }
   g.restore();
 }
 
-// ════════════════════ SCÈNE 1 — CHUT (0 → 2,05) ════════════════════
+// ════════════════════ SCÈNE 1 : CHUT (0 → 2,05) ════════════════════
 const ANG = -28 * Math.PI / 180, DIR = [Math.cos(ANG), Math.sin(ANG)], NOR = [-Math.sin(ANG), Math.cos(ANG)], P0 = [CX, 960];
 function s1Content(t) {
   g.fillStyle = C.ink; g.fillRect(0, 0, W, H);
   for (const hb of [0.03, 0.24]) {                      // pouls de cœur
     const k = Math.exp(-(t - hb) * 5) * (t > hb ? 1 : 0), r = 260 + (t - hb) * 520;
     if (k > 0.01) { const gr = g.createRadialGradient(CX, 960, 0, CX, 960, r);
-      gr.addColorStop(0, `rgba(255,91,31,${0.32 * k})`); gr.addColorStop(1, 'rgba(255,91,31,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+      gr.addColorStop(0, rgbaAcc(0.3 * k)); gr.addColorStop(1, rgbaAcc(0)); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
   }
   const p = sp(t - 0.1, 320, 24);
   g.save(); g.translate(CX, 1000); g.scale(1.35 - 0.35 * p, 1.35 - 0.35 * p);
@@ -167,8 +177,8 @@ function scene1(t) {
     if (!under || gap < 300) {                          // la lumière qui passe par la fente
       g.save(); g.translate(...P0); g.rotate(ANG);
       const bw = gap + 140, gr = g.createLinearGradient(0, -bw / 2, 0, bw / 2);
-      gr.addColorStop(0, 'rgba(255,91,31,0)'); gr.addColorStop(0.35, 'rgba(255,150,80,0.9)'); gr.addColorStop(0.5, '#FFF3DC');
-      gr.addColorStop(0.65, 'rgba(255,150,80,0.9)'); gr.addColorStop(1, 'rgba(255,91,31,0)');
+      gr.addColorStop(0, rgbaAcc(0)); gr.addColorStop(0.35, 'rgba(255,214,110,0.9)'); gr.addColorStop(0.5, '#FFF6E5');
+      gr.addColorStop(0.65, 'rgba(255,214,110,0.9)'); gr.addColorStop(1, rgbaAcc(0));
       g.fillStyle = gr; g.fillRect(-2500, -bw / 2, 5000, bw); g.restore();
     }
     for (const sgn of [-1, 1]) {
@@ -177,16 +187,16 @@ function scene1(t) {
       halfPlane(sgn); g.clip(); s1Content(t); g.restore();
     }
   }
-  if (t > 0.68 && t < 1.1) {                           // la carte-lame
+  if (t > 0.68 && t < 1.1) {                           // le pass-lame
     const s = lerp(1700, -1900, eio(seg(t, 0.7, 1.08)));
     g.save(); g.translate(P0[0] + DIR[0] * s, P0[1] + DIR[1] * s); g.rotate(ANG); boardingPass(980, 300); g.restore();
   }
 }
 
-// ════════════════════ SCÈNE 2 — PANNEAU DES DÉPARTS (1,4 → 7,3) ════════════════════
+// ════════════════════ SCÈNE 2 : PANNEAU DES DÉPARTS (1,4 → 6,45) ════════════════════
+// 8 villes de départ, nord et sud ; toutes les destinations tombent sur SAHARA à 4,62.
 const GLY = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 function fchar(seed, n) { return GLY[Math.floor(hash(seed * 131 + n) * GLY.length)]; }
-// keys : [{t0, t1, s}] ; flips aléatoires entre t0 et t1, puis affiche s.
 function flapState(t, keys, seed, idx, rate = 15) {
   let k = null; for (const q of keys) if (t >= q.t0) k = q;
   if (!k) return null;
@@ -205,49 +215,45 @@ function flapTile(x, y, w, h, st, col) {
   if (st.p < 1) {
     g.save();
     if (st.p < 0.5) { g.translate(0, mid); g.scale(1, 1 - 2 * st.p); g.translate(0, -mid);
-      g.fillStyle = '#1D2230'; g.fillRect(x, y, w, h / 2); ch(st.prev, true); }
+      g.fillStyle = C.flip; g.fillRect(x, y, w, h / 2); ch(st.prev, true); }
     else { g.translate(0, mid); g.scale(1, 2 * st.p - 1); g.translate(0, -mid);
-      g.fillStyle = '#1D2230'; g.fillRect(x, mid, w, h / 2); ch(st.cur, false); }
+      g.fillStyle = C.flip; g.fillRect(x, mid, w, h / 2); ch(st.cur, false); }
     g.restore();
   }
-  g.fillStyle = '#05060A'; g.fillRect(x, mid - 1.5, w, 3);
+  g.fillStyle = '#050B1A'; g.fillRect(x, mid - 1.5, w, 3);
 }
-const ROWS = 10;
-function rowCity(r) { return CFG.cities[r % CFG.cities.length].padEnd(9, ' ').slice(0, 9); }
-function rowTime(r) { const h = 6 + Math.floor(hash(r + 40) * 16), m = [0, 15, 30, 45][Math.floor(hash(r + 90) * 4)];
-  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0'); }
-const O_TILE = { x: 59 + 5 * 126 + 59, y: 870 + 115 };   // centre de la tuile « O » de TOI
+const ROWS = CFG.bases.length;
+const O_TILE = { x: 59 + 5 * 126 + 59, y: 870 + 115 };   // centre de la tuile « O » de YOU
 function scene2Board(t) {
   g.fillStyle = C.ink; g.fillRect(0, 0, W, H);
   const gr = g.createRadialGradient(CX, 700, 100, CX, 900, 1200);
-  gr.addColorStop(0, '#141A2C'); gr.addColorStop(1, C.ink); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  gr.addColorStop(0, '#18295A'); gr.addColorStop(1, C.ink); g.fillStyle = gr; g.fillRect(0, 0, W, H);
   const col = seg(t, 5.5, 5.95);                       // effondrement des lignes
-  const hp = sp(t - 1.55, 200, 24);
-  txt('DÉPARTS', 64, 400, { px: 170, align: 'left', alpha: clamp(hp) * (1 - col), ls: 4 });
-  txt('DESTINATION', 66, 468, { px: 26, fam: 'Space Grotesk', weight: 700, align: 'left', color: C.dim, ls: 6, alpha: clamp(hp) * (1 - col) });
-  txt('HEURE', 652, 468, { px: 26, fam: 'Space Grotesk', weight: 700, align: 'left', color: C.dim, ls: 6, alpha: clamp(hp) * (1 - col) });
+  const hp = sp(t - 1.55, 200, 24), ha = clamp(hp) * (1 - col);
+  txt('DEPARTURES', 64, 400, { px: fit('DEPARTURES', 850, 170, 'Anton', '', '', 4), align: 'left', alpha: ha, ls: 4 });
+  txt('FROM', 66, 472, { px: 26, fam: 'Space Grotesk', weight: 700, align: 'left', color: C.dim, ls: 6, alpha: ha });
+  txt('TO', 602, 472, { px: 26, fam: 'Space Grotesk', weight: 700, align: 'left', color: C.dim, ls: 6, alpha: ha });
   for (let r = 0; r < ROWS; r++) {
-    const y0 = 500 + r * 106, rc = clamp((col - Math.abs(r - 4.5) / 4.5 * 0.5) * 2);
+    const y0 = 496 + r * 104, rc = clamp((col - Math.abs(r - 3.5) / 3.5 * 0.5) * 2);
     if (rc >= 1) continue;
     g.save(); g.translate(0, y0 + 46); g.scale(1, 1 - rc); g.translate(0, -(y0 + 46)); g.globalAlpha = 1 - rc;
-    const keysC = [{ t0: 1.6 + r * 0.05, t1: 2.35 + r * 0.11, s: rowCity(r) }];
-    const restS = 'RESTÉ';
-    const keysT = [{ t0: 1.7 + r * 0.05, t1: 2.6 + r * 0.1, s: rowTime(r) }, { t0: 4.62 + r * 0.035, t1: 4.86 + r * 0.045, s: restS }];
-    const rested = t > 4.86 + r * 0.045 + 0.15;
-    for (let c = 0; c < 9; c++)
-      flapTile(64 + c * 62, y0, 58, 92, flapState(t, keysC.map(k => ({ ...k, t1: k.t1 + c * 0.03 })), r * 31 + c, c), rested ? '#7C8191' : C.cream);
-    for (let c = 0; c < 5; c++)
-      flapTile(652 + c * 54, y0, 50, 92, flapState(t, keysT.map(k => ({ ...k, t1: k.t1 + c * 0.03 })), r * 37 + c + 500, c), t > 4.62 + r * 0.035 ? C.orange : C.cream);
+    const keysC = [{ t0: 1.6 + r * 0.05, t1: 2.35 + r * 0.11, s: CFG.bases[r][0].padEnd(8, ' ') }];
+    const tLand = 4.62 + r * 0.035, keysT = [{ t0: 1.75 + r * 0.05, t1: tLand, s: 'SAHARA' }];
+    for (let c = 0; c < 8; c++)
+      flapTile(64 + c * 62, y0, 58, 92, flapState(t, keysC.map(k => ({ ...k, t1: k.t1 + c * 0.03 })), r * 31 + c, c), C.cream);
+    for (let c = 0; c < 6; c++)
+      flapTile(600 + c * 52, y0, 48, 92, flapState(t, keysT.map(k => ({ ...k, t1: k.t1 + c * 0.03 })), r * 37 + c + 500, c, 11),
+               t > tLand + c * 0.03 ? C.acc : '#5E6B8C');
     g.restore();
   }
-  // la rangée géante « PAS TOI »
+  // la rangée géante « AND YOU »
   if (t > 5.55) {
-    const word = 'PAS TOI', ap = sp(t - 5.55, 260, 22);
+    const word = 'AND YOU', ap = sp(t - 5.55, 260, 22);
     for (let i = 0; i < 7; i++) {
       if (word[i] === ' ') continue;
       const x = 59 + i * 126, st = flapState(t, [{ t0: 5.6, t1: 5.86 + i * 0.045, s: word }], 900 + i, i, 18);
       g.save(); g.globalAlpha = clamp(ap * 1.5); g.translate(x + 59, 985); g.scale(1, 0.4 + 0.6 * clamp(ap)); g.translate(-(x + 59), -985);
-      flapTile(x, 870, 118, 230, st, i > 3 ? C.orange : C.cream); g.restore();
+      flapTile(x, 870, 118, 230, st, i > 3 ? C.acc : C.cream); g.restore();
     }
   }
 }
@@ -267,84 +273,107 @@ function scene2(t) {
   zoomChain(t);
 }
 
-// ════════════════════ SCÈNE 3 — ZOOM INFINI (6,45 → 14) ════════════════════
-// calque i dessiné à l'échelle s autour du centre (s = 1 : remplit l'écran). Trou central = 1/6 de l'écran.
+// ════════════════════ SCÈNE 3 : ZOOM INFINI (6,45 → 14) ════════════════════
+// vitre du 4x4 → camp du désert → oasis de Ksar Ghilane vue du ciel → soleil
 const HK = 1 / 6, HW = W * HK, HH = H * HK, ZC = [540, 960];
 function withScale(s, fn, c = ZC) { g.save(); g.translate(c[0], c[1]); g.scale(s, s); g.translate(-ZC[0], -ZC[1]); fn(); g.restore(); }
-function stadium(cx, cy, w, h) { g.roundRect(cx - w / 2, cy - h / 2, w, h, w / 2); }
+function archHole() { const x = 540 - HW / 2, y = 960 - HH / 2;
+  g.moveTo(x, y + HH); g.lineTo(x, y + HW / 2); g.arc(540, y + HW / 2, HW / 2, Math.PI, 0); g.lineTo(x + HW, y + HH); g.closePath(); }
+function duneLine(x, base, a, f, ph) { return base + Math.sin(x * f + ph) * a + Math.sin(x * f * 2.7 + ph * 2) * a * 0.3; }
 const L = [
-  { // L1 — hublot d'avion
-    hole() { stadium(540, 960, HW, HH); },
-    overlay(t) { const up = eo3(seg(t, 7.2, 7.75));     // le rideau du hublot se lève
-      g.fillStyle = '#E4DED3'; g.fillRect(540 - HW / 2, 960 - HH / 2, HW, HH * (1 - up));
-      g.fillStyle = '#CFC8BB'; g.fillRect(540 - HW / 2, 960 - HH / 2 + HH * (1 - up) - 6, HW, 6); },
-    outer(t) { const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#E9E4DA'); gr.addColorStop(1, '#BDB4A4');
+  { // L1 : la vitre du 4x4 qui descend
+    hole() { g.roundRect(540 - HW / 2, 960 - HH / 2, HW, HH, 26); },
+    overlay(t) { const dn = eo3(seg(t, 7.2, 7.8)), gy = 960 - HH / 2 + HH * dn;
+      g.fillStyle = 'rgba(206,160,98,0.82)'; g.fillRect(540 - HW / 2, gy, HW, HH);
+      g.fillStyle = 'rgba(255,246,229,0.5)'; g.fillRect(540 - HW / 2, gy, HW, 5);
+      const r = rng(12); g.fillStyle = 'rgba(110,70,30,0.35)';
+      for (let i = 0; i < 40; i++) { g.beginPath(); g.arc(540 - HW / 2 + r() * HW, gy + r() * HH, 1 + r() * 3, 0, 7); g.fill(); } },
+    outer(t) { const gr = g.createLinearGradient(0, -H, 0, 2 * H);
+      gr.addColorStop(0, '#22356A'); gr.addColorStop(0.5, '#152650'); gr.addColorStop(1, '#0A1530');
       g.fillStyle = gr; g.fillRect(-W, -H, W * 3, H * 3);
-      g.strokeStyle = 'rgba(0,0,0,0.08)'; g.lineWidth = 3;
-      for (let y = 200; y < H; y += 560) { g.beginPath(); g.moveTo(-W, y); g.lineTo(2 * W, y); g.stroke(); }
-      g.fillStyle = '#F6F2EA'; g.beginPath(); stadium(540, 960, HW * 1.55, HH * 1.32); g.fill();
-      g.fillStyle = '#D6CFC2'; g.beginPath(); stadium(540, 960, HW * 1.22, HH * 1.12); g.fill();
-      txt('SIÈGE 12A', 540, 960 + HH * 0.86, { px: 22, fam: 'Space Grotesk', weight: 700, color: '#8B8476', ls: 5 }); },
+      g.strokeStyle = 'rgba(0,0,0,0.18)'; g.lineWidth = 4;
+      for (let y = -H; y < 2 * H; y += 90) { g.beginPath(); g.moveTo(-W, y); g.lineTo(2 * W, y + 30); g.stroke(); }
+      g.fillStyle = '#081026'; g.beginPath(); g.roundRect(540 - HW * 0.78, 960 - HH * 0.64, HW * 1.56, HH * 1.28, 54); g.fill();
+      g.strokeStyle = '#2E4580'; g.lineWidth = 6; g.beginPath(); g.roundRect(540 - HW * 0.78, 960 - HH * 0.64, HW * 1.56, HH * 1.28, 54); g.stroke();
+      g.fillStyle = '#1D2F5E'; g.beginPath(); g.roundRect(540 - HW * 0.7, 960 + HH * 0.82, HW * 1.4, 52, 26); g.fill();
+      g.fillStyle = C.acc; g.fillRect(540 + HW * 0.22, 960 + HH * 0.82 + 19, 70, 14);
+      txt('4X4', 540, 960 - HH * 0.74, { px: 30, fam: 'Space Grotesk', weight: 700, color: '#4A5E96', ls: 10 }); },
   },
-  { // L2 — façade d'hôtel de nuit
-    hole() { g.rect(540 - HW / 2, 960 - HH / 2, HW, HH); },
-    overlay(t) { const op = eo3(seg(t, 8.95, 9.6));      // rideaux qui s'ouvrent
-      g.fillStyle = '#B2472A';
-      g.fillRect(540 - HW / 2, 960 - HH / 2, HW / 2 * (1 - op), HH); g.fillRect(540 + HW / 2 * op, 960 - HH / 2, HW / 2 * (1 - op), HH); },
-    outer(t) { g.fillStyle = '#0F1423'; g.fillRect(-W, -H, W * 3, H * 3);
-      for (let i = -4; i <= 4; i++) for (let j = -5; j <= 5; j++) {
-        if (i === 0 && j === 0) continue;
-        const x = 540 + i * 250 - HW / 2, y = 960 + j * 440 - HH / 2, h = hash(i * 31 + j * 7 + 200);
-        g.fillStyle = h > 0.55 ? '#FFB063' : h > 0.4 ? '#E9894A' : '#090C16'; g.fillRect(x, y, HW, HH);
-        if (h > 0.4) { g.fillStyle = 'rgba(80,20,10,0.55)'; g.fillRect(x, y, HW * 0.22, HH); g.fillRect(x + HW * 0.78, y, HW * 0.22, HH); }
-        g.fillStyle = '#1C2335'; g.fillRect(x - 20, y + HH, HW + 40, 18);
-      }
-      g.fillStyle = '#1C2335'; g.fillRect(540 - HW / 2 - 20, 960 + HH / 2, HW + 40, 18);
-      const neon = 0.75 + 0.25 * Math.sin(t * 31) * (t < 9.3 ? 1 : 0);
-      g.save(); g.shadowColor = C.orange; g.shadowBlur = 30;
-      'HÔTEL'.split('').forEach((c, i) => txt(c, 540 + 250, 960 - 140 + i * 110, { px: 100, color: C.orange, alpha: neon }));
-      g.restore(); },
+  { // L2 : le camp du désert au crépuscule, la porte de la tente s'ouvre
+    hole() { archHole(); },
+    overlay(t) { const op = eo3(seg(t, 8.95, 9.6)), x = 540 - HW / 2, y = 960 - HH / 2;
+      for (const sgn of [-1, 1]) { const w = HW / 2 * (1 - op), x0 = sgn < 0 ? x : x + HW - w;
+        g.fillStyle = '#7A3A1C'; g.fillRect(x0, y, w, HH);
+        g.fillStyle = 'rgba(255,246,229,0.55)'; for (const yy of [0.3, 0.55, 0.8]) g.fillRect(x0, y + HH * yy, w, 6);
+        g.fillStyle = C.coral; g.fillRect(x0, y + HH * 0.42, w, 8); } },
+    outer(t) { const gr = g.createLinearGradient(0, -H, 0, 1150);
+      gr.addColorStop(0, C.ink); gr.addColorStop(0.55, C.blue); gr.addColorStop(0.8, C.coral); gr.addColorStop(1, C.acc);
+      g.fillStyle = gr; g.fillRect(-W, -H, W * 3, H * 3);
+      const r = rng(8); g.fillStyle = C.cream; for (let i = 0; i < 60; i++) { g.globalAlpha = 0.5 * r(); g.fillRect(-W + r() * 3 * W, -H + r() * 900, 3, 3); } g.globalAlpha = 1;
+      g.fillStyle = '#C9773E'; g.beginPath(); g.moveTo(-W, 2 * H);                 // dunes lointaines
+      for (let x = -W; x <= 2 * W; x += 20) g.lineTo(x, duneLine(x, 1075, 38, 0.004, 1)); g.lineTo(2 * W, 2 * H); g.fill();
+      g.fillStyle = '#E2A45E'; g.beginPath(); g.moveTo(-W, 2 * H);                 // sable du camp
+      for (let x = -W; x <= 2 * W; x += 20) g.lineTo(x, duneLine(x, 1135, 14, 0.003, 4)); g.lineTo(2 * W, 2 * H); g.fill();
+      g.strokeStyle = 'rgba(150,90,40,0.35)'; g.lineWidth = 4;
+      for (let k = 0; k < 14; k++) { g.beginPath(); for (let x = -W; x <= 2 * W; x += 24) g.lineTo(x, 1200 + k * 70 + Math.sin(x * 0.01 + k) * 10); g.stroke(); }
+      for (let i = -4; i <= 4; i++) { if (i === 0) continue;                   // tentes voisines
+        const tx = 540 + i * 300, ty = 1130 - Math.abs(i) * 6, s = 1 - Math.abs(i) * 0.06;
+        g.fillStyle = '#4A2516'; g.beginPath(); g.moveTo(tx - 100 * s, ty); g.lineTo(tx - 80 * s, ty - 80 * s); g.lineTo(tx, ty - 110 * s);
+        g.lineTo(tx + 80 * s, ty - 80 * s); g.lineTo(tx + 100 * s, ty); g.fill();
+        g.fillStyle = 'rgba(255,246,229,0.35)'; g.fillRect(tx - 90 * s, ty - 55 * s, 180 * s, 5);
+        const fl = 0.75 + 0.25 * Math.sin(t * 13 + i * 2); g.fillStyle = rgbaAcc(0.8 * fl); g.fillRect(tx - 10 * s, ty - 40 * s, 20 * s, 40 * s); }
+      const base = 960 + HH / 2;                                                  // la grande tente
+      g.fillStyle = '#5A2C18'; g.beginPath(); g.moveTo(200, base); g.lineTo(240, 830); g.lineTo(400, 730); g.lineTo(680, 730);
+      g.lineTo(840, 830); g.lineTo(880, base); g.closePath(); g.fill();
+      g.save(); g.clip(); g.fillStyle = 'rgba(255,246,229,0.4)'; for (const yy of [780, 850, 1040, 1090]) g.fillRect(0, yy, W, 8);
+      g.fillStyle = C.coral; g.fillRect(0, 810, W, 12); g.restore();
+      g.strokeStyle = '#2A140C'; g.lineWidth = 12; g.beginPath(); archHole(); g.stroke();
+      for (const sx of [-1, 1]) { const fl = 0.8 + 0.2 * Math.sin(t * 11 + sx);
+        const lg = g.createRadialGradient(540 + sx * 150, 900, 0, 540 + sx * 150, 900, 90); lg.addColorStop(0, rgbaAcc(0.7 * fl)); lg.addColorStop(1, rgbaAcc(0));
+        g.fillStyle = lg; g.fillRect(540 + sx * 150 - 90, 810, 180, 180); g.fillStyle = C.acc; g.fillRect(540 + sx * 150 - 8, 890, 16, 24); } },
   },
-  { // L3 — plage vue du ciel
+  { // L3 : l'oasis de Ksar Ghilane vue du ciel ; le trou est le reflet du soleil dans la source
     hole() { g.ellipse(540, 960, HW / 2, HH / 2, 0, 0, Math.PI * 2); },
     overlay(t) { const gr = g.createRadialGradient(540, 960, 0, 540, 960, HH / 2);
-      gr.addColorStop(0, 'rgba(255,255,240,0.9)'); gr.addColorStop(1, 'rgba(255,255,240,0)'); g.fillStyle = gr;
+      gr.addColorStop(0, 'rgba(255,246,229,0.9)'); gr.addColorStop(1, 'rgba(255,246,229,0)'); g.fillStyle = gr;
       g.globalAlpha = 0.6 + 0.4 * Math.sin(t * 6); g.fillRect(540 - HW, 960 - HH, HW * 2, HH * 2); g.globalAlpha = 1; },
-    outer(t) { const gr = g.createLinearGradient(0, -H, 0, H * 1.2);
-      gr.addColorStop(0, '#05425C'); gr.addColorStop(0.55, '#0E8EA0'); gr.addColorStop(0.75, C.sea); g.fillStyle = gr; g.fillRect(-W, -H, W * 3, H * 3);
-      const shore = x => 1330 + Math.sin(x * 0.006 + t * 1.6) * 26 + Math.sin(x * 0.017) * 14;
-      g.fillStyle = '#F0D7A4'; g.beginPath(); g.moveTo(-W, 2 * H);
-      for (let x = -W; x <= 2 * W; x += 20) g.lineTo(x, shore(x)); g.lineTo(2 * W, 2 * H); g.fill();
-      g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 10; g.beginPath();
-      for (let x = -W; x <= 2 * W; x += 20) g.lineTo(x, shore(x) - 6 - 8 * Math.sin(t * 3 + x * 0.02)); g.stroke();
-      const r = rng(77);
-      for (let i = 0; i < 26; i++) { const x = -W + r() * 3 * W, y = 1420 + r() * 1200, rad = 46 + r() * 20;
-        for (let k = 0; k < 8; k++) { g.fillStyle = k % 2 ? C.cream : (i % 3 ? C.orange : '#E9443A');
-          g.beginPath(); g.moveTo(x, y); g.arc(x, y, rad, k * Math.PI / 4 + i, (k + 1) * Math.PI / 4 + i); g.fill(); } }
-      g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 3;
-      for (let i = 0; i < 40; i++) { const x = -W + hash(i) * 3 * W, y = -H + hash(i + 99) * 2300; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 60, y); g.stroke(); }
-      g.strokeStyle = 'rgba(255,240,210,0.9)'; g.lineWidth = 6; g.beginPath(); g.ellipse(540, 960, HW / 2 + 6, HH / 2 + 6, 0, 0, Math.PI * 2); g.stroke(); },
+    outer(t) { g.fillStyle = '#E2A75F'; g.fillRect(-W, -H, W * 3, H * 3);
+      g.strokeStyle = 'rgba(160,98,44,0.35)'; g.lineWidth = 5;                     // rides du sable
+      for (let k = -30; k < 60; k++) { g.beginPath(); for (let x = -W; x <= 2 * W; x += 30) g.lineTo(x, k * 52 + Math.sin(x * 0.008 + k * 0.7) * 22); g.stroke(); }
+      g.strokeStyle = 'rgba(90,55,25,0.5)'; g.lineWidth = 7;                       // traces du 4x4
+      for (const o of [-14, 14]) { g.beginPath(); for (let k = 0; k <= 40; k++) { const u = k / 40;
+        g.lineTo(lerp(-W, 540 - HW * 0.9, u) + o, lerp(2 * H, 960 + HH * 0.55, u) + Math.sin(u * 5) * 120); } g.stroke(); }
+      g.fillStyle = '#69B9C9'; g.beginPath(); g.ellipse(540, 960, HW * 0.82, HH * 0.72, 0, 0, 7); g.fill();   // la source
+      g.fillStyle = C.sky; g.beginPath(); g.ellipse(540, 960, HW * 0.7, HH * 0.62, 0, 0, 7); g.fill();
+      g.strokeStyle = 'rgba(255,246,229,0.5)'; g.lineWidth = 3;
+      for (let k = 0; k < 3; k++) { g.beginPath(); g.ellipse(540, 960, HW * (0.56 + k * 0.05) + Math.sin(t * 2 + k) * 4, HH * (0.53 + k * 0.03), 0, 0, 7); g.stroke(); }
+      const r = rng(77);                                                             // couronnes des palmiers
+      for (let i = 0; i < 34; i++) { const a = r() * Math.PI * 2, d = 1.05 + r() * 0.7, x = 540 + Math.cos(a) * HW * d, y = 960 + Math.sin(a) * HH * d * 0.92, rad = 34 + r() * 22;
+        g.save(); g.translate(x, y); g.rotate(r() * 6 + Math.sin(t * 1.5 + i) * 0.04);
+        for (let f = 0; f < 8; f++) { g.fillStyle = f % 2 ? '#2F6B3E' : '#3F8A4E'; g.beginPath(); g.ellipse(Math.cos(f * Math.PI / 4) * rad * 0.5, Math.sin(f * Math.PI / 4) * rad * 0.5, rad * 0.55, rad * 0.16, f * Math.PI / 4, 0, 7); g.fill(); }
+        g.restore(); }
+      for (let i = 0; i < 6; i++) { const x = 540 + (i - 2.5) * 170, y = 960 - HH * 1.55 - (i % 2) * 40;   // tentes du camp vues du ciel
+        g.fillStyle = '#F4EEE2'; g.fillRect(x - 40, y - 28, 80, 56); g.fillStyle = 'rgba(14,26,51,0.25)'; g.fillRect(x - 40, y, 80, 28); }
+      g.strokeStyle = 'rgba(255,246,229,0.9)'; g.lineWidth = 6; g.beginPath(); g.ellipse(540, 960, HW / 2 + 6, HH / 2 + 6, 0, 0, Math.PI * 2); g.stroke(); },
   },
-  { // L4 — le soleil, qui implose
+  { // L4 : le soleil, qui implose
     hole() {}, overlay() {},
     outer(t) { const imp = ei3(seg(t, 13.35, 13.95)), r0 = 1100 * (1 - imp) + 4;
       g.fillStyle = C.ink; g.fillRect(-W, -H, W * 3, H * 3);
       const gr = g.createRadialGradient(540, 960, 0, 540, 960, r0);
-      gr.addColorStop(0, '#FFF7E6'); gr.addColorStop(0.25, '#FFC27A'); gr.addColorStop(0.55, C.orange); gr.addColorStop(0.8, '#5A1606'); gr.addColorStop(1, 'rgba(7,9,15,0)');
+      gr.addColorStop(0, '#FFF6E5'); gr.addColorStop(0.25, C.acc); gr.addColorStop(0.55, C.coral); gr.addColorStop(0.8, '#4A1A14'); gr.addColorStop(1, 'rgba(14,26,51,0)');
       g.fillStyle = gr; g.globalAlpha = t > 13.95 ? 0 : 1; g.fillRect(-W, -H, W * 3, H * 3); g.globalAlpha = 1; },
   },
 ];
 const ZWORDS = [
-  { t: 7.35, s: 'UN BILLET.', color: C.ink }, { t: 8.95, s: 'UN HÔTEL.', color: C.cream },
-  { t: 10.55, s: 'UNE PLAGE.', color: C.ink },
+  { t: 7.35, s: '4X4.', color: C.cream }, { t: 8.95, s: 'DESERT CAMP.', color: C.ink },
+  { t: 10.55, s: 'THE OASIS.', color: C.ink },
 ];
 function zoomChain(t) {
   const Z = Math.exp(logZ(t));
   const e = eio(seg(t, 6.45, 7.3)), OC = [O_TILE.x, O_TILE.y + 4], F0 = [lerp(CX, OC[0], e), lerp(960, OC[1], e)];
   const Oscr = [540 + (OC[0] - F0[0]) * Z, 960 + (OC[1] - F0[1]) * Z];
-  // échelles des calques
   const sc = [Z * K0]; for (let i = 1; i < L.length; i++) sc.push(sc[i - 1] * HK);
-  // du plus profond au plus proche
   g.fillStyle = C.ink; g.fillRect(0, 0, W, H);
   for (let i = L.length - 1; i >= 0; i--) {
     const s = sc[i]; if (s < 0.012 || s > 40) continue;
@@ -353,14 +382,12 @@ function zoomChain(t) {
       g.save(); g.beginPath(); L[i].hole(); g.clip(); L[i].overlay(t); g.restore();
     }, Oscr);
   }
-  // le panneau autour, tant qu'il est visible
   if (Z < 60) {
     g.save(); g.translate(540, 960); g.scale(Z, Z); g.translate(-F0[0], -F0[1]);
     g.beginPath(); g.rect(-W, -H, W * 3, H * 3);
     g.ellipse(OC[0], OC[1], 23, 40.5, 0, 0, Math.PI * 2); g.clip('evenodd');
     scene2Board(Math.min(t, 6.45)); g.restore();
   }
-  // mots
   ZWORDS.forEach((w, i) => {
     const next = ZWORDS[i + 1] ? ZWORDS[i + 1].t : 12.2; if (t < w.t || t > next + 0.35) return;
     const p = sp(t - w.t, 300, 22), out = seg(t, next - 0.05, next + 0.3);
@@ -369,161 +396,188 @@ function zoomChain(t) {
   });
 }
 
-// ════════════════════ SCÈNE 4 — L'EXPLOSION (14 → 22) ════════════════════
-const LAND = [
-  [[-168,66],[-162,70],[-140,70],[-120,72],[-95,72],[-80,73],[-65,62],[-55,52],[-66,45],[-70,42],[-76,38],[-81,31],[-80,25],[-82,28],[-85,30],[-90,29],[-97,27],[-97,21],[-105,20],[-110,23],[-115,30],[-120,34],[-124,40],[-124,48],[-133,55],[-150,60],[-165,60]],
-  [[-97,21],[-90,21],[-87,15],[-83,9],[-79,9],[-80,7],[-85,10],[-92,14],[-97,16]],
-  [[-80,8],[-72,12],[-62,10],[-50,0],[-35,-6],[-39,-15],[-48,-28],[-58,-38],[-65,-42],[-68,-52],[-74,-50],[-73,-40],[-71,-30],[-70,-18],[-76,-12],[-81,-5],[-79,1]],
-  [[-55,60],[-45,60],[-20,70],[-20,80],[-60,82],[-70,77],[-55,70]],
-  [[-10,36],[-9,43],[-2,44],[-4,48],[2,51],[8,54],[8,57],[12,56],[10,59],[5,62],[15,69],[25,71],[40,68],[30,60],[28,56],[40,55],[45,45],[40,41],[28,41],[26,38],[23,36],[20,40],[16,38],[18,40],[13,45],[12,44],[16,41],[9,44],[3,43],[-1,37]],
-  [[-5,50],[1,51],[2,53],[-1,57],[-4,59],[-6,57],[-5,54],[-3,52]],
-  [[-17,21],[-16,28],[-10,30],[-6,36],[10,37],[11,33],[20,32],[25,32],[32,31],[34,28],[39,15],[43,12],[51,12],[44,2],[40,-3],[39,-10],[40,-16],[35,-24],[32,-29],[27,-34],[19,-35],[16,-29],[12,-17],[13,-6],[9,-1],[9,4],[4,6],[-4,5],[-8,4],[-13,8],[-17,14]],
-  [[44,-25],[47,-25],[50,-16],[49,-12],[44,-16]],
-  [[34,28],[35,32],[36,36],[30,37],[27,37],[28,41],[40,41],[45,45],[40,55],[30,60],[40,68],[60,70],[80,73],[100,78],[115,74],[140,72],[160,70],[180,68],[180,64],[160,60],[155,50],[140,52],[135,43],[128,38],[126,35],[122,31],[120,23],[110,21],[108,16],[109,12],[105,9],[103,1],[100,6],[98,10],[98,16],[94,17],[90,22],[87,21],[80,15],[78,8],[73,17],[72,21],[67,25],[60,25],[57,26],[56,24],[59,22],[55,17],[52,16],[45,13],[43,15],[39,21],[35,28]],
-  [[130,31],[135,34],[140,36],[142,40],[141,45],[144,44],[140,41],[138,37],[133,34]],
-  [[95,5],[98,4],[106,-6],[104,-5]], [[109,1],[117,7],[119,1],[116,-4],[110,-3]], [[131,-1],[141,-3],[150,-10],[141,-9],[132,-4]],
-  [[114,-22],[122,-18],[130,-12],[137,-12],[142,-11],[146,-19],[153,-26],[150,-37],[141,-38],[135,-34],[129,-31],[115,-34],[114,-26]],
-  [[167,-46],[174,-41],[178,-38],[174,-36],[171,-44]],
-];
+// ════════════════════ SCÈNE 4 : TOUTE LA TUNISIE (14 → 22) ════════════════════
+const TUN = [[8.6,36.94],[9.2,37.2],[9.9,37.35],[10.3,37.1],[10.2,36.8],[10.5,36.75],[11.1,37.08],[11.05,36.4],[10.5,36.0],[10.8,35.75],
+  [11.05,35.5],[11.1,35.2],[10.7,34.6],[10.1,34.3],[10.0,33.9],[10.4,33.65],[10.9,33.55],[11.2,33.25],[11.55,33.1],[11.5,32.4],
+  [10.95,32.0],[10.3,31.4],[10.1,30.9],[9.9,30.4],[9.5,30.23],[9.05,32.0],[8.35,32.5],[8.1,33.1],[7.75,33.3],[7.5,34.1],
+  [8.25,34.6],[8.4,35.2],[8.3,36.0],[8.4,36.5]];
+const DJB = [[10.75,33.95],[11.05,33.85],[11.07,33.7],[10.9,33.62],[10.72,33.7]];
 function inPoly(x, y, P) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
   const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
-const DOTS = [];
-for (let lat = -50; lat <= 78; lat += 2.2) for (let lon = -170; lon <= 180; lon += 2.2) if (LAND.some(P => inPoly(lon, lat, P))) DOTS.push([lon, lat]);
-const ROUTES = (() => { const r = rng(2026), out = [], far = DOTS.filter(d => Math.hypot(d[0] - CFG.origin[0], d[1] - CFG.origin[1]) > 8);
-  for (let j = 0; j < 512; j++) { const lvl = Math.floor(Math.log2(j + 1)); out.push({ d: far[Math.floor(r() * far.length)], t0: 14.35 + lvl * 0.5 + r() * 0.22, side: r() > 0.5 ? 1 : -1 }); }
+const DSTEP = 0.08, DOTS = [];
+for (let lat = 30.2; lat <= 37.4; lat += DSTEP) for (let lon = 7.45; lon <= 11.6; lon += DSTEP)
+  if (inPoly(lon, lat, TUN) || inPoly(lon, lat, DJB)) DOTS.push([lon, lat]);
+const KG = [9.62, 32.99];
+const ROUTES = (() => { const r = rng(2026), out = [], B = CFG.bases, bi = n => B.find(b => b[0] === n);
+  const first = [[bi('TUNIS'), KG], [bi('DJERBA'), KG], [bi('HAMMAMET'), KG]];
+  for (let j = 0; j < 256; j++) { const lvl = Math.floor(Math.log2(j + 1));
+    let o, d; if (j < 3) [o, d] = first[j];
+    else { o = B[j % B.length]; do { d = DOTS[Math.floor(r() * DOTS.length)]; } while (Math.hypot(d[0] - o[1], d[1] - o[2]) < 0.8); }
+    out.push({ o, d, t0: 14.35 + lvl * 0.55 + (j ? r() * 0.25 : 0), side: r() > 0.5 ? 1 : -1 }); }
   return out; })();
-function mapXY(lon, lat, s, mx, my) { return [mx + (lon - 12) * s, my - (lat - 28) * s]; }
+function view(t) { const u = eio(seg(t, 14.2, 20.8));
+  return { s: Math.exp(lerp(Math.log(900), Math.log(168), u)), lon0: lerp(KG[0], 9.6, u), lat0: lerp(KG[1], 33.8, u), mx: lerp(540, CX, u), my: lerp(960, 1065, u) }; }
+function mapXY(lon, lat, v) { return [v.mx + (lon - v.lon0) * v.s * 0.83, v.my - (lat - v.lat0) * v.s]; }
 function scene4(tt) {
   const t = Math.min(tt, 21.5), frozen = tt > 21.5;
   const [sx, sy] = shake(t, [[14.0, 34, 0.9], [14.45, 18, 0.5]]);
   g.fillStyle = C.ink; g.fillRect(0, 0, W, H);
   g.save(); g.translate(sx, sy);
-  const s = Math.exp(lerp(Math.log(12), Math.log(2.75), eio(seg(t, 14.2, 20.8)))), mx = CX, my = 1150;
-  // origami : 4 panneaux qui se déplient
-  const panels = 4;
-  for (let k = 0; k < panels; k++) {
-    const p = sp(t - 14.0 - Math.abs(k - 1.5) * 0.07, 180, 20), x0 = k * W / panels, wpx = W / panels;
-    const hinge = k < 2 ? x0 + wpx : x0, sxk = clamp(p, 0, 1.2);
+  const v = view(t);
+  for (let k = 0; k < 4; k++) {                                       // origami : 4 panneaux qui se déplient
+    const p = sp(t - 14.0 - Math.abs(k - 1.5) * 0.07, 180, 20), x0 = k * W / 4, wpx = W / 4;
+    const hinge = k < 2 ? x0 + wpx : x0;
     g.save(); g.beginPath(); g.rect(x0, 0, wpx, H); g.clip();
-    g.translate(hinge, 0); g.scale(Math.max(0.001, sxk), 1); g.translate(-hinge, 0);
-    g.fillStyle = '#0A1020'; g.fillRect(x0, 0, wpx, H);
-    const shadeA = 0.5 * (1 - clamp(p)); g.fillStyle = `rgba(0,0,0,${shadeA})`; g.fillRect(x0, 0, wpx, H);
+    g.translate(hinge, 0); g.scale(Math.max(0.001, clamp(p, 0, 1.2)), 1); g.translate(-hinge, 0);
+    g.fillStyle = '#0B1630'; g.fillRect(x0, 0, wpx, H);
+    g.fillStyle = `rgba(0,0,0,${0.5 * (1 - clamp(p))})`; g.fillRect(x0, 0, wpx, H);
     g.restore();
   }
   const mapA = clamp(sp(t - 14.15, 160, 22));
-  // points de terre
-  const lit = new Set();
-  ROUTES.forEach((r, j) => { if (t > r.t0 + 0.65) lit.add(r.d); });
-  const ds = Math.max(2.2, s * 0.62);
+  const lit = new Set(); for (const r of ROUTES) if (t > r.t0 + 0.65) lit.add(r.d);
+  const ds = Math.max(2.4, DSTEP * v.s * 0.6);
   g.globalAlpha = mapA;
-  for (const d of DOTS) { const [x, y] = mapXY(d[0], d[1], s, mx, my); if (x < -10 || x > W + 10 || y < -10 || y > H + 10) continue;
-    g.fillStyle = lit.has(d) ? C.orange : '#3A4766'; g.fillRect(x - ds / 2, y - ds / 2, ds, ds); }
-  // routes
-  const [ox, oy] = mapXY(...CFG.origin, s, mx, my);
+  for (const d of DOTS) { const [x, y] = mapXY(d[0], d[1], v); if (x < -40 || x > W + 40 || y < -40 || y > H + 40) continue;
+    g.fillStyle = lit.has(d) ? C.acc : '#2E4A8C'; g.fillRect(x - ds / 2, y - ds / 2, ds, ds); }
   g.globalCompositeOperation = 'lighter';
   for (const r of ROUTES) {
     if (t < r.t0) continue;
-    const q = eo3(seg(t, r.t0, r.t0 + 0.7)), [dx, dy] = mapXY(r.d[0], r.d[1], s, mx, my);
-    const mxp = (ox + dx) / 2, myp = (oy + dy) / 2, len = Math.hypot(dx - ox, dy - oy);
-    const cxp = mxp + (-(dy - oy) / len) * len * 0.28 * r.side, cyp = myp + ((dx - ox) / len) * len * 0.28 * r.side - len * 0.12;
-    g.strokeStyle = `rgba(255,110,50,${q < 1 ? 0.85 : 0.32})`; g.lineWidth = q < 1 ? 3 : 1.6;
-    g.beginPath(); g.moveTo(ox, oy);
-    const N = 20; let hx = ox, hy = oy;
-    for (let i = 1; i <= N; i++) { const u = q * i / N, a = (1 - u) * (1 - u), b = 2 * (1 - u) * u, c = u * u;
+    const q = eo3(seg(t, r.t0, r.t0 + 0.7)), [ox, oy] = mapXY(r.o[1], r.o[2], v), [dx, dy] = mapXY(r.d[0], r.d[1], v);
+    const mxp = (ox + dx) / 2, myp = (oy + dy) / 2, len = Math.hypot(dx - ox, dy - oy) || 1;
+    const cxp = mxp + (-(dy - oy) / len) * len * 0.25 * r.side, cyp = myp + ((dx - ox) / len) * len * 0.25 * r.side;
+    g.strokeStyle = rgbaAcc(q < 1 ? 0.9 : 0.3); g.lineWidth = q < 1 ? 3 : 1.4;
+    g.beginPath(); g.moveTo(ox, oy); let hx = ox, hy = oy;
+    for (let i = 1; i <= 20; i++) { const u = q * i / 20, a = (1 - u) * (1 - u), b = 2 * (1 - u) * u, c = u * u;
       hx = a * ox + b * cxp + c * dx; hy = a * oy + b * cyp + c * dy; g.lineTo(hx, hy); }
     g.stroke();
-    if (q < 1) { g.fillStyle = '#FFE3C6'; g.beginPath(); g.arc(hx, hy, 5, 0, 7); g.fill(); }
+    if (q < 1) { g.fillStyle = '#FFF6E5'; g.beginPath(); g.arc(hx, hy, 5, 0, 7); g.fill(); }
   }
   g.globalCompositeOperation = 'source-over';
-  // origine
-  const op = 1 + 0.25 * Math.sin(t * 9);
-  g.fillStyle = C.orange; g.beginPath(); g.arc(ox, oy, 11 * op, 0, 7); g.fill();
-  g.strokeStyle = C.orange; g.lineWidth = 3; g.beginPath(); g.arc(ox, oy, 11 + ((t * 40) % 40), 0, 7); g.globalAlpha = mapA * (1 - ((t * 40) % 40) / 40); g.stroke();
-  g.globalAlpha = mapA;
-  txt('TOI', ox + 18, oy - 18, { px: 34, align: 'left', color: C.cream, ls: 2 });
+  for (const [, lon, lat] of CFG.bases) {                             // villes de départ, nord et sud
+    const [x, y] = mapXY(lon, lat, v), ph = (t * 1.6 + lon) % 1;
+    g.fillStyle = C.acc; g.beginPath(); g.arc(x, y, 9, 0, 7); g.fill();
+    g.strokeStyle = C.acc; g.lineWidth = 3; g.globalAlpha = mapA * (1 - ph); g.beginPath(); g.arc(x, y, 9 + ph * 34, 0, 7); g.stroke(); g.globalAlpha = mapA;
+  }
+  CFG.places.forEach(([name, lon, lat, side], i) => {                 // lieux réels des excursions
+    const ti = 16.4 + i * 0.22, pp = sp(t - ti, 300, 20); if (pp <= 0) return;
+    const [x, y] = mapXY(lon, lat, v); if (x < 40 || x > 960 || y < 430 || y > 1700) return;
+    g.save(); g.translate(x, y); const s = clamp(pp, 0, 1.3); g.scale(s, s);
+    g.fillStyle = C.cream; g.beginPath(); g.arc(0, 0, 6, 0, 7); g.fill();
+    const o = { px: 26, fam: 'Space Grotesk', weight: 700, color: C.cream, ls: 2, stroke: 7, strokeColor: C.ink, base: 'middle' };
+    if (side === 'u') txt(name, 0, -24, { ...o, align: 'center' });
+    else txt(name, side === 'l' ? -16 : 16, 1, { ...o, align: side === 'l' ? 'right' : 'left' });
+    g.restore();
+  });
   g.globalAlpha = 1;
-  // compteur
-  const n = ROUTES.filter(r => t > r.t0 + 0.35).length, cA = clamp(sp(t - 14.6, 200, 22));
-  const nStr = t > 19.9 ? '∞' : String(Math.max(1, n));
-  txt('DESTINATIONS', CX, 1330, { px: 30, fam: 'Space Grotesk', weight: 700, color: C.dim, ls: 10, alpha: cA });
-  txt(nStr, CX, 1480, { px: t > 19.9 ? 200 : 150, fam: t > 19.9 ? 'DejaVu Sans' : 'Anton', color: C.orange, alpha: cA,
-    style: '', weight: t > 19.9 ? 'bold' : '' });
-  // TOUT S'OUVRE !
+  // d'une journée au Grand Tour de 11 jours, et plus en sur-mesure
+  const cA = clamp(sp(t - 14.8, 200, 22)), days = Math.max(1, Math.min(11, Math.round(1 + 10 * Math.pow(seg(t, 15.0, 19.6), 1.4))));
+  const ds2 = String(days), nw = measure(ds2, 190);
+  txt(ds2, 70, 1500, { px: 190, align: 'left', color: C.acc, alpha: cA, stroke: 10, strokeColor: C.ink });
+  txt(days > 1 ? 'DAYS' : 'DAY', 70 + nw + 16, 1500, { px: 60, align: 'left', alpha: cA, ls: 2, stroke: 8, strokeColor: C.ink });
+  const lo = { px: 26, fam: 'Space Grotesk', weight: 700, color: C.cream, align: 'left', ls: 5, alpha: cA, stroke: 7, strokeColor: C.ink };
+  txt('FROM A DAY TRIP', 72, 1550, lo); txt('TO THE GRAND TOUR', 72, 1588, lo);
+  const tm = sp(t - 19.9, 300, 22);
+  if (tm > 0) { g.save(); g.translate(72, 1640); g.scale(clamp(tm, 0, 1.2), clamp(tm, 0, 1.2));
+    g.fillStyle = C.blue; rr(0, -34, measure('+ TAILOR-MADE', 30, 'Space Grotesk', '', 700, 4) + 40, 52, 26); g.fill();
+    txt('+ TAILOR-MADE', 20, 2, { px: 30, fam: 'Space Grotesk', weight: 700, align: 'left', ls: 4, base: 'middle' }); g.restore(); }
+  // TOUTE LA TUNISIE.
   const up = eio(seg(t, 15.5, 16.2));
   const p1 = sp(t - 14.0, 420, 24), p2 = sp(t - 14.42, 420, 24);
-  g.save(); g.translate(CX, lerp(820, 380, up)); g.scale(lerp(1, 0.52, up), lerp(1, 0.52, up));
-  g.save(); g.scale(2.6 - 1.6 * p1, 2.6 - 1.6 * p1); txt('TOUT', 0, 0, { px: 420, alpha: clamp(p1 * 3), ls: 4 }); g.restore();
-  g.save(); g.translate(0, 230); g.scale(2.2 - 1.2 * p2, 2.2 - 1.2 * p2); txt("S'OUVRE !", 0, 0, { px: fit("S'OUVRE !", 900, 230), color: C.orange, alpha: clamp(p2 * 3), ls: 3 }); g.restore();
+  g.save(); g.translate(CX, lerp(820, 240, up)); g.scale(lerp(1, 0.45, up), lerp(1, 0.45, up));
+  g.save(); g.scale(2.6 - 1.6 * p1, 2.6 - 1.6 * p1); txt('TOUTE LA', 0, 0, { px: fit('TOUTE LA', 900, 300), alpha: clamp(p1 * 3), ls: 4 }); g.restore();
+  g.save(); g.translate(0, 250); g.scale(2.2 - 1.2 * p2, 2.2 - 1.2 * p2); txt('TUNISIE.', 0, 0, { px: fit('TUNISIE.', 900, 300), color: C.acc, alpha: clamp(p2 * 3), ls: 3 }); g.restore();
   g.restore();
   g.restore();
-  if (frozen) { g.fillStyle = 'rgba(7,9,15,0.45)'; g.fillRect(0, 0, W, H); }
+  if (frozen) { g.fillStyle = 'rgba(14,26,51,0.45)'; g.fillRect(0, 0, W, H); }
 }
 
-// ════════════════════ SCÈNE 5 — BILLET ? HÔTEL ? VOYAGE ? (22 → 32) ════════════════════
-function stamp(t, t0, x, y, rot = -0.2) {
+// ════════════════════ SCÈNE 5 : ON NE REVEND PAS, ON OPÈRE (22 → 31,75) ════════════════════
+function stamp(t, t0, x, y, rot, text, px = 170) {
   if (t < t0) return;
-  const p = sp(t - t0, 520, 26), s = 2.6 - 1.6 * p;
+  const p = sp(t - t0, 520, 26), s = 2.6 - 1.6 * p, bw = measure(text, px, 'Anton', '', '', 6) + 80, bh = px * 1.12;
   g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s); g.globalAlpha = clamp((t - t0) * 12);
-  g.strokeStyle = C.orange; g.lineWidth = 12; rr(-210, -95, 420, 190, 18); g.stroke();
-  txt('FAIT.', 0, 62, { px: 170, color: C.orange, ls: 6 }); g.restore();
+  g.strokeStyle = C.coral; g.lineWidth = 12; rr(-bw / 2, -bh / 2, bw, bh, 18); g.stroke();
+  txt(text, 0, px * 0.365, { px, color: C.coral, ls: 6 }); g.restore();
 }
 function question(t, t0, s, label) {
   const p = sp(t - t0, 300, 22);
   txt(s, CX, 360 + (1 - p) * 60, { px: fit(s, 860, 190), color: C.ink, alpha: clamp(p * 2), ls: 2 });
   const lp = sp(t - t0 - 0.25, 260, 24);
-  txt(label, CX, 440, { px: 34, fam: 'Space Grotesk', weight: 700, color: C.orange, ls: 12 * clamp(lp) + 2, alpha: clamp(lp) });
+  txt(label, CX, 440, { px: fit(label, 860, 34, 'Space Grotesk', '', 700, 10), fam: 'Space Grotesk', weight: 700, color: C.blue, ls: 8 * clamp(lp) + 2, alpha: clamp(lp) });
+}
+function car4x4(col, win, wheelRot) {         // 4x4 de profil, tourné vers la droite, roues posées sur y = 0
+  g.fillStyle = col;
+  g.beginPath(); g.roundRect(-260, -150, 520, 112, 22); g.fill();
+  g.beginPath(); g.moveTo(-205, -150); g.lineTo(-180, -252); g.lineTo(140, -252); g.lineTo(205, -150); g.closePath(); g.fill();
+  g.fillRect(-185, -278, 320, 12); for (let i = 0; i < 5; i++) g.fillRect(-175 + i * 74, -270, 9, 22);
+  g.beginPath(); g.arc(-282, -100, 48, 0, 7); g.fill();
+  g.fillStyle = win;
+  g.beginPath(); g.moveTo(-178, -162); g.lineTo(-160, -236); g.lineTo(-14, -236); g.lineTo(-14, -162); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(8, -162); g.lineTo(8, -236); g.lineTo(132, -236); g.lineTo(180, -162); g.closePath(); g.fill();
+  g.fillStyle = C.acc; g.fillRect(238, -128, 22, 18);
+  for (const wx of [-150, 160]) { g.fillStyle = col; g.beginPath(); g.arc(wx, -30, 62, 0, 7); g.fill();
+    g.fillStyle = win; g.beginPath(); g.arc(wx, -30, 26, 0, 7); g.fill();
+    g.save(); g.translate(wx, -30); g.rotate(wheelRot); g.fillStyle = col; g.fillRect(-4, -26, 8, 52); g.fillRect(-26, -4, 52, 8); g.restore(); }
+}
+function guideBadge(w, h) {                    // badge de guide agréé (illustration, sans logo officiel)
+  g.save(); g.translate(-w / 2, 0);
+  g.fillStyle = C.white; rr(0, 0, w, h, 26); g.fill();
+  g.strokeStyle = 'rgba(14,26,51,0.14)'; g.lineWidth = 3; rr(0, 0, w, h, 26); g.stroke();
+  g.fillStyle = C.paper; rr(w / 2 - 50, 24, 100, 18, 9); g.fill();
+  g.fillStyle = C.blue; g.fillRect(0, 66, w, 160);
+  txt('LICENSED', w / 2, 136, { px: 54, color: C.cream, ls: 8 }); txt('GUIDE', w / 2, 206, { px: 58, color: C.acc, ls: 14 });
+  const cx = w / 2, cy = 360;                  // rose des vents
+  g.strokeStyle = C.blue; g.lineWidth = 10; g.beginPath(); g.arc(cx, cy, 92, 0, 7); g.stroke();
+  g.fillStyle = C.acc; g.beginPath();
+  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 - Math.PI / 2, r = k % 2 ? 22 : 74; g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); } g.closePath(); g.fill();
+  txt('N', cx, cy - 104, { px: 30, fam: 'Space Grotesk', weight: 700, color: C.blue });
+  g.fillStyle = '#E4DFD4'; rr(cx - 170, 486, 340, 22, 11); g.fill(); rr(cx - 120, 524, 240, 18, 9); g.fill();
+  txt('LANGUAGES', cx, 598, { px: 22, fam: 'Space Grotesk', weight: 700, color: '#6B7690', ls: 6 });
+  const n = CFG.languages.length, cw = 62, gap = 10, x0 = cx - (n * cw + (n - 1) * gap) / 2;
+  CFG.languages.forEach((l, i) => { g.fillStyle = C.ink; rr(x0 + i * (cw + gap), 618, cw, 46, 10); g.fill();
+    txt(l, x0 + i * (cw + gap) + cw / 2, 650, { px: 24, fam: 'Space Grotesk', weight: 700 }); });
+  g.fillStyle = C.acc; rr(0, h - 72, w, 72, [0, 0, 26, 26]); g.fill();
+  txt(CFG.brand + ' ' + CFG.brandSub, cx, h - 26, { px: 26, fam: 'Space Grotesk', weight: 700, color: C.ink, ls: 4 });
+  g.restore();
 }
 function scene5(t) {
   g.fillStyle = C.paper; g.fillRect(0, 0, W, H);
   const [sx, sy] = shake(t, [[24.0, 16, 0.35], [27.5, 16, 0.35], [31.0, 16, 0.35]]);
   g.save(); g.translate(sx, sy);
-  if (t < 25.3) {                                         // a) le billet qui s'imprime
-    question(t, 22.05, 'LE BILLET ?', CFG.services[0]);
-    const pr = eo3(seg(t, 22.3, 23.6)), slotY = 1220;
-    g.fillStyle = C.ink; rr(CX - 470, slotY - 14, 940, 28, 14); g.fill();
-    g.save(); g.beginPath(); g.rect(0, 0, W, slotY); g.clip();
-    g.translate(CX, slotY - 290 + (1 - pr) * 560); boardingPass(900, 500); g.restore();
-    stamp(t, 24.0, CX + 160, 900, -0.22);
-  } else if (t < 28.6) {                                 // b) carte de chambre → porte → piscine
-    question(t, 25.35, "L'HÔTEL ?", CFG.services[1]);
-    const op = eio(seg(t, 26.2, 27.0));
-    const dx = CX - 230, dy = 560, dw = 460, dh = 820;
-    g.save(); g.beginPath(); g.rect(dx, dy, dw, dh); g.clip();
-    const pg = g.createLinearGradient(0, dy, 0, dy + dh); pg.addColorStop(0, '#9FE3F0'); pg.addColorStop(0.35, '#3FC6D0'); pg.addColorStop(1, '#0E7C93');
-    g.fillStyle = pg; g.fillRect(dx, dy, dw, dh);
-    g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 4;
-    for (let i = 0; i < 14; i++) { g.beginPath(); for (let x = dx; x <= dx + dw; x += 12) g.lineTo(x, dy + 320 + i * 38 + Math.sin(x * 0.04 + t * 3 + i) * 8); g.stroke(); }
-    g.fillStyle = '#FFE9C2'; g.beginPath(); g.arc(dx + dw * 0.7, dy + 140, 60, 0, 7); g.fill();
-    g.restore();
-    g.fillStyle = C.ink; g.fillRect(dx - 24, dy - 24, dw + 48, 24); g.fillRect(dx - 24, dy, 24, dh); g.fillRect(dx + dw, dy, 24, dh);
-    const dwNow = dw * (1 - 0.86 * op);                 // la porte pivote
-    g.fillStyle = '#1B2133'; g.beginPath(); g.moveTo(dx, dy); g.lineTo(dx + dwNow, dy + 40 * op); g.lineTo(dx + dwNow, dy + dh - 40 * op); g.lineTo(dx, dy + dh); g.fill();
-    g.fillStyle = C.orange; g.fillRect(dx + dwNow - 60 * (1 - op) - 10, dy + dh / 2 - 8, 40 * (1 - op) + 6, 16);
-    txt('1204', dx + dwNow / 2, dy + 200, { px: 60 * (1 - op) + 1, color: C.cream, alpha: 1 - op, ls: 4 });
-    // la carte de chambre glisse vers le lecteur puis part
-    const cIn = eo3(seg(t, 25.3, 25.9)), cOut = ei3(seg(t, 26.05, 26.5));
-    if (cOut < 1) { g.save(); g.translate(lerp(1300, dx + dw - 40, cIn) + cOut * 700, dy + dh / 2 + 140); g.rotate(-0.1 + cOut * 0.5);
-      g.fillStyle = C.ink; rr(-170, -105, 340, 210, 18); g.fill(); g.fillStyle = C.orange; g.fillRect(-170, -40, 340, 34);
-      txt(CFG.brand, -140, 70, { px: 46, align: 'left', ls: 2 }); g.restore(); }
-    stamp(t, 27.5, CX + 140, 1060, -0.18);
-  } else {                                               // c) l'itinéraire
-    question(t, 28.65, 'LE VOYAGE ?', CFG.services[2]);
-    const pts = [[160, 1360], [330, 760], [690, 1130], [800, 640]];
-    const path = u => { const seg3 = Math.min(2, Math.floor(u * 3)), lu = u * 3 - seg3, a = pts[seg3], b = pts[seg3 + 1];
-      return [lerp(a[0], b[0], lu) + Math.sin(lu * Math.PI) * 90 * (seg3 % 2 ? 1 : -1), lerp(a[1], b[1], lu)]; };
+  if (t < 25.3) {                                         // a) le 4x4 : notre flotte
+    question(t, 22.05, 'THE 4X4?', 'OUR OWN FLEET');
+    const gy = 1190, drive = sp(t - 22.25, 90, 15), x = lerp(1500, CX + 20, drive);
+    g.strokeStyle = C.ink; g.lineWidth = 5;
+    for (const [b, a, ph] of [[gy + 4, 10, 0], [gy + 70, 16, 2], [gy + 150, 22, 4]]) { g.beginPath();
+      for (let xx = -20; xx <= W + 20; xx += 16) g.lineTo(xx, duneLine(xx, b, a, 0.006, ph)); g.stroke(); }
+    for (let k = 0; k < 16; k++) {                       // poussière soulevée
+      const tb = 22.3 + k * 0.06, age = t - tb; if (age < 0 || age > 1.4) continue;
+      const bx = lerp(1500, CX + 20, sp(tb - 22.25, 90, 15)) - 330 * 1.25, sz = (30 + 120 * eo3(age / 1.4)) * (0.6 + hash(k) * 0.6);
+      g.fillStyle = `rgba(214,170,110,${0.55 * (1 - age / 1.4)})`; g.beginPath(); g.arc(bx + 60 * age + hash(k + 9) * 60, gy - 40 - 90 * age * hash(k + 3), sz, 0, 7); g.fill();
+    }
+    g.save(); g.translate(x, gy - 6 + Math.sin(t * 22) * 2 * (1 - clamp(drive))); g.scale(1.25, 1.25); car4x4(C.ink, C.paper, -(x - 1500) / 80); g.restore();
+    stamp(t, 24.0, CX + 140, 690, -0.2, 'OURS.');
+  } else if (t < 28.6) {                                 // b) le guide : guides nationaux agréés
+    question(t, 25.35, 'THE GUIDE?', 'LICENSED NATIONAL GUIDES');
+    const drop = sp(t - 25.45, 170, 14), ang = 0.16 * Math.exp(-(t - 25.45) * 2.2) * Math.sin((t - 25.45) * 7.5) * (t > 25.45 ? 1 : 0);
+    g.save(); g.translate(CX, lerp(-900, 540, drop)); g.rotate(ang); guideBadge(520, 760); g.restore();
+    stamp(t, 27.5, CX + 130, 1430, -0.16, 'OURS.');
+  } else {                                               // c) l'itinéraire : sur-mesure, du nord au sud
+    question(t, 28.65, 'THE ROUTE?', 'FROM NORTH TO SOUTH');
+    const pts = CFG.route.map(p => [p[1], p[2]]);
+    const path = u => { const k = Math.min(pts.length - 2, Math.floor(u * (pts.length - 1))), lu = u * (pts.length - 1) - k, a = pts[k], b = pts[k + 1];
+      return [lerp(a[0], b[0], lu) + Math.sin(lu * Math.PI) * 80 * (k % 2 ? 1 : -1), lerp(a[1], b[1], lu)]; };
     const q = eio(seg(t, 28.9, 30.6));
     g.strokeStyle = C.ink; g.lineWidth = 7; g.setLineDash([2, 22]); g.lineCap = 'round'; g.beginPath();
     for (let i = 0; i <= 120 * q; i++) g.lineTo(...path(i / 120)); g.stroke(); g.setLineDash([]); g.lineCap = 'butt';
-    pts.forEach((p, i) => { const pp = sp(t - 28.9 - i * 0.5, 320, 18); if (pp <= 0) return;
+    CFG.route.forEach(([name], i) => { const p = pts[i], pp = sp(t - 28.9 - i * 0.5, 320, 18); if (pp <= 0) return;
       g.save(); g.translate(p[0], p[1] - (1 - clamp(pp)) * 80); g.globalAlpha = clamp(pp * 3);
-      g.fillStyle = i === 3 ? C.orange : C.ink; g.beginPath(); g.arc(0, -46, 24, 0, 7); g.moveTo(-20, -34); g.lineTo(0, 0); g.lineTo(20, -34); g.fill();
+      g.fillStyle = i === pts.length - 1 ? C.coral : C.blue; g.beginPath(); g.arc(0, -46, 24, 0, 7); g.moveTo(-20, -34); g.lineTo(0, 0); g.lineTo(20, -34); g.fill();
       g.fillStyle = C.paper; g.beginPath(); g.arc(0, -46, 9, 0, 7); g.fill();
-      txt(CFG.pins[i] || '', 0, 52, { px: 40, color: C.ink, ls: 3 }); g.restore(); });
-    const [px, py] = path(Math.max(0.001, q)), [px2, py2] = path(Math.min(1, q + 0.01));
-    g.save(); g.translate(px, py); g.rotate(Math.atan2(py2 - py, px2 - px)); g.fillStyle = C.orange;
-    g.beginPath(); g.moveTo(34, 0); g.lineTo(-24, -12); g.lineTo(-30, 0); g.lineTo(-24, 12); g.closePath(); g.fill();
-    g.fillRect(-6, -34, 12, 68); g.fillRect(-28, -14, 6, 28); g.restore();
-    stamp(t, 31.0, CX + 120, 1500 - 380, -0.16);
+      txt(name, 0, 52, { px: 40, color: C.ink, ls: 3 }); g.restore(); });
+    const [px, py] = path(Math.max(0.001, q));
+    g.fillStyle = C.ink; g.beginPath(); g.arc(px, py, 22, 0, 7); g.fill(); g.fillStyle = C.acc; g.beginPath(); g.arc(px, py, 14, 0, 7); g.fill();
+    stamp(t, 31.0, CX + 40, 1530, -0.12, 'TAILOR-MADE', 120);
   }
   g.restore();
 }
@@ -538,11 +592,18 @@ function tearPage(t) {
   }
 }
 
-// ════════════════════ SCÈNE 6 — LA CONFIDENCE (32 → 38) ════════════════════
-const STARS = (() => { const r = rng(31), o = []; for (let i = 0; i < 220; i++) o.push([r() * W, r() * H, r() * 2.2 + 0.4, r()]); return o; })();
-function planePos(t) { const u = seg(t, 31.9, 38.2); return [lerp(-80, 1160, u), lerp(1260, 360, u) + Math.sin(u * 5) * 30]; }
+// ════════════════════ SCÈNE 6 : LA CONFIDENCE, NUIT AU DÉSERT (32 → 38) ════════════════════
+const STARS = (() => { const r = rng(31), o = []; for (let i = 0; i < 260; i++) o.push([r() * W, r() * 1500, r() * 2.2 + 0.4, r()]); return o; })();
+function meteor(t, t0, d, x0, y0, x1, y1) {
+  const u = seg(t, t0, t0 + d); if (u <= 0 || u >= 1) return;
+  const e = eo3(u), hx = lerp(x0, x1, e), hy = lerp(y0, y1, e), dx = x1 - x0, dy = y1 - y0, Ln = Math.hypot(dx, dy);
+  const tl = 280 * Math.sin(u * Math.PI), tx = hx - dx / Ln * tl, ty = hy - dy / Ln * tl;
+  const gr = g.createLinearGradient(tx, ty, hx, hy); gr.addColorStop(0, 'rgba(255,246,229,0)'); gr.addColorStop(1, 'rgba(255,246,229,0.95)');
+  g.strokeStyle = gr; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(tx, ty); g.lineTo(hx, hy); g.stroke(); g.lineCap = 'butt';
+  g.fillStyle = C.cream; g.beginPath(); g.arc(hx, hy, 4, 0, 7); g.fill();
+}
 function scene6(t) {
-  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#050713'); gr.addColorStop(1, '#141B33');
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#060B1C'); gr.addColorStop(0.75, '#14264F'); gr.addColorStop(1, '#1B2F5E');
   g.fillStyle = gr; g.fillRect(0, 0, W, H);
   const warp = ei3(seg(t, 37.75, 38.1));
   for (const [x, y, r, ph] of STARS) { g.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(t * 1.3 + ph * 9));
@@ -550,72 +611,85 @@ function scene6(t) {
     if (warp > 0.01) { g.strokeStyle = C.cream; g.lineWidth = r; g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx, y + dy); g.stroke(); }
     else g.fillRect(x, y, r, r); }
   g.globalAlpha = 1;
-  g.strokeStyle = 'rgba(242,235,221,0.5)'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath();
-  for (let k = 0; k <= 60; k++) { const tk = t - 2.4 * (1 - k / 60); if (tk < 31.9) continue; g.lineTo(...planePos(tk)); } g.stroke(); g.lineCap = 'butt';
-  const [px, py] = planePos(t); g.fillStyle = C.orange; g.beginPath(); g.arc(px, py, 7, 0, 7); g.fill();
-  if (Math.floor(t * 2) % 2) { g.fillStyle = '#FF2E2E'; g.beginPath(); g.arc(px - 6, py + 4, 4, 0, 7); g.fill(); }
+  meteor(t, 32.9, 0.8, 960, 220, 430, 500); meteor(t, 35.9, 0.7, 760, 140, 260, 400);
+  const sink = 600 * ei3(seg(t, 37.6, 38.1));                       // les dunes s'effacent au passage du D
+  g.save(); g.translate(0, sink);
+  const d1 = x => duneLine(x, 1500, 55, 0.004, 1);
+  g.fillStyle = '#0B1734'; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 20) g.lineTo(x, d1(x)); g.lineTo(W, H); g.fill();
+  const tx = 760, yb = d1(tx) + 8;                                   // une tente du camp, lanterne allumée
+  const fl = 0.85 + 0.15 * Math.sin(t * 11);
+  const lg = g.createRadialGradient(tx, yb - 30, 0, tx, yb - 30, 130); lg.addColorStop(0, rgbaAcc(0.35 * fl)); lg.addColorStop(1, rgbaAcc(0));
+  g.fillStyle = lg; g.fillRect(tx - 140, yb - 170, 280, 280);
+  g.fillStyle = '#050A1E'; g.beginPath(); g.moveTo(tx - 90, yb); g.lineTo(tx - 70, yb - 62); g.lineTo(tx, yb - 92); g.lineTo(tx + 70, yb - 62); g.lineTo(tx + 90, yb); g.fill();
+  g.fillStyle = rgbaAcc(0.9 * fl); g.fillRect(tx - 9, yb - 44, 18, 44);
+  g.fillStyle = '#050A1E'; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 20) g.lineTo(x, duneLine(x, 1680, 70, 0.003, 3)); g.lineTo(W, H); g.fill();
+  g.restore();
 }
 
-// ════════════════════ SCÈNE 7 — LE D, LA PISTE, LA SIGNATURE (37,9 → 45) ════════════════════
+// ════════════════════ SCÈNE 7 : LE D, LA PISTE, LA SIGNATURE (37,9 → 45) ════════════════════
 const VP = [CX, 780];
-function runway(t) {
-  g.fillStyle = '#060811'; g.fillRect(0, 0, W, H);
-  const gr = g.createLinearGradient(0, VP[1] - 300, 0, VP[1] + 40); gr.addColorStop(0, '#060811'); gr.addColorStop(1, '#2A1408');
+function piste(t) {                           // piste du désert, de nuit, qui file vers l'horizon
+  g.fillStyle = '#0A1226'; g.fillRect(0, 0, W, H);
+  const gr = g.createLinearGradient(0, VP[1] - 300, 0, VP[1] + 40); gr.addColorStop(0, '#0A1226'); gr.addColorStop(1, '#3A2616');
   g.fillStyle = gr; g.fillRect(0, VP[1] - 300, W, 340);
-  g.fillStyle = '#0D1120'; g.beginPath(); g.moveTo(VP[0] - 20, VP[1]); g.lineTo(VP[0] + 20, VP[1]); g.lineTo(W + 500, H); g.lineTo(-500, H); g.fill();
-  const speed = lerp(5.5, 0.6, eo3(seg(t, 38.6, 40.4)));
-  const travel = (t - 38.4) * 0 + (() => { let s = 0; for (let k = 0; k < 40; k++) { const tk = 38.4 + (t - 38.4) * k / 40;
-    s += lerp(5.5, 0.6, eo3(seg(tk, 38.6, 40.4))) * (t - 38.4) / 40; } return s; })();
+  g.fillStyle = '#17140F'; g.beginPath(); g.moveTo(VP[0] - 20, VP[1]); g.lineTo(VP[0] + 20, VP[1]); g.lineTo(W + 500, H); g.lineTo(-500, H); g.fill();
+  let travel = 0; for (let k = 0; k < 40; k++) { const tk = 38.4 + (t - 38.4) * k / 40; travel += lerp(5.5, 0.6, eo3(seg(tk, 38.6, 40.4))) * (t - 38.4) / 40; }
   for (let i = 0; i < 18; i++) {
-    const z = ((i / 18 + travel * 0.35) % 1), zz = Math.pow(z, 2.2);
-    const y = VP[1] + (H - VP[1]) * zz, spread = zz;
-    for (const side of [-1, 1]) { const x = VP[0] + side * (20 + (W * 0.95) * spread);
-      g.fillStyle = side < 0 ? C.orange : C.cream; g.globalAlpha = clamp(z * 3);
+    const z = ((i / 18 + travel * 0.35) % 1), zz = Math.pow(z, 2.2), y = VP[1] + (H - VP[1]) * zz;
+    for (const side of [-1, 1]) { const x = VP[0] + side * (20 + (W * 0.95) * zz);
+      g.fillStyle = side < 0 ? C.acc : C.cream; g.globalAlpha = clamp(z * 3);
       g.beginPath(); g.arc(x, y, 2 + 16 * zz, 0, 7); g.fill(); }
-    g.fillStyle = C.cream; g.globalAlpha = clamp(z * 2) * 0.8; const dw = 3 + 26 * zz, dh = 8 + 160 * zz;
-    g.fillRect(VP[0] - dw / 2, y, dw, dh * (0.4 + speed * 0.1));
+    g.fillStyle = '#5A4630'; g.globalAlpha = clamp(z * 2) * 0.8; const tw = 2 + 12 * zz, dh = 10 + 150 * zz;
+    for (const o of [-1, 1]) g.fillRect(VP[0] + o * (6 + 120 * zz) - tw / 2, y, tw, dh);
   }
   g.globalAlpha = 1;
 }
 function scene7(t) {
-  runway(t);
-  { const gr = g.createRadialGradient(CX, 1000, 60, CX, 1000, 620); gr.addColorStop(0, 'rgba(6,8,17,0.85)'); gr.addColorStop(1, 'rgba(6,8,17,0)');
-    g.fillStyle = gr; g.globalAlpha = clamp(sp(t - 39.5, 120, 24)); g.fillRect(0, 300, W, 1400); g.globalAlpha = 1; }
-  // lettres DEPART qui arrivent du point de fuite
+  piste(t);
+  { const gr = g.createRadialGradient(CX, 1050, 60, CX, 1050, 700); gr.addColorStop(0, 'rgba(10,18,38,0.9)'); gr.addColorStop(1, 'rgba(10,18,38,0)');
+    g.fillStyle = gr; g.globalAlpha = clamp(sp(t - 39.5, 120, 24)); g.fillRect(0, 300, W, 1500); g.globalAlpha = 1; }
+  // lettres DEPART qui arrivent du point de fuite (mot-symbole provisoire, en attendant le logo PNG)
   const word = CFG.brand, px = 250, ls = 8, wW = measure(word, px, 'Anton', '', '', ls);
   let x = CX - wW / 2; const yB = 860;
   for (let i = 0; i < word.length; i++) {
     const ch = word[i], cw = measure(ch, px, 'Anton', '', '', ls), ti = 39.05 + i * 0.11;
     const p = clamp(eoExp(seg(t, ti, ti + 0.55)));
     if (t > ti) { const fx = lerp(VP[0], x + cw / 2, p), fy = lerp(VP[1], yB, p), s = lerp(0.05, 1, p) * (1 + 0.25 * Math.sin(p * Math.PI));
-      g.save(); g.translate(fx, fy); g.scale(s, s); txt(ch, 0, 0, { px, color: i === 0 ? C.orange : C.cream, alpha: clamp(p * 4) }); g.restore(); }
+      g.save(); g.translate(fx, fy); g.scale(s, s); txt(ch, 0, 0, { px, color: i === 0 ? C.acc : C.cream, alpha: clamp(p * 4) }); g.restore(); }
     x += cw;
   }
   const sp2 = sp(t - 39.9, 200, 24);
   txt(CFG.brandSub, CX, 950, { px: 52, fam: 'Space Grotesk', weight: 700, color: C.cream, ls: lerp(40, 16, clamp(sp2)), alpha: clamp(sp2) });
-  // CTA
+  txt(CFG.tagline, CX, 1012, { px: 26, fam: 'Space Grotesk', weight: 700, color: C.sky, ls: 9, alpha: clamp(sp(t - 40.2)) });
+  // promesse
+  const pp = sp(t - 40.55, 220, 24);
+  if (pp > 0) { const a = CFG.promise[0] + ' ', b = CFG.promise[1], fpx = fit(a + b, 860, 66, 'Instrument Serif', 'italic');
+    const wa = measure(a, fpx, 'Instrument Serif', 'italic'), wb = measure(b, fpx, 'Instrument Serif', 'italic'), x0 = CX - (wa + wb) / 2, yy = 1135 + (1 - pp) * 24;
+    txt(a, x0, yy, { px: fpx, fam: 'Instrument Serif', style: 'italic', align: 'left', alpha: clamp(pp * 2) });
+    txt(b, x0 + wa, yy, { px: fpx, fam: 'Instrument Serif', style: 'italic', align: 'left', color: C.acc, alpha: clamp(sp(t - 40.85) * 2) }); }
+  // CTA (fiche : « Commente ou contacte-nous pour réserver », aucun numéro)
   const cp = sp(t - 41.6, 260, 20);
-  if (cp > 0) { g.save(); g.translate(CX, 1290); g.scale(clamp(cp, 0, 1.2), clamp(cp, 0, 1.2));
-    g.fillStyle = C.orange; rr(-330, -62, 660, 124, 62); g.fill();
-    txt(CFG.cta + '  →', 0, 16, { px: 44, fam: 'Space Grotesk', weight: 700, color: C.ink, ls: 3 }); g.restore();
-    txt(CFG.ctaSub, CX, 1410, { px: 32, fam: 'Space Grotesk', weight: 700, color: C.dim, ls: 12, alpha: clamp(sp(t - 41.9)) }); }
+  if (cp > 0) { const fpx = fit(CFG.cta, 700, 42, 'Space Grotesk', '', 700, 2);
+    g.save(); g.translate(CX, 1290); g.scale(clamp(cp, 0, 1.2), clamp(cp, 0, 1.2));
+    g.fillStyle = C.acc; rr(-400, -62, 800, 124, 62); g.fill();
+    txt(CFG.cta, 0, 15, { px: fpx, fam: 'Space Grotesk', weight: 700, color: C.ink, ls: 2 }); g.restore();
+    txt(CFG.ctaSub, CX, 1405, { px: 34, fam: 'Space Grotesk', weight: 700, color: C.acc, ls: 12, alpha: clamp(sp(t - 41.85)) });
+    txt(CFG.handle, CX, 1468, { px: 28, fam: 'Space Grotesk', weight: 500, color: C.dim, ls: 2, alpha: clamp(sp(t - 42.1)) }); }
   // le D géant qui s'ouvre en deux portes
   if (t < 39.0) {
-    const dp = sp(t - 37.9, 260, 22), op = eio(seg(t, 38.5, 38.95));
-    const dpx = 1500;
+    const dp = sp(t - 37.9, 260, 22), op = eio(seg(t, 38.5, 38.95)), dpx = 1500;
     for (const sgn of [-1, 1]) {
       g.save(); g.beginPath(); sgn < 0 ? g.rect(-W, -H, W + CX, H * 3) : g.rect(CX, -H, W * 2, H * 3); g.clip();
       g.translate(sgn * op * 760, 0);
-      g.fillStyle = '#060811'; if (op > 0) { g.fillRect(sgn < 0 ? -W : CX, 0, W, H); }
+      g.fillStyle = '#0A1226'; if (op > 0) { g.fillRect(sgn < 0 ? -W : CX, 0, W, H); }
       g.translate(CX, 960); g.scale(0.25 + 0.75 * dp, 0.25 + 0.75 * dp);
-      txt('D', 0, dpx * 0.36, { px: dpx, color: C.orange, alpha: clamp(dp * 3) }); g.restore();
+      txt('D', 0, dpx * 0.36, { px: dpx, color: C.acc, alpha: clamp(dp * 3) }); g.restore();
     }
   }
-  // la carte repart en lame (boucle)
+  // le pass repart en lame (boucle)
   if (t > 43.55 && t < 44.6) {
     const s = lerp(-1900, 1900, eio(seg(t, 43.6, 44.5)));
-    g.save(); g.translate(P0[0] + DIR[0] * s, P0[1] + DIR[1] * s); g.rotate(ANG);
-    boardingPass(980, 300, { gate: 'MAINTENANT' }); g.restore();
+    g.save(); g.translate(P0[0] + DIR[0] * s, P0[1] + DIR[1] * s); g.rotate(ANG); boardingPass(980, 300); g.restore();
   }
 }
 
@@ -628,12 +702,12 @@ function draw(t) {
   else if (t < 31.75) scene5(t);
   else if (t < 32.45) { scene6(t); tearPage(t); }
   else if (t < 37.9) scene6(t);
-  else if (t < 39.0) { if (t < 38.5) scene6(t); else runway(t); scene7(t); }
+  else if (t < 39.0) { if (t < 38.5) scene6(t); else piste(t); scene7(t); }
   else scene7(t);
   for (const w of WHISPERS) whisper(t, w);
-  vignette(t > 22 && t < 31.75 ? 0.18 : 0.5);
+  vignette(t > 22 && t < 31.75 ? 0.15 : 0.5);
   drawGrain(t);
-  const fade = seg(t, 44.45, 44.95); if (fade > 0) { g.fillStyle = `rgba(7,9,15,${fade})`; g.fillRect(0, 0, W, H); }
+  const fade = seg(t, 44.45, 44.95); if (fade > 0) { g.fillStyle = `rgba(14,26,51,${fade})`; g.fillRect(0, 0, W, H); }
 }
 window.seek = (t) => { draw(t); return true; };
 window.DURATION = DUR;

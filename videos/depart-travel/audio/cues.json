@@ -7,18 +7,11 @@
   "note": "pouls"
  },
  {
-  "t": 0.03,
-  "file": "audio/raw/vo1.mp3",
-  "db": 0,
-  "tag": "voice",
-  "note": "Chut… ne bouge pas"
- },
- {
   "t": 0.016,
   "file": "audio/kit/whoosh_zoom.wav",
   "db": -6,
   "tag": "move",
-  "note": "lame (pic 0,886)"
+  "note": "pass-lame (pic 0,886)"
  },
  {
   "t": 0.86,
@@ -32,28 +25,28 @@
   "file": "audio/kit/flap_22.wav",
   "db": -8,
   "tag": "move",
-  "note": "panneau"
+  "note": "panneau : villes de départ nord et sud"
+ },
+ {
+  "t": 4.23,
+  "file": "audio/kit/riser.wav",
+  "db": -6,
+  "tag": "move",
+  "note": "riser jusqu’à 14,0"
  },
  {
   "t": 4.6,
   "file": "audio/kit/flap_07.wav",
-  "db": -8,
+  "db": -6,
   "tag": "move",
-  "note": "RESTÉ"
+  "note": "toutes les destinations tombent sur SAHARA"
  },
  {
   "t": 5.6,
   "file": "audio/kit/flap_07.wav",
   "db": -5,
   "tag": "move",
-  "note": "PAS TOI"
- },
- {
-  "t": 6.1,
-  "file": "audio/kit/boom_deep.wav",
-  "db": -6,
-  "tag": "land",
-  "note": "PAS TOI impact"
+  "note": "AND YOU"
  },
  {
   "t": 6.0,
@@ -63,116 +56,116 @@
   "note": "zoom dans le O (pic 6,87)"
  },
  {
-  "t": 4.23,
-  "file": "audio/kit/riser.wav",
+  "t": 6.1,
+  "file": "audio/kit/boom_deep.wav",
   "db": -6,
-  "tag": "move",
-  "note": "riser → 14,0"
+  "tag": "land",
+  "note": "AND YOU impact"
  },
  {
-  "t": 7.12,
-  "file": "audio/kit/ding.wav",
-  "db": 2,
+  "t": 6.5,
+  "file": "audio/kit/engine_rev.wav",
+  "db": -5,
   "tag": "appear",
-  "note": "UN BILLET (onset 0,23)"
+  "note": "4X4 : moteur (pic 7,4), la vitre descend"
  },
  {
-  "t": 8.9,
-  "file": "audio/kit/door.wav",
+  "t": 7.45,
+  "file": "audio/kit/wind_gust.wav",
   "db": -6,
   "tag": "appear",
-  "note": "UN HÔTEL (onset 0,07)"
+  "note": "DESERT CAMP : rafale (pic 9,1), la tente s’ouvre"
  },
  {
   "t": 10.45,
   "file": "audio/kit/waves_short.wav",
-  "db": -4,
+  "db": -7,
   "tag": "appear",
-  "note": "UNE PLAGE"
+  "note": "THE OASIS : eau de la source"
  },
  {
   "t": 14.0,
   "file": "audio/kit/boom_dark.wav",
   "db": 0,
   "tag": "land",
-  "note": "TOUT"
+  "note": "TOUTE LA"
  },
  {
   "t": 14.0,
   "file": "audio/kit/boom_deep.wav",
   "db": -2,
   "tag": "land",
-  "note": "TOUT"
+  "note": "TOUTE LA"
  },
  {
   "t": 14.42,
   "file": "audio/kit/stamp.wav",
   "db": -6,
   "tag": "land",
-  "note": "S'OUVRE"
+  "note": "TUNISIE."
  },
  {
-  "t": 22.3,
-  "file": "audio/kit/flap_07.wav",
-  "db": -10,
+  "t": 22.1,
+  "file": "audio/kit/engine_rev.wav",
+  "db": -3,
   "tag": "move",
-  "note": "impression"
- },
- {
-  "t": 24.0,
-  "file": "audio/kit/stamp.wav",
-  "db": 0,
-  "tag": "land",
-  "note": "FAIT 1"
+  "note": "le 4x4 entre (pic 23,0)"
  },
  {
   "t": 24.0,
   "file": "audio/kit/boom_deep.wav",
   "db": -14,
   "tag": "land",
-  "note": "FAIT 1"
+  "note": "OURS. 1"
  },
  {
-  "t": 26.12,
-  "file": "audio/kit/door.wav",
-  "db": -4,
-  "tag": "move",
-  "note": "porte (pic ~26,2)"
- },
- {
-  "t": 27.5,
+  "t": 24.0,
   "file": "audio/kit/stamp.wav",
   "db": 0,
   "tag": "land",
-  "note": "FAIT 2"
+  "note": "OURS. 1"
+ },
+ {
+  "t": 25.7,
+  "file": "audio/kit/flap.wav",
+  "db": -8,
+  "tag": "land",
+  "note": "le badge se pose"
  },
  {
   "t": 27.5,
   "file": "audio/kit/boom_deep.wav",
   "db": -14,
   "tag": "land",
-  "note": "FAIT 2"
+  "note": "OURS. 2"
+ },
+ {
+  "t": 27.5,
+  "file": "audio/kit/stamp.wav",
+  "db": 0,
+  "tag": "land",
+  "note": "OURS. 2"
  },
  {
   "t": 28.3,
   "file": "audio/kit/whoosh_pass.wav",
-  "db": -6,
+  "db": -9,
   "tag": "move",
-  "note": "avion (pic 29,7)"
- },
- {
-  "t": 31.0,
-  "file": "audio/kit/stamp.wav",
-  "db": 0,
-  "tag": "land",
-  "note": "FAIT 3"
+  "note": "le tracé de l’itinéraire"
  },
  {
   "t": 31.0,
   "file": "audio/kit/boom_deep.wav",
   "db": -14,
   "tag": "land",
-  "note": "FAIT 3"
+  "note": "TAILOR-MADE"
+ },
+ {
+  "t": 31.0,
+  "file": "audio/kit/stamp.wav",
+  "db": 0,
+  "tag": "land",
+  "note": "TAILOR-MADE"
  },
  {
   "t": 31.71,
@@ -183,10 +176,10 @@
  },
  {
   "t": 32.0,
-  "file": "audio/kit/waves_long.wav",
-  "db": -10,
+  "file": "audio/kit/wind_night.wav",
+  "db": -6,
   "tag": "appear",
-  "note": "nuit"
+  "note": "nuit au désert"
  },
  {
   "t": 37.13,
