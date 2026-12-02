@@ -120,9 +120,16 @@ REPOS=(
   "motion:remotion-dev/skills"
   "motion:imMamdouhaboammar/motion-graphics-skills|skills"   # licence propriétaire : usage avec accord de l'auteur
   "motion:IskakovDamir/apple-motion|skill"
+  "motion:A3-Media/opus-video-skills|skills"
+  "motion:haidrrrry/claude-remotion-skill"
+  "motion:echris6/motion-video-kit"
+  "motion:mattypark/Motion-graphics-skill|skills"
+  "motion:SultanAlfaifi/mashhad-video|skills"
+  "motion:HKTITAN/skills|skills"
   "motion:megomaged/claude-motion-studio"
   "motion:Sunwood-ai-labs/hyperframes-motion-reel-skill"
   # --- Vidéo / démos produit  [catégorie : video] ---
+  "video:mrpaidsocial/mrpaidsocial-video-editor-agent|.claude/skills"   # video-qa envoie des images à api.typesafe.ai si JEV_API_KEY est fourni
   "video:anujkapoor-arch/video-skills"
   "video:Maartenlouis/elevenlabs-remotion-skill"
   "video:deenukhan/story-animator"
@@ -190,6 +197,25 @@ for entry in "${REPOS[@]}"; do
              -not -path '*/.devin/*' -not -path '*/.veto/*' -not -path '*/.hermes/*' \
              -not -path '*/.rovodev/*' -not -path '*/.windsurf/*' -not -path '*/.continue/*' \
            | awk '{ print length, $0 }' | sort -n | cut -d' ' -f2-)
+done
+
+# Dépôts sans SKILL.md (un prompt ou un projet d'exemple) : on crée un petit skill qui renvoie au fichier utile.
+# Format : "catégorie|dépôt|nom-du-skill|fichier-principal|description"
+PROMPT_REPOS=(
+  "motion|ethan1-2/apple-premium-motion-design-guide|apple-premium-motion|PROMPT.md|Premium Apple-style motion video prompt (Opus 5.5): turns a brief and assets into a visual system, key stills, storyboard, motion, sound and delivery standards; gives shot-by-shot production notes if rendering is impossible. Use for premium product films and keynote-style motion."
+  "motion|pulkitxm/opus-in-motion|opus-in-motion-reference|README.md|Reference Remotion project: a 15 s motion design showreel, 32 beats at 128 BPM, 1920x1080 60fps, every frame and sound generated from code (kinetic type, Bauhaus grid, metaballs, Three.js tunnel, bento layouts, particles). Use as a worked example of beat-grid choreography and code-generated sound."
+)
+for entry in "${PROMPT_REPOS[@]}"; do
+  IFS='|' read -r cat repo name main desc <<< "$entry"
+  [ "$WANTED" != "  " ] && [[ "$WANTED" != *" $cat "* ]] && continue
+  dest="$TARGET/$name"; [ "$NAMESPACE" = 1 ] && dest="$TARGET/${repo//\//__}/$name"
+  if [ -e "$dest" ]; then skipped=$((skipped+1)); continue; fi
+  dir="$WORK/${repo//\//__}"
+  if ! git clone -q --depth 1 "https://github.com/$repo.git" "$dir" 2>/dev/null; then failed+=("$repo"); continue; fi
+  mkdir -p "$dest" && cp -r "$dir"/. "$dest"/ && rm -rf "$dest/.git"
+  printf -- '---\nname: %s\ndescription: %s\n---\n\n# %s\n\nSource : https://github.com/%s\n\nLis `%s` dans ce dossier en entier, puis suis-le pour la demande en cours.\n' \
+    "$name" "$desc" "$name" "$repo" "$main" > "$dest/SKILL.md"
+  installed=$((installed+1))
 done
 
 # Commande /emil-roast (fichier de commande, pas un skill)

@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Gabarit « route A » : un fichier, un canvas, window.seek(t) peint l'image exacte de l'instant t.
+     Copier dans le projet avec lib/motion.js, puis ajouter les scènes. -->
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#141413}canvas{display:block}</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="lib/motion.js"></script>
+<script>
+const { spring, track, clamp, rng } = window.Motion;
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const W = cv.width, H = cv.height, DUR = 15;
+
+const SCENES = [
+  { from: 0, to: 3, draw(t) {                         // titre cinétique
+      const s = spring(t - 0.1, 220, 22);
+      g.save(); g.translate(W / 2, H / 2); g.scale(0.6 + 0.4 * s, 0.6 + 0.4 * s);
+      g.globalAlpha = clamp(t * 4);
+      g.fillStyle = '#F0EEE6'; g.font = '700 190px Georgia, serif';
+      g.textAlign = 'center'; g.fillText('MOTION', 0, 0);
+      g.fillStyle = '#D97757'; g.fillRect(-320 * s, 50, 640 * s, 18);
+      g.restore();
+  }},
+  { from: 3, to: 6, draw(t) {                         // grille de carrés en cascade
+      const r = rng(7);
+      for (let i = 0; i < 48; i++) {
+        const x = (i % 6) * 170 + 115, y = Math.floor(i / 6) * 170 + 360;
+        const s = spring(t - i * 0.03 - r() * 0.1, 260, 20);
+        g.fillStyle = i % 7 ? '#F0EEE6' : '#D97757';
+        g.fillRect(x - 60 * s, y - 60 * s, 120 * s, 120 * s);
+      }
+  }},
+  // … une scène par plan
+];
+
+function draw(t) {
+  g.fillStyle = '#141413'; g.fillRect(0, 0, W, H);
+  for (const s of SCENES) if (t >= s.from && t < s.to) s.draw(t - s.from);
+}
+window.seek = (t) => { draw(t); return true; };
+window.DURATION = DUR;
+
+// Aperçu en direct dans un navigateur normal ; désactivé pendant le rendu headless.
+if (!navigator.webdriver) {
+  const t0 = performance.now();
+  (function loop() { draw(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); })();
+}
+</script>

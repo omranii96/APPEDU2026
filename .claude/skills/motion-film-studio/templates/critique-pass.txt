@@ -1,0 +1,19 @@
+Ouvre out/qa/contact.png, out/qa/strip.png et out/qa/phone.png et regarde-les vraiment.
+Sois un directeur de motion exigeant, pas un auteur fier de son travail.
+
+Note de 1 à 10 :
+- accroche dans les 2 premières secondes
+- lisibilité en taille téléphone (360 px de large)
+- qualité du mouvement (ressorts, aucune image morte)
+- variété (du nouveau toutes les 2 à 4 s)
+- composition
+- fidélité à la marque
+- synchro du son (out/qa/qa.png : chaque son démarre-t-il sur sa ligne ?)
+
+Liste les 3 plus gros problèmes avec leur timecode. Cherche en particulier : texte qui se superpose
+pendant un changement, quelque chose qui glisse au lieu d'amortir, étiquettes dans les coins et cadres,
+plans « centré sur dégradé », texte flou mis à l'échelle, un temps où rien ne se passe, une saccade à la
+jonction de la boucle.
+
+Corrige-les, ne rends à nouveau que les secondes touchées, montre la nouvelle planche et les nouvelles
+notes. Consigne notes et problèmes dans docs/review_log.md. Recommence jusqu'à 8+ partout.

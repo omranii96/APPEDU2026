@@ -119,7 +119,13 @@ skills peuvent exister pour un cas précis.
 ## 10. Motion design et animation
 | Demande | Principal | Appui |
 |---|---|---|
+| **Toute vidéo / animation faite en code** (showreel, lancement, produit, clip, histoire) | `motion-film-studio` (actif-projet : équipe + 2 DA + moteur testé) | `motion-director` (direction), `director-gate-check` (portes), `sound-layer` (son) |
+| Boucle d'états d'UI « une forme, jamais de coupe » | `ui-morph-motion` (actif-projet) | `motion-film-studio` (moteur), `sound-layer` |
+| Son, bruitages, synchro d'une vidéo en code | `sound-layer` (actif-projet) | `sfx-picker` (actif, sons réels), `audio-mastering-mixer` |
 | Projet motion complet (direction artistique) | `motion-director` (actif) | `brand-intake` (actif, une fois par marque), `motion-studio` |
+| Pipeline vidéo complet alternatif (HyperFrames, musique d'abord) | `video-director` (biblio, A3-Media) | `video-review`, `video-sound` (biblio) |
+| Style premium Apple (prompt complet) | `apple-premium-motion` (biblio) | `apple-motion` |
+| Exemple de projet Remotion sur la grille de tempo | `opus-in-motion-reference` (biblio) | — |
 | Animations d'interface web | `design-motion-principles` (actif) | `animate` (actif), `emil-design-eng` |
 | GSAP | `gsap-core` (actif) | `gsap-timeline`, `gsap-scrolltrigger`, `gsap-react` (actifs) |
 | Lottie | `text-to-lottie` (actif) | `motion-design` (actif) |

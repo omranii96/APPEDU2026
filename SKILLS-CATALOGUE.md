@@ -165,6 +165,14 @@ Claude Docs, Asana.
 | https://github.com/LottieFiles/motion-design-skill | Principes de motion design appliqués aux animations Lottie | |
 | https://github.com/heygen-com/hyperframes | HyperFrames (HeyGen) : vidéo générée à partir de HTML/CSS/GSAP, ~20 skills | 🖥️ ffmpeg |
 | https://github.com/remotion-dev/skills | Skills officiels Remotion (vidéo en React) | ⚠️ Remotion : licence payante au-delà d'une petite équipe |
+| https://github.com/A3-Media/opus-video-skills | 4 skills : `video-director` (brief → style → musique d'abord → storyboard sur la grille → production → revue → son), `video-review`, `video-sound`, `video-style-lab` (apprend un style depuis une référence) | 🖥️ Node 22, ffmpeg, Bun, Chrome · 🔑 ElevenLabs optionnel |
+| https://github.com/haidrrrry/claude-remotion-skill | `remotion-motion-graphics` : créer et éditer des vidéos de motion design avec Remotion | 🖥️ Remotion |
+| https://github.com/echris6/motion-video-kit | `business-motion-film` : planifier, construire et contrôler une pub courte premium pour une vraie entreprise | 🔑 génération d'images/vidéo selon le cas |
+| https://github.com/mattypark/Motion-graphics-skill | `motion-video-director` : motion 2D/3D dessiné en code et montages (reels, accroches, explicatifs SaaS, têtes parlantes) | ⚠️ pas de licence déclarée |
+| https://github.com/SultanAlfaifi/mashhad-video | `mashhad-video` : concevoir, rendre et affiner des vidéos de motion, explicatifs, films produit, habillages | |
+| https://github.com/HKTITAN/skills | 21 skills dont `khe-ui` (finition d'interface chiffrée), `khe-sound` (son et haptique d'UI), `khe-launch-film` (film de lancement mesuré sur 47 films), `khe-demo`, `khe-diagram`, `khe-svg`, `khe-sticker`, `khe-auto` (aiguilleur) + des « brains » (réponses tirées de corpus publics d'auteurs) | |
+| https://github.com/ethan1-2/apple-premium-motion-design-guide | Prompt « Apple Premium Motion Design Guide » (système visuel, images clés, storyboard, mouvement, son, livraison), installé comme skill `apple-premium-motion` | ⚠️ pas de licence : usage personnel |
+| https://github.com/pulkitxm/opus-in-motion | Projet Remotion d'exemple : showreel de 15 s sur 32 temps à 128 BPM, image et son entièrement en code ; installé comme `opus-in-motion-reference` | Exemple, pas un skill |
 | https://github.com/IskakovDamir/apple-motion | `apple-motion` : vidéos Remotion au rythme des récaps Apple (typographie animée, ressorts, transitions, synchro voix/musique), avec des réglages mesurés sur de vraies vidéos | 🖥️ Remotion (⚠️ licence payante au-delà d'une petite équipe) |
 | https://github.com/megomaged/claude-motion-studio | Studio de motion design : typographie animée, sous-titres arabes/RTL, synchro voix, scripts After Effects, export vertical (formats courts) | |
 | https://github.com/Sunwood-ai-labs/hyperframes-motion-reel-skill | Showreel synchronisé sur la musique (HyperFrames, GSAP, SVG) | |
@@ -180,6 +188,7 @@ Claude Docs, Asana.
 | https://github.com/alinaqi/demo-video-skill | Démos sous-titrées qui servent aussi de tests automatiques | 🖥️ Playwright |
 | https://github.com/aaitor/skill-video-studio | Vidéos produit : capture navigateur, habillage aux couleurs de la marque, mastering | 🖥️ ffmpeg |
 | https://github.com/lgarbayo/product-walkthrough-video | Vidéo explicative de 2 à 5 min à partir du code et de l'appli | 🔑 ElevenLabs |
+| https://github.com/mrpaidsocial/mrpaidsocial-video-editor-agent | 21 skills de montage : pipeline de montage, pub de marque, recap, sound design, contrôle qualité vidéo, b-roll, découpe d'accroches, export CapCut… | ⚠️ pas de licence déclarée ; `video-qa` envoie des images à api.typesafe.ai si une clé JEV est fournie ; 🔑 ElevenLabs/OpenAI selon les skills |
 | https://github.com/anujkapoor-arch/video-skills | Idée → vidéo verticale commentée (Remotion/Revideo), sous-titres mot à mot, mascotte | 🔑 ElevenLabs |
 | https://github.com/Maartenlouis/elevenlabs-remotion-skill | Voix off par scène pour Remotion, presets de personnages, dictionnaire de prononciation | 🔑 ElevenLabs |
 | https://github.com/deenukhan/story-animator | Idée → histoire animée 2D commentée, entièrement dessinée en code | 🔑 ElevenLabs |
@@ -206,6 +215,14 @@ Claude Docs, Asana.
 | https://github.com/AgriciDaniel/banana-claude | Génération d'images Gemini avec validation avant chaque appel payant | 🔑 Google AI |
 | https://github.com/omkamal/claude-skills | Contient `nano-banana-illustrator` (illustrations via Gemini) | 🔑 Google AI |
 | https://github.com/zhuyansen/awesome-ai-image-skills | Liste (pas des skills) : génération et retouche d'images | Pour aller plus loin |
+
+### Skills créés pour toi (dans ce dépôt, `.claude/skills/`)
+
+| Skill | Ce qu'il fait |
+|---|---|
+| `motion-film-studio` | Porte d'entrée de toute vidéo faite en code : équipe complète (idéation à plusieurs profils → storyboard image par image → production → **deux directeurs artistiques** qui valident chaque étape), niveaux de prompt du cours, boucle critique, et un **moteur testé** (`seek(t)`, ressorts, rendu Playwright + flou de mouvement, grille de tempo, contrôles) |
+| `ui-morph-motion` | Boucle d'interface « une forme, jamais de coupe » (bouton → loader → lecteur → curseur → interrupteur → onglets → graphique → ⌘K → toast), d'après ta spec XML |
+| `sound-layer` | Méthode « sound layer » : vrais bruitages placés depuis le timing de l'image, mixage, -14 LUFS, contrôle visuel du son, 5 instants à écouter. Le dépôt d'origine `Bodila51/opus-sound-layer` est introuvable publiquement : la méthode est réimplémentée avec des scripts testés |
 
 ## 14. Méthode de travail, prompts et qualité
 
@@ -248,7 +265,7 @@ Claude Docs, Asana.
 
 ```bash
 git clone -b claude/beautiful-goodall-uqbyi8 https://github.com/omranii96/APPEDU2026.git && cd APPEDU2026
-./install-skills.sh --list                                   # voir les 94 dépôts par catégorie
+./install-skills.sh --list                                   # voir les 101 dépôts par catégorie
 ./install-skills.sh ~/.claude/skills methode                 # l'essentiel, chargé en permanence
 bash .claude/skills/skill-router/scripts/setup.sh            # bibliothèque complète + index pour skill-router
 ```
