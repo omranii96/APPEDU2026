@@ -1,0 +1,226 @@
+[
+ {
+  "t": 0.0,
+  "file": "audio/kit/heart_a.wav",
+  "db": -2,
+  "tag": "appear",
+  "note": "pouls"
+ },
+ {
+  "t": 0.03,
+  "file": "audio/raw/vo1.mp3",
+  "db": 0,
+  "tag": "voice",
+  "note": "Chut… ne bouge pas"
+ },
+ {
+  "t": 0.016,
+  "file": "audio/kit/whoosh_zoom.wav",
+  "db": -6,
+  "tag": "move",
+  "note": "lame (pic 0,886)"
+ },
+ {
+  "t": 0.86,
+  "file": "audio/kit/rip_t.wav",
+  "db": -3,
+  "tag": "cut",
+  "note": "fente 0,9"
+ },
+ {
+  "t": 1.6,
+  "file": "audio/kit/flap_22.wav",
+  "db": -8,
+  "tag": "move",
+  "note": "panneau"
+ },
+ {
+  "t": 4.6,
+  "file": "audio/kit/flap_07.wav",
+  "db": -8,
+  "tag": "move",
+  "note": "RESTÉ"
+ },
+ {
+  "t": 5.6,
+  "file": "audio/kit/flap_07.wav",
+  "db": -5,
+  "tag": "move",
+  "note": "PAS TOI"
+ },
+ {
+  "t": 6.1,
+  "file": "audio/kit/boom_deep.wav",
+  "db": -6,
+  "tag": "land",
+  "note": "PAS TOI impact"
+ },
+ {
+  "t": 6.0,
+  "file": "audio/kit/whoosh_zoom.wav",
+  "db": -4,
+  "tag": "move",
+  "note": "zoom dans le O (pic 6,87)"
+ },
+ {
+  "t": 4.23,
+  "file": "audio/kit/riser.wav",
+  "db": -6,
+  "tag": "move",
+  "note": "riser → 14,0"
+ },
+ {
+  "t": 7.12,
+  "file": "audio/kit/ding.wav",
+  "db": 2,
+  "tag": "appear",
+  "note": "UN BILLET (onset 0,23)"
+ },
+ {
+  "t": 8.9,
+  "file": "audio/kit/door.wav",
+  "db": -6,
+  "tag": "appear",
+  "note": "UN HÔTEL (onset 0,07)"
+ },
+ {
+  "t": 10.45,
+  "file": "audio/kit/waves_short.wav",
+  "db": -4,
+  "tag": "appear",
+  "note": "UNE PLAGE"
+ },
+ {
+  "t": 14.0,
+  "file": "audio/kit/boom_dark.wav",
+  "db": 0,
+  "tag": "land",
+  "note": "TOUT"
+ },
+ {
+  "t": 14.0,
+  "file": "audio/kit/boom_deep.wav",
+  "db": -2,
+  "tag": "land",
+  "note": "TOUT"
+ },
+ {
+  "t": 14.42,
+  "file": "audio/kit/stamp.wav",
+  "db": -6,
+  "tag": "land",
+  "note": "S'OUVRE"
+ },
+ {
+  "t": 22.3,
+  "file": "audio/kit/flap_07.wav",
+  "db": -10,
+  "tag": "move",
+  "note": "impression"
+ },
+ {
+  "t": 24.0,
+  "file": "audio/kit/stamp.wav",
+  "db": 0,
+  "tag": "land",
+  "note": "FAIT 1"
+ },
+ {
+  "t": 24.0,
+  "file": "audio/kit/boom_deep.wav",
+  "db": -14,
+  "tag": "land",
+  "note": "FAIT 1"
+ },
+ {
+  "t": 26.12,
+  "file": "audio/kit/door.wav",
+  "db": -4,
+  "tag": "move",
+  "note": "porte (pic ~26,2)"
+ },
+ {
+  "t": 27.5,
+  "file": "audio/kit/stamp.wav",
+  "db": 0,
+  "tag": "land",
+  "note": "FAIT 2"
+ },
+ {
+  "t": 27.5,
+  "file": "audio/kit/boom_deep.wav",
+  "db": -14,
+  "tag": "land",
+  "note": "FAIT 2"
+ },
+ {
+  "t": 28.3,
+  "file": "audio/kit/whoosh_pass.wav",
+  "db": -6,
+  "tag": "move",
+  "note": "avion (pic 29,7)"
+ },
+ {
+  "t": 31.0,
+  "file": "audio/kit/stamp.wav",
+  "db": 0,
+  "tag": "land",
+  "note": "FAIT 3"
+ },
+ {
+  "t": 31.0,
+  "file": "audio/kit/boom_deep.wav",
+  "db": -14,
+  "tag": "land",
+  "note": "FAIT 3"
+ },
+ {
+  "t": 31.71,
+  "file": "audio/kit/rip_t.wav",
+  "db": 0,
+  "tag": "cut",
+  "note": "déchirure"
+ },
+ {
+  "t": 32.0,
+  "file": "audio/kit/waves_long.wav",
+  "db": -10,
+  "tag": "appear",
+  "note": "nuit"
+ },
+ {
+  "t": 37.13,
+  "file": "audio/kit/whoosh_zoom.wav",
+  "db": -4,
+  "tag": "move",
+  "note": "le D (pic 38,0)"
+ },
+ {
+  "t": 37.35,
+  "file": "audio/kit/whoosh_pass.wav",
+  "db": -4,
+  "tag": "move",
+  "note": "portes (pic 38,75)"
+ },
+ {
+  "t": 39.72,
+  "file": "audio/kit/boom_deep.wav",
+  "db": -4,
+  "tag": "land",
+  "note": "DEPART posé"
+ },
+ {
+  "t": 40.2,
+  "file": "audio/kit/chime.wav",
+  "db": 4,
+  "tag": "appear",
+  "note": "carillon"
+ },
+ {
+  "t": 43.18,
+  "file": "audio/kit/whoosh_zoom.wav",
+  "db": -6,
+  "tag": "move",
+  "note": "lame finale (pic 44,05)"
+ }
+]

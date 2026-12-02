@@ -1,0 +1,9 @@
+# Sons sous licence Epidemic Sound (via Higgsfield) : utilisés dans le mixage, pas redistribués dans le dépôt
+audio/raw/
+audio/kit/
+audio/*.wav
+# fichiers de travail du rendu
+out/_parts/
+out/stills/
+out/silent*.mp4
+out/*.log
