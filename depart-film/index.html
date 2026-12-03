@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- « Le Fil d'Or » — Depart Travel Services. Film = fonction pure du temps : window.seek(t). -->
+<meta charset="utf-8">
+<title>Le Fil d'Or</title>
+<style>
+  @font-face { font-family: "Instrument Serif"; src: url(fonts/InstrumentSerif-Regular.ttf); font-style: normal; }
+  @font-face { font-family: "Instrument Serif"; src: url(fonts/InstrumentSerif-Italic.ttf); font-style: italic; }
+  @font-face { font-family: "Fraunces"; src: url(fonts/Fraunces-SemiBold.ttf); font-weight: 600; }
+  @font-face { font-family: "Fraunces"; src: url(fonts/Fraunces-Light.ttf); font-weight: 300; }
+  html, body { margin: 0; background: #141413; }
+  canvas { display: block; max-height: 100vh; margin: 0 auto; }
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="lib/motion.js"></script>
+<script src="data/tunisia.js"></script>
+<script src="data/neighbors.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/cam3d.js"></script>
+<script src="lib/assets.js"></script>
+<script src="lib/world.js"></script>
+<script>window.SCENES = []; window.LOGO = null;</script>
+<script src="scenes/s01_hook.js"></script>
+<script src="scenes/s02_booking.js"></script>
+<script src="scenes/s03_payment.js"></script>
+<script src="scenes/s04_pickup.js"></script>
+<script src="scenes/s05_journey.js"></script>
+<script src="scenes/s06_fleet.js"></script>
+<script src="scenes/s07_itinerary.js"></script>
+<script src="scenes/s08_memories.js"></script>
+<script src="scenes/s09_passport.js"></script>
+<script src="scenes/s10_final.js"></script>
+<script>
+  const { K } = window, DUR = 59;
+  // Logo officiel facultatif : déposer brand/logo.png (fond transparent) pour remplacer le mot-symbole provisoire.
+  const logoImg = new Image(); logoImg.onload = () => { window.LOGO = logoImg; }; logoImg.src = 'brand/logo.png';
+
+  function draw(t) {
+    K.g.setTransform(1, 0, 0, 1, 0, 0); K.g.globalAlpha = 1; K.g.filter = 'none';
+    K.studio();
+    for (const s of window.SCENES) if (t >= s.from && t < s.to) { K.g.save(); s.draw(t); K.g.restore(); }
+  }
+  // Montage 15 s : segments de la timeline master [début, fin] mis bout à bout.
+  const EDIT15 = [[0, 3.4], [19.3, 21.8], [26.0, 28.0], [32.5, 34.9], [54.3, 59.0]];
+  const EDIT15_DUR = EDIT15.reduce((a, [s, e]) => a + e - s, 0);
+  function map15(t) { let acc = 0; for (const [s, e] of EDIT15) { if (t < acc + e - s) return s + (t - acc); acc += e - s; } return 0; }
+
+  const params = new URLSearchParams(location.search);
+  const CUT = params.get('cut');
+  window.DURATION = CUT === '15' ? EDIT15_DUR : DUR;
+  window.seek = (t) => { draw(CUT === '15' ? map15(t) : t); return true; };
+  if (!navigator.webdriver) {
+    const t0 = performance.now() - (Number(params.get('t')) || 0) * 1000;
+    (function loop() { window.seek(((performance.now() - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); })();
+  }
+</script>

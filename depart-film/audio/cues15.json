@@ -1,0 +1,121 @@
+[
+ {
+  "t": 0.55,
+  "file": "audio/kit15/ping.wav",
+  "db": -2,
+  "tag": "land",
+  "note": "épingle sur l'écran (accroche)"
+ },
+ {
+  "t": 1.72,
+  "file": "audio/kit15/whoosh.wav",
+  "db": -5,
+  "tag": "move",
+  "note": "plongée à travers l'écran"
+ },
+ {
+  "t": 3.4,
+  "file": "audio/kit15/whoosh.wav",
+  "db": -10,
+  "tag": "cut",
+  "note": "coupe du montage → 19.3 s"
+ },
+ {
+  "t": 3.7,
+  "file": "audio/kit15/engine.wav",
+  "db": -15,
+  "tag": "move",
+  "note": "départ du 4x4 (nappe moteur)"
+ },
+ {
+  "t": 5.9,
+  "file": "audio/kit15/whoosh.wav",
+  "db": -10,
+  "tag": "cut",
+  "note": "coupe du montage → 26.0 s"
+ },
+ {
+  "t": 7.32,
+  "file": "audio/kit15/door.wav",
+  "db": -4,
+  "tag": "land",
+  "note": "la portière se ferme (moment fort)"
+ },
+ {
+  "t": 7.52,
+  "file": "audio/kit15/whoosh.wav",
+  "db": -6,
+  "tag": "cut",
+  "note": "zoom dans le liseré doré"
+ },
+ {
+  "t": 7.9,
+  "file": "audio/kit15/whoosh.wav",
+  "db": -10,
+  "tag": "cut",
+  "note": "coupe du montage → 32.5 s"
+ },
+ {
+  "t": 7.9,
+  "file": "audio/kit15/wind.wav",
+  "db": -22,
+  "tag": "appear",
+  "note": "désert (nappe)"
+ },
+ {
+  "t": 7.95,
+  "file": "audio/kit15/whoosh.wav",
+  "db": -12,
+  "tag": "move",
+  "note": "la boussole devient soleil"
+ },
+ {
+  "t": 9.75,
+  "file": "audio/kit15/ping.wav",
+  "db": -8,
+  "tag": "land",
+  "note": "l'épingle se plante"
+ },
+ {
+  "t": 10.02,
+  "file": "audio/kit15/pop.wav",
+  "db": -10,
+  "tag": "appear",
+  "note": "le palmier pousse"
+ },
+ {
+  "t": 10.3,
+  "file": "audio/kit15/whoosh.wav",
+  "db": -10,
+  "tag": "cut",
+  "note": "coupe du montage → 54.3 s"
+ },
+ {
+  "t": 10.4,
+  "file": "audio/kit15/whoosh.wav",
+  "db": -12,
+  "tag": "move",
+  "note": "le fil écrit la signature"
+ },
+ {
+  "t": 11.67,
+  "file": "audio/kit15/ping.wav",
+  "db": -5,
+  "tag": "land",
+  "note": "l'épingle se pose (moment fort)"
+ },
+ {
+  "t": 11.85,
+  "file": "audio/kit15/pop.wav",
+  "db": -12,
+  "tag": "appear",
+  "note": "appel à l’action"
+ },
+ {
+  "t": 14.0,
+  "file": "audio/kit15/whoosh.wav",
+  "db": -6,
+  "tag": "move",
+  "note": "l'épingle s'envole (boucle)"
+ }
+]

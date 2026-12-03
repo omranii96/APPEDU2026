@@ -1,0 +1,6 @@
+# rendus intermédiaires et sons sous licence (non redistribuables en fichiers séparés)
+out/
+audio/raw*/
+audio/kit*/
+audio/*.wav
+node_modules/
