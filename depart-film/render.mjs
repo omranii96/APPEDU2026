@@ -25,7 +25,8 @@ await page.goto('file://' + HTML);
 const size = await page.evaluate(() => { const c = document.querySelector('canvas');
   return c ? { w: c.width, h: c.height } : { w: innerWidth, h: innerHeight }; });
 await page.setViewportSize({ width: size.w, height: size.h });
-await page.evaluate(() => document.fonts.ready);       // le texte canvas a besoin des polices chargées
+await page.evaluate(() => document.fonts.ready);
+await page.evaluate(() => window.READY);
 const DUR = Number(opt('dur', await page.evaluate(() => window.DURATION || 15)));
 
 const vf = SUB > 1 ? `tmix=frames=${SUB},select='eq(mod(n\\,${SUB})\\,${SUB - 1})',setpts=N/${FPS}/TB` : 'null';

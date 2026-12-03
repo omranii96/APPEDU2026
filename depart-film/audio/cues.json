@@ -1,0 +1,555 @@
+[
+ {
+  "t": 0.5,
+  "file": "audio/kit/click.wav",
+  "db": 4,
+  "tag": "tick",
+  "note": "étage"
+ },
+ {
+  "t": 1.0,
+  "file": "audio/kit/click.wav",
+  "db": 4,
+  "tag": "tick",
+  "note": "étage"
+ },
+ {
+  "t": 1.5,
+  "file": "audio/kit/ding.wav",
+  "db": 14,
+  "tag": "ding",
+  "note": "rez-de-chaussée"
+ },
+ {
+  "t": 1.82,
+  "file": "audio/kit/doors.wav",
+  "db": 2,
+  "tag": "doors",
+  "note": "ouverture"
+ },
+ {
+  "t": 2.0,
+  "file": "audio/kit/waves.wav",
+  "db": 8,
+  "tag": "bed",
+  "note": "mer"
+ },
+ {
+  "t": 2.25,
+  "file": "audio/kit/marker.wav",
+  "db": 10,
+  "tag": "draw",
+  "note": "coche"
+ },
+ {
+  "t": 2.3,
+  "file": "audio/kit/whoosh.wav",
+  "db": -8,
+  "tag": "move",
+  "note": "vers la voiture (crête 3.3)"
+ },
+ {
+  "t": 3.55,
+  "file": "audio/kit/engine.wav",
+  "db": -6,
+  "tag": "move",
+  "note": "départ 4x4"
+ },
+ {
+  "t": 6.2,
+  "file": "audio/kit/wings.wav",
+  "db": 2,
+  "tag": "move",
+  "note": "flamants"
+ },
+ {
+  "t": 7.08,
+  "file": "audio/kit/pop.wav",
+  "db": -8,
+  "tag": "appear",
+  "note": "Houmt Souk"
+ },
+ {
+  "t": 7.16,
+  "file": "audio/kit/pop.wav",
+  "db": -10,
+  "tag": "appear",
+  "note": "Houmt Souk"
+ },
+ {
+  "t": 7.26,
+  "file": "audio/kit/pop.wav",
+  "db": -12,
+  "tag": "appear",
+  "note": "Houmt Souk"
+ },
+ {
+  "t": 9.33,
+  "file": "audio/kit/pop.wav",
+  "db": -9,
+  "tag": "appear",
+  "note": "Guellala"
+ },
+ {
+  "t": 9.42,
+  "file": "audio/kit/pop.wav",
+  "db": -11,
+  "tag": "appear",
+  "note": "Guellala"
+ },
+ {
+  "t": 9.9,
+  "file": "audio/kit/horn.wav",
+  "db": -6,
+  "tag": "accent",
+  "note": "bac Ajim-Jorf"
+ },
+ {
+  "t": 11.2,
+  "file": "audio/kit/whoosh.wav",
+  "db": -12,
+  "tag": "move",
+  "note": "mur qui monte"
+ },
+ {
+  "t": 11.25,
+  "file": "audio/kit/bendir.wav",
+  "db": -7,
+  "tag": "bed",
+  "note": "bendir 80 BPM"
+ },
+ {
+  "t": 11.62,
+  "file": "audio/kit/shutter.wav",
+  "db": -6,
+  "tag": "appear",
+  "note": "volets"
+ },
+ {
+  "t": 11.85,
+  "file": "audio/kit/shutter.wav",
+  "db": -7,
+  "tag": "appear",
+  "note": "volets"
+ },
+ {
+  "t": 12.08,
+  "file": "audio/kit/shutter.wav",
+  "db": -8,
+  "tag": "appear",
+  "note": "volets"
+ },
+ {
+  "t": 12.45,
+  "file": "audio/kit/click.wav",
+  "db": 2,
+  "tag": "tap",
+  "note": "tap"
+ },
+ {
+  "t": 12.7,
+  "file": "audio/kit/click.wav",
+  "db": 1,
+  "tag": "tap",
+  "note": "tap"
+ },
+ {
+  "t": 12.92,
+  "file": "audio/kit/click.wav",
+  "db": 2,
+  "tag": "tap",
+  "note": "tap"
+ },
+ {
+  "t": 13.0,
+  "file": "audio/kit/click.wav",
+  "db": 1,
+  "tag": "tap",
+  "note": "tap"
+ },
+ {
+  "t": 13.22,
+  "file": "audio/kit/click.wav",
+  "db": 2,
+  "tag": "tap",
+  "note": "tap"
+ },
+ {
+  "t": 13.42,
+  "file": "audio/kit/click.wav",
+  "db": 1,
+  "tag": "tap",
+  "note": "tap"
+ },
+ {
+  "t": 13.45,
+  "file": "audio/kit/marker.wav",
+  "db": 8,
+  "tag": "draw",
+  "note": "arche Sahara"
+ },
+ {
+  "t": 13.6,
+  "file": "audio/kit/whoosh.wav",
+  "db": -4,
+  "tag": "move",
+  "note": "portail (crête 14.6)"
+ },
+ {
+  "t": 15.0,
+  "file": "audio/kit/wind.wav",
+  "db": 2,
+  "tag": "bed",
+  "note": "vent"
+ },
+ {
+  "t": 15.0,
+  "file": "audio/kit/sand.wav",
+  "db": -6,
+  "tag": "bed",
+  "note": "4x4 sable"
+ },
+ {
+  "t": 16.55,
+  "file": "audio/kit/camera.wav",
+  "db": 8,
+  "tag": "appear",
+  "note": "polaroid"
+ },
+ {
+  "t": 17.0,
+  "file": "audio/kit/camera.wav",
+  "db": 7,
+  "tag": "appear",
+  "note": "polaroid"
+ },
+ {
+  "t": 17.45,
+  "file": "audio/kit/camera.wav",
+  "db": 6,
+  "tag": "appear",
+  "note": "polaroid"
+ },
+ {
+  "t": 17.9,
+  "file": "audio/kit/camera.wav",
+  "db": 8,
+  "tag": "appear",
+  "note": "polaroid"
+ },
+ {
+  "t": 18.35,
+  "file": "audio/kit/camera.wav",
+  "db": 7,
+  "tag": "appear",
+  "note": "polaroid"
+ },
+ {
+  "t": 18.8,
+  "file": "audio/kit/camera.wav",
+  "db": 6,
+  "tag": "appear",
+  "note": "polaroid"
+ },
+ {
+  "t": 19.25,
+  "file": "audio/kit/camera.wav",
+  "db": 8,
+  "tag": "appear",
+  "note": "polaroid"
+ },
+ {
+  "t": 19.7,
+  "file": "audio/kit/camera.wav",
+  "db": 7,
+  "tag": "appear",
+  "note": "polaroid"
+ },
+ {
+  "t": 19.78,
+  "file": "audio/kit/whoosh.wav",
+  "db": -6,
+  "tag": "move",
+  "note": "whip pan (crête 20.78)"
+ },
+ {
+  "t": 21.0,
+  "file": "audio/kit/fire.wav",
+  "db": 10,
+  "tag": "bed",
+  "note": "feu de camp"
+ },
+ {
+  "t": 21.3,
+  "file": "audio/kit/clink.wav",
+  "db": -2,
+  "tag": "accent",
+  "note": "verre"
+ },
+ {
+  "t": 21.55,
+  "file": "audio/kit/pour.wav",
+  "db": 2,
+  "tag": "bed",
+  "note": "versement"
+ },
+ {
+  "t": 26.9,
+  "file": "audio/kit/chime.wav",
+  "db": 18,
+  "tag": "appear",
+  "note": "étoiles"
+ },
+ {
+  "t": 27.55,
+  "file": "audio/kit/chime.wav",
+  "db": 17,
+  "tag": "appear",
+  "note": "étoiles"
+ },
+ {
+  "t": 28.2,
+  "file": "audio/kit/chime.wav",
+  "db": 16,
+  "tag": "appear",
+  "note": "étoiles"
+ },
+ {
+  "t": 28.55,
+  "file": "audio/kit/tile.wav",
+  "db": -10,
+  "tag": "appear",
+  "note": "tesselle"
+ },
+ {
+  "t": 28.655,
+  "file": "audio/kit/tile.wav",
+  "db": -12,
+  "tag": "appear",
+  "note": "tesselle"
+ },
+ {
+  "t": 28.76,
+  "file": "audio/kit/tile.wav",
+  "db": -14,
+  "tag": "appear",
+  "note": "tesselle"
+ },
+ {
+  "t": 28.865,
+  "file": "audio/kit/tile.wav",
+  "db": -10,
+  "tag": "appear",
+  "note": "tesselle"
+ },
+ {
+  "t": 28.97,
+  "file": "audio/kit/tile.wav",
+  "db": -12,
+  "tag": "appear",
+  "note": "tesselle"
+ },
+ {
+  "t": 29.075,
+  "file": "audio/kit/tile.wav",
+  "db": -14,
+  "tag": "appear",
+  "note": "tesselle"
+ },
+ {
+  "t": 29.18,
+  "file": "audio/kit/tile.wav",
+  "db": -10,
+  "tag": "appear",
+  "note": "tesselle"
+ },
+ {
+  "t": 29.285,
+  "file": "audio/kit/tile.wav",
+  "db": -12,
+  "tag": "appear",
+  "note": "tesselle"
+ },
+ {
+  "t": 29.39,
+  "file": "audio/kit/tile.wav",
+  "db": -14,
+  "tag": "appear",
+  "note": "tesselle"
+ },
+ {
+  "t": 29.495,
+  "file": "audio/kit/tile.wav",
+  "db": -10,
+  "tag": "appear",
+  "note": "tesselle"
+ },
+ {
+  "t": 29.6,
+  "file": "audio/kit/tile.wav",
+  "db": -12,
+  "tag": "appear",
+  "note": "tesselle"
+ },
+ {
+  "t": 29.705,
+  "file": "audio/kit/tile.wav",
+  "db": -14,
+  "tag": "appear",
+  "note": "tesselle"
+ },
+ {
+  "t": 29.81,
+  "file": "audio/kit/tile.wav",
+  "db": -10,
+  "tag": "appear",
+  "note": "tesselle"
+ },
+ {
+  "t": 29.915,
+  "file": "audio/kit/tile.wav",
+  "db": -12,
+  "tag": "appear",
+  "note": "tesselle"
+ },
+ {
+  "t": 30.02,
+  "file": "audio/kit/tile.wav",
+  "db": -14,
+  "tag": "appear",
+  "note": "tesselle"
+ },
+ {
+  "t": 30.125,
+  "file": "audio/kit/tile.wav",
+  "db": -10,
+  "tag": "appear",
+  "note": "tesselle"
+ },
+ {
+  "t": 30.23,
+  "file": "audio/kit/tile.wav",
+  "db": -12,
+  "tag": "appear",
+  "note": "tesselle"
+ },
+ {
+  "t": 30.25,
+  "file": "audio/kit/chime.wav",
+  "db": 20,
+  "tag": "accent",
+  "note": "mosaïque complète"
+ },
+ {
+  "t": 32.4,
+  "file": "audio/kit/sent.wav",
+  "db": 12,
+  "tag": "accent",
+  "note": "envoi"
+ },
+ {
+  "t": 34.0,
+  "file": "audio/kit/recv.wav",
+  "db": 3,
+  "tag": "accent",
+  "note": "réception"
+ },
+ {
+  "t": 34.1,
+  "file": "audio/kit/whoosh.wav",
+  "db": -12,
+  "tag": "move",
+  "note": "sortie bulles (crête 35.1)"
+ },
+ {
+  "t": 34.55,
+  "file": "audio/kit/marker.wav",
+  "db": 6,
+  "tag": "draw",
+  "note": "souligne leave?"
+ },
+ {
+  "t": 35.75,
+  "file": "audio/kit/marker.wav",
+  "db": 4,
+  "tag": "draw",
+  "note": "tracé DEPART"
+ },
+ {
+  "t": 36.6,
+  "file": "audio/kit/air.wav",
+  "db": -4,
+  "tag": "bed",
+  "note": "souffle sous le logo"
+ },
+ {
+  "t": 37.0,
+  "file": "audio/kit/strings.wav",
+  "db": 10,
+  "tag": "accent",
+  "note": "phrase oud"
+ },
+ {
+  "t": 37.05,
+  "file": "audio/kit/boom.wav",
+  "db": -3,
+  "tag": "impact",
+  "note": "remplissage logo"
+ },
+ {
+  "t": 38.4,
+  "file": "audio/kit/marker.wav",
+  "db": 4,
+  "tag": "draw",
+  "note": "arche signature"
+ },
+ {
+  "t": 38.55,
+  "file": "audio/kit/strings2.wav",
+  "db": 8,
+  "tag": "accent",
+  "note": "2e phrase, arche signature"
+ },
+ {
+  "t": 41.4,
+  "file": "audio/kit/whoosh.wav",
+  "db": -14,
+  "tag": "move",
+  "note": "recul caméra"
+ },
+ {
+  "t": 41.95,
+  "file": "audio/kit/ding.wav",
+  "db": 14,
+  "tag": "ding",
+  "note": "retour"
+ },
+ {
+  "t": 41.95,
+  "file": "audio/kit/doors.wav",
+  "db": 0,
+  "tag": "doors",
+  "note": "fermeture"
+ },
+ {
+  "t": 43.35,
+  "file": "audio/kit/click.wav",
+  "db": 3,
+  "tag": "tick",
+  "note": "étage"
+ },
+ {
+  "t": 43.85,
+  "file": "audio/kit/click.wav",
+  "db": 3,
+  "tag": "tick",
+  "note": "étage"
+ },
+ {
+  "t": 44.35,
+  "file": "audio/kit/click.wav",
+  "db": 3,
+  "tag": "tick",
+  "note": "étage"
+ }
+]

@@ -82,7 +82,7 @@ function glowHead(g, x, y, r, a = 1) {
 // La ligne safran avec ombre portée douce et tête lumineuse
 function drawTheLine(g, pts, width = 14, { head = true, shadow = true, alpha = 1 } = {}) {
   if (pts.length < 2) return;
-  g.save(); g.globalAlpha = alpha;
+  g.save(); g.globalAlpha *= alpha;
   if (shadow) { g.save(); g.translate(width * 0.35, width * 0.55); strokePts(g, pts, width * 1.1, 'rgba(40,20,0,0.22)'); g.restore(); }
   strokePts(g, pts, width, C.saffron);
   strokePts(g, pts, width * 0.32, 'rgba(255,228,170,0.55)');

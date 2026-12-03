@@ -332,5 +332,5 @@ const World = (() => {
       { r: new Route(catmull([[7.2, -9.8], [3.5, -6.2], [-1.5, -2.4], [-8.5, -3.4], [-11.8, -7.2]], 0.01)), t0: 7.9, t1: 10.9, kind: 'coach' },
     ];
   }
-  return { init, draw, camAt, head, DONE, CAM0, get route() { return route; }, scaleAt, T_END, car };
+  return { init, draw, get marks() { return marks; }, tReach, camAt, head, DONE, CAM0, get route() { return route; }, scaleAt, T_END, car };
 })();

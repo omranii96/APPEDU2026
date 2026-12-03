@@ -276,7 +276,15 @@ const Scenes = (() => {
   function steamHeadAtEnd() { const level = lerp(TEA.base - 8, TEA.top + 95, 1); const y = -1100; return [steamX(y, level, 5.25), y + 1900]; }
 
   // ================= 7. NUIT : constellation + mosaïque =================
-  const CONST = [[720, 610], [610, 500], [470, 520], [430, 760], [300, 760], [250, 880], [330, 1150], [600, 1260], [820, 1170]];
+  // la constellation est une arche djerbienne (rime avec l'arche-signature du logo) ; la mosaïque s'y loge
+  const AC = [540, 980], AR = 460, ABOT = 1480;
+  const CROUTE = (() => {
+    const p = [[860, 860], [AC[0] + AR, AC[1] + 30], [AC[0] + AR, ABOT - 40], [AC[0] + AR, ABOT], [AC[0] + AR - 40, ABOT], [AC[0], ABOT],
+      [AC[0] - AR + 40, ABOT], [AC[0] - AR, ABOT], [AC[0] - AR, ABOT - 40], [AC[0] - AR, AC[1]]];
+    for (let k = 1; k <= 12; k++) { const a = Math.PI + k * Math.PI / 12; p.push([AC[0] + AR * Math.cos(a), AC[1] + AR * Math.sin(a)]); }
+    return p;
+  })();
+  const CONST = [[AC[0] + AR, ABOT], [AC[0], ABOT], [AC[0] - AR, ABOT], [AC[0] - AR, AC[1]], [AC[0] - AR * 0.707, AC[1] - AR * 0.707], [AC[0], AC[1] - AR], [AC[0] + AR * 0.707, AC[1] - AR * 0.707], [AC[0] + AR, AC[1]]];
   let MOS = null, MOSC = null; const MC = [540, 960], MR = 330;
   function buildMosaic() {
     const polys = []; const R1 = MR, r1 = MR * 0.7654, R2 = MR * 1.28;
@@ -299,18 +307,22 @@ const Scenes = (() => {
     g.lineJoin = 'round'; g.lineWidth = 7; g.strokeStyle = '#F4EFE6'; g.stroke();
     g.restore();
   }
-  let constRoute = null;
+  let constRoute = null, hookLen = null;
   function nightShot(g, t) {
     const tl = t - 26.25;
     skyTall(g, 1900, 1);
     const [hx, hy] = steamHeadAtEnd();
-    if (!constRoute) constRoute = new Route(catmull([[hx, hy], [hx + 40, hy - 120], ...CONST], 3));
+    if (!constRoute) constRoute = new Route(catmull([[hx, hy], ...CROUTE], 3));
     // reste de la vapeur sous la tête
     const level = lerp(TEA.base - 8, TEA.top + 95, 1), tail = []; for (let y = level - 10; y >= -1100; y -= 12) tail.push([steamX(y, level, 5.25), y + 1900]);
-    const fadeC = 1 - 0.65 * inv(28.4, 29.6, t);
-    g.save(); g.globalAlpha = fadeC; drawTheLine(g, tail, 11, { head: false, shadow: false }); g.restore();
-    const cp = easeIO(inv(26.3, 28.4, t)), cs = cp * constRoute.total;
-    g.save(); g.globalAlpha = fadeC; drawTheLine(g, constRoute.slice(0, Math.max(1, cs), (x, y) => [x, y]), 6, { shadow: false, head: cp < 0.999 }); g.restore();
+    // la ligne ne se coupe pas : elle se rétracte vers le haut et rentre dans l'arche
+    const fadeC = (1 - 0.65 * inv(28.4, 29.6, t)) * (1 - easeIO(inv(30.5, 31.35, t)));
+    const cut = lerp(H + 40, hy - 4, easeIO(inv(26.45, 27.55, t)));
+    const tailV = tail.filter((q) => q[1] < cut); if (tailV.length < tail.length && tailV.length) tailV.unshift([steamX(cut - 1900, level, 5.25), cut]);
+    g.save(); g.globalAlpha = fadeC; drawTheLine(g, tailV, 11, { head: false, shadow: false }); g.restore();
+    if (hookLen == null) { let bd = 1e9; const [ex, ey] = CROUTE[1]; for (let k = 0; k < constRoute.p.length; k++) { const d = Math.hypot(constRoute.p[k][0] - ex, constRoute.p[k][1] - ey); if (d < bd) { bd = d; hookLen = constRoute.L[k]; } } }
+    const cp = easeIO(inv(26.3, 28.4, t)), cs = cp * constRoute.total, cs0 = hookLen * easeIO(inv(27.35, 28.15, t));
+    g.save(); g.globalAlpha = fadeC; drawTheLine(g, constRoute.slice(cs0, Math.max(cs0 + 1, cs), (x, y) => [x, y]), 6, { shadow: false, head: cp < 0.999 }); g.restore();
     // étoiles de la constellation
     CONST.forEach(([x, y], i) => {
       let sAt = 0, bd = 1e9; for (let k = 0; k < constRoute.p.length; k++) { const d = Math.hypot(constRoute.p[k][0] - x, constRoute.p[k][1] - y); if (d < bd) { bd = d; sAt = constRoute.L[k]; } }
