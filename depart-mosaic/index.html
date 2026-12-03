@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tunisia Piece by Piece</title>
+<style>
+@font-face{font-family:Anton;src:url(fonts/Anton.ttf)}
+@font-face{font-family:Bebas;src:url(fonts/BebasNeue.ttf)}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+canvas{height:100vh;max-width:100vw;aspect-ratio:9/16;cursor:pointer}
+#hint{position:fixed;bottom:12px;left:0;right:0;text-align:center;color:#fff8;font:13px sans-serif}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="hint">Cliquer pour lancer avec le son</div>
+<script>
+/* =====================================================================
+   DEPART TRAVEL SERVICES : « TUNISIA, PIECE BY PIECE »
+   Concept : la Tunisie fabrique des pixels depuis 2 000 ans (les mosaïques).
+   Toute la vidéo est une mosaïque vivante de ~7 000 tesselles en 3D qui
+   tombent, se retournent, s'envolent et se recomposent.
+   Moteur : canvas 2D + mini moteur 3D maison (caméra perspective, tesselles
+   projetées, ombres, éclairage par normale, texture de pierre en overlay).
+   render(t) est déterministe.
+   ===================================================================== */
+const W = 1080, H = 1920, FPS = 30, DUR = 46;
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const TAU = Math.PI * 2;
+
+// ---------- utilitaires ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const P = (t, a, b) => clamp((t - a) / (b - a));
+const ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+const E = {
+  outExpo: x => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x)),
+  inExpo: x => (x <= 0 ? 0 : Math.pow(2, 10 * x - 10)),
+  inOutCubic: x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+  inOutSine: x => -(Math.cos(Math.PI * x) - 1) / 2,
+  outCubic: x => 1 - Math.pow(1 - x, 3),
+  inCubic: x => x * x * x,
+  outBack: x => { const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); },
+};
+function rng(seed) {
+  return function () {
+    seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function hash2(a, b) {
+  let h = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+function vnoise(x, y) {
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  return lerp(lerp(hash2(xi, yi), hash2(xi + 1, yi), u), lerp(hash2(xi, yi + 1), hash2(xi + 1, yi + 1), u), v);
+}
+const fbm = (x, y) => vnoise(x, y) * 0.55 + vnoise(x * 2.1 + 5, y * 2.1 + 3) * 0.3 + vnoise(x * 4.3 + 9, y * 4.3 + 1) * 0.15;
+function segd(px, py, ax, ay, bx, by) {
+  const dx = bx - ax, dy = by - ay, k = clamp(((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy));
+  return Math.hypot(px - ax - dx * k, py - ay - dy * k);
+}
+function rr(g, x, y, w, h, r) {
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  g.beginPath(); g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+function mk(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function text(str, x, y, font, color, align = 'center', base = 'middle', ls = 0) {
+  ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = base;
+  ctx.letterSpacing = ls + 'px'; ctx.fillText(str, x, y); ctx.letterSpacing = '0px';
+}
+
+// ---------- palette (tesselles) ----------
+const K = {
+  ink: [14, 26, 51], night: [8, 12, 30], nightb: [20, 34, 84], deep: [27, 63, 168], blue: [37, 93, 233], sky: [37, 171, 243],
+  turq: [46, 196, 182], aqua: [159, 227, 224], white: [247, 243, 234], cream: [255, 246, 229], sand: [242, 212, 155],
+  gold: [255, 200, 61], ochre: [227, 155, 59], terra: [200, 85, 61], coral: [255, 107, 74], olive: [107, 127, 58],
+  palm: [47, 143, 91], brown: [74, 44, 31], magenta: [224, 69, 123], pink: [255, 150, 170], lilac: [142, 107, 190],
+  dusk: [70, 60, 110], slate: [120, 140, 170], stone: [196, 178, 150], duneN: [44, 42, 88], skin: [190, 128, 82], dark: [34, 26, 22],
+};
+const PAL = Object.values(K);
+const PI_ = {}; Object.keys(K).forEach((k, i) => (PI_[k] = i));
+const mix3 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+function grad(stops, k) {
+  k = clamp(k);
+  for (let i = 1; i < stops.length; i++) if (k <= stops[i][0]) return mix3(stops[i - 1][1], stops[i][1], (k - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0]));
+  return stops[stops.length - 1][1];
+}
+function quant(r, g, b) {
+  let best = 0, bd = 1e12;
+  for (let k = 0; k < PAL.length; k++) {
+    const p = PAL[k], dr = r - p[0], dg = g - p[1], db = b - p[2];
+    const d = 2 * dr * dr + 4 * dg * dg + 3 * db * db;
+    if (d < bd) { bd = d; best = k; }
+  }
+  return best;
+}
+
+// =====================================================================
+// GRILLE DE TESSELLES
+// =====================================================================
+const M = 5, MR = 6, GC = 54 + 2 * M, GR = 96 + 2 * MR, NT = GC * GR, PITCH = 20, TSZ = 17.4;
+const X = new Float32Array(NT), Y = new Float32Array(NT), WX = new Float32Array(NT), WY = new Float32Array(NT);
+const ROT = new Float32Array(NT), HSZ = new Float32Array(NT), NOI = new Float32Array(NT), VAR = new Float32Array(NT);
+const SPR = new Uint8Array(NT), HSH = new Float32Array(NT), HSH2 = new Float32Array(NT);
+(function () {
+  const r = rng(7);
+  for (let row = 0; row < GR; row++) for (let c = 0; c < GC; c++) {
+    const i = row * GC + c;
+    X[i] = c - M + 0.5; Y[i] = row - MR + 0.5;
+    WX[i] = X[i] * PITCH + (r() - 0.5) * 1.8; WY[i] = Y[i] * PITCH + (r() - 0.5) * 1.8;
+    ROT[i] = (r() - 0.5) * 0.08; HSZ[i] = (TSZ + (r() - 0.5) * 1.6) / 2;
+    NOI[i] = r() - 0.5; VAR[i] = (r() - 0.5) * 0.1; SPR[i] = Math.floor(r() * 6); HSH[i] = r(); HSH2[i] = r();
+  }
+})();
+const tileIdx = (x, y) => (Math.floor(y) + MR) * GC + (Math.floor(x) + M);
+
+class Grid {
+  constructor() {
+    this.Q = new Uint8Array(NT); this.BR = new Float32Array(NT); this.EM = new Float32Array(NT);
+    this.FL = new Float32Array(NT); this.Z = new Float32Array(NT); this.DX = new Float32Array(NT); this.DY = new Float32Array(NT);
+    this.SP = new Float32Array(NT); this.TU = new Float32Array(NT); this.SC = new Float32Array(NT); this.HID = new Uint8Array(NT);
+    this.anyZ = false; this.glint = true;
+  }
+  reset() {
+    this.BR.fill(1); this.EM.fill(0); this.FL.fill(0); this.Z.fill(0); this.DX.fill(0); this.DY.fill(0);
+    this.SP.fill(0); this.TU.fill(0); this.SC.fill(1); this.HID.fill(0); this.anyZ = false;
+  }
+}
+const G1 = new Grid(), G2 = new Grid(), GS = new Grid();
+function setQ(g, i, c) { const n = NOI[i] * 30; g.Q[i] = quant(c[0] + n, c[1] + n, c[2] + n); }
+function fillScene(g, S, t) { for (let i = 0; i < NT; i++) setQ(g, i, S(X[i], Y[i], t)); }
+// transition par retournement : delay(i) en secondes
+function fillFlip(g, SA, SB, t, t0, dur, delay, lift = 10) {
+  for (let i = 0; i < NT; i++) {
+    const p = clamp((t - t0 - delay(i)) / dur);
+    if (p <= 0) setQ(g, i, SA(X[i], Y[i], t));
+    else if (p >= 1) setQ(g, i, SB(X[i], Y[i], t));
+    else {
+      const th = Math.PI * E.inOutCubic(p);
+      setQ(g, i, th < Math.PI / 2 ? SA(X[i], Y[i], t) : SB(X[i], Y[i], t));
+      g.FL[i] = th; g.Z[i] = Math.sin(Math.PI * p) * lift; g.anyZ = true;
+    }
+  }
+}
+const dDiag = (spread, rev = false) => i => ((rev ? (54 - X[i]) : X[i]) * 0.6 + Y[i] * 0.4) / 71 * spread + HSH[i] * 0.08;
+const dRad = (px, py, spread) => i => Math.hypot(X[i] - px, Y[i] - py) / 62 * spread + HSH[i] * 0.08;
+
+// ---------- caméra ----------
+const F_ = 2400;
+let SHX = 0, SHY = 0;
+function makeCam(tx, ty, h, pitch = 0, yaw = 0, roll = 0) {
+  const sp = Math.sin(pitch), cp = Math.cos(pitch), sy = Math.sin(yaw), cy = Math.cos(yaw);
+  const C = [tx + h * sp * sy, ty + h * sp * cy, h * cp];
+  let F = [tx - C[0], ty - C[1], -C[2]]; const fl = Math.hypot(...F); F = F.map(v => v / fl);
+  const hint = [sy, cy, 0];
+  let R = [F[1] * hint[2] - F[2] * hint[1], F[2] * hint[0] - F[0] * hint[2], F[0] * hint[1] - F[1] * hint[0]];
+  const rl = Math.hypot(...R); R = R.map(v => v / rl);
+  let D = [R[1] * F[2] - R[2] * F[1], R[2] * F[0] - R[0] * F[2], R[0] * F[1] - R[1] * F[0]];
+  if (roll) { const c = Math.cos(roll), s = Math.sin(roll); const R2 = R.map((v, k) => v * c + D[k] * s); D = D.map((v, k) => v * c - R[k] * s); R = R2; }
+  return { C, F, R, D };
+}
+const PRJ = [0, 0, 0];
+function proj(cm, x, y, z) {
+  const dx = x - cm.C[0], dy = y - cm.C[1], dz = z - cm.C[2];
+  const zc = dx * cm.F[0] + dy * cm.F[1] + dz * cm.F[2];
+  const k = F_ / Math.max(zc, 0.001);
+  PRJ[0] = 540 + (dx * cm.R[0] + dy * cm.R[1] + dz * cm.R[2]) * k + SHX;
+  PRJ[1] = 960 + (dx * cm.D[0] + dy * cm.D[1] + dz * cm.D[2]) * k + SHY;
+  PRJ[2] = zc; return PRJ;
+}
+
+// ---------- rendu des tesselles ----------
+const SPR_S = [], SPR_L = [];
+const LX = [-1, 1, 1, -1], LY = [-1, -1, 1, 1];
+const LIGHT = (() => { const v = [-0.35, -0.45, 0.82]; const l = Math.hypot(...v); return v.map(a => a / l); })();
+const AFF = new Float32Array(NT * 6), DEP = new Float32Array(NT), CST = new Array(NT), BIG = new Uint8Array(NT), ORD = new Int32Array(NT);
+const SHA = new Float32Array(NT * 6), SHAL = new Float32Array(NT);
+const PXs = [0, 0, 0, 0], PYs = [0, 0, 0, 0];
+let GLINTS = [];
+function glintAt(t, x, y) {
+  let g = 0;
+  for (const s of GLINTS) { if (t < s[0] || t > s[0] + s[1]) continue; const pos = -30 + 150 * E.inOutSine((t - s[0]) / s[1]); const b = x * 0.62 + y * 0.42 - pos; g += Math.exp(-(b * b) / 26) * s[2]; }
+  return g;
+}
+function drawGrid(g, cm, T, t) {
+  const s = T.s, ox = T.ox, oy = T.oy, z0 = T.z0 || 0;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = T.alpha; ctx.globalCompositeOperation = 'source-over';
+  // lit de mortier
+  const fx0 = -M * PITCH - 30, fx1 = (54 + M) * PITCH + 30, fy0 = -MR * PITCH - 30, fy1 = (96 + MR) * PITCH + 30;
+  ctx.beginPath();
+  [[fx0, fy0], [fx1, fy0], [fx1, fy1], [fx0, fy1]].forEach(([x, y], k) => { proj(cm, ox + (x - 540) * s, oy + (y - 960) * s, z0); k ? ctx.lineTo(PRJ[0], PRJ[1]) : ctx.moveTo(PRJ[0], PRJ[1]); });
+  ctx.closePath(); ctx.fillStyle = T.grout || '#1d1713'; ctx.fill();
+  let n = 0; const anyZ = g.anyZ;
+  for (let i = 0; i < NT; i++) {
+    if (g.HID[i]) continue;
+    const th = g.FL[i], ps = g.TU[i], ph = ROT[i] + g.SP[i], hs = HSZ[i] * g.SC[i];
+    const cth = Math.cos(th), sth = Math.sin(th), cps = Math.cos(ps), sps = Math.sin(ps), cph = Math.cos(ph), sph = Math.sin(ph);
+    const cx = WX[i] + g.DX[i], cy = WY[i] + g.DY[i], cz = g.Z[i];
+    let ok = true, minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9, zc = 0;
+    for (let k = 0; k < 4; k++) {
+      const lx = LX[k] * hs, ly = LY[k] * hs;
+      const y1 = ly * cth, z1 = ly * sth;
+      const x2 = lx * cps + z1 * sps, z2 = -lx * sps + z1 * cps;
+      const x3 = x2 * cph - y1 * sph, y3 = x2 * sph + y1 * cph;
+      proj(cm, ox + (cx + x3 - 540) * s, oy + (cy + y3 - 960) * s, z0 + (cz + z2) * s);
+      if (PRJ[2] < 2) { ok = false; break; }
+      PXs[k] = PRJ[0]; PYs[k] = PRJ[1]; zc += PRJ[2];
+      if (PRJ[0] < minx) minx = PRJ[0]; if (PRJ[0] > maxx) maxx = PRJ[0]; if (PRJ[1] < miny) miny = PRJ[1]; if (PRJ[1] > maxy) maxy = PRJ[1];
+    }
+    if (!ok || maxx < -20 || minx > W + 20 || maxy < -20 || miny > H + 20) continue;
+    const o = n * 6;
+    AFF[o] = PXs[1] - PXs[0]; AFF[o + 1] = PYs[1] - PYs[0]; AFF[o + 2] = PXs[3] - PXs[0]; AFF[o + 3] = PYs[3] - PYs[0]; AFF[o + 4] = PXs[0]; AFF[o + 5] = PYs[0];
+    BIG[n] = (maxx - minx) > 44 ? 1 : 0;
+    // éclairage
+    const nx0 = cth * sps, ny0 = -sth, nz = cth * cps;
+    const nx = nx0 * cph - ny0 * sph, ny = nx0 * sph + ny0 * cph;
+    const dot = Math.abs(nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]);
+    const shade = (0.34 + 0.66 * Math.min(1.15, dot / 0.82)) * (1 + VAR[i]) * g.BR[i];
+    const pc = PAL[g.Q[i]];
+    let em = g.EM[i] + (g.glint ? glintAt(t, X[i], Y[i]) : 0);
+    em = Math.min(1, em);
+    const r = Math.min(255, pc[0] * shade), gg = Math.min(255, pc[1] * shade), b = Math.min(255, pc[2] * shade);
+    CST[n] = `rgb(${(r + (255 - r) * em) | 0},${(gg + (238 - gg) * em) | 0},${(b + (196 - b) * em) | 0})`;
+    DEP[n] = zc; ORD[n] = n;
+    if (anyZ) {
+      SHAL[n] = cz > 2 ? clamp(0.42 - cz / 2600) * Math.min(1, cz / 12) : 0;
+      if (SHAL[n] > 0) {
+        const sx = cz * 0.42, sy = cz * 0.55;
+        for (let k = 0; k < 4; k += 1) { if (k === 2) continue; const lx = LX[k] * hs, ly = LY[k] * hs; const x3 = lx * cph - ly * sph, y3 = lx * sph + ly * cph; proj(cm, ox + (cx + x3 + sx - 540) * s, oy + (cy + y3 + sy - 960) * s, z0); PXs[k] = PRJ[0]; PYs[k] = PRJ[1]; }
+        SHA[o] = PXs[1] - PXs[0]; SHA[o + 1] = PYs[1] - PYs[0]; SHA[o + 2] = PXs[3] - PXs[0]; SHA[o + 3] = PYs[3] - PYs[0]; SHA[o + 4] = PXs[0]; SHA[o + 5] = PYs[0];
+      }
+    }
+    n++;
+  }
+  let ord = ORD.subarray(0, n);
+  if (anyZ) {
+    const arr = Array.from(ord); arr.sort((a, b) => DEP[b] - DEP[a]); ord = arr;
+    ctx.fillStyle = '#000';
+    for (const k of ord) { if (SHAL[k] <= 0) continue; const o = k * 6; ctx.globalAlpha = T.alpha * SHAL[k]; ctx.setTransform(SHA[o], SHA[o + 1], SHA[o + 2], SHA[o + 3], SHA[o + 4], SHA[o + 5]); ctx.fillRect(-0.15, -0.15, 1.3, 1.3); }
+    ctx.globalAlpha = T.alpha;
+  }
+  if (anyZ) {
+    // ordre de profondeur strict : remplissage + texture tesselle par tesselle
+    for (const k of ord) { const o = k * 6; ctx.setTransform(AFF[o], AFF[o + 1], AFF[o + 2], AFF[o + 3], AFF[o + 4], AFF[o + 5]); ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = CST[k]; ctx.fillRect(0, 0, 1, 1); ctx.globalCompositeOperation = 'overlay'; ctx.drawImage(BIG[k] ? SPR_L[k % 6] : SPR_S[k % 6], 0, 0, 1, 1); }
+  } else {
+    for (let k = 0; k < n; k++) { const o = k * 6; ctx.setTransform(AFF[o], AFF[o + 1], AFF[o + 2], AFF[o + 3], AFF[o + 4], AFF[o + 5]); ctx.fillStyle = CST[k]; ctx.fillRect(0, 0, 1, 1); }
+    ctx.globalCompositeOperation = 'overlay';
+    for (let k = 0; k < n; k++) { const o = k * 6; ctx.setTransform(AFF[o], AFF[o + 1], AFF[o + 2], AFF[o + 3], AFF[o + 4], AFF[o + 5]); ctx.drawImage(BIG[k] ? SPR_L[k % 6] : SPR_S[k % 6], 0, 0, 1, 1); }
+  }
+  ctx.globalCompositeOperation = 'source-over'; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+}
+const IDT = { ox: 540, oy: 960, s: 1, alpha: 1 };
+// position écran d'un point du monde (pour les éléments vectoriels posés sur la mosaïque)
+function worldToScreen(cm, x, y, z = 0) { proj(cm, x, y, z); return [PRJ[0], PRJ[1], F_ / PRJ[2]]; }
+
+// =====================================================================
+// SCÈNES (x : 0..54, y : 0..96 en unités de tesselle)
+// =====================================================================
+function S_SUNRISE(x, y, t) {
+  const yh = 56, rise = E.outCubic(P(t, 0, 9)), sx = 27.5, sy = 52 - 8 * rise;
+  if (y < yh) {
+    let c = grad([[0, K.deep], [0.36, K.lilac], [0.66, K.coral], [0.9, K.gold], [1, K.cream]], y / yh);
+    const d = Math.hypot(x - sx, y - sy);
+    if (d < 2.2) return K.cream;
+    if (d < 6.6) return K.gold;
+    return mix3(c, K.gold, Math.exp(-d / 8) * 0.8);
+  }
+  if (y > 90 + Math.sin(x * 0.42 + t * 1.4) * 1.2) return y > 91.6 + Math.sin(x * 0.42 + t * 1.4) * 1.2 ? K.sand : K.white;
+  let c = grad([[0, K.deep], [0.5, K.blue], [1, K.turq]], (y - yh) / 34);
+  const w = Math.sin(x * 0.5 + t * 1.3 + Math.sin(y * 0.4) * 2) * Math.sin(y * 0.9 - t * 1.8);
+  if (w > 0.62) c = mix3(c, K.aqua, 0.75);
+  const hw = 2 + (y - yh) * 0.3;
+  if (Math.abs(x - sx) < hw) {
+    const sh = vnoise(x * 0.8, y * 1.4 - t * 2.4), fade = clamp(1.15 - (y - yh) / 34);
+    if (sh > 0.44) c = mix3(c, sh > 0.64 ? K.cream : K.gold, fade);
+    else if (sh > 0.3) c = mix3(c, K.coral, fade * 0.85);
+  }
+  return c;
+}
+function inArch(dx, y, r, yc, yb) { return (y >= yc && Math.abs(dx) <= r && y <= yb) || (y < yc && Math.hypot(dx, y - yc) <= r); }
+function khatem(lx, ly, r) { return (Math.abs(lx) < r && Math.abs(ly) < r) || (Math.abs(lx + ly) < r * 1.414 && Math.abs(lx - ly) < r * 1.414); }
+function S_DOOR(x, y, t) {
+  if (y > 87) { const b = Math.floor((y - 87) / 2.5) % 2; return b ? K.stone : K.sand; }
+  const dx = x - 27.5;
+  if (inArch(dx, y, 12.5, 42, 87)) {
+    let c = mix3(K.blue, K.deep, clamp((y - 30) / 70) * 0.5);
+    const ri = 8.5;
+    const dArc = y < 42 ? Math.abs(Math.hypot(dx, y - 42) - ri) : (y <= 78 ? Math.abs(Math.abs(dx) - ri) : 9);
+    const dBot = Math.abs(y - 78.5) < 0.6 && Math.abs(dx) <= ri ? 0 : 9;
+    if (Math.min(dArc, dBot) < 0.6 && (Math.floor(x) + Math.floor(y)) % 2 === 0) return K.ink;
+    if (Math.abs(dx) < 0.55 && y > 44) return K.deep;
+    if (Math.hypot(Math.abs(dx) - 3.2, y - 60) < 1.25) return K.gold;
+    if (khatem(dx, y - 33, 2.6) && !khatem(dx, y - 33, 1.4)) return K.gold;
+    return c;
+  }
+  if (inArch(dx, y, 14, 42, 87)) return K.sky;
+  if (y < 9) return grad([[0, K.sky], [1, K.aqua]], y / 9);
+  // bougainvillier
+  const fb = fbm(x * 0.2, y * 0.2) - Math.hypot(x - 4, (y - 12) * 0.8) / 26;
+  if (fb > 0.12) { const n2 = vnoise(x * 0.9 + t * 0.4, y * 0.9); return n2 > 0.72 ? K.palm : n2 > 0.4 ? K.magenta : K.pink; }
+  // fenêtre à moucharabieh
+  if (inArch(x - 48, y, 4.2, 22, 36)) {
+    if (!inArch(x - 48, y, 3.2, 22, 35)) return K.sky;
+    return ((Math.floor(x) + Math.floor(y)) % 3 === 0 || (Math.floor(x) - Math.floor(y) + 99) % 3 === 0) ? K.white : K.blue;
+  }
+  const n = vnoise(x * 0.35, y * 0.35);
+  return n > 0.72 ? K.cream : n < 0.18 ? K.stone : K.white;
+}
+function S_ELJEM(x, y, t) {
+  const top = 30 + (x - 27) * (x - 27) * 0.011;
+  if (y < top || (x > 41 && y < top + (x - 41) * 1.4)) {
+    const d = Math.hypot(x - 12, y - 12);
+    if (d < 3.6) return K.cream;
+    return mix3(grad([[0, K.sky], [1, K.aqua]], y / 46), K.cream, Math.exp(-d / 5) * 0.6);
+  }
+  if (y > 83) { const n = fbm(x * 0.3, y * 0.3); return n > 0.68 ? K.olive : n > 0.5 ? K.ochre : K.sand; }
+  if (Math.abs(y - 48.5) < 0.8 || Math.abs(y - 66.5) < 0.8) return K.ochre;
+  const tiers = [[top + 1, 48], [50, 66], [68, 83]];
+  const wall = mix3(K.sand, K.ochre, clamp((x - 8) / 52) * 0.85);
+  for (let k = 0; k < 3; k++) {
+    const [a, b] = tiers[k];
+    if (y < a || y > b) continue;
+    const ax = ((x % 8) + 8) % 8 - 4, at = a + 4.6;
+    if (Math.abs(ax) < 2.4 && y < b - 0.4 && (y > at || Math.hypot(ax, y - at) < 2.4)) {
+      if (k === 0) return grad([[0, K.sky], [1, K.aqua]], y / 46);
+      return mix3(K.brown, K.terra, 0.25 + 0.2 * (y - at) / 12);
+    }
+    if (Math.abs(ax) < 3.2 && Math.abs(ax) >= 2.4) return mix3(wall, K.ochre, 0.5);
+  }
+  return wall;
+}
+const FLAMS = [[13, 50, 1, 1], [34, 58, 1.15, -1], [46, 44, 0.8, 1]];
+function flamingo(x, y, fx, fy, s, dir) {
+  const lx = (x - fx) * dir, ly = y - fy;
+  if (lx * lx / (19.4 * s * s) + ly * ly / (6.2 * s * s) < 1) return lx < -3.3 * s ? K.ink : (ly < 0.2 && lx < 1.5 * s ? K.coral : K.pink);
+  for (let k = 0; k < 9; k++) {
+    const a0 = k / 9, a1 = (k + 1) / 9;
+    const p = a => [3.3 * s + 1.7 * s * Math.sin(a * Math.PI * 1.2), -1.4 * s - a * 9 * s];
+    const [ax, ay] = p(a0), [bx, by] = p(a1);
+    if (segd(lx, ly, ax, ay, bx, by) < 0.72) return K.pink;
+  }
+  if (Math.hypot(lx - 2.8 * s, ly + 10.6 * s) < 1.25 * s) return K.pink;
+  if (segd(lx, ly, 3.7 * s, -10.6 * s, 5.0 * s, -9.4 * s) < 0.55) return K.ink;
+  if (segd(lx, ly, 0.3 * s, 2.2 * s, 0.3 * s, 10 * s) < 0.5) return K.coral;
+  if (segd(lx, ly, -0.8 * s, 2.2 * s, -2.8 * s, 6.4 * s) < 0.5) return K.coral;
+  return null;
+}
+function S_DJERBA(x, y, t) {
+  const hz = 26;
+  if (y < hz) {
+    if (y > hz - 2.2 - hash2(Math.floor(x / 3.4), 9) * 2.4 && hash2(Math.floor(x / 3.4), 3) > 0.35 && x < 38) return hash2(Math.floor(x / 1.7), 4) > 0.86 ? K.blue : K.white;
+    if (Math.abs(x - 45 - (hz - y) * 0.12) < 0.6 && y > hz - 11) return K.brown;
+    if (fbm(x * 0.5, y * 0.5) - Math.hypot(x - 46.4, y - (hz - 11)) / 5 > 0.15) return K.palm;
+    return mix3(grad([[0, K.sky], [1, K.aqua]], y / hz), K.white, ss(16, 26, y) * 0.5);
+  }
+  for (let k = 0; k < FLAMS.length; k++) {
+    const [fx, fy0, s, dir] = FLAMS[k]; const fy = fy0 + Math.sin(t * 1.3 + k * 2) * 0.35;
+    const c = flamingo(x, y, fx, fy, s, dir); if (c) return c;
+    const feet = fy + 10 * s;
+    if (y > feet) { const c2 = flamingo(x + Math.sin(y * 1.1 + t * 2) * 0.5, 2 * feet - y, fx, fy, s, dir); if (c2) return mix3(c2, K.turq, 0.45); }
+  }
+  let c = grad([[0, K.aqua], [0.45, K.turq], [1, K.blue]], (y - hz) / 70);
+  if (Math.sin(y * 1.3 + Math.sin(x * 0.3 + t) * 1.5 - t * 1.2) > 0.88) c = mix3(c, K.white, 0.6);
+  return c;
+}
+function S_KSAR(x, y, t) {
+  if (y > 86) return fbm(x * 0.3, y * 0.3) > 0.6 ? K.ochre : K.sand;
+  const sky = () => { const d = Math.hypot(x - 44, y - 7); return d < 3.2 ? K.cream : mix3(grad([[0, K.blue], [1, K.sky]], y / 22), K.cream, Math.exp(-d / 4) * 0.5); };
+  if (y < 14) return sky();
+  const row = Math.floor((y - 14) / 12), ly = y - 14 - row * 12, col = Math.floor(x / 9), lx = x - col * 9;
+  if (row === 0 && hash2(col, 77) > 0.55) return sky();
+  if (ly < 3 && ((lx - 4.5) / 4.6) ** 2 + ((ly - 3) / 3) ** 2 > 1) return row === 0 ? sky() : mix3(K.brown, K.ochre, 0.35);
+  if (lx > 3.2 && lx < 5.8 && ly > 6.2 && ly < 11.6 && (ly > 7.6 || Math.hypot(lx - 4.5, ly - 7.6) < 1.3)) return K.brown;
+  if (ly > 11.3) return mix3(K.brown, K.ochre, 0.55);
+  const h = hash2(col, row + 40);
+  let c = h < 0.4 ? K.ochre : h < 0.75 ? K.sand : mix3(K.terra, K.ochre, 0.5);
+  if (lx < 2.6) c = mix3(c, K.cream, 0.18); else if (lx > 7) c = mix3(c, K.brown, 0.16);
+  return c;
+}
+const r1 = x => 56 + 4 * Math.sin(x * 0.09 + 1) + 2 * Math.sin(x * 0.21);
+const r2 = x => 66 + 6 * Math.sin(x * 0.07 + 2.5) + 2 * Math.sin(x * 0.19 + 1);
+const r3 = x => 79 + 6 * Math.sin(x * 0.06 + 4) + 3 * Math.sin(x * 0.15);
+function camel(x, y, cx, base, ph) {
+  if (((x - cx) / 3.4) ** 2 + ((y - base + 5.6) / 1.9) ** 2 < 1) return true;
+  if (Math.hypot(x - cx + 0.5, y - base + 7.1) < 1.6) return true;
+  if (segd(x, y, cx + 2.6, base - 6, cx + 4.4, base - 9.2) < 0.85) return true;
+  if (((x - cx - 5.1) / 1.25) ** 2 + ((y - base + 9.4) / 0.7) ** 2 < 1) return true;
+  const legs = [-2.4, -1.2, 1.3, 2.5];
+  for (let k = 0; k < 4; k++) { const sw = Math.sin(ph + k * 1.7) * 0.7; if (segd(x, y, cx + legs[k], base - 4.6, cx + legs[k] + sw, base) < 0.5) return true; }
+  return false;
+}
+function S_SAHARA(x, y, t, n0 = 0) {
+  const n = n0 <= 0 ? 0 : n0 >= 1 ? 1 : (hash2(Math.floor(x * 1) + 500, Math.floor(y)) < n0 ? 1 : 0);
+  const a = r1(x), b = r2(x), c3 = r3(x);
+  // caravane sur la crête du milieu
+  for (let k = 0; k < 3; k++) {
+    const cx = 9 + k * 10.5 + (t - 27) * 0.55, base = r2(cx) + 0.4;
+    if (y > base - 12 && y < base + 0.6 && Math.abs(x - cx) < 6.5) {
+      if (camel(x, y, cx, base, t * 3 + k)) return mix3(K.brown, K.ink, n);
+      if (k === 0 && (Math.hypot(x - cx + 0.5, y - base + 9.6) < 1.15 || Math.hypot(x - cx + 0.4, y - base + 11.4) < 0.75)) return mix3(K.brown, K.ink, n);
+    }
+  }
+  if (y < a) {
+    const day = grad([[0, K.lilac], [0.45, K.coral], [0.84, K.gold], [1, K.cream]], y / a);
+    const nig = grad([[0, K.night], [0.6, K.nightb], [1, K.dusk]], y / a);
+    let c = mix3(day, nig, n);
+    const sx = 30, sy = 49 + n * 14, d = Math.hypot(x - sx, y - sy);
+    if (n < 0.95) { if (d < 8) return mix3(d < 4 ? K.cream : K.gold, c, n); c = mix3(c, K.gold, Math.exp(-d / 9) * 0.7 * (1 - n)); }
+    if (n > 0.05 && Math.hypot(x - 12, y - 14) < 3.4 && Math.hypot(x - 13.4, y - 13) > 3.0) return mix3(c, K.cream, n);
+    return c;
+  }
+  const layer = y < b ? 0 : y < c3 ? 1 : 2, r = [a, b, c3][layer];
+  const fn = [r1, r2, r3][layer], slope = fn(x + 0.5) - fn(x - 0.5);
+  const lit = slope < 0;
+  const DAY = [[mix3(K.coral, K.lilac, 0.3), mix3(K.terra, K.lilac, 0.35)], [K.ochre, K.terra], [K.gold, K.ochre]];
+  const NIG = [[K.dusk, K.duneN], [K.dusk, K.duneN], [mix3(K.dusk, K.slate, 0.3), K.duneN]];
+  let c = mix3(DAY[layer][lit ? 0 : 1], NIG[layer][lit ? 0 : 1], n);
+  if (y - r < 0.9) c = mix3(c, mix3(K.cream, K.slate, n), 0.6);
+  // tente illuminée la nuit
+  if (n > 0.01) {
+    const tb = r3(41) + 1;
+    if (y > tb - 6 && y < tb + 0.4 && Math.abs(x - 41) < (y - (tb - 6)) * 0.85) return Math.abs(x - 41) < 1.1 && y > tb - 2.6 ? mix3(c, K.gold, n) : mix3(c, K.terra, n);
+    const d = Math.hypot(x - 41, y - tb + 2);
+    if (d < 8) c = mix3(c, K.gold, (1 - d / 8) * 0.55 * n * (0.85 + 0.15 * Math.sin(t * 9)));
+  }
+  return c;
+}
+// ---------- vue de dessus : la ville côtière et le désert ----------
+const coastX = y => 44 + 2.2 * Math.sin(y * 0.13) + 1.2 * Math.sin(y * 0.37);
+function S_MAP(x, y, t) {
+  const cx = coastX(y);
+  if (x > cx + 2.6) {
+    const k = clamp((x - cx - 2.6) / 12); let c = mix3(K.turq, K.blue, k);
+    if (Math.sin((x - cx) * 1.1 - t * 2.2 + Math.sin(y * 0.3)) > 0.84 && k < 0.7) c = mix3(c, K.aqua, 0.8);
+    return c;
+  }
+  if (x > cx + 1.7 + 0.45 * Math.sin(y * 0.5 + t * 2)) return K.white;
+  if (x > cx) return K.sand;
+  if (x >= 33 && x < 41 && y >= 29 && y < 41) { if (x >= 35 && x < 39 && y >= 34 && y < 38) return K.turq; if (x < 34 || x >= 40 || y < 30 || y >= 40) return K.coral; return y < 33 ? K.white : K.cream; }
+  if (x >= 32 && x < 42 && y >= 28 && y < 42) return hash2(Math.floor(x), Math.floor(y)) > 0.45 ? K.palm : K.sand;
+  if (x > cx - 2) return K.slate;
+  const rx = ((x - 4) % 9 + 9) % 9, ry = ((y - 6) % 9 + 9) % 9;
+  if (rx < 1 || ry < 1) return K.slate;
+  const h = hash2(Math.floor(x / 2), Math.floor(y / 2));
+  return h < 0.04 ? K.palm : h < 0.1 ? K.terra : h < 0.125 ? K.blue : h < 0.45 ? K.cream : h < 0.55 ? K.stone : K.white;
+}
+function S_DESERT(x, y, t) {
+  for (const [ox, oy, r] of [[11, 72, 3.6], [44, 14, 3.2], [47, 84, 2.6]]) {
+    const d = Math.hypot(x - ox, y - oy);
+    if (d < r) return K.turq;
+    if (d < r + 3) return hash2(Math.floor(x), Math.floor(y)) > 0.35 ? K.palm : K.olive;
+  }
+  const d = Math.sin(x * 0.3 + y * 0.17 + 1.7 * Math.sin(y * 0.06 + x * 0.03) + vnoise(x * 0.12, y * 0.12) * 2.2);
+  return d > 0.78 ? K.ochre : d > 0.5 ? K.gold : K.sand;
+}
+// ---------- tribus et véhicules (rasterisés depuis des formes vectorielles) ----------
+const TRIBE_IMG = [];
+const TRIBES = [
+  { label: 'COUPLE', sub: '4X4 TOYOTA LAND CRUISER', v: 0, people: [[22, 40, 1, 0], [33, 40, 1, 1]] },
+  { label: 'FAMILY', sub: '4X4 TOYOTA LAND CRUISER', v: 0, people: [[15.5, 40, 1, 2], [23.5, 40, 0.7, 3], [31, 40, 0.7, 4], [39, 40, 1, 1]] },
+  { label: 'FRIENDS', sub: 'FORD TRANSIT', v: 1, people: Array.from({ length: 8 }, (_, i) => [27.5 + (i - 3.5) * 6, 40, 0.78, i]) },
+  { label: 'GROUP', sub: 'COACH UP TO 29 SEATS', v: 2, people: [...Array.from({ length: 11 }, (_, i) => [27.5 + (i - 5) * 4.6, 33, 0.55, i + 2]), ...Array.from({ length: 10 }, (_, i) => [27.5 + (i - 4.5) * 4.6, 41, 0.55, i])] },
+];
+const PCOL = ['#FF6B4A', '#255DE9', '#FFC83D', '#2EC4B6', '#E0457B', '#C8553D', '#25ABF3', '#8E6BBE'];
+function drawTribe(g, cfg) {
+  g.save(); g.scale(4, 4);
+  for (const [x, by, sc, ci] of cfg.people) {
+    g.fillStyle = PCOL[ci % PCOL.length]; rr(g, x - 2.6 * sc, by - 8 * sc, 5.2 * sc, 8 * sc, 2.3 * sc); g.fill();
+    g.fillStyle = ci % 3 === 1 ? '#4A2C1F' : '#BE8052'; g.beginPath(); g.arc(x, by - 10.6 * sc, 2.05 * sc, 0, TAU); g.fill();
+  }
+  const wheel = (x, y, r) => { g.fillStyle = '#0E1A33'; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.fillStyle = '#C4B296'; g.beginPath(); g.arc(x, y, r * 0.42, 0, TAU); g.fill(); };
+  if (cfg.v === 0) {
+    g.fillStyle = '#0E1A33'; g.beginPath(); g.arc(8.6, 57, 2.6, 0, TAU); g.fill();
+    g.fillStyle = '#F7F3EA'; rr(g, 9, 54.5, 36, 9, 2); g.fill();
+    g.beginPath(); g.moveTo(12.5, 55); g.lineTo(15.5, 48); g.lineTo(36, 48); g.lineTo(40.5, 55); g.closePath(); g.fill();
+    g.fillStyle = '#25ABF3'; g.fillRect(15.4, 49.6, 9.4, 5); g.beginPath(); g.moveTo(26.4, 49.6); g.lineTo(35.6, 49.6); g.lineTo(38.4, 54.6); g.lineTo(26.4, 54.6); g.fill();
+    g.fillStyle = '#0E1A33'; g.fillRect(14, 46.2, 23, 1.3);
+    g.fillStyle = '#FF6B4A'; g.fillRect(9, 58.6, 36, 1.6);
+    g.fillStyle = '#FFC83D'; g.fillRect(43.6, 55.6, 1.4, 2);
+    wheel(17, 63.5, 3.3); wheel(37, 63.5, 3.3);
+  } else if (cfg.v === 1) {
+    g.fillStyle = '#F7F3EA'; rr(g, 6, 47, 42, 16.4, 3); g.fill();
+    g.beginPath(); g.moveTo(42, 47); g.lineTo(48, 53); g.lineTo(48, 63); g.lineTo(42, 63); g.fill();
+    g.fillStyle = '#25ABF3'; for (let k = 0; k < 5; k++) g.fillRect(8.5 + k * 6.6, 49.4, 5.4, 5.2);
+    g.beginPath(); g.moveTo(42, 49.4); g.lineTo(46.4, 54.6); g.lineTo(42, 54.6); g.fill();
+    g.fillStyle = '#255DE9'; g.fillRect(6, 58, 42, 1.6);
+    wheel(14, 63.4, 3.1); wheel(40, 63.4, 3.1);
+  } else {
+    g.fillStyle = '#F7F3EA'; rr(g, 2, 43.5, 50.5, 20, 2.6); g.fill();
+    g.fillStyle = '#1B3FA8'; g.fillRect(3.6, 45.6, 47.4, 7.6);
+    g.fillStyle = '#25ABF3'; for (let k = 0; k < 8; k++) g.fillRect(4.4 + k * 5.9, 46.4, 4.6, 6);
+    g.fillStyle = '#FFC83D'; g.fillRect(2, 56.4, 50.5, 1.8);
+    g.fillStyle = '#25ABF3'; g.fillRect(47.6, 54.6, 3.4, 7);
+    wheel(9.4, 63.4, 2.9); wheel(17.4, 63.4, 2.9); wheel(43.6, 63.4, 2.9);
+  }
+  g.restore();
+}
+function rasterize(drawFn) {
+  const c = mk(216, 384), g = c.getContext('2d'); drawFn(g);
+  const d = g.getImageData(0, 0, 216, 384).data, out = { r: new Uint8Array(5184), g: new Uint8Array(5184), b: new Uint8Array(5184), a: new Float32Array(5184) };
+  for (let r = 0; r < 96; r++) for (let cc = 0; cc < 54; cc++) {
+    const i = r * 54 + cc; let A = 0;
+    for (let yy = 0; yy < 4; yy++) for (let xx = 0; xx < 4; xx++) A += d[((r * 4 + yy) * 216 + cc * 4 + xx) * 4 + 3];
+    const o = ((r * 4 + 2) * 216 + cc * 4 + 2) * 4;
+    out.r[i] = d[o]; out.g[i] = d[o + 1]; out.b[i] = d[o + 2]; out.a[i] = A / (16 * 255);
+  }
+  return out;
+}
+const maskAt = (m, x, y) => { const c = Math.floor(x), r = Math.floor(y); if (c < 0 || c >= 54 || r < 0 || r >= 96) return 0; return m.a[r * 54 + c]; };
+function S_TRIBE(k) {
+  return (x, y, t) => {
+    const im = TRIBE_IMG[k], a = maskAt(im, x, y);
+    if (a > 0.45) { const i = Math.floor(y) * 54 + Math.floor(x); return [im.r[i], im.g[i], im.b[i]]; }
+    if (y < 63.6) return grad([[0, K.sky], [0.7, K.aqua], [1, K.white]], (y + 6) / 72);
+    if (y < 70) return Math.abs(y - 66.8) < 0.5 && (Math.floor(x) % 4) < 2 ? K.white : K.slate;
+    const lx = ((x % 9) + 9) % 9 - 4.5, ly = ((y % 9) + 9) % 9 - 4.5;
+    return khatem(lx, ly, 2.4) && !khatem(lx, ly, 1.4) ? K.ochre : K.sand;
+  };
+}
+// ---------- fin : logo en tesselles ----------
+let MASK_DEPART = null, MASK_48 = null;
+function S_END(x, y, t) {
+  if (maskAt(MASK_DEPART, x, y) > 0.42) return K.cream;
+  if (y >= 50 && y < 51 && x >= 9 && x < 45) return K.gold;
+  if (Math.hypot(x - 47, y - 48.2) < 1.8 || (Math.abs(x - 47) < (51.2 - y) * 0.5 && y > 48 && y < 51.2)) return K.coral;
+  const lx = ((x % 13.5) + 13.5) % 13.5 - 6.75, ly = ((y % 13.5) + 13.5) % 13.5 - 6.75;
+  if (khatem(lx, ly, 4.4) && !khatem(lx, ly, 3.3)) return K.deep;
+  return K.blue;
+}
+
+// =====================================================================
+// DONNÉES DE LA SÉQUENCE « PRISE EN CHARGE »
+// =====================================================================
+const RIN = [[13.5, 104], [13.5, 42.5], [31.5, 42.5], [31.5, 35.5]];
+const ROUT = [[31.5, 35.5], [31.5, 24.5], [-16, 24.5]];
+function polyInfo(pl) { const L = [0]; for (let i = 1; i < pl.length; i++) L.push(L[i - 1] + Math.hypot(pl[i][0] - pl[i - 1][0], pl[i][1] - pl[i - 1][1])); return L; }
+const RIN_L = polyInfo(RIN), ROUT_L = polyInfo(ROUT);
+function polyAt(pl, L, q) {
+  const d = q * L[L.length - 1]; let i = 1; while (i < L.length - 1 && L[i] < d) i++;
+  const k = clamp((d - L[i - 1]) / (L[i] - L[i - 1])), a = pl[i - 1], b = pl[i];
+  return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), Math.atan2(b[1] - a[1], b[0] - a[0])];
+}
+function polyNearest(pl, L, x, y) {
+  let best = 1e9, bq = 0;
+  for (let i = 1; i < pl.length; i++) {
+    const [ax, ay] = pl[i - 1], [bx, by] = pl[i], dx = bx - ax, dy = by - ay, k = clamp(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy));
+    const d = Math.hypot(x - ax - dx * k, y - ay - dy * k);
+    if (d < best) { best = d; bq = (L[i - 1] + k * (L[i] - L[i - 1])) / L[L.length - 1]; }
+  }
+  return [best, bq];
+}
+const T_IN0 = 8.3, T_IN1 = 10.5, T_OUT0 = 11.6, T_OUT1 = 14.2;
+const qIn = t => E.inOutCubic(P(t, T_IN0, T_IN1));
+const qOut = t => E.inCubic(P(t, T_OUT0, T_OUT1));
+const PASS_IN = new Float32Array(NT).fill(-1), PASS_OUT = new Float32Array(NT).fill(-1), WAKE = new Float32Array(NT);
+(function () {
+  const inv = (fn, q, a, b) => { let lo = a, hi = b; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (fn(m) < q) lo = m; else hi = m; } return lo; };
+  for (let i = 0; i < NT; i++) {
+    const [d1, q1] = polyNearest(RIN, RIN_L, X[i], Y[i]);
+    if (d1 < 0.6) PASS_IN[i] = inv(qIn, q1, T_IN0, T_IN1);
+    const [d2, q2] = polyNearest(ROUT, ROUT_L, X[i], Y[i]);
+    const tp = inv(qOut, q2, T_OUT0, T_OUT1 + 0.001);
+    if (d2 < 0.6) PASS_OUT[i] = tp;
+    WAKE[i] = tp + d2 * 0.028 + 0.12 + HSH[i] * 0.1;
+  }
+})();
+
+// ---------- étoiles = avis ----------
+const STAR_T = new Float32Array(NT).fill(99);
+let SKY_N = 0;
+(function () {
+  const ids = []; for (let i = 0; i < NT; i++) if (Y[i] < r1(X[i]) - 1.2) ids.push(i);
+  const r = rng(99); for (let k = ids.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [ids[k], ids[j]] = [ids[j], ids[k]]; }
+  SKY_N = ids.length; ids.forEach((id, k) => (STAR_T[id] = 32.7 + 3.0 * Math.pow(k / ids.length, 0.62)));
+})();
+const starFrac = t => Math.pow(clamp((t - 32.7) / 3.0), 1 / 0.62);
+
+// =====================================================================
+// RÉALISATION : séquence par séquence
+// =====================================================================
+const ZOOM_S = PITCH / 1080;
+const LEVELS = [
+  { name: 'SIDI BOU SAÏD', S: S_DOOR, tx: 27.5, ty: 10.5 },
+  { name: 'EL JEM', S: S_ELJEM, tx: 25.5, ty: 60.5 },
+  { name: 'DJERBA', S: S_DJERBA, tx: 28.5, ty: 40.5 },
+  { name: 'TATAOUINE', S: S_KSAR, tx: 31.5, ty: 57.5 },
+  { name: 'SAHARA', S: (x, y, t) => S_SAHARA(x, y, t, 0), tx: 22.5, ty: 50.5 },
+];
+const Z0 = 20.4, ZL = 2.24, ZZ = 0.9;
+const tileW = (x, y) => { const i = tileIdx(x, y); return [WX[i], WY[i]]; };
+// caméra de zoom infini vers une tesselle (h0 -> h0*s) : la tesselle glisse jusqu'au centre
+function zoomCam(e, tx, ty, h0 = F_) {
+  const h = h0 * Math.pow(ZOOM_S * F_ / h0, e);
+  const k = (1 - e) * h / h0;
+  return makeCam(tx - (tx - 540) * k, ty - (ty - 960) * k, h);
+}
+let STAR_SNAP = null;
+const LAUNCH = new Float32Array(NT);
+(function () { for (let i = 0; i < NT; i++) LAUNCH[i] = 38.6 + Math.hypot(X[i] - 27, Y[i] - 48) / 60 * 0.55 + HSH2[i] * 0.18; })();
+
+function sceneFrame(t) {
+  G1.reset(); G1.glint = true;
+  let cam = makeCam(540, 960, F_), nested = null, over = {};
+  // -------- 0 → 3.7 : une tesselle tombe, puis des milliers
+  if (t < 3.7) {
+    fillScene(G1, S_SUNRISE, t);
+    for (let i = 0; i < NT; i++) {
+      const d = Math.hypot(X[i] - 27.5, Y[i] - 48.5);
+      const center = d < 0.1;
+      const Ti = center ? 0.42 : 0.6 + 2.2 * Math.pow(d / 62, 0.8) + HSH[i] * 0.28;
+      if (center) { G1.Z[i] = t < Ti ? 46 * ((Ti - t) / Ti) ** 2 : 3 * Math.abs(Math.sin((t - Ti) * 16)) * Math.exp(-(t - Ti) * 7); }
+      else if (t < Ti - 0.55) { G1.HID[i] = 1; continue; }
+      else if (t < Ti) { const u = (Ti - t) / 0.55; G1.Z[i] = 760 * u * u; G1.SP[i] = u * (HSH2[i] - 0.5) * 4; G1.FL[i] = u * HSH[i] * 3; }
+      else G1.Z[i] = 7 * Math.abs(Math.sin((t - Ti) * 15)) * Math.exp(-(t - Ti) * 8);
+    }
+    G1.anyZ = true;
+    const e = E.inOutCubic(P(t, 0.55, 3.65));
+    const h = 92 * Math.pow(F_ / 92, e) * (t < 0.55 ? 1 - 0.04 * t : 1);
+    const [tx, ty] = tileW(27.5, 48.5), k = e * h / F_;
+    cam = makeCam(tx - (tx - 540) * k, ty - (ty - 960) * k, h, 0, 0, (1 - e) * 0.25);
+  }
+  // -------- 3.7 → 7.9 : la mosaïque vit
+  else if (t < 7.9) {
+    fillFlip(G1, S_SUNRISE, S_MAP, t, 6.95, 0.5, dDiag(0.9));
+    // vague de retournements complets (même image) : « pièce par pièce »
+    for (let i = 0; i < NT; i++) {
+      const p = clamp((t - 4.9 - Math.hypot(X[i] - 27.5, Y[i] - 48) / 62 * 1.1) / 0.55);
+      if (p > 0 && p < 1 && t < 6.95) { G1.FL[i] = TAU * E.inOutCubic(p); G1.Z[i] = Math.sin(Math.PI * p) * 16; G1.EM[i] = Math.sin(Math.PI * p) * 0.25; G1.anyZ = true; }
+    }
+    cam = makeCam(540, 960, F_ * lerp(1, 0.93, E.inOutSine(P(t, 3.7, 6.9))) * lerp(1, 1 / 0.93, E.inOutSine(P(t, 6.9, 7.9))), 0, 0, Math.sin(t * 0.6) * 0.012);
+  }
+  // -------- 7.9 → 15.4 : on vient vous chercher à l'hôtel
+  else if (t < 15.4) {
+    for (let i = 0; i < NT; i++) {
+      const p = clamp((t - WAKE[i]) / 0.5);
+      if (p <= 0) setQ(G1, i, S_MAP(X[i], Y[i], t));
+      else if (p >= 1) setQ(G1, i, S_DESERT(X[i], Y[i], t));
+      else { const th = Math.PI * E.inOutCubic(p); setQ(G1, i, th < Math.PI / 2 ? S_MAP(X[i], Y[i], t) : S_DESERT(X[i], Y[i], t)); G1.FL[i] = th; G1.Z[i] = Math.sin(Math.PI * p) * 12; G1.anyZ = true; }
+      const pi = Math.max(PASS_IN[i] >= 0 ? t - PASS_IN[i] : -1, PASS_OUT[i] >= 0 ? t - PASS_OUT[i] : -1);
+      if (pi >= 0) {
+        G1.Q[i] = PI_.gold; const u = clamp(pi / 0.4);
+        if (u < 1) { G1.FL[i] = TAU * E.outCubic(u); G1.Z[i] = Math.sin(Math.PI * u) * 14; G1.anyZ = true; }
+        G1.EM[i] = 0.22 + 0.6 * Math.exp(-pi * 3);
+      }
+      // onde « prise en charge » autour de l'hôtel
+      if (t > 10.5 && t < 11.8) {
+        const d = Math.hypot(X[i] - 33, Y[i] - 35.5), rr_ = (t - 10.5) * 22;
+        const w = Math.exp(-((d - rr_) ** 2) / 3);
+        if (w > 0.05) { G1.Z[i] += w * 12; G1.EM[i] += w * 0.35 * (1 - P(t, 10.5, 11.8)); G1.anyZ = true; }
+      }
+    }
+    const qi = qIn(t), qo = qOut(t);
+    const car = t < T_OUT0 ? polyAt(RIN, RIN_L, qi) : polyAt(ROUT, ROUT_L, qo);
+    const z = E.inOutCubic(P(t, 7.9, 8.9)) * (1 - E.inOutCubic(P(t, 13.6, 15.0)));
+    const fx = clamp(car[0] * PITCH, 380, 700), fy = clamp(car[1] * PITCH, 560, 1360);
+    cam = makeCam(lerp(540, fx, z * 0.7), lerp(960, fy, z * 0.7), F_ * lerp(1, 0.62, z), 0.16 * z, 0, -0.03 * z);
+    over.car = { x: car[0] * PITCH, y: car[1] * PITCH, a: car[2], parked: t > T_IN1 && t < T_OUT0 };
+  }
+  // -------- 15.4 → 20.4 : à deux ou à vingt-neuf
+  else if (t < Z0) {
+    const steps = [15.45, 16.75, 18.0, 19.25];
+    let k = 0; while (k < 3 && t >= steps[k + 1]) k++;
+    if (k === 0) fillFlip(G1, S_DESERT, S_TRIBE(0), t, steps[0], 0.5, dDiag(0.8, true), 14);
+    else fillFlip(G1, S_TRIBE(k - 1), S_TRIBE(k), t, steps[k], 0.45, dRad(27, 48, 0.5), 12);
+    over.tribe = { k, u: P(t, steps[k] + 0.3, steps[k] + 0.6), out: k < 3 ? P(t, steps[k + 1] - 0.2, steps[k + 1]) : P(t, Z0 - 0.3, Z0) };
+    cam = makeCam(540, 960, F_ * (1 - 0.04 * E.inOutSine(P(t, 15.4, Z0))), 0, 0, 0);
+  }
+  // -------- 20.4 → 31.6 : chaque tesselle ouvre un monde (zoom infini)
+  else if (t < Z0 + ZL * 5) {
+    const L = Math.min(4, Math.floor((t - Z0) / ZL)), lt = t - Z0 - L * ZL;
+    const parentS = L === 0 ? S_TRIBE(3) : LEVELS[L - 1].S, lv = LEVELS[L];
+    if (lt < ZZ) {
+      const e = E.inOutCubic(lt / ZZ);
+      fillScene(G1, parentS, t); G1.glint = false;
+      const [tx, ty] = tileW(lv.tx, lv.ty);
+      cam = zoomCam(e, tx, ty, F_ * 0.96);
+      G2.reset(); G2.glint = false; fillScene(G2, lv.S, t);
+      nested = { g: G2, T: { ox: tx, oy: ty, s: ZOOM_S, z0: 0.4, alpha: ss(0.32, 0.72, e), grout: '#1d1713' } };
+    } else {
+      fillScene(G1, lv.S, t);
+      const u = (lt - ZZ) / (ZL - ZZ);
+      cam = makeCam(540, 960, F_ * lerp(1, 0.96, E.inOutSine(u)), 0, 0, Math.sin(t * 0.7) * 0.01);
+      over.loc = { k: L, a: ss(0, 0.15, u) * (1 - ss(0.82, 1, u)) };
+    }
+  }
+  // -------- 31.6 → 38.6 : la nuit, chaque étoile est un voyageur
+  else if (t < 38.6) { fillStars(G1, t); cam = makeCam(540, 960, F_ * lerp(0.96, 1, E.inOutSine(P(t, 31.6, 33))), 0, 0, 0); over.stars = true; }
+  // -------- 38.6 → 46 : tornade de tesselles, logo, appel à l'action
+  else {
+    if (!STAR_SNAP) { GS.reset(); fillStars(GS, 38.59); STAR_SNAP = { Q: GS.Q.slice(), BR: GS.BR.slice(), EM: GS.EM.slice() }; }
+    for (let i = 0; i < NT; i++) {
+      const e0 = clamp((t - LAUNCH[i]) / 1.55);
+      if (e0 <= 0) { G1.Q[i] = STAR_SNAP.Q[i]; G1.BR[i] = STAR_SNAP.BR[i]; G1.EM[i] = STAR_SNAP.EM[i]; continue; }
+      const e = E.inOutCubic(e0);
+      if (e < 0.5) { G1.Q[i] = STAR_SNAP.Q[i]; G1.BR[i] = STAR_SNAP.BR[i]; G1.EM[i] = STAR_SNAP.EM[i] * (1 - e * 2); }
+      else setQ(G1, i, S_END(X[i], Y[i], t));
+      if (e0 < 1) {
+        const dx = WX[i] - 540, dy = WY[i] - 960, r0 = Math.hypot(dx, dy), a0 = Math.atan2(dy, dx);
+        const a = a0 + TAU * e * (HSH[i] > 0.15 ? 1 : -1), rad = r0 * (1 + 0.45 * Math.sin(Math.PI * e)) + 60 * Math.sin(Math.PI * e);
+        G1.DX[i] = 540 + Math.cos(a) * rad - WX[i]; G1.DY[i] = 960 + Math.sin(a) * rad - WY[i];
+        G1.Z[i] = Math.sin(Math.PI * e) * (380 + 900 * HSH2[i]);
+        G1.TU[i] = TAU * e * (HSH2[i] > 0.5 ? 1 : -1); G1.SP[i] = TAU * e * (HSH[i] > 0.5 ? 1 : -1);
+      }
+    }
+    G1.anyZ = t < 40.6;
+    const p = E.inOutSine(P(t, 38.55, 40.6));
+    const fz = E.inOutCubic(P(t, 44.3, 45.6));
+    if (fz > 0) {
+      const [tx, ty] = tileW(27.5, 50.5);
+      const h = F_ * 0.95 * Math.pow(72 / (F_ * 0.95), fz), k = (1 - fz) * h / (F_ * 0.95);
+      cam = makeCam(tx - (tx - 540) * k, ty - (ty - 960) * k, h, 0, 0, fz * 0.2);
+    } else cam = makeCam(540, 960 + 160 * Math.sin(Math.PI * p), F_ * (1 + 0.32 * Math.sin(Math.PI * p)) * lerp(1, 0.95, E.inOutSine(P(t, 40.6, 44.3))), 0.42 * Math.sin(Math.PI * p), 0, 0.08 * Math.sin(Math.PI * p));
+    over.end = true;
+  }
+  return { cam, nested, over };
+}
+function fillStars(g, t) {
+  const n = ss(31.6, 32.7, t);
+  const mk48 = t > 35.95;
+  for (let i = 0; i < NT; i++) {
+    setQ(g, i, S_SAHARA(X[i], Y[i], t, n));
+    const st = STAR_T[i];
+    if (t > st) {
+      const u = t - st, isGold = HSH[i] > 0.7;
+      g.Q[i] = isGold ? PI_.gold : PI_.cream;
+      g.EM[i] = 0.18 + 0.16 * Math.sin(t * 4 + HSH2[i] * 40);
+      if (u < 0.45) { g.FL[i] = TAU * E.outCubic(u / 0.45); g.Z[i] = Math.sin(Math.PI * u / 0.45) * 18; g.EM[i] += (1 - u / 0.45) * 0.6; g.anyZ = true; }
+    }
+    if (mk48) {
+      const m = maskAt(MASK_48, X[i], Y[i]) > 0.42;
+      const u = clamp((t - 35.95 - Math.hypot(X[i] - 27, Y[i] - 34) / 40 * 0.5) / 0.4);
+      if (m) {
+        g.Q[i] = PI_.gold; g.EM[i] = 0.3 + 0.5 * (1 - u) + 0.08 * Math.sin(t * 3 + HSH[i] * 9);
+        if (u > 0 && u < 1) { g.FL[i] = TAU * E.outCubic(u); g.Z[i] = Math.sin(Math.PI * u) * 24; g.anyZ = true; }
+      } else if (t > st) { g.BR[i] = lerp(1, 0.42, u); g.EM[i] *= 1 - u * 0.85; }
+    }
+  }
+}
+
+// =====================================================================
+// ÉLÉMENTS VECTORIELS ET TYPOGRAPHIE
+// =====================================================================
+function drawCarTop(cm, x, y, ang, t) {
+  const [sx, sy, k] = worldToScreen(cm, x, y, 0);
+  ctx.save(); ctx.translate(sx, sy); ctx.rotate(ang + Math.PI / 2); ctx.scale(k * 1.45, k * 1.45);
+  ctx.fillStyle = 'rgba(0,0,0,.35)'; rr(ctx, -21, -38, 50, 86, 14); ctx.fill();
+  rr(ctx, -24, -44, 48, 88, 13); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+  ctx.lineWidth = 2.5; ctx.strokeStyle = '#0E1A33'; ctx.stroke();
+  rr(ctx, -19, -30, 38, 15, 6); ctx.fillStyle = '#25ABF3'; ctx.fill();
+  rr(ctx, -19, 23, 38, 11, 5); ctx.fill();
+  ctx.fillStyle = '#0E1A33'; for (const yy of [-9, -1, 7, 15]) ctx.fillRect(-16, yy, 32, 3);
+  ctx.fillStyle = '#FF6B4A'; ctx.fillRect(-24, -6, 3, 22); ctx.fillRect(21, -6, 3, 22);
+  ctx.fillStyle = '#FFC83D'; ctx.fillRect(-20, -45, 9, 5); ctx.fillRect(11, -45, 9, 5);
+  ctx.restore();
+}
+function pill(x, y, label, font, fg, bg, padX = 28, h = 64, icon = null) {
+  ctx.font = font; ctx.letterSpacing = '4px'; const tw = ctx.measureText(label).width + padX * 2 + (icon ? 44 : 0);
+  ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
+  rr(ctx, x - tw / 2, y - h / 2, tw, h, h / 2); ctx.fillStyle = bg; ctx.fill();
+  ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  if (icon) icon(x - tw / 2 + padX + 14, y);
+  ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, x + (icon ? 22 : 0) + 2, y + 3); ctx.letterSpacing = '0px';
+}
+function pinIcon(x, y, col = '#FF6B4A', s = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = col;
+  ctx.beginPath(); ctx.moveTo(0, 15); ctx.bezierCurveTo(-4, 8, -13, 2, -13, -6); ctx.arc(0, -6, 13, Math.PI, 0); ctx.bezierCurveTo(13, 2, 4, 8, 0, 15); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, -6, 5, 0, TAU); ctx.fill(); ctx.restore();
+}
+const CAPS = [
+  { a: 0.9, b: 3.75, en: 'Before screens,\nTunisia had pixels.', fr: 'Avant les écrans, la Tunisie avait déjà ses pixels.', em: ['pixels.'] },
+  { a: 4.3, b: 7.35, en: 'Tunisia, piece by piece.', fr: 'La Tunisie, pièce par pièce.', em: ['piece.'] },
+  { a: 8.5, b: 11.2, en: 'We start at your hotel.', fr: 'On vient vous chercher à votre hôtel.', em: ['hotel.'] },
+  { a: 11.7, b: 15.0, en: 'Local guides.\nLicensed drivers.', fr: 'Guides et chauffeurs agréés.', em: ['Local', 'Licensed'] },
+  { a: 15.9, b: 20.1, en: 'Two of you.\nOr twenty-nine.', fr: 'À deux ou en groupe, le bon véhicule.', em: ['twenty-nine.'] },
+  { a: 21.4, b: 25.8, en: 'Every piece opens\na new world.', fr: 'Chaque pièce ouvre un nouveau monde.', em: ['world.'] },
+  { a: 26.3, b: 31.3, en: 'Sea. Desert.\nVillages. History.', fr: 'Mer, désert, villages, histoire.', em: ['Desert.', 'History.'] },
+  { a: 32.8, b: 35.8, en: 'Every star\nis a traveler.', fr: 'Chaque étoile est un voyageur.', em: ['star'] },
+];
+let CAP_BACK = 0;
+function drawCaptions(t) {
+  const cp = CAPS.find(c => t >= c.a && t <= c.b + 0.35);
+  const target = cp ? 1 : 0;
+  const near = CAPS.some(c => t >= c.a - 0.4 && t <= c.b + 0.7);
+  const ba = near ? 1 : 0;
+  // voile de lisibilité
+  const va = CAPS.reduce((m, c) => Math.max(m, ss(c.a - 0.4, c.a, t) * (1 - ss(c.b + 0.2, c.b + 0.7, t))), 0);
+  if (va > 0) { const g = ctx.createLinearGradient(0, 1290, 0, 1920); g.addColorStop(0, 'rgba(6,8,18,0)'); g.addColorStop(0.45, `rgba(6,8,18,${0.55 * va})`); g.addColorStop(1, `rgba(6,8,18,${0.75 * va})`); ctx.fillStyle = g; ctx.fillRect(0, 1290, W, 630); }
+  if (!cp) return;
+  const out = P(t, cp.b, cp.b + 0.35);
+  const lines = cp.en.split('\n');
+  const fs = 76, lh = 86, y0 = 1560 - (lines.length - 1) * lh;
+  let idx = 0;
+  ctx.font = `800 ${fs}px 'Inter Display', Inter`;
+  lines.forEach((ln, li) => {
+    const words = ln.split(' '), sp = 20;
+    const ws = words.map(w => ctx.measureText(w).width);
+    let x = 540 - (ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1)) / 2;
+    words.forEach((w, wi) => {
+      const u = E.outCubic(P(t, cp.a + idx * 0.07, cp.a + idx * 0.07 + 0.45)); idx++;
+      if (u > 0) {
+        ctx.save(); ctx.globalAlpha = u * (1 - out);
+        ctx.translate(x, y0 + li * lh + (1 - u) * 34 - out * 20);
+        ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 24;
+        ctx.font = `800 ${fs}px 'Inter Display', Inter`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = cp.em.includes(w) ? '#FFC83D' : '#FFF6E5'; ctx.fillText(w, 0, 0);
+        ctx.restore();
+      }
+      x += ws[wi] + sp;
+    });
+  });
+  const fu = E.outCubic(P(t, cp.a + 0.45, cp.a + 0.9));
+  if (fu > 0) {
+    ctx.save(); ctx.globalAlpha = fu * (1 - out) * 0.92; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 16;
+    text(cp.fr, 540, 1560 + 92 + (1 - fu) * 14, `500 36px Inter`, '#FFF6E5'); ctx.restore();
+  }
+}
+function fmtN(n) { return n >= 1000 ? `${Math.floor(n / 1000)} ${String(n % 1000).padStart(3, '0')}` : String(n); }
+function drawOverlays(t, F) {
+  const { cam, over } = F;
+  if (over.car) {
+    const c = over.car;
+    // étiquette hôtel
+    const la = ss(8.6, 9.0, t) * (1 - ss(11.6, 12.0, t));
+    if (la > 0) { const [sx, sy, k] = worldToScreen(cam, 37 * PITCH, 29 * PITCH, 0); ctx.save(); ctx.globalAlpha = la; pill(sx, sy - 40 * k - 30, 'YOUR HOTEL', '40px Bebas', '#FFF6E5', '#0E1A33', 26, 62, (x, y) => pinIcon(x, y, '#FF6B4A', 1.1)); ctx.restore(); }
+    // voyageurs qui rejoignent le 4x4
+    if (t > 10.65 && t < 11.45) for (let k = 0; k < 2; k++) {
+      const u = E.inOutCubic(P(t, 10.65 + k * 0.12, 11.3 + k * 0.12));
+      const [sx, sy, sc] = worldToScreen(cam, lerp(33.4, 31.9, u) * PITCH, (35.2 + k * 0.9) * PITCH, 0);
+      ctx.fillStyle = k ? '#255DE9' : '#FF6B4A'; ctx.globalAlpha = 1 - ss(0.85, 1, u); ctx.beginPath(); ctx.arc(sx, sy, 7 * sc, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#BE8052'; ctx.beginPath(); ctx.arc(sx, sy - 1 * sc, 3.8 * sc, 0, TAU); ctx.fill(); ctx.globalAlpha = 1;
+    }
+    drawCarTop(cam, c.x, c.y, c.a, t);
+  }
+  if (over.tribe) {
+    const tr = TRIBES[over.tribe.k], a = E.outBack(over.tribe.u) * (1 - over.tribe.out);
+    if (a > 0) {
+      ctx.save(); ctx.translate(540, 250); ctx.scale(Math.max(0.01, a), Math.max(0.01, a));
+      pill(0, 0, tr.label, '86px Bebas', '#0E1A33', 'rgba(255,246,229,.96)', 46, 118);
+      pill(0, 100, tr.sub, '36px Bebas', '#FFF6E5', 'rgba(14,26,51,.9)', 24, 54);
+      ctx.restore();
+    }
+  }
+  if (over.loc && over.loc.a > 0) {
+    const lv = LEVELS[over.loc.k];
+    ctx.save(); ctx.globalAlpha = over.loc.a; ctx.translate(0, (1 - over.loc.a) * -20);
+    pill(540, 230, lv.name, '54px Bebas', '#0E1A33', 'rgba(255,246,229,.96)', 34, 86, (x, y) => pinIcon(x, y, '#FF6B4A', 1.35));
+    text(`0${over.loc.k + 1} / 05`, 540, 312, '32px Bebas', '#FFF6E5', 'center', 'middle', 8);
+    ctx.restore();
+  }
+  if (over.stars) {
+    const ca = ss(32.6, 33.0, t);
+    if (ca > 0) {
+      const n = Math.round(5000 * starFrac(t));
+      ctx.save(); ctx.globalAlpha = ca; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 30;
+      text(fmtN(n) + (t > 35.7 ? '+' : ''), 540, 200, '150px Anton', '#FFF6E5');
+      text('TRAVELER REVIEWS', 540, 300, '48px Bebas', '#FFC83D', 'center', 'middle', 12);
+      ctx.restore();
+    }
+    const ra = E.outBack(P(t, 36.5, 36.9)) * (1 - ss(38.4, 38.65, t));
+    if (ra > 0) {
+      ctx.save(); ctx.translate(540, 1090); ctx.scale(ra, ra);
+      pill(0, 0, '/ 5  ON TRIPADVISOR', '52px Bebas', '#0E1A33', '#FFC83D', 36, 86);
+      ctx.restore();
+    }
+  }
+  if (over.end) {
+    const fo = 1 - ss(44.1, 44.5, t);
+    const g1 = ss(40.5, 41.0, t) * fo;
+    if (g1 > 0) {
+      ctx.save(); ctx.globalAlpha = g1;
+      const g = ctx.createLinearGradient(0, 1020, 0, 1700); g.addColorStop(0, 'rgba(8,14,40,0)'); g.addColorStop(0.3, 'rgba(8,14,40,.55)'); g.addColorStop(1, 'rgba(8,14,40,.55)');
+      ctx.fillStyle = g; ctx.fillRect(0, 1020, W, 700);
+      ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 20;
+      text('TRAVEL SERVICES', 551, 1092, '66px Bebas', '#FFC83D', 'center', 'middle', 26);
+      ctx.restore();
+    }
+    const pa = E.outCubic(P(t, 41.1, 41.6)) * fo;
+    if (pa > 0) {
+      ctx.save(); ctx.globalAlpha = pa; ctx.translate(0, (1 - pa) * 30); ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 24;
+      text("Don't just visit Tunisia.", 540, 1250, "800 70px 'Inter Display', Inter", '#FFF6E5');
+      text('Live it.', 540, 1350, "800 112px 'Inter Display', Inter", '#FFC83D');
+      ctx.restore();
+    }
+    const cu = E.outBack(P(t, 41.9, 42.3)) * fo;
+    if (cu > 0) {
+      const pulse = 1 + 0.025 * Math.sin((t - 41.9) * 7);
+      ctx.save(); ctx.translate(540, 1530); ctx.scale(cu * pulse, cu * pulse);
+      const lab = 'COMMENTE OU CONTACTE-NOUS POUR RÉSERVER';
+      let fs = 44; ctx.font = `${fs}px Anton`; while (ctx.measureText(lab).width > 820 && fs > 28) { fs -= 2; ctx.font = `${fs}px Anton`; }
+      const tw = ctx.measureText(lab).width + 90;
+      ctx.shadowColor = 'rgba(255,107,74,.55)'; ctx.shadowBlur = 40;
+      rr(ctx, -tw / 2, -50, tw, 100, 50); ctx.fillStyle = '#FF6B4A'; ctx.fill(); ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
+      text(lab, 0, 4, `${fs}px Anton`, '#FFFFFF');
+      ctx.restore();
+    }
+  }
+  // signature discrète en haut
+  const wa = ss(4.0, 4.6, t) * (1 - ss(31.4, 31.8, t)) * (1 - (over.tribe ? 1 : 0)) * (1 - (over.loc ? over.loc.a : 0));
+  if (wa > 0) { ctx.save(); ctx.globalAlpha = wa * 0.85; ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 12; text('DEPART TRAVEL SERVICES', 540, 120, '34px Bebas', '#FFF6E5', 'center', 'middle', 10); ctx.restore(); }
+}
+
+// ---------- impacts (secousse + flash) ----------
+const IMPACTS = [{ t: 0.42, s: 16, f: 0.12 }, { t: 6.95, s: 3, f: 0 }, { t: 10.5, s: 6, f: 0 }, { t: 15.45, s: 4, f: 0 }, { t: 36.5, s: 10, f: 0.18 }, { t: 40.15, s: 12, f: 0.12 }];
+function impactState(t) {
+  let s = 0, f = 0;
+  for (const im of IMPACTS) { if (t < im.t) continue; const d = t - im.t; s += im.s * Math.exp(-d * 9); f += im.f * Math.exp(-d * 7); }
+  return { s, f: clamp(f) };
+}
+const GRAIN = []; const VIGNETTE = mk(W, H);
+
+// =====================================================================
+// RENDU
+// =====================================================================
+function render(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
+  ctx.shadowBlur = 0; ctx.shadowColor = 'transparent'; ctx.letterSpacing = '0px';
+  const im = impactState(t); SHX = Math.sin(t * 91.3) * im.s; SHY = Math.cos(t * 73.1) * im.s;
+  // fond : vide chaud, lumière zénithale
+  const bg = ctx.createRadialGradient(540, 900, 100, 540, 960, 1400); bg.addColorStop(0, '#1a1410'); bg.addColorStop(1, '#050403');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  const F = sceneFrame(t);
+  drawGrid(G1, F.cam, IDT, t);
+  if (F.nested) drawGrid(F.nested.g, F.cam, F.nested.T, t);
+  SHX = 0; SHY = 0;
+  drawOverlays(t, F);
+  drawCaptions(t);
+  if (im.f > 0.002) { ctx.fillStyle = `rgba(255,240,210,${im.f})`; ctx.fillRect(0, 0, W, H); }
+  ctx.drawImage(VIGNETTE, 0, 0);
+  ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.28;
+  ctx.drawImage(GRAIN[Math.floor(t * 24) % GRAIN.length], 0, 0, W, H);
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  // fondu final vers le lit de mortier (boucle vers l'image 0)
+  const fe = ss(45.75, 46.0, t);
+  if (fe > 0) { ctx.fillStyle = `rgba(5,4,3,${fe * 0.6})`; ctx.fillRect(0, 0, W, H); }
+}
+
+function makeStoneSprite(size, seed) {
+  const c = mk(size, size), g = c.getContext('2d'), img = g.createImageData(size, size), r = rng(seed);
+  const pits = Array.from({ length: 5 }, () => [r() * size, r() * size, (0.02 + r() * 0.05) * size]);
+  const ox = r() * 50, oy = r() * 50;
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const u = x / size, v = y / size, i = (y * size + x) * 4;
+    let val = 128 + (fbm(ox + u * 6, oy + v * 6) - 0.5) * 50 + (r() - 0.5) * 18;
+    const e = Math.min(u, v, 1 - u, 1 - v);
+    if (e < 0.11) { const k = 1 - e / 0.11; val += (u < 0.11 || v < 0.11) && u + v < 1 ? 46 * k : -54 * k; }
+    val += (0.5 - (u + v) / 2) * 22;
+    const cr = 0.16, cx = clamp(u, cr, 1 - cr), cy = clamp(v, cr, 1 - cr);
+    if (Math.hypot(u - cx, v - cy) > cr * 0.98) val -= 70;
+    for (const [px, py, pr] of pits) { const d = Math.hypot(x - px, y - py); if (d < pr) val -= 40 * (1 - d / pr); }
+    val = clamp(val, 0, 255);
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = val; img.data[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0); return c;
+}
+async function init() {
+  await Promise.all(['40px Anton', '40px Bebas', '500 30px Inter', "800 60px 'Inter Display'"].map(f => document.fonts.load(f, 'Aé')));
+  for (let k = 0; k < 6; k++) { const L = makeStoneSprite(160, 300 + k); SPR_L.push(L); const S = mk(32, 32); S.getContext('2d').drawImage(L, 0, 0, 32, 32); SPR_S.push(S); }
+  TRIBES.forEach(cfg => TRIBE_IMG.push(rasterize(g => drawTribe(g, cfg))));
+  MASK_DEPART = rasterize(g => { g.fillStyle = '#fff'; g.font = '92px Anton'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.letterSpacing = '4px'; const w = g.measureText('DEPART').width; const s = Math.min(1, 200 / w); g.save(); g.translate(108, 184); g.scale(s, 1); g.fillText('DEPART', 0, 0); g.restore(); });
+  MASK_48 = rasterize(g => { g.fillStyle = '#fff'; g.font = '170px Anton'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const w = g.measureText('4.8').width; const s = Math.min(1, 190 / w); g.save(); g.translate(108, 196); g.scale(s, s); g.fillText('4.8', 0, 0); g.restore(); });
+  GLINTS = [[4.6, 1.6, 0.55], [9.2, 1.4, 0.25], [17.0, 1.4, 0.3], [41.2, 1.6, 0.6], [43.0, 1.3, 0.35]];
+  for (let k = 0; k < 6; k++) {
+    const cc = mk(540, 960), gg = cc.getContext('2d'), img = gg.createImageData(540, 960), r = rng(900 + k);
+    for (let i = 0; i < img.data.length; i += 4) { const v = 128 + (r() - 0.5) * 110; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 50; }
+    gg.putImageData(img, 0, 0); GRAIN.push(cc);
+  }
+  const vg = VIGNETTE.getContext('2d'), vr = vg.createRadialGradient(540, 960, 520, 540, 960, 1250);
+  vr.addColorStop(0, 'rgba(0,0,0,0)'); vr.addColorStop(1, 'rgba(0,0,0,.45)'); vg.fillStyle = vr; vg.fillRect(0, 0, W, H);
+}
+window.READY = init();
+window.frameJPEG = (f, q = 0.93) => { render(f / FPS); return cv.toDataURL('image/jpeg', q).split(',')[1]; };
+
+if (!location.search.includes('render')) {
+  const audio = new Audio('audio/soundtrack.wav');
+  let start = null;
+  cv.addEventListener('click', () => { start = performance.now(); audio.currentTime = 0; audio.play().catch(() => {}); document.getElementById('hint').style.display = 'none'; });
+  window.READY.then(() => {
+    start = performance.now();
+    const loop = now => { render(((now - start) / 1000) % DUR); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  });
+} else document.getElementById('hint').remove();
+</script>
+</body>
+</html>
