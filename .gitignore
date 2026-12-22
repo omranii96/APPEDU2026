@@ -1,0 +1,3 @@
+# Vidéos et sons générés (fichiers lourds, contenu de tiers) : gardés hors du dépôt
+media/*.mp4
+media/*.wav
