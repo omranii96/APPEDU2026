@@ -1,0 +1,243 @@
+1
+00:00:00,000 --> 00:00:01,210
+Merry Christmas!
+
+2
+00:00:01,240 --> 00:00:03,550
+Wait, didn't I already give you this sweater?
+
+3
+00:00:03,580 --> 00:00:04,410
+No idea!
+
+4
+00:00:04,440 --> 00:00:05,530
+You sure about that?
+
+5
+00:00:05,560 --> 00:00:06,390
+A gift card!
+
+6
+00:00:06,420 --> 00:00:07,830
+Thanks!
+
+7
+00:00:07,860 --> 00:00:08,750
+How much is on it?
+
+8
+00:00:08,780 --> 00:00:09,970
+A lot! Lots of euros!
+
+9
+00:00:10,000 --> 00:00:10,870
+How much?
+
+10
+00:00:10,900 --> 00:00:11,790
+Twenty-five!
+
+11
+00:00:11,820 --> 00:00:14,030
+Twenty-five... I already spent fifteen!
+
+12
+00:00:14,060 --> 00:00:14,890
+Wait, you spent it?
+
+13
+00:00:14,920 --> 00:00:15,790
+Merry Christmas!
+
+14
+00:00:15,820 --> 00:00:17,310
+Christmas is about sharing!
+
+15
+00:00:17,340 --> 00:00:19,430
+So, where's my present?
+
+16
+00:00:19,460 --> 00:00:21,230
+I gave you... health!
+
+17
+00:00:21,260 --> 00:00:23,150
+I got you a gym membership!
+
+18
+00:00:23,180 --> 00:00:23,770
+The gym?
+
+19
+00:00:23,800 --> 00:00:24,510
+The real gym?
+
+20
+00:00:24,540 --> 00:00:26,590
+After that Christmas dinner? You need it!
+
+21
+00:00:26,620 --> 00:00:28,890
+Yeah, because we ate well!
+
+22
+00:00:28,920 --> 00:00:31,930
+Three months, two people, one goal!
+
+23
+00:00:31,960 --> 00:00:33,930
+I'm doing this for your own good!
+
+24
+00:00:33,960 --> 00:00:35,770
+The budget is three hundred euros!
+
+25
+00:00:35,800 --> 00:00:37,790
+But I had no idea what to get you!
+
+26
+00:00:37,820 --> 00:00:39,430
+Why don't you just ask Gemini?
+
+27
+00:00:39,460 --> 00:00:39,930
+Gemini!
+
+28
+00:00:39,960 --> 00:00:41,210
+Ooh, what is it?
+
+29
+00:00:41,240 --> 00:00:42,370
+Two plane tickets!
+
+30
+00:00:42,400 --> 00:00:43,370
+To Italy!
+
+31
+00:00:43,400 --> 00:00:45,250
+Oh, I can go with my girlfriend!
+
+32
+00:00:45,280 --> 00:00:47,290
+Wait, your girlfriend's coming with us?
+
+33
+00:00:47,320 --> 00:00:48,170
+What do you mean, us?
+
+34
+00:00:48,200 --> 00:00:50,150
+It's for me and my girlfriend!
+
+35
+00:00:50,180 --> 00:00:51,830
+No, it's you and me!
+
+36
+00:00:51,860 --> 00:00:52,910
+She'll pay her own!
+
+37
+00:00:52,940 --> 00:00:53,410
+No!
+
+38
+00:00:53,440 --> 00:00:55,770
+With this prompt in Google Gemini,
+
+39
+00:00:55,800 --> 00:00:58,390
+in seconds, Gemini suggests gift ideas
+
+40
+00:00:58,420 --> 00:01:00,510
+that stay within my budget!
+
+41
+00:01:00,540 --> 00:01:03,430
+Then it saves them straight to my Google Keep list!
+
+42
+00:01:03,460 --> 00:01:05,430
+Plus a reminder in Google Calendar
+
+43
+00:01:05,460 --> 00:01:07,750
+to go shopping on December twentieth!
+
+44
+00:01:07,780 --> 00:01:08,710
+There you go!
+
+45
+00:01:08,740 --> 00:01:10,070
+Simple and effective!
+
+46
+00:01:10,100 --> 00:01:11,550
+Now I know what to get!
+
+47
+00:01:11,580 --> 00:01:12,150
+Good!
+
+48
+00:01:12,180 --> 00:01:13,090
+Thanks, Gemini!
+
+49
+00:01:13,120 --> 00:01:14,030
+So, do you like it?
+
+50
+00:01:14,060 --> 00:01:14,890
+Yeah, it's fine!
+
+51
+00:01:14,920 --> 00:01:15,390
+Hate it?
+
+52
+00:01:15,420 --> 00:01:16,290
+No, it's fine!
+
+53
+00:01:16,320 --> 00:01:17,290
+No, you hate it!
+
+54
+00:01:17,320 --> 00:01:19,130
+Bro, I just don't react much!
+
+55
+00:01:19,160 --> 00:01:20,970
+Thanks so much, really, but...
+
+56
+00:01:21,000 --> 00:01:22,650
+Of course, gifts are a pleasure!
+
+57
+00:01:22,680 --> 00:01:24,570
+No, no, no, if you hate it, just say so!
+
+58
+00:01:24,600 --> 00:01:26,110
+Bro, you got me bananas!
+
+59
+00:01:26,140 --> 00:01:26,550
+A gift!
+
+60
+00:01:26,580 --> 00:01:28,610
+You want another gift? Fine, whatever!
+
+61
+00:01:28,640 --> 00:01:29,500
+Are you crying?
