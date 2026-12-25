@@ -1,0 +1,1631 @@
+[
+ {
+  "id": "R01",
+  "titre": "Plus que trois jours",
+  "format": "reel",
+  "famille": "Cinematic Island",
+  "public": "diaspora",
+  "concept": "VD-128",
+  "langue": "fr",
+  "legende": "Trois dodos. Tu as déjà fait ta valise, avoue.\n\nTu arrives quel jour, toi ?",
+  "fichiers": [
+   "rendus/R01.mp4"
+  ],
+  "assets": [
+   "V-042"
+  ],
+  "cout": 0,
+  "script": "0-2 s : la main devant le hublot, le compte à rebours. 2-6 s : la mer, d'un coup.",
+  "son": "à ajouter dans Instagram",
+  "promesse": "Votre record absolu, 8 356 « j'aime », parlait d'attendre le départ. Ici, même émotion, avec vos images.",
+  "a_savoir": "Une femme est assise au loin : son accord, ou on coupe à 4 s.",
+  "alt": "0-2 s : la main devant le hublot, le compte à rebours. 2-6 s : la mer, d'un coup.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "titre": "Juste le bruit de la mer",
+  "format": "reel",
+  "famille": "Cinematic Island",
+  "public": "tout le monde",
+  "concept": "VD-005",
+  "langue": "fr",
+  "legende": "Mets le son.",
+  "fichiers": [
+   "rendus/R02.mp4"
+  ],
+  "assets": [
+   "V-031"
+  ],
+  "cout": 0,
+  "script": "Un seul plan de 12 s : la vague arrive, repart, et on tourne doucement la tête. Aucun texte, aucune musique.",
+  "son": "son d'origine, gardé",
+  "promesse": "Le seul Reel qui donne envie de le repasser en boucle au bureau.",
+  "a_savoir": "Le spectre du son montre des vagues, sans musique. Je ne peux pas l'écouter : vérifiez qu'on n'entend pas de voix.",
+  "alt": "Un seul plan de 12 s : la vague arrive, repart, et on tourne doucement la tête. Aucun texte, aucune musique.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "titre": "Dès que tu vois ça",
+  "format": "reel",
+  "famille": "Travel Diary",
+  "public": "diaspora",
+  "concept": "VD-125",
+  "langue": "fr",
+  "legende": "Le bac d'Ajim. Tu coupes le moteur, tu descends, et tu envoies « on arrive » à toute la famille.",
+  "fichiers": [
+   "rendus/R03.mp4"
+  ],
+  "assets": [
+   "V-060"
+  ],
+  "cout": 0,
+  "script": "La route qui descend au port d'Ajim, l'eau, le bac, les voitures qui embarquent.",
+  "son": "à ajouter dans Instagram",
+  "promesse": "Personne d'autre que les gens d'ici ne reconnaît ce moment. C'est fait pour être envoyé à un cousin.",
+  "a_savoir": "Coupé juste avant que la plaque de la voiture ne devienne lisible.",
+  "alt": "La route qui descend au port d'Ajim, l'eau, le bac, les voitures qui embarquent.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "titre": "Ton premier matin ici",
+  "format": "reel",
+  "famille": "Cinematic Island",
+  "public": "première visite",
+  "concept": "VD-003",
+  "langue": "fr",
+  "legende": "Aghir, de bonne heure. Le café peut attendre, l'eau non.",
+  "fichiers": [
+   "rendus/R04.mp4"
+  ],
+  "assets": [
+   "V-077"
+  ],
+  "cout": 0,
+  "script": "Les pieds encore à l'ombre, puis la plage, puis l'eau.",
+  "son": "à ajouter dans Instagram",
+  "promesse": "On vit le réveil à la place de celui qui regarde.",
+  "a_savoir": "Filmé en septembre 2020.",
+  "alt": "Les pieds encore à l'ombre, puis la plage, puis l'eau.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "titre": "À cheval, dans l'eau",
+  "format": "reel",
+  "famille": "Travel Diary",
+  "public": "amis, couples",
+  "concept": "VD-051",
+  "langue": "fr",
+  "legende": "Sidi Jmour, vu d'en haut du cheval.\n\nTu montes ou tu as peur qu'il s'assoie dedans ?",
+  "fichiers": [
+   "rendus/R05.mp4"
+  ],
+  "assets": [
+   "V-058"
+  ],
+  "cout": 0,
+  "script": "Vu de la selle, du début à la fin. Le cheval avance, l'eau monte.",
+  "son": "à ajouter dans Instagram",
+  "promesse": "Votre vidéo la plus aimée d'avril 2022 (542). On garde le meilleur et on enlève l'habillage.",
+  "a_savoir": "Ne pas promettre la balade sans une adresse qui la propose encore.",
+  "alt": "Vu de la selle, du début à la fin. Le cheval avance, l'eau monte.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "titre": "Il manque juste toi",
+  "format": "reel",
+  "famille": "Cinematic Island",
+  "public": "à deux, entre amis",
+  "concept": "VD-053",
+  "langue": "fr",
+  "legende": "Il reste une place à l'avant. Envoie ça à la personne qui dit toujours « l'année prochaine ».",
+  "fichiers": [
+   "rendus/R06.mp4"
+  ],
+  "assets": [
+   "V-018"
+  ],
+  "cout": 0,
+  "script": "Le bateau avance, l'eau change de couleur, la phrase arrive à la moitié.",
+  "son": "à ajouter dans Instagram",
+  "promesse": "Une vraie raison de l'envoyer à quelqu'un, sans « tag 3 amis ».",
+  "a_savoir": "",
+  "alt": "Le bateau avance, l'eau change de couleur, la phrase arrive à la moitié.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "titre": "Sept couchers de soleil",
+  "format": "reel",
+  "famille": "Cinematic Island",
+  "public": "tout le monde",
+  "concept": "VD-222",
+  "langue": "fr",
+  "legende": "Le 3 ou le 7 ?\n\nMoi j'hésite encore.",
+  "fichiers": [
+   "rendus/R07.mp4"
+  ],
+  "assets": [
+   "V-064",
+   "V-066",
+   "V-088",
+   "V-079",
+   "V-076",
+   "V-059",
+   "V-054"
+  ],
+  "cout": 0,
+  "script": "Sept endroits, sept ciels, deux secondes chacun, numérotés.",
+  "son": "à ajouter dans Instagram",
+  "promesse": "On regarde jusqu'au bout pour choisir, et on répond avec un chiffre.",
+  "a_savoir": "« Moi » : la légende est signée par vous, changez-la si votre choix est fait.",
+  "alt": "Sept endroits, sept ciels, deux secondes chacun, numérotés.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "titre": "Le bureau peut attendre",
+  "format": "reel",
+  "famille": "Cinematic Island",
+  "public": "ceux qui travaillent",
+  "concept": "hors référentiel",
+  "langue": "fr",
+  "legende": "Réunion à 14 h. Caméra coupée, évidemment.",
+  "fichiers": [
+   "rendus/R08.mp4"
+  ],
+  "assets": [
+   "V-083",
+   "V-089",
+   "V-094",
+   "V-092",
+   "V-085"
+  ],
+  "cout": 0,
+  "script": "L'eau de tout près, cinq plans, de plus en plus large.",
+  "son": "à ajouter dans Instagram",
+  "promesse": "Une blague que tout le monde a déjà pensée.",
+  "a_savoir": "",
+  "alt": "L'eau de tout près, cinq plans, de plus en plus large.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "titre": "Pas les Maldives",
+  "format": "reel",
+  "famille": "Cinematic Island",
+  "public": "voyageurs français",
+  "concept": "VD-022",
+  "langue": "fr",
+  "legende": "On nous la fait à chaque photo.\n\nPas de décalage horaire, pas de douze heures d'avion. Juste Djerba.",
+  "fichiers": [
+   "rendus/R09.mp4"
+  ],
+  "assets": [
+   "V-080"
+  ],
+  "cout": 0,
+  "script": "La phrase d'entrée, puis la plage qui la prouve.",
+  "son": "à ajouter dans Instagram",
+  "promesse": "Votre phrase de 2020 a eu le meilleur taux de commentaires du compte. Elle revient, mieux montée.",
+  "a_savoir": "",
+  "alt": "La phrase d'entrée, puis la plage qui la prouve.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "titre": "Le port, quand ça se calme",
+  "format": "reel",
+  "famille": "Travel Diary",
+  "public": "habitants",
+  "concept": "VD-146",
+  "langue": "fr",
+  "legende": "Houmt Souk, au port. Les filets sont rangés, enfin presque.",
+  "fichiers": [
+   "rendus/R10.mp4"
+  ],
+  "assets": [
+   "V-052"
+  ],
+  "cout": 0,
+  "script": "Les filets, les bouées, le soleil derrière les barques. Lent.",
+  "son": "à ajouter dans Instagram",
+  "promesse": "L'île qui travaille, pas seulement celle des transats.",
+  "a_savoir": "Un pêcheur est de dos dans la vidéo d'origine ; il n'apparaît pas de face.",
+  "alt": "Les filets, les bouées, le soleil derrière les barques. Lent.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "titre": "Tu voulais juste poser ta serviette",
+  "format": "reel",
+  "famille": "Humans of Djerba",
+  "public": "familles",
+  "concept": "hors référentiel",
+  "langue": "fr",
+  "legende": "Ils étaient là avant toi, techniquement.",
+  "fichiers": [
+   "rendus/R11.mp4"
+  ],
+  "assets": [
+   "V-082"
+  ],
+  "cout": 0,
+  "script": "Un dromadaire et un cheval passent au bord de l'eau. « Eux aussi. »",
+  "son": "à ajouter dans Instagram",
+  "promesse": "De l'humour sorti d'une vraie scène, sans mème emprunté.",
+  "a_savoir": "",
+  "alt": "Un dromadaire et un cheval passent au bord de l'eau. « Eux aussi. »",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "titre": "Le seul programme : aucun programme",
+  "format": "reel",
+  "famille": "Luxury Editorial",
+  "public": "couples, amis",
+  "concept": "VD-088",
+  "langue": "fr",
+  "legende": "10 h : la plage.\n13 h : la plage, mais on a mangé.\n17 h : tu as deviné.",
+  "fichiers": [
+   "rendus/R12.mp4"
+  ],
+  "assets": [
+   "V-084",
+   "V-078"
+  ],
+  "cout": 0,
+  "script": "L'ombre, la plage, le parasol. Rien ne se passe, c'est le sujet.",
+  "son": "à ajouter dans Instagram",
+  "promesse": "La légende fait la blague, l'image fait le repos.",
+  "a_savoir": "Des baigneurs sont visibles de loin.",
+  "alt": "L'ombre, la plage, le parasol. Rien ne se passe, c'est le sujet.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "P01",
+  "titre": "Les chapeaux",
+  "format": "photo",
+  "famille": "Luxury Editorial",
+  "public": "habitués",
+  "concept": "hors référentiel",
+  "langue": "fr",
+  "legende": "Ils ont suspendu des chapeaux de paille au plafond. Depuis, tout le monde mange la tête en l'air.",
+  "fichiers": [
+   "rendus/P01.jpg"
+  ],
+  "assets": [
+   "P-095"
+  ],
+  "cout": 0,
+  "promesse": "Votre photo la plus aimée (972). Recadrée pour retirer une marque de bière à droite.",
+  "a_savoir": "Terrasse à identifier : on ajoute son nom si vous le voulez.",
+  "alt": "Des dizaines de chapeaux de paille suspendus au plafond d'une terrasse, au coucher du soleil, face à la mer.",
+  "claims": [],
+  "sources": [
+   "https://www.instagram.com/p/CP5QPHVttSc/"
+  ],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "P02",
+  "titre": "Les flamants de Guellala",
+  "format": "photo",
+  "famille": "Pure Photography",
+  "public": "nature",
+  "concept": "VD-018",
+  "langue": "fr",
+  "legende": "Celui de droite a rangé sa tête. On fait pareil le dimanche.\n\nPhoto : Skander Zarrad, CC BY-SA 4.0, recadrée.",
+  "fichiers": [
+   "rendus/P02.jpg"
+  ],
+  "assets": [
+   "VDM-P011"
+  ],
+  "cout": 0,
+  "promesse": "Photo nette, située à Guellala par ses coordonnées, droits clairs. Remplace l'ancienne photo du compte, trop retouchée.",
+  "a_savoir": "Photo de 2023 : ne pas laisser croire qu'elle est du jour.",
+  "alt": "Des flamants roses debout dans l'eau peu profonde, l'un regarde au loin, l'autre a la tête repliée.",
+  "claims": [],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Un_groupe_de_flamants_roses_%C3%A0_Guellala_-_Djerba.jpg"
+  ],
+  "blocages": []
+ },
+ {
+  "id": "P03",
+  "titre": "La piste",
+  "format": "photo",
+  "famille": "Pure Photography",
+  "public": "tous",
+  "concept": "hors référentiel",
+  "langue": "fr",
+  "legende": "À droite, c'est écrit en arabe. À gauche, c'est ouvert. Tu passes par où ?",
+  "fichiers": [
+   "rendus/P03.jpg"
+  ],
+  "assets": [
+   "P-109"
+  ],
+  "cout": 0,
+  "promesse": "Un ciel gris, une maison blanche, un chemin. L'hiver ici, sans filtre bleu.",
+  "a_savoir": "Vérifier ce que dit le panneau avant de publier la légende.",
+  "alt": "Une maison blanche au toit pointu et à la porte turquoise, au bord d'une piste de sable, sous un ciel gris.",
+  "claims": [],
+  "sources": [
+   "https://www.instagram.com/p/CJD9jRJBjMh/"
+  ],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "P04",
+  "titre": "Houmt Souk, 11 h",
+  "format": "photo",
+  "famille": "Humans of Djerba",
+  "public": "habitants, diaspora",
+  "concept": "VD-146",
+  "langue": "fr",
+  "legende": "Il connaît la rue par cœur. Toi, tu t'arrêtes tous les trois mètres.",
+  "fichiers": [
+   "rendus/P04.jpg"
+  ],
+  "assets": [
+   "P-111"
+  ],
+  "cout": 0,
+  "promesse": "Un homme, son ombre, la rue du souk. Pas un décor vide : quelqu'un qui y vit.",
+  "a_savoir": "De dos, non reconnaissable. Rue et heure à confirmer.",
+  "alt": "Un homme de dos, en vêtement marron et chapeau, marche dans la rue du souk. Son ombre s'étire sur les pavés.",
+  "claims": [],
+  "sources": [
+   "https://www.instagram.com/p/CIvTYG0h80E/"
+  ],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "P05",
+  "titre": "Lella Hadhria",
+  "format": "photo",
+  "famille": "Pure Photography",
+  "public": "tous",
+  "concept": "VD-178",
+  "langue": "fr",
+  "legende": "Lella Hadhria, quand il n'y a plus personne. Tu amènes qui ici ?\n\nPhoto : Eyakaddour, CC BY-SA 4.0, recadrée.",
+  "fichiers": [
+   "rendus/P05.jpg"
+  ],
+  "assets": [
+   "VDM-P010"
+  ],
+  "cout": 0,
+  "promesse": "Un vrai lieu nommé, une lumière calme, droits clairs. Remplace la roue, jolie mais sans lieu.",
+  "a_savoir": "Photo de 2018 : vérifier que l'endroit ressemble encore à ça.",
+  "alt": "Trois palmiers au bord d'une lagune calme, au crépuscule.",
+  "claims": [],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Lagune_de_Lella_Hadhria.jpg"
+  ],
+  "blocages": []
+ },
+ {
+  "id": "P06",
+  "titre": "Marée basse",
+  "format": "photo",
+  "famille": "Pure Photography",
+  "public": "familles",
+  "concept": "hors référentiel",
+  "langue": "fr",
+  "legende": "Marée basse. Tu marches, tu marches, et l'eau est toujours aux chevilles.\n\nPhoto : Eyakaddour, CC BY-SA 4.0, recadrée.",
+  "fichiers": [
+   "rendus/P06.jpg"
+  ],
+  "assets": [
+   "VDM-P005"
+  ],
+  "cout": 0,
+  "promesse": "Des gens, de l'espace, une sensation que ceux d'ici connaissent. Remplace le borj, trop gris.",
+  "a_savoir": "Plage exacte non précisée par l'auteur : on ne la nomme pas.",
+  "alt": "Marée basse : des gens marchent au loin dans une eau très peu profonde, sous un ciel bleu.",
+  "claims": [],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_Djerba.jpg"
+  ],
+  "blocages": []
+ },
+ {
+  "id": "C01",
+  "titre": "Deux jours à Djerba, sans courir",
+  "format": "carrousel",
+  "famille": "Island Guide",
+  "public": "première visite",
+  "concept": "VD-098",
+  "langue": "fr",
+  "legende": "Le programme est court exprès.\n\nRegarde juste quel jour tu tombes : le grand marché de Houmt Souk, c'est lundi et jeudi, et la Ghriba ne se visite pas le samedi. Si ton deuxième jour est un samedi, échange les deux.\n\nHoraires et prix relevés le 25 décembre 2026. Un coup de fil avant de te déplacer, ça évite les mauvaises surprises.",
+  "fichiers": [
+   "rendus/C01-1.jpg",
+   "rendus/C01-2.jpg",
+   "rendus/C01-3.jpg",
+   "rendus/C01-4.jpg",
+   "rendus/C01-5.jpg",
+   "rendus/C01-6.jpg",
+   "rendus/C01-7.jpg",
+   "rendus/C01-8.jpg"
+  ],
+  "assets": [
+   "P-233",
+   "P-089",
+   "c022",
+   "c001"
+  ],
+  "cout": 0,
+  "promesse": "Le premier réflexe de quelqu'un qui réserve : combien de temps, dans quel ordre, et quel jour éviter.",
+  "alt": "Deux jours à Djerba, sans courir / Jour 1, le matin / À midi, ton poisson / Jour 2, Erriadh puis Guellala / Le temps de route / S'il pleut, ou si ça souffle / Quelques prix, pour te situer / La slide à garder",
+  "textes": [
+   {
+    "titre": "Deux jours à Djerba, sans courir",
+    "texte": "Les ruelles, la plage, les potiers. Et du temps entre les trois."
+   },
+   {
+    "titre": "Jour 1, le matin",
+    "lignes": [
+     "**9 h.** La criée au poisson. Les prix se crient du haut d'une chaise.",
+     "**10 h.** Les souks. Lundi et jeudi, il y a aussi le grand marché.",
+     "**11 h 30.** À pied jusqu'au port et au Borj El Kébir."
+    ]
+   },
+   {
+    "titre": "À midi, ton poisson",
+    "texte": "Tu le choisis au marché, un resto d'à côté te le grille. Demande avant le prix au kilo **et** celui de la cuisson.\n\nEnsuite, la plage de Sidi Mahrez est à 9 km."
+   },
+   {
+    "titre": "Jour 2, Erriadh puis Guellala",
+    "lignes": [
+     "**Le matin.** La Ghriba, de 9 h à midi. Épaules et genoux couverts.",
+     "**Juste après.** Les fresques de Djerbahood, à pied, 1 h 15.",
+     "**L'après-midi.** Les potiers de Guellala, 1 h 30."
+    ]
+   },
+   {
+    "titre": "Le temps de route",
+    "texte": "Sans circulation. En été et les jours de marché, ajoute un peu.",
+    "lignes": [
+     [
+      "Aéroport → Houmt Souk",
+      "9 km",
+      "15 à 20 min"
+     ],
+     [
+      "Houmt Souk → Erriadh",
+      "6,6 km",
+      "7 min"
+     ],
+     [
+      "Houmt Souk → Midoun",
+      "17 km",
+      "18 min"
+     ],
+     [
+      "Houmt Souk → Guellala",
+      "20 km",
+      "25 min"
+     ]
+    ],
+    "pied": "Sources : Rome2Rio et guides en ligne, relevé le 25/12/2026."
+   },
+   {
+    "titre": "S'il pleut, ou si ça souffle",
+    "texte": "À la place de la plage, va à Djerba Explore, côté Midoun. Le musée a 13 salles. C'est ouvert de 9 h à 17 h, fermé le lundi.\n\nEt ne compte pas sur le bac d'Ajim : par grand vent, il s'arrête.",
+    "pied": "Photo : Michel Mougey, CC BY 3.0"
+   },
+   {
+    "titre": "Quelques prix, pour te situer",
+    "texte": "Taxis estimés au tarif de jour.",
+    "lignes": [
+     [
+      "Bus aéroport → Houmt Souk",
+      "1 DT"
+     ],
+     [
+      "Taxi Houmt Souk → Erriadh",
+      "environ 5 DT"
+     ],
+     [
+      "Taxi Houmt Souk → Guellala",
+      "13 à 15 DT"
+     ],
+     [
+      "Djerba Explore",
+      "37 DT, enfant 24 DT"
+     ],
+     [
+      "Les fresques d'Erriadh",
+      "gratuit"
+     ]
+    ],
+    "pied": "Relevé le 25/12/2026. Sources : OACA, Djerba Explore, guides."
+   },
+   {
+    "titre": "La slide à garder",
+    "lignes": [
+     [
+      "Lundi, jeudi",
+      "Grand marché à Houmt Souk."
+     ],
+     [
+      "Vendredi",
+      "Marché à Midoun."
+     ],
+     [
+      "Samedi",
+      "Pas de visite à la Ghriba."
+     ],
+     [
+      "Lundi",
+      "Djerba Explore est fermé."
+     ],
+     [
+      "Après 21 h",
+      "Le taxi coûte moitié plus cher."
+     ]
+    ]
+   }
+  ],
+  "claims": [
+   "FA-001",
+   "FA-005",
+   "FA-014",
+   "FA-015",
+   "FA-016",
+   "FA-017",
+   "FA-018",
+   "FA-019",
+   "FA-020",
+   "FA-021",
+   "FA-022",
+   "FA-023",
+   "FA-024",
+   "FA-025",
+   "FA-026",
+   "FA-027",
+   "FA-029",
+   "FA-030",
+   "FA-032",
+   "FA-035",
+   "FA-036",
+   "FA-038"
+  ],
+  "sources": [
+   "http://www.oaca.nat.tn/index.php?id=1163",
+   "https://djerba.holiday/destinations/djerba/guellala",
+   "https://en.wikipedia.org/wiki/Borj_El_Kebir",
+   "https://generationvoyage.fr/djerba-local/",
+   "https://guide-voyage-tunisie.com/en/the-fish-market-of-houmt-souk",
+   "https://guide-voyage-tunisie.com/gvt/fresh-fish-grill",
+   "https://kapitalis.com/tunisie/?p=5427615",
+   "https://pixidia.com/exp-act/djerbahood-a-erriadh/",
+   "https://pixidia.com/exp-act/poterie-de-guellala-2/",
+   "https://www.arrivalguides.com/fr/Travelguide/djerba/doandsee/plage-de-sidi-mahrez-91367",
+   "https://www.djerbaexplore.com/en/lalla_hadria_musuem_2/",
+   "https://www.djerbaexplore.com/en/pratical_info/",
+   "https://www.lapresse.tn/2026/04/02/djerba-suspension-des-bacs-en-raison-du-mauvais-temps/",
+   "https://www.oaca.nat.tn/web/aeroport-djerba/quitter-l-aeroport",
+   "https://www.oaca.nat.tn/web/aeroport-djerba/serendreaeroport",
+   "https://www.omio.fr/aeroports/tunisie/houmt-souk/aeroport-international-de-djerba-zarzis-dje-ivtty",
+   "https://www.rome2rio.com/s/Djerba-Tunisia/Djerba-Midoun",
+   "https://www.rome2rio.com/s/Djerba-Tunisia/Erriadh",
+   "https://www.routard.com/fr/guide/afrique/tunisie/djerba-jerba/hara-sghira/synagogue-de-la-ghriba"
+  ],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   },
+   {
+    "code": "FACT_EXPIRED",
+    "motif": "Prix et horaires lus dans des extraits de recherche : ouvrir les pages citées, et appeler si besoin, juste avant de publier."
+   }
+  ]
+ },
+ {
+  "id": "C03",
+  "titre": "Djerba sans voiture",
+  "format": "carrousel",
+  "famille": "Island Guide",
+  "public": "petit budget, solo",
+  "concept": "VD-117",
+  "langue": "fr",
+  "legende": "On s'en sort très bien sans voiture, à condition d'accepter d'attendre un peu.\n\nLe bus ne coûte presque rien mais il passe rarement, alors c'est le taxi qui fait le gros du travail. Regarde les nouvelles avant de venir : les taxis de l'île ont fait grève une semaine début novembre 2026.\n\nTarifs et horaires relevés le 25 décembre 2026.",
+  "fichiers": [
+   "rendus/C03-1.jpg",
+   "rendus/C03-2.jpg",
+   "rendus/C03-3.jpg",
+   "rendus/C03-4.jpg",
+   "rendus/C03-5.jpg",
+   "rendus/C03-6.jpg",
+   "rendus/C03-7.jpg"
+  ],
+  "assets": [
+   "V-057",
+   "V-060",
+   "c001"
+  ],
+  "cout": 0,
+  "promesse": "Une question que tout le monde pose, avec les vrais horaires au lieu de « facile ».",
+  "alt": "Tu viens sans voiture ? Ça se fait. / Tu sors de l'aéroport / Ce que le compteur affiche au départ / Depuis la gare de Houmt Souk / Le bac, seulement pour quitter l'île / Une journée, trois taxis / À regarder la veille",
+  "textes": [
+   {
+    "titre": "Tu viens sans voiture ? Ça se fait.",
+    "texte": "Le taxi pour presque tout, le bus quand l'heure tombe bien."
+   },
+   {
+    "titre": "Tu sors de l'aéroport",
+    "lignes": [
+     [
+      "Le bus, 1 DT",
+      "Pour Houmt Souk : 7 h 30, 8 h 30, 12 h 40, 17 h 40 et 18 h 40."
+     ],
+     [
+      "Après 18 h 40",
+      "C'est taxi, il n'y a plus de bus."
+     ],
+     [
+      "Le dimanche",
+      "Le site de l'aéroport ne précise rien. Demande sur place."
+     ]
+    ],
+    "pied": "Source : page de l'aéroport Djerba-Zarzis (OACA), relevé le 25/12/2026."
+   },
+   {
+    "titre": "Ce que le compteur affiche au départ",
+    "texte": "Avant de monter : « Le compteur, s'il te plaît. »",
+    "lignes": [
+     [
+      "En ville",
+      "0,900 DT"
+     ],
+     [
+      "À l'aéroport",
+      "4,500 DT"
+     ],
+     [
+      "De 21 h à 5 h",
+      "+ 50 %"
+     ],
+     [
+      "Bagage de plus de 10 kg",
+      "1 DT"
+     ]
+    ],
+    "pied": "Une hausse est demandée depuis novembre 2026. Vérifie avant de partir."
+   },
+   {
+    "titre": "Depuis la gare de Houmt Souk",
+    "lignes": [
+     [
+      "Vers Midoun",
+      "5 bus par jour, 25 minutes."
+     ],
+     [
+      "Vers Ajim",
+      "Un bus toutes les 4 heures environ, 25 minutes."
+     ],
+     [
+      "Les louages",
+      "Ces minibus partagés partent de la gare routière."
+     ],
+     [
+      "Le bon réflexe",
+      "Prends en photo les horaires affichés. Ceux du retour aussi."
+     ]
+    ]
+   },
+   {
+    "titre": "Le bac, seulement pour quitter l'île",
+    "texte": "Il relie Ajim à Jorf, sur le continent. L'été, en voiture, l'attente va d'une demi-heure à trois heures. Par grand vent, il ne part pas.\n\nL'autre sortie, c'est la chaussée d'El Kantara, vers Zarzis.",
+    "pied": "Attente : chiffres de l'été 2025."
+   },
+   {
+    "titre": "Une journée, trois taxis",
+    "lignes": [
+     "**Matin.** Houmt Souk → Erriadh, environ 5 DT.",
+     "**Midi.** Retour, environ 5 DT.",
+     "**Après-midi.** Midoun, environ 11 DT, ou le bus.",
+     "Calcul au tarif de jour, sans attente."
+    ]
+   },
+   {
+    "titre": "À regarder la veille",
+    "lignes": [
+     [
+      "Le bus de l'aéroport",
+      "oaca.nat.tn"
+     ],
+     [
+      "Les bus de l'île",
+      "À la gare routière, ou srtm.tn"
+     ],
+     [
+      "Les taxis",
+      "Pas de grève annoncée ?"
+     ],
+     [
+      "Tu atterris après 21 h",
+      "Compte le tarif de nuit."
+     ]
+    ]
+   }
+  ],
+  "claims": [
+   "FA-001",
+   "FA-003",
+   "FA-004",
+   "FA-005",
+   "FA-006",
+   "FA-008",
+   "FA-009",
+   "FA-010",
+   "FA-011",
+   "FA-012",
+   "FA-013",
+   "FA-014",
+   "FA-020",
+   "FA-051"
+  ],
+  "sources": [
+   "https://businessnews.com.tn/2026/11/03/taxis-individuels-de-09-a-17-dinar-au-compteur-la-colere-monte-face-aux-promesses-non-tenues/1426793/",
+   "https://kapitalis.com/tunisie/?p=5427615",
+   "https://www.h2020-flow.eu/Tunisia.php",
+   "https://www.lapresse.tn/2026/04/02/djerba-suspension-des-bacs-en-raison-du-mauvais-temps/",
+   "https://www.mediaterranee.com/1352026-bac-de-djerba-jusqua-3-h-dattente-le-pont-annonce-de-nouveau.html",
+   "https://www.oaca.nat.tn/web/aeroport-djerba/quitter-l-aeroport",
+   "https://www.oaca.nat.tn/web/aeroport-djerba/serendreaeroport",
+   "https://www.petitfute.com/d1637-djerba-et-sa-region/c1122-voyage-transports",
+   "https://www.rome2rio.com/s/Ajim/Houmt-El-Souk",
+   "https://www.rome2rio.com/s/Djerba/Midoun",
+   "https://www.tuniscope.com/article/444315/actu-arabe/arabe/taxi-042612"
+  ],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   },
+   {
+    "code": "FACT_EXPIRED",
+    "motif": "Prix et horaires lus dans des extraits de recherche : ouvrir les pages citées, et appeler si besoin, juste avant de publier."
+   }
+  ]
+ },
+ {
+  "id": "C05",
+  "titre": "Djerba à l'UNESCO, ça veut dire quoi ?",
+  "format": "carrousel",
+  "famille": "Island Guide",
+  "public": "habitants, culture",
+  "concept": "VD-155",
+  "langue": "fr",
+  "legende": "On dit souvent « Djerba est classée ». En vrai, ce sont sept zones et 24 monuments, et ce que l'UNESCO a retenu, c'est surtout une façon d'habiter : des maisons éparpillées, chacune au milieu de ses terres.\n\nSi ta famille a un menzel, vous l'appelez comment, la grande pièce ?\n\nPhotos : Rais67 (CC BY 4.0), Ondřej Havelka (CC BY 4.0), Synek125 (CC BY 3.0). Images recadrées.",
+  "fichiers": [
+   "rendus/C05-1.jpg",
+   "rendus/C05-2.jpg",
+   "rendus/C05-3.jpg",
+   "rendus/C05-4.jpg",
+   "rendus/C05-5.jpg",
+   "rendus/C05-6.jpg",
+   "rendus/C05-7.jpg"
+  ],
+  "assets": [
+   "c071",
+   "VDM-P017",
+   "c191",
+   "c001"
+  ],
+  "cout": 0,
+  "promesse": "On corrige une idée fausse, sans faire la leçon.",
+  "alt": "Djerba à l'UNESCO, ça veut dire quoi ? / Sept zones, 24 monuments / Trois mots et tu comprends l'île / Temlel, pour voir un vrai menzel / Trois religions, un seul dossier / Avant d'entrer quelque part / Pour briller à table",
+  "textes": [
+   {
+    "titre": "Djerba à l'UNESCO, ça veut dire quoi ?",
+    "texte": "Indice : ce n'est pas pour les plages."
+   },
+   {
+    "titre": "Sept zones, 24 monuments",
+    "texte": "Pas toute l'île. Les monuments, ce sont 22 mosquées, la synagogue El Ghriba et l'église Saint-Nicolas. Ici, cinq repères parmi eux."
+   },
+   {
+    "titre": "Trois mots et tu comprends l'île",
+    "lignes": [
+     [
+      "Houma",
+      "Le quartier. Il réunit plusieurs menzels."
+     ],
+     [
+      "Menzel",
+      "Le domaine d'une famille, avec ses terres autour."
+     ],
+     [
+      "Houch",
+      "La maison, au milieu. Fermée vers l'extérieur, des tours aux angles."
+     ]
+    ],
+    "pied": "Djerba vue d'avion, 2010. Photo : Synek125, CC BY 3.0"
+   },
+   {
+    "titre": "Temlel, pour voir un vrai menzel",
+    "texte": "236 hectares à l'est, près de Midoun. Les familles vivaient et travaillaient là. Beaucoup de maisons sont encore habitées : regarde depuis le chemin, on n'entre pas sans invitation."
+   },
+   {
+    "titre": "Trois religions, un seul dossier",
+    "texte": "La Ghriba est sur la même liste que les 22 mosquées et l'église Saint-Nicolas. C'est aussi ça, l'histoire de l'île.",
+    "pied": "Photo : Ondřej Havelka, CC BY 4.0"
+   },
+   {
+    "titre": "Avant d'entrer quelque part",
+    "lignes": [
+     [
+      "Une mosquée où l'on prie",
+      "Elle est en général réservée aux musulmans. De l'extérieur, c'est déjà beau."
+     ],
+     [
+      "El Ghriba",
+      "Tête, épaules et genoux couverts. Fermée aux visiteurs le samedi."
+     ],
+     [
+      "Quelqu'un dans ton cadre",
+      "Tu demandes d'abord."
+     ]
+    ]
+   },
+   {
+    "titre": "Pour briller à table",
+    "lignes": [
+     [
+      "La date",
+      "18 septembre 2023."
+     ],
+     [
+      "Le compte",
+      "Sept zones et 24 monuments, pas l'île entière."
+     ],
+     [
+      "L'idée",
+      "La houma, ses menzels, et des voisins qui ne sont jamais trop près."
+     ],
+     [
+      "La carte complète",
+      "whc.unesco.org, bien n° 1640."
+     ]
+    ]
+   }
+  ],
+  "claims": [
+   "FB-014",
+   "FB-015",
+   "FB-016",
+   "FB-017",
+   "FB-018",
+   "FB-019",
+   "FB-020",
+   "FB-025",
+   "FB-027",
+   "FB-028"
+  ],
+  "sources": [
+   "https://whc.unesco.org/document/205694",
+   "https://whc.unesco.org/en/list/1640/",
+   "https://whc.unesco.org/en/list/1640/maps/",
+   "https://whc.unesco.org/fr/decisions/8418/",
+   "https://www.routard.com/fr/guide/afrique/tunisie/djerba-jerba/hara-sghira/synagogue-de-la-ghriba",
+   "https://www.webdo.tn/fr/actualite/chroniques/pourquoi-les-mosquees-sont-elles-fermees-aux-non-musulmans/206436/"
+  ],
+  "blocages": [
+   {
+    "code": "FACT_EXPIRED",
+    "motif": "Prix et horaires lus dans des extraits de recherche : ouvrir les pages citées, et appeler si besoin, juste avant de publier."
+   }
+  ]
+ },
+ {
+  "id": "C06",
+  "titre": "Ta valise et ton budget",
+  "format": "carrousel",
+  "famille": "Island Guide",
+  "public": "première visite, petit budget",
+  "concept": "VD-101",
+  "langue": "fr",
+  "legende": "Les prix ont été relevés le 25 décembre 2026 et le calcul est montré, comme ça tu refais le compte avec les tiens.\n\nDeux choses à ne pas rater : le passeport, obligatoire même en voyage organisé pour les Français, et les dinars, que tu ne peux pas ramener chez toi. Alors le dernier jour, on se fait plaisir.\n\nPhoto de couverture : Manel Makdoly, CC BY-SA 4.0, recadrée.",
+  "fichiers": [
+   "rendus/C06-1.jpg",
+   "rendus/C06-2.jpg",
+   "rendus/C06-3.jpg",
+   "rendus/C06-4.jpg",
+   "rendus/C06-5.jpg",
+   "rendus/C06-6.jpg",
+   "rendus/C06-7.jpg"
+  ],
+  "assets": [
+   "VDM-P006",
+   "P-111"
+  ],
+  "cout": 0,
+  "promesse": "Le calcul est montré : on peut le refaire.",
+  "alt": "Ta valise et ton budget pour Djerba / Dans le sac, selon le mois / Manger, à peu près / Musées : ça change le 1er janvier / Par jour et par personne / Tes dinars restent ici / Avant de fermer la valise",
+  "textes": [
+   {
+    "titre": "Ta valise et ton budget pour Djerba",
+    "texte": "Quoi mettre dans le sac, et combien prévoir par jour."
+   },
+   {
+    "titre": "Dans le sac, selon le mois",
+    "lignes": [
+     [
+      "Déc. à mars",
+      "18 à 21°",
+      "Un pull et une veste, surtout le soir."
+     ],
+     [
+      "Avril, mai",
+      "24 à 27°",
+      "Léger, et de quoi se couvrir."
+     ],
+     [
+      "Juin à sept.",
+      "31 à 34°",
+      "Chapeau, crème, gourde."
+     ],
+     [
+      "Oct., nov.",
+      "28 puis 23°",
+      "Le maillot sert encore : mer à 27 puis 24°."
+     ]
+    ],
+    "pied": "Maximales moyennes 2010-2025, station Djerba-Zarzis (NOAA GSOD). Mer : NOAA OISST."
+   },
+   {
+    "titre": "Manger, à peu près",
+    "texte": "Les guides ne sont pas tous d'accord. Regarde la carte avant de t'asseoir.",
+    "lignes": [
+     [
+      "Café",
+      "1,5 à 3 DT"
+     ],
+     [
+      "Brik à l'œuf, casse-croûte au thon",
+      "1 à 2 DT"
+     ],
+     [
+      "Repas simple",
+      "8 à 18 DT"
+     ],
+     [
+      "Restaurant",
+      "20 à 30 DT"
+     ]
+    ],
+    "pied": "Prix de guides en ligne, relevés le 25/12/2026."
+   },
+   {
+    "titre": "Musées : ça change le 1er janvier",
+    "texte": "Pour les visiteurs étrangers, en 2027. Demande la catégorie du site avant d'y aller.",
+    "lignes": [
+     [
+      "Catégorie A",
+      "45 DT au lieu de 30"
+     ],
+     [
+      "Catégorie B",
+      "30 DT au lieu de 20"
+     ],
+     [
+      "C, D et E",
+      "toujours 10, 8 et 5 DT"
+     ]
+    ]
+   },
+   {
+    "titre": "Par jour et par personne",
+    "texte": "Chambre partagée à deux. Sans le vol, les sorties ni le petit-déjeuner.",
+    "lignes": [
+     [
+      "",
+      "Serré",
+      "Tranquille",
+      "Hôtel"
+     ],
+     [
+      "Dormir",
+      "25 à 45",
+      "42 à 75",
+      "138 à 244"
+     ],
+     [
+      "Manger",
+      "13 à 28",
+      "43 à 66",
+      "43 à 66"
+     ],
+     [
+      "Taxi",
+      "4 à 12",
+      "8 à 24",
+      "8 à 24"
+     ],
+     [
+      "**Total**",
+      "**42 à 85 DT**",
+      "**93 à 165 DT**",
+      "**189 à 334 DT**"
+     ]
+    ],
+    "pied": "Notre calcul, à partir de prix publiés. À refaire avec tes dates."
+   },
+   {
+    "titre": "Tes dinars restent ici",
+    "texte": "1 € valait 3,3353 dinars le 18 décembre 2026.\n\nSortir des dinars du pays est interdit. Change petit à petit et garde le reçu de la banque : un ticket de distributeur ne suffit pas pour rechanger au retour."
+   },
+   {
+    "titre": "Avant de fermer la valise",
+    "lignes": [
+     [
+      "Le passeport",
+      "Pour les Français, la carte d'identité ne suffit plus. Valable au moins 3 mois à l'entrée."
+     ],
+     [
+      "Une autre nationalité",
+      "Vérifie auprès de ton ministère."
+     ],
+     [
+      "Les prises",
+      "Les mêmes qu'en France."
+     ],
+     [
+      "Un peu de marge",
+      "Pour ce que tu n'avais pas prévu. Il y en a toujours."
+     ]
+    ]
+   }
+  ],
+  "claims": [
+   "FB-029",
+   "FB-030",
+   "FB-034",
+   "FB-035",
+   "FB-036",
+   "FB-037",
+   "FB-041",
+   "FB-043",
+   "FB-044",
+   "FB-045",
+   "FB-046",
+   "FB-047",
+   "FB-048"
+  ],
+  "sources": [
+   "https://businessnews.com.tn/2026/12/22/tunisie-les-tarifs-des-musees-et-sites-archeologiques-en-hausse-pour-les-touristes-etrangers-en-2027/1434871/",
+   "https://generationvoyage.fr/budget-djerba/",
+   "https://traveling-to.com/tunisia/djerba/",
+   "https://www.diplomatie.gouv.fr/fr/information-par-pays/tunisie/conseils-aux-voyageurs-entree-sejour",
+   "https://www.gov.uk/foreign-travel-advice/tunisia/entry-requirements",
+   "https://www.ou-et-quand.net/preparer-son-voyage/tunisie/electricite/",
+   "https://www.thetunisiaguide.com/travel-info/tunisia-budget-guide/",
+   "https://www.tunisienumerique.com/taux-de-change-dinar-tunisien-2026-12-18/"
+  ],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   },
+   {
+    "code": "FACT_EXPIRED",
+    "motif": "Prix et horaires lus dans des extraits de recherche : ouvrir les pages citées, et appeler si besoin, juste avant de publier."
+   }
+  ]
+ },
+ {
+  "id": "C07",
+  "titre": "Le 2 août 2027, il fera nuit à 10 h du matin",
+  "format": "carrousel",
+  "famille": "Island Guide",
+  "public": "tout le monde",
+  "concept": "hors référentiel",
+  "langue": "fr",
+  "legende": "Un lundi d'août, en pleine matinée, le ciel va s'éteindre pendant plus de quatre minutes. Une éclipse totale, et Djerba est en plein sur son passage.\n\nTu viens cet été-là ? Vise le début du mois.\n\nLunettes d'éclipse obligatoires, tout le temps sauf pendant la nuit complète. Les enfants aussi.",
+  "fichiers": [
+   "rendus/C07-1.jpg",
+   "rendus/C07-2.jpg",
+   "rendus/C07-3.jpg",
+   "rendus/C07-4.jpg",
+   "rendus/C07-5.jpg"
+  ],
+  "assets": [
+   "ILLU-eclipse"
+  ],
+  "cout": 0,
+  "promesse": "Le plus gros sujet de 2027 sur l'île, oublié par le pack de ChatGPT. À publier dès janvier, quand les gens réservent.",
+  "alt": "Le 2 août 2027, il fera nuit à 10 h du matin. / Le programme du matin / 4 min 30 / Tes yeux, tu en as deux. / Ce qu'on ferait à ta place",
+  "textes": [
+   {
+    "titre": "Le 2 août 2027, il fera nuit à 10 h du matin."
+   },
+   {
+    "titre": "Le programme du matin"
+   },
+   {
+    "titre": "4 min 30"
+   },
+   {
+    "titre": "Tes yeux, tu en as deux."
+   },
+   {
+    "titre": "Ce qu'on ferait à ta place"
+   }
+  ],
+  "claims": [
+   "FC-001",
+   "FC-002",
+   "FC-003"
+  ],
+  "sources": [
+   "https://eclipse-solaire.fr/eclipse-solaire-2027/djerba/",
+   "https://science.nasa.gov/eclipses/safety/",
+   "https://theeclipse.app/fr/2027-total/in/tunisia/medenine/-3"
+  ],
+  "blocages": []
+ },
+ {
+  "id": "C08",
+  "titre": "On vient quand ?",
+  "format": "carrousel",
+  "famille": "Island Guide",
+  "public": "première visite, familles",
+  "concept": "VD-228",
+  "langue": "fr",
+  "legende": "Le secret, c'est octobre : la mer est plus chaude qu'en juin et la plage est à toi.\n\nMais si tu n'as que les vacances scolaires, regarde le tableau, il y a quelque chose pour tout le monde.\n\nTempératures : NOAA, moyennes de ces dernières années. Le jour J, c'est le ciel qui décide.",
+  "fichiers": [
+   "rendus/C08-1.jpg",
+   "rendus/C08-2.jpg",
+   "rendus/C08-3.jpg",
+   "rendus/C08-4.jpg",
+   "rendus/C08-5.jpg",
+   "rendus/C08-6.jpg",
+   "rendus/C08-7.jpg"
+  ],
+  "assets": [
+   "P-094",
+   "V-077",
+   "V-084",
+   "V-080",
+   "P-188"
+  ],
+  "cout": 0,
+  "promesse": "La question la plus posée avant de réserver, avec seize ans de vraies mesures.",
+  "alt": "On vient quand ? / En octobre, la mer est plus chaude qu'en juin. / Mai et juin / Juillet et août / Septembre et octobre / De novembre à mars / Le tableau à garder",
+  "textes": [
+   {
+    "titre": "On vient quand ?"
+   },
+   {
+    "titre": "En octobre, la mer est plus chaude qu'en juin."
+   },
+   {
+    "titre": "Mai et juin"
+   },
+   {
+    "titre": "Juillet et août"
+   },
+   {
+    "titre": "Septembre et octobre"
+   },
+   {
+    "titre": "De novembre à mars"
+   },
+   {
+    "titre": "Le tableau à garder"
+   }
+  ],
+  "claims": [
+   "FC-004",
+   "FC-005"
+  ],
+  "sources": [
+   "https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/",
+   "https://www.ncei.noaa.gov/products/optimum-interpolation-sst"
+  ],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "Q01",
+  "titre": "1960, tu connais quelqu'un ?",
+  "format": "carrousel",
+  "famille": "Island Memories",
+  "public": "diaspora, familles",
+  "concept": "VD-160",
+  "langue": "fr",
+  "legende": "Ces photos ont été prises à Djerba en 1960 par Hannes Grobe.\n\nOn ne sait pas qui sont ces gens. Mais quelqu'un, dans une famille, le sait peut-être. Montre-les à ta grand-mère, et reviens nous dire.\n\nPhotos : H. Grobe, CC BY 3.0.",
+  "fichiers": [
+   "rendus/Q01-1.jpg",
+   "rendus/Q01-2.jpg",
+   "rendus/Q01-3.jpg"
+  ],
+  "assets": [
+   "c061",
+   "c087",
+   "c063"
+  ],
+  "cout": 0,
+  "promesse": "La seule publication qu'on montre à ses grands-parents.",
+  "alt": "Djerba, 1960 / Au port / Le minaret",
+  "textes": [
+   {
+    "titre": "Djerba, 1960",
+    "texte": "Montre-la à quelqu'un qui était déjà né."
+   },
+   {
+    "titre": "Au port",
+    "texte": "Un dromadaire, des sacs, une barque."
+   },
+   {
+    "titre": "Le minaret",
+    "texte": "Tu saurais dire où c'est ?"
+   }
+  ],
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Des personnes de 1960 sont visibles, sans nom. Vous décidez si on publie."
+   }
+  ]
+ },
+ {
+  "id": "Q02",
+  "titre": "Vous choisissez le prochain sujet",
+  "format": "story",
+  "famille": "This or That",
+  "public": "communauté",
+  "concept": "hors référentiel",
+  "langue": "fr",
+  "legende": "On filme quoi la semaine prochaine : le marché, ou le potier ?",
+  "fichiers": [
+   "rendus/Q02-1.jpg",
+   "rendus/Q02-2.jpg"
+  ],
+  "assets": [
+   "P-111",
+   "c069"
+  ],
+  "cout": 0,
+  "script": "Story en deux écrans : la question, puis le résultat réel le lendemain et la date du sujet choisi.",
+  "promesse": "Le vote sert vraiment : il décide de la fiche T2 ou T3 à tourner.",
+  "alt": "Le souk de Houmt Souk en haut, les mains d'un potier en bas.",
+  "credits": "Photo du potier : Henzo80, CC BY 4.0",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "Q03",
+  "titre": "Une minute avec quelqu'un d'ici",
+  "format": "reel",
+  "famille": "Humans of Djerba",
+  "public": "habitants",
+  "concept": "VD-225",
+  "langue": "fr",
+  "legende": "",
+  "fichiers": [],
+  "assets": [],
+  "cout": 0,
+  "script": "Fiche de tournage T5.",
+  "promesse": "Aucune phrase écrite d'avance : on publiera ses mots à elle ou à lui.",
+  "alt": "",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "MISSING_ASSET",
+    "motif": "À filmer. La fiche est prête dans tournage.md."
+   }
+  ]
+ },
+ {
+  "id": "G01",
+  "titre": "Le craquant de la brik",
+  "format": "reel",
+  "famille": "Food & Lifestyle",
+  "public": "tout le monde",
+  "concept": "VD-035",
+  "langue": "fr",
+  "legende": "Monte le son.",
+  "fichiers": [],
+  "assets": [],
+  "cout": 0,
+  "script": "Fiche de tournage T1.",
+  "promesse": "La première à filmer : une cuisine, un téléphone, dix minutes.",
+  "alt": "",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "MISSING_ASSET",
+    "motif": "À filmer. La fiche est prête dans tournage.md."
+   }
+  ]
+ },
+ {
+  "id": "G02",
+  "titre": "Le rouz jerbi, étape par étape",
+  "format": "carrousel",
+  "famille": "Food & Lifestyle",
+  "public": "gourmands, diaspora",
+  "concept": "VD-028",
+  "langue": "fr",
+  "legende": "Le riz ne bout pas, il cuit à la vapeur. C'est tout le truc.\n\nCette version à la dinde est celle publiée par La Tunisienne. Chez toi, il y a peut-être du foie, des épinards ou du calamar.\n\nTu mets quoi dans le tien ?",
+  "fichiers": [
+   "rendus/G02-1.jpg",
+   "rendus/G02-2.jpg",
+   "rendus/G02-3.jpg",
+   "rendus/G02-4.jpg",
+   "rendus/G02-5.jpg",
+   "rendus/G02-6.jpg"
+  ],
+  "assets": [],
+  "cout": 0,
+  "promesse": "Une recette complète à cuisiner, pas une photo de plat.",
+  "alt": "Rouz jerbi : le riz qu'on ne fait pas bouillir / Pour quatre / 1. Le riz trempe / 2. On mélange tout, cru / 3. Une heure de vapeur / Chez les autres",
+  "textes": [
+   {
+    "titre": "Rouz jerbi : le riz qu'on ne fait pas bouillir",
+    "texte": "Tout cuit ensemble à la vapeur, dans le haut du couscoussier."
+   },
+   {
+    "titre": "Pour quatre",
+    "texte": "Et persil ou coriandre, 3 feuilles de laurier, sel, poivre.",
+    "lignes": [
+     [
+      "Riz",
+      "250 g"
+     ],
+     [
+      "Dinde",
+      "200 g"
+     ],
+     [
+      "Carottes",
+      "3"
+     ],
+     [
+      "Pois chiches",
+      "50 g"
+     ],
+     [
+      "Ail",
+      "5 gousses"
+     ],
+     [
+      "Tomate concentrée",
+      "1,5 cuillère à soupe"
+     ],
+     [
+      "Harissa",
+      "1 cuillère à soupe"
+     ],
+     [
+      "Tabel-karouia",
+      "1,5 cuillère à café"
+     ],
+     [
+      "Huile d'olive",
+      "10 cl"
+     ]
+    ]
+   },
+   {
+    "titre": "1. Le riz trempe",
+    "lignes": [
+     "30 minutes dans l'eau tiède.",
+     "Pendant ce temps, 3 litres d'eau chauffent en bas du couscoussier.",
+     "Tu coupes la dinde et les carottes en petits morceaux. Tu ajoutes le persil et les pois chiches."
+    ]
+   },
+   {
+    "titre": "2. On mélange tout, cru",
+    "lignes": [
+     "Tu piles l'ail avec le tabel-karouia.",
+     "Tu égouttes le riz et tu le verses sur la viande.",
+     "Tomate, harissa, laurier, sel, poivre.",
+     "L'huile d'olive en dernier. Avec les mains, c'est mieux."
+    ]
+   },
+   {
+    "titre": "3. Une heure de vapeur",
+    "lignes": [
+     "Tout dans le panier, on couvre, feu vif.",
+     "Tu remues tous les quarts d'heure, sinon ça ne cuit pas partout pareil.",
+     "Au bout d'une heure, tu goûtes."
+    ]
+   },
+   {
+    "titre": "Chez les autres",
+    "lignes": [
+     [
+      "Agneau",
+      "Avec foie, petits pois et épinards (196 flavors)."
+     ],
+     [
+      "Calamar",
+      "Avec pois chiches et épinards (Afrik.com)."
+     ],
+     [
+      "Dinde",
+      "Celle-ci (La Tunisienne)."
+     ],
+     [
+      "Chez toi",
+      "Raconte."
+     ]
+    ]
+   }
+  ],
+  "claims": [
+   "FB-049",
+   "FB-050",
+   "FB-051",
+   "FB-052",
+   "FB-053",
+   "FB-054"
+  ],
+  "sources": [
+   "https://www.196flavors.com/fr/tunisie-rouz-jerbi-riz-djerbien/",
+   "https://www.afrik.com/riz-djerbien-au-calamar",
+   "https://www.afrik.com/rouz-jerbi-riz-djerbien",
+   "https://www.latunisienne.fr/riz-de-djerba-rouz-jerbi/"
+  ],
+  "blocages": [
+   {
+    "code": "MISSING_ASSET",
+    "motif": "Aucune photo de ce plat ni des gestes. À photographier pendant qu'on le cuisine."
+   },
+   {
+    "code": "FACT_EXPIRED",
+    "motif": "Recette de La Tunisienne : ouvrir la page complète et demander l'accord avant de la republier."
+   }
+  ]
+ },
+ {
+  "id": "G03",
+  "titre": "Du marché à l'assiette",
+  "format": "reel",
+  "famille": "Food & Lifestyle",
+  "public": "gourmands",
+  "concept": "VD-031",
+  "langue": "fr",
+  "legende": "On a suivi un poisson. Un seul. Du marché à la table.",
+  "fichiers": [],
+  "assets": [],
+  "cout": 0,
+  "script": "Fiche de tournage T4.",
+  "promesse": "Une vraie histoire du début à la fin.",
+  "alt": "",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "MISSING_ASSET",
+    "motif": "À filmer. La fiche est prête dans tournage.md."
+   }
+  ]
+ }
+]

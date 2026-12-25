@@ -1,0 +1,12 @@
+# Visit Djerba V3
+
+Rien n'est publié ni programmé. La production en série attend la validation du lot pilote.
+
+- `CONTRAT.md` : les règles. `DECISIONS.md` : ce qui a été gardé ou changé, et la règle du texte.
+- `pilote/` : les 30 contenus. `python3 construire.py --compte DOSSIER` fabrique `pilote.json`, `python3 page.py --dest DOSSIER` la page de validation.
+- `gabarits/images.py` : carrousels de photos. `montage/montage.py` : Reels, à partir de vrais plans filmés.
+- `moteur/` : contrôles et tests (`python3 test_moteur.py`).
+- `mediatheque/` : photos libres de droits et leur registre.
+- `calendrier/` : idées 2027 et 2028.
+
+Les photos et vidéos du compte ne sont pas dans ce dépôt, qui est public.

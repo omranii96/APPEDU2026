@@ -1,0 +1,993 @@
+[
+ {
+  "id": "R01",
+  "titre": "Ça y est",
+  "format": "reel",
+  "famille": "Cinematic Island",
+  "public": "diaspora",
+  "concept": "VD-128",
+  "langue": "fr",
+  "legende": "La valise fermait à peine. Mais ça y est.",
+  "fichiers": [
+   "rendus/R01.mp4"
+  ],
+  "assets": [
+   "V-042",
+   "V-091"
+  ],
+  "cout": 0,
+  "script": "La main devant le hublot, puis la balançoire, les pieds presque dans l'eau.",
+  "mots_image": [
+   "Ça y est."
+  ],
+  "son": "à ajouter dans Instagram",
+  "promesse": "Votre record absolu parlait d'attendre le départ. Ici, on arrive.",
+  "a_savoir": "",
+  "alt": "Une main fait un signe devant un hublot, puis une balançoire en bois au-dessus d'une eau turquoise.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "titre": "Juste le bruit de la mer",
+  "format": "reel",
+  "famille": "Cinematic Island",
+  "public": "tout le monde",
+  "concept": "VD-005",
+  "langue": "fr",
+  "legende": "Mets le son.",
+  "fichiers": [
+   "rendus/R02.mp4"
+  ],
+  "assets": [
+   "V-031"
+  ],
+  "cout": 0,
+  "script": "Un seul plan de huit secondes. Aucun texte, aucune musique.",
+  "mots_image": [],
+  "son": "son d'origine, gardé",
+  "promesse": "Celui qu'on repasse en boucle au bureau.",
+  "a_savoir": "Je ne peux pas l'écouter : vérifiez qu'on n'entend pas de voix.",
+  "alt": "Une vague claire arrive sur le sable, la mer turquoise derrière.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "titre": "Dès que tu vois ça",
+  "format": "reel",
+  "famille": "Travel Diary",
+  "public": "diaspora",
+  "concept": "VD-125",
+  "langue": "fr",
+  "legende": "Le bac. Et tout de suite, « on arrive » dans le groupe de la famille.",
+  "fichiers": [
+   "rendus/R03.mp4"
+  ],
+  "assets": [
+   "V-060"
+  ],
+  "cout": 0,
+  "script": "L'eau du port, puis le bac qui attend les voitures.",
+  "mots_image": [
+   "Dès que tu vois ça, c’est bon."
+  ],
+  "son": "à ajouter dans Instagram",
+  "promesse": "Fait pour être envoyé à un cousin.",
+  "a_savoir": "Dites-nous de quel côté c'est filmé : Ajim ou Jorf ?",
+  "alt": "L'eau d'un port et une balise rouge, puis un bac et une voiture qui embarque.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "titre": "Ton premier matin ici",
+  "format": "reel",
+  "famille": "Cinematic Island",
+  "public": "première visite",
+  "concept": "VD-003",
+  "langue": "fr",
+  "legende": "Aghir. Tu avais dit que tu dormirais tard.",
+  "fichiers": [
+   "rendus/R04.mp4"
+  ],
+  "assets": [
+   "V-077"
+  ],
+  "cout": 0,
+  "script": "Deux transats, puis la plage vide.",
+  "mots_image": [
+   "Ton premier matin ici."
+  ],
+  "son": "à ajouter dans Instagram",
+  "promesse": "On vit le réveil à la place de celui qui regarde.",
+  "a_savoir": "",
+  "alt": "Deux transats bleus sous un parasol de paille, puis une plage vide et une mer calme.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "titre": "À cheval, dans l'eau",
+  "format": "reel",
+  "famille": "Travel Diary",
+  "public": "amis, couples",
+  "concept": "VD-051",
+  "langue": "fr",
+  "legende": "Tu montes, ou tu gardes les chaussures au sec ?",
+  "fichiers": [
+   "rendus/R05.mp4"
+  ],
+  "assets": [
+   "V-058"
+  ],
+  "cout": 0,
+  "script": "Vu de la selle : les oreilles du cheval, la mer, puis leur ombre dans l'eau.",
+  "mots_image": [
+   "Sidi Jmour"
+  ],
+  "son": "à ajouter dans Instagram",
+  "promesse": "Une de vos vidéos les plus aimées de 2022, sans l'habillage.",
+  "a_savoir": "",
+  "alt": "Vue depuis le dos d'un cheval qui marche dans une eau transparente.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "titre": "Il manque juste toi",
+  "format": "reel",
+  "famille": "Cinematic Island",
+  "public": "à deux, entre amis",
+  "concept": "VD-053",
+  "langue": "fr",
+  "legende": "Envoie ça à la personne qui dit toujours « l'année prochaine ».",
+  "fichiers": [
+   "rendus/R06.mp4"
+  ],
+  "assets": [
+   "V-018"
+  ],
+  "cout": 0,
+  "script": "L'eau claire, puis l'avant du bateau.",
+  "mots_image": [
+   "Il manque juste toi."
+  ],
+  "son": "à ajouter dans Instagram",
+  "promesse": "Une vraie raison de l'envoyer à quelqu'un.",
+  "a_savoir": "",
+  "alt": "L'avant d'un bateau à moteur sur une eau turquoise, un autre bateau au loin.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "titre": "Sept couchers de soleil",
+  "format": "reel",
+  "famille": "Cinematic Island",
+  "public": "tout le monde",
+  "concept": "VD-222",
+  "langue": "fr",
+  "legende": "Le 1 ou le 7 ?",
+  "fichiers": [
+   "rendus/R07.mp4"
+  ],
+  "assets": [
+   "V-088",
+   "V-079",
+   "V-076",
+   "V-059",
+   "V-066",
+   "V-064",
+   "V-054"
+  ],
+  "cout": 0,
+  "script": "Sept ciels numérotés, deux secondes chacun.",
+  "mots_image": [
+   "Lequel ?",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "son": "à ajouter dans Instagram",
+  "promesse": "On regarde jusqu'au bout pour choisir, et on répond avec un chiffre.",
+  "a_savoir": "",
+  "alt": "Sept couchers de soleil sur la mer, l'un après l'autre, numérotés de 1 à 7.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "titre": "Tu vérifies que rien n'a bougé",
+  "format": "reel",
+  "famille": "Travel Diary",
+  "public": "diaspora",
+  "concept": "hors référentiel",
+  "langue": "fr",
+  "legende": "« Ça, c'était pas là l'année dernière. »",
+  "fichiers": [
+   "rendus/R08.mp4"
+  ],
+  "assets": [
+   "V-055"
+  ],
+  "cout": 0,
+  "script": "La route filmée de la voiture : les palmiers, les taxis jaunes, la dernière ligne droite.",
+  "mots_image": [
+   "Tu vérifies que rien n’a bougé."
+  ],
+  "son": "à ajouter dans Instagram",
+  "promesse": "La phrase que tout le monde dit dans la voiture. Remplace un Reel de mer trop abîmé.",
+  "a_savoir": "",
+  "alt": "Une route bordée de palmiers vue depuis une voiture, avec des taxis jaunes.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "titre": "Pas les Maldives",
+  "format": "reel",
+  "famille": "Cinematic Island",
+  "public": "voyageurs français",
+  "concept": "VD-022",
+  "langue": "fr",
+  "legende": "On nous la fait à chaque photo.",
+  "fichiers": [
+   "rendus/R09.mp4"
+  ],
+  "assets": [
+   "V-080"
+  ],
+  "cout": 0,
+  "script": "La mer derrière les lits bleus, puis les paillotes.",
+  "mots_image": [
+   "Ici, c’est Djerba. Pas les Maldives."
+  ],
+  "son": "à ajouter dans Instagram",
+  "promesse": "Votre phrase de 2020 avait eu le meilleur taux de commentaires du compte.",
+  "a_savoir": "",
+  "alt": "Des lits bleus sous des paillotes, du sable blanc et la mer turquoise.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "titre": "Le port, quand ça se calme",
+  "format": "reel",
+  "famille": "Travel Diary",
+  "public": "habitants",
+  "concept": "VD-146",
+  "langue": "fr",
+  "legende": "Les filets sont rangés. Enfin, presque.",
+  "fichiers": [
+   "rendus/R10.mp4"
+  ],
+  "assets": [
+   "V-052"
+  ],
+  "cout": 0,
+  "script": "Les filets, les barques, le soleil derrière la jetée.",
+  "mots_image": [
+   "Port de Houmt Souk"
+  ],
+  "son": "à ajouter dans Instagram",
+  "promesse": "L'île qui travaille, pas seulement celle des transats.",
+  "a_savoir": "",
+  "alt": "Des filets de pêche emmêlés, des barques bleues, puis le soleil bas derrière une jetée.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "titre": "Tu voulais juste poser ta serviette",
+  "format": "reel",
+  "famille": "Travel Diary",
+  "public": "familles",
+  "concept": "hors référentiel",
+  "langue": "fr",
+  "legende": "Ils étaient là avant toi.",
+  "fichiers": [
+   "rendus/R11.mp4"
+  ],
+  "assets": [
+   "V-082"
+  ],
+  "cout": 0,
+  "script": "Un cheval passe, puis un dromadaire.",
+  "mots_image": [
+   "Tu voulais juste poser ta serviette.",
+   "Eux aussi."
+  ],
+  "son": "à ajouter dans Instagram",
+  "promesse": "De l'humour sorti d'une vraie scène.",
+  "a_savoir": "",
+  "alt": "Un cheval puis un dromadaire marchent au bord de l'eau, sur la plage.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "titre": "Ici, personne ne pose sa serviette",
+  "format": "reel",
+  "famille": "Travel Diary",
+  "public": "familles",
+  "concept": "hors référentiel",
+  "langue": "fr",
+  "legende": "Djerba Explore. On te laisse y aller en premier.",
+  "fichiers": [
+   "rendus/R12.mp4"
+  ],
+  "assets": [
+   "V-061"
+  ],
+  "cout": 0,
+  "script": "Les crocodiles au soleil, puis celui qui rentre dans l'eau.",
+  "mots_image": [
+   "Ici, personne ne pose sa serviette."
+  ],
+  "son": "à ajouter dans Instagram",
+  "promesse": "La surprise du lot. Remplace un Reel où l'on reconnaissait des baigneurs.",
+  "a_savoir": "",
+  "alt": "Des crocodiles allongés sur le sable, l'un d'eux au bord d'une eau verte.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "P01",
+  "titre": "Les couffins",
+  "format": "photo",
+  "famille": "Luxury Editorial",
+  "public": "habitués",
+  "concept": "hors référentiel",
+  "langue": "fr",
+  "legende": "Déjeuner la tête en l'air.",
+  "fichiers": [
+   "rendus/P01.jpg"
+  ],
+  "assets": [
+   "P-095"
+  ],
+  "cout": 0,
+  "promesse": "Votre photo la plus aimée. Recadrée pour retirer une marque de bière.",
+  "a_savoir": "Dites-nous le nom de la terrasse, si vous le voulez.",
+  "alt": "Des dizaines de couffins en paille, retournés et suspendus au plafond d'une terrasse, au coucher du soleil, face à la plage.",
+  "claims": [],
+  "sources": [
+   "https://www.instagram.com/p/CP5QPHVttSc/"
+  ],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "P02",
+  "titre": "Les flamants",
+  "format": "photo",
+  "famille": "Pure Photography",
+  "public": "nature",
+  "concept": "VD-018",
+  "langue": "fr",
+  "legende": "Celui de droite a rangé sa tête. On fait pareil le dimanche.\n\nPhoto : Skander Zarrad, CC BY-SA 4.0, recadrée.",
+  "fichiers": [
+   "rendus/P02.jpg"
+  ],
+  "assets": [
+   "VDM-P011"
+  ],
+  "cout": 0,
+  "promesse": "Photo nette, prise à Guellala, droits clairs.",
+  "a_savoir": "Photo de 2023.",
+  "alt": "Des flamants roses debout dans l'eau peu profonde, l'un regarde au loin, l'autre a la tête repliée.",
+  "claims": [],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Un_groupe_de_flamants_roses_%C3%A0_Guellala_-_Djerba.jpg"
+  ],
+  "blocages": []
+ },
+ {
+  "id": "P03",
+  "titre": "La piste",
+  "format": "photo",
+  "famille": "Pure Photography",
+  "public": "tous",
+  "concept": "hors référentiel",
+  "langue": "fr",
+  "legende": "L'hiver, la piste est à toi.",
+  "fichiers": [
+   "rendus/P03.jpg"
+  ],
+  "assets": [
+   "P-109"
+  ],
+  "cout": 0,
+  "promesse": "Un ciel gris, une maison blanche, un chemin. Sans filtre bleu.",
+  "a_savoir": "Photo du compte : confirmez qu'elle est bien d'hiver.",
+  "alt": "Une maison blanche au toit pointu et à la porte turquoise, au bord d'une piste de sable, sous un ciel gris.",
+  "claims": [],
+  "sources": [
+   "https://www.instagram.com/p/CJD9jRJBjMh/"
+  ],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "P04",
+  "titre": "Houmt Souk",
+  "format": "photo",
+  "famille": "Humans of Djerba",
+  "public": "habitants, diaspora",
+  "concept": "VD-146",
+  "langue": "fr",
+  "legende": "Lui, il avance. Toi, tu t'arrêtes tous les trois mètres.",
+  "fichiers": [
+   "rendus/P04.jpg"
+  ],
+  "assets": [
+   "P-111"
+  ],
+  "cout": 0,
+  "promesse": "Quelqu'un qui vit là, pas un décor vide.",
+  "a_savoir": "De dos, non reconnaissable. Lieu à confirmer.",
+  "alt": "Un homme de dos, en vêtement marron et chapeau, marche dans la rue du souk. Son ombre s'étire sur les pavés.",
+  "claims": [],
+  "sources": [
+   "https://www.instagram.com/p/CIvTYG0h80E/"
+  ],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "P05",
+  "titre": "Lella Hadhria",
+  "format": "photo",
+  "famille": "Pure Photography",
+  "public": "tous",
+  "concept": "VD-178",
+  "langue": "fr",
+  "legende": "Lella Hadhria. Tu y es repassé depuis ?\n\nPhoto : Eyakaddour, CC BY-SA 4.0, recadrée.",
+  "fichiers": [
+   "rendus/P05.jpg"
+  ],
+  "assets": [
+   "VDM-P010"
+  ],
+  "cout": 0,
+  "promesse": "Un vrai lieu nommé, une lumière calme, droits clairs.",
+  "a_savoir": "Photo de 2018.",
+  "alt": "Trois palmiers au bord d'une lagune calme, au crépuscule.",
+  "claims": [],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Lagune_de_Lella_Hadhria.jpg"
+  ],
+  "blocages": []
+ },
+ {
+  "id": "P06",
+  "titre": "Marée basse",
+  "format": "photo",
+  "famille": "Pure Photography",
+  "public": "familles",
+  "concept": "hors référentiel",
+  "langue": "fr",
+  "legende": "Tu voulais nager ? Marche d'abord.\n\nPhoto : Eyakaddour, CC BY-SA 4.0, recadrée.",
+  "fichiers": [
+   "rendus/P06.jpg"
+  ],
+  "assets": [
+   "VDM-P005"
+  ],
+  "cout": 0,
+  "promesse": "De l'espace, une sensation que ceux d'ici connaissent.",
+  "a_savoir": "L'auteur ne précise pas la plage : on ne la nomme pas.",
+  "alt": "Des gens marchent au loin sur un banc de sable mouillé, entre deux bandes d'eau, sous un ciel bleu.",
+  "claims": [],
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:Plage_%C3%A0_Djerba.jpg"
+  ],
+  "blocages": []
+ },
+ {
+  "id": "C01",
+  "titre": "Deux jours ici",
+  "format": "carrousel",
+  "famille": "Travel Diary",
+  "public": "première visite",
+  "concept": "VD-098",
+  "langue": "fr",
+  "legende": "Le programme est court exprès.",
+  "fichiers": [
+   "rendus/C01-1.jpg",
+   "rendus/C01-2.jpg",
+   "rendus/C01-3.jpg",
+   "rendus/C01-4.jpg",
+   "rendus/C01-5.jpg"
+  ],
+  "assets": [
+   "P-155",
+   "P-233",
+   "P-090",
+   "P-122",
+   "P-171"
+  ],
+  "cout": 0,
+  "promesse": "On se projette en cinq images, sans horaires ni tableau.",
+  "alt": "Une ruelle blanche sous un bougainvillier violet ; deux hommes à vélo dans le souk ; un ponton sur l'eau turquoise ; une boutique de poteries ; une table dressée les pieds dans l'eau.",
+  "mots_image": [
+   "Deux jours ici.",
+   "Le souk",
+   "Un plouf",
+   "",
+   "Et on reste dîner."
+  ],
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "C03",
+  "titre": "Tu ouvres laquelle ?",
+  "format": "carrousel",
+  "famille": "Pure Photography",
+  "public": "tout le monde",
+  "concept": "hors référentiel",
+  "langue": "fr",
+  "legende": "Réponds avec un numéro. Pas le droit d'en choisir deux.",
+  "fichiers": [
+   "rendus/C03-1.jpg",
+   "rendus/C03-2.jpg",
+   "rendus/C03-3.jpg",
+   "rendus/C03-4.jpg",
+   "rendus/C03-5.jpg",
+   "rendus/C03-6.jpg"
+  ],
+  "assets": [
+   "P-197",
+   "P-145",
+   "P-199",
+   "P-156",
+   "P-196",
+   "P-243"
+  ],
+  "cout": 0,
+  "promesse": "Six portes, une question facile. Remplace « Sans voiture », trop chargé.",
+  "alt": "Six portes : bleue sous des fleurs blanches, bleue entre des jarres, verte, bleue sur un mur blanc, en bois sous des fleurs rouges, verte près d'un cactus.",
+  "mots_image": [
+   "Tu ouvres laquelle ?",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "C05",
+  "titre": "Cinq couleurs",
+  "format": "carrousel",
+  "famille": "Pure Photography",
+  "public": "tout le monde",
+  "concept": "hors référentiel",
+  "langue": "fr",
+  "legende": "Il t'en reste une en tête, là, non ?\n\nPhoto rose : Bellyglad, CC BY 2.0, recadrée.",
+  "fichiers": [
+   "rendus/C05-1.jpg",
+   "rendus/C05-2.jpg",
+   "rendus/C05-3.jpg",
+   "rendus/C05-4.jpg",
+   "rendus/C05-5.jpg",
+   "rendus/C05-6.jpg"
+  ],
+  "assets": [
+   "P-038",
+   "c059",
+   "P-107",
+   "P-268",
+   "P-007",
+   "P-173"
+  ],
+  "cout": 0,
+  "promesse": "L'île sans un seul paragraphe. Remplace le carrousel UNESCO.",
+  "alt": "Un bougainvillier rouge et une porte bleue ; un café sous un arbre rose ; une roue et une porte bleue ; une façade blanche ; l'eau turquoise ; une piste ocre au soleil.",
+  "mots_image": [
+   "Une île, cinq couleurs.",
+   "Rose",
+   "Bleu",
+   "Blanc",
+   "Turquoise",
+   "Ocre"
+  ],
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "C06",
+  "titre": "On est partis à six",
+  "format": "carrousel",
+  "famille": "Travel Diary",
+  "public": "bandes d'amis, familles",
+  "concept": "hors référentiel",
+  "langue": "fr",
+  "legende": "Envoie ça au groupe. Chacun se reconnaîtra.",
+  "fichiers": [
+   "rendus/C06-1.jpg",
+   "rendus/C06-2.jpg",
+   "rendus/C06-3.jpg",
+   "rendus/C06-4.jpg",
+   "rendus/C06-5.jpg",
+   "rendus/C06-6.jpg"
+  ],
+  "assets": [
+   "P-088",
+   "P-092",
+   "P-240",
+   "P-206",
+   "P-096",
+   "P-203"
+  ],
+  "cout": 0,
+  "promesse": "Fait pour être partagé dans une conversation. Remplace « Valise et budget ».",
+  "alt": "Une plage de palmiers ; des transats au coucher du soleil ; un étal de tapis ; une table vide et un couple au loin ; un dromadaire couché sous un ciel gris ; une barque devant le soleil.",
+  "mots_image": [
+   "On est partis à six.",
+   "Celui qui dort.",
+   "Celle qui achète tout.",
+   "Les deux qu’on a perdus.",
+   "Celui qui boude.",
+   "Et moi, qui reste."
+  ],
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "C07",
+  "titre": "La nuit, à 10 h",
+  "format": "carrousel",
+  "famille": "Island Guide",
+  "public": "tout le monde",
+  "concept": "hors référentiel",
+  "langue": "fr",
+  "legende": "Éclipse totale à Djerba, le lundi 2 août 2027. Tu gardes tes lunettes d'éclipse tant qu'il reste un bout de soleil.\n\nPhoto : Noomen9, CC BY-SA 4.0, recadrée.",
+  "fichiers": [
+   "rendus/C07-1.jpg",
+   "rendus/C07-2.jpg"
+  ],
+  "assets": [
+   "VDM-P004",
+   "ILLU-eclipse"
+  ],
+  "cout": 0,
+  "promesse": "Le plus gros rendez-vous de 2027 sur l'île. À publier dès janvier, quand les gens réservent.",
+  "alt": "Dessin d'une éclipse totale de soleil ; puis des barques sur une mer calme.",
+  "mots_image": [
+   "La nuit, à 10 h.",
+   "2 août 2027. Tu viens ?"
+  ],
+  "claims": [
+   "FC-001",
+   "FC-003"
+  ],
+  "sources": [
+   "https://eclipse-solaire.fr/eclipse-solaire-2027/djerba/",
+   "https://science.nasa.gov/eclipses/safety/"
+  ],
+  "blocages": []
+ },
+ {
+  "id": "C08",
+  "titre": "Quatre saisons",
+  "format": "carrousel",
+  "famille": "Pure Photography",
+  "public": "première visite, familles",
+  "concept": "VD-228",
+  "langue": "fr",
+  "legende": "Tu la connais surtout en juillet. Avoue.\n\nPhoto des olives : Hegor, CC BY-SA 3.0, recadrée.",
+  "fichiers": [
+   "rendus/C08-1.jpg",
+   "rendus/C08-2.jpg",
+   "rendus/C08-3.jpg",
+   "rendus/C08-4.jpg"
+  ],
+  "assets": [
+   "P-222",
+   "P-163",
+   "VDM-P015",
+   "c136"
+  ],
+  "cout": 0,
+  "promesse": "On donne envie de venir à un autre moment, sans graphique.",
+  "alt": "Un arbre en fleurs ; un cheval dans l'eau turquoise ; des olives sur l'arbre ; un palmier devant des nuages d'hiver.",
+  "mots_image": [
+   "En février",
+   "En juillet",
+   "En novembre",
+   "En hiver"
+  ],
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "Q01",
+  "titre": "Djerba, 1960",
+  "format": "carrousel",
+  "famille": "Island Memories",
+  "public": "diaspora, familles",
+  "concept": "VD-160",
+  "langue": "fr",
+  "legende": "Montre-la à ta grand-mère. Elle reconnaîtra peut-être l'endroit.\n\nPhotos : H. Grobe, CC BY 3.0, recadrées.",
+  "fichiers": [
+   "rendus/Q01-1.jpg",
+   "rendus/Q01-2.jpg"
+  ],
+  "assets": [
+   "c061",
+   "c063"
+  ],
+  "cout": 0,
+  "promesse": "Celle qu'on montre à ses grands-parents.",
+  "alt": "Photo ancienne de femmes drapées qui marchent devant des agaves ; puis un mur blanc et des palmiers.",
+  "mots_image": [
+   "Djerba, 1960.",
+   ""
+  ],
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Des personnes de 1960 sont visibles, sans nom. Vous décidez si on publie."
+   }
+  ]
+ },
+ {
+  "id": "Q02",
+  "titre": "On filme quoi ?",
+  "format": "story",
+  "famille": "This or That",
+  "public": "communauté",
+  "concept": "hors référentiel",
+  "langue": "fr",
+  "legende": "",
+  "fichiers": [
+   "rendus/Q02-1.jpg"
+  ],
+  "assets": [
+   "P-098",
+   "c009"
+  ],
+  "cout": 0,
+  "script": "Une seule image, le sondage Instagram au milieu : le marché, ou le potier.",
+  "promesse": "Le vote sert vraiment : il décide de la prochaine scène à tourner.",
+  "mots_image": [
+   "On filme quoi ?"
+  ],
+  "alt": "Des couffins au marché en haut, un potier à son tour en bas.",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "Q03",
+  "titre": "Une minute avec quelqu'un d'ici",
+  "format": "reel",
+  "famille": "Humans of Djerba",
+  "public": "habitants",
+  "concept": "VD-225",
+  "langue": "fr",
+  "legende": "",
+  "fichiers": [],
+  "assets": [],
+  "cout": 0,
+  "script": "Fiche de tournage T5.",
+  "promesse": "Aucune phrase écrite d'avance : on publiera ses mots à elle ou à lui.",
+  "alt": "",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "MISSING_ASSET",
+    "motif": "À filmer. La fiche est prête dans tournage.md."
+   }
+  ]
+ },
+ {
+  "id": "G01",
+  "titre": "Le craquant de la brik",
+  "format": "reel",
+  "famille": "Food & Lifestyle",
+  "public": "tout le monde",
+  "concept": "VD-035",
+  "langue": "fr",
+  "legende": "Attention au jaune.",
+  "fichiers": [],
+  "assets": [],
+  "cout": 0,
+  "script": "Fiche de tournage T1.",
+  "promesse": "La première à filmer : une cuisine, un téléphone, dix minutes.",
+  "alt": "",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "MISSING_ASSET",
+    "motif": "À filmer. La fiche est prête dans tournage.md."
+   }
+  ]
+ },
+ {
+  "id": "G02",
+  "titre": "Les pieds dans le sable",
+  "format": "photo",
+  "famille": "Food & Lifestyle",
+  "public": "gourmands",
+  "concept": "hors référentiel",
+  "langue": "fr",
+  "legende": "Une dorade, du citron, et la mer à trois mètres.",
+  "fichiers": [
+   "rendus/G02-1.jpg"
+  ],
+  "assets": [
+   "P-134"
+  ],
+  "cout": 0,
+  "promesse": "Enfin une assiette, et c'est une photo de votre compte. Remplace la recette de rouz jerbi, qui n'avait aucune image.",
+  "alt": "Une dorade grillée, des frites et une salade sur une table en bois, un bouquet de tulipes, la plage derrière.",
+  "mots_image": [
+   ""
+  ],
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "RIGHTS_UNKNOWN",
+    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+   }
+  ]
+ },
+ {
+  "id": "G03",
+  "titre": "Du marché à l'assiette",
+  "format": "reel",
+  "famille": "Food & Lifestyle",
+  "public": "gourmands",
+  "concept": "VD-031",
+  "langue": "fr",
+  "legende": "Le matin au marché, à midi dans l'assiette.",
+  "fichiers": [],
+  "assets": [],
+  "cout": 0,
+  "script": "Fiche de tournage T4.",
+  "promesse": "Une vraie histoire du début à la fin.",
+  "alt": "",
+  "claims": [],
+  "sources": [],
+  "blocages": [
+   {
+    "code": "MISSING_ASSET",
+    "motif": "À filmer. La fiche est prête dans tournage.md."
+   }
+  ]
+ }
+]

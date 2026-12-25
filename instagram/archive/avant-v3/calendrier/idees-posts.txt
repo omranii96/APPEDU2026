@@ -1,0 +1,86 @@
+.|C’est quoi, ton Djerba à toi ?|Une photo simple, on lit tous vos commentaires|1 lieu du quotidien
+.|Si tu devais faire découvrir l’île à quelqu’un, tu commencerais où ?|On fera le classement avec vos réponses|1 vue large
+.|Team Houmt Souk ou team Midoun ?|Le débat qui divise les familles|2 photos côte à côte
+.|Brik à l’œuf ou brik au thon ?|Et ne réponds pas « les deux »|1 photo de brik
+.|Thé aux amandes ou café bien serré ?|Dis-nous l'heure aussi|2 photos
+.|Couscous au poisson ou riz djerbien ?|Attention, les tantes lisent les commentaires|2 plats
+.|Plage le matin ou plage le soir ?|On connaît déjà la réponse des parents|2 photos, même plage
+.|Qui nous invite à manger ? 😋|Une table, une chaise vide|1 table
+.|Les anciens, on a besoin de vous !|Une photo ancienne : c'est où ?|1 photo ancienne libre
+.|Qui se souvient du Djerba d’avant ?|Une image, vos histoires|1 photo ancienne libre
+.|Tu nous fais découvrir ton village ?|Donne-nous une raison d'y aller dimanche|1 village
+.|On a oublié un endroit ? Dis-nous !|Appel aux adresses, on ira voir|1 petite route
+.|Ça sent les vacances chez les grands-parents…|Une cour, une chaise, une histoire à raconter|1 cour
+.|Tu gardes la clé de quelle maison dans ton cœur ?|Pour ceux qui ont grandi ici|1 porte
+.|Il y a une odeur qui te ramène ici direct. Laquelle ?|Jasmin, pain, mer, essence du bateau|1 photo de jasmin ou de four
+.|Cette chaise a entendu plus de secrets que ton psy|La chaise du café, 40 ans de service|1 chaise de café
+.|Ton billet d’avion ne va pas se réserver tout seul|Il attend. Nous aussi|1 plage
+.|Montre ça à ton collègue qui est encore au bureau|Sans commentaire, avec amitié|1 vue mer
+.|Le problème avec Djerba ? Il faut repartir|Raconte ton pire dimanche de retour|1 valise
+.|Tu viens ou on doit venir te chercher ?|On a une voiture et peu de patience|1 vieille voiture
+.|Attention, envie de vacances imminente|Premiers symptômes : tu regardes les vols|1 plage
+.|Traduction : « cinq minutes » veut dire « on verra »|Le temps djerbien, expliqué|1 horloge ou café
+.|Il n’est pas perdu, il prend la petite route|Un vélo, un chemin, aucune urgence|1 vélo
+.|Panneau de signalisation djerbien : un dromadaire|Il a la priorité, évidemment|1 dromadaire au bord de route
+.|Le voisin a demandé quand tu te maries|La question de chaque retour au pays|1 porte entrouverte
+.|Ce mur a plus d’abonnés que nous|Il est à Erriadh, et il le mérite|1 fresque
+.|Dis « aslema » à la première personne que tu croises|Et raconte-nous ce qui s'est passé|1 rue
+.|Prénom, village, et le plat de ta mère|On veut faire connaissance|1 table
+.|Envoie ta photo de famille la plus drôle ici|On demande l'accord de tout le monde avant de partager|1 photo de famille, accord
+.|La photo de la semaine est de toi|La photo d'un abonné, créditée|1 photo reçue avec accord
+.|La photo du mois, encore un abonné !|On a choisi, vous confirmez ?|1 photo reçue avec accord
+.|Photo mystère : tu reconnais ?|Un gros plan, réponse le soir même|1 détail
+.|Photo mystère : celle-là, même nous, on a hésité|Indice en commentaire|1 détail
+.|Il manque quoi sur cette photo ?|Les plus drôles seront épinglés|1 scène vide
+.|Trouve-nous un titre|Une scène de rue, à vous la légende|1 scène de rue, accord
+.|L’objet mystère de la cuisine|Ta grand-mère sait|1 ustensile ancien
+.|Tu l’appelles comment, toi, cet objet ?|Un objet, dix noms selon le village|1 objet
+.|Ce geste, il se transmet comment ?|Des mains au travail et le nom de la personne|1 artisan, accord signé
+.|Voici celui qui ouvre le souk tous les matins|Un prénom, une phrase, un sourire|1 portrait, accord signé
+.|Voici celle qui fait les meilleurs beignets du quartier|Elle dit que c'est la pâte|1 portrait, accord signé
+.|Il vend des épices et des conseils de mariage|Portrait d'un marchand|1 portrait, accord signé
+.|Elle connaît toutes les fresques par leur prénom|Portrait d'une habitante d'Erriadh|1 portrait, accord signé
+.|Il est gardien de phare, tu lui demandes quoi ?|Tes questions, ses réponses la semaine d'après|1 portrait, accord signé
+.|Merci à celui qui nous a aidés à pousser la voiture|Raconte ton coup de main djerbien|1 route de sable
+.|Tu te rappelles ton premier jour ici ?|Une phrase suffit|1 arrivée
+.|Un cornet de glaïbettes, et la soirée est lancée|Tu achètes combien de grammes, honnêtement ?|1 cornet
+.|Le pain chaud n’arrive jamais entier à la maison|Avoue|1 pain entamé
+.|Harissa : un peu, beaucoup, ou les pompiers ?|Donne ton niveau|1 coupelle
+.|Ta grand-mère met quoi dans son couscous que les autres ne mettent pas ?|Les secrets sont en sécurité ici. Presque|1 marmite
+.|Tomorrow you could be here. Just saying|Une photo, version anglaise|1 plage
+.|Send this to someone who thinks Tunisia is only desert|Une photo, version anglaise|1 vue mer
+.|شنوّة أوّل حاجة تعملها كي توصل لجربة؟|Première chose que tu fais en arrivant, en tunisien|1 arrivée
+.|برّا، شكون جاي معانا؟|Allez, qui vient avec nous ? En tunisien|1 barque
+.|دار الجدّة: شنوّة أكثر حاجة توحّشتها؟|Ce qui te manque chez ta grand-mère, en tunisien|1 cour
+.|كسكسي بالحوت وإلّا روز جربي؟|Le débat des plats, en tunisien|2 plats
+.|On a une question sérieuse : tu gardes ton pain rassis pour qui ?|Chez nous, on ne jette pas|1 sac de pain
+.|Raconte ta galère de voyage, on a le temps|La plus drôle finit en vidéo, si tu veux bien|1 bord de route
+.|Tu mets de la crème, au moins ?|Message de service, signé ta mère|1 plage
+.|Le café est servi, le ragot aussi|Quelle est la nouvelle du village ?|2 verres
+.|On cherche le meilleur coin d’ombre de l’île|Candidatures ouvertes|1 arbre
+.|Ton endroit préféré pour ne rien faire|On garde l'adresse secrète, promis|1 banc
+.|Si cette porte pouvait parler, elle dirait quoi ?|Fais-la parler en une phrase|1 porte
+.|On t’a gardé une place|Une chaise, la mer, c'est quand tu veux|1 chaise face à la mer
+.|Le bateau s’appelle comment, à ton avis ?|La vraie réponse ce soir|1 barque, nom caché
+.|On te laisse le volant : on publie quoi la semaine prochaine ?|Tu proposes, on fait|1 photo au choix
+.|Quelqu’un t’a déjà offert un truc ici sans raison ?|On veut l'histoire|1 geste, accord
+h|Pull, bonnet, lunettes de soleil : l’hiver djerbien|On n'a jamais su s'habiller|1 plage en hiver
+h|15 degrés et on sort la grosse couverture|Ne juge pas|1 couverture au soleil
+h|Le café face à la mer vide, tu connais ?|C'est notre luxe de février|1 terrasse en hiver
+h|Un kilo de clémentines, ça tient jusqu’à la voiture ?|Vérifié : non|1 sac de clémentines
+h|Tu as déjà goûté l’huile qui sort du pressoir ?|Elle pique, c'est bon signe pour nous|1 bol d'huile
+p|Il y a des fleurs à Djerba, preuve à l’appui|Envoie les tiennes|1 champ fleuri
+p|Le premier café en terrasse sans manteau|Qui a gagné cette année ?|1 terrasse
+p|Tu poses quels jours en mai ?|On t'aide à convaincre ton chef|1 calendrier sur table
+p|Premier coup de soleil de l’année : c’est qui ?|Mentionne le coupable|1 parasol
+e|La climatisation ou la terrasse ?|Le débat de chaque nuit de juillet|1 terrasse la nuit
+e|Qui a encore oublié sa serviette ?|Il y en a un par famille|1 serviette seule
+e|Vous êtes combien dans la maison cet été ?|Le record est à battre|1 rangée de tongs
+e|Un quart de pastèque par personne. Minimum.|C'est la règle|1 pastèque
+e|Tu dors dans la cour ou tu fais semblant d’avoir froid ?|Raconte les nuits d'été|1 matelas dehors
+a|Tout le monde est reparti. On met une assiette en trop|Pour ceux qui manquent à table|1 table
+a|La mer est à qui en octobre ? À nous.|Et à toi, si tu te dépêches|1 plage vide
+a|Il a plu dix minutes, on en parle depuis trois jours|Bulletin météo de quartier|1 flaque
+a|Dattes au petit-déjeuner, tu dis oui ?|Avec du beurre, on ne rend plus l'assiette|1 assiette de dattes
+r|On mange quoi ce soir ? Question posée à 9 h du matin|Le Ramadan, c'est ça aussi|1 cuisine
+r|Tu romps le jeûne avec quoi en premier ?|Datte, eau, lait : chacun sa famille|1 verre et des dattes

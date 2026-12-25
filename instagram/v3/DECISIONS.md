@@ -1,0 +1,32 @@
+# Ce que j'ai gardé du pack, ce que j'ai changé, et pourquoi
+
+Le pack a raison sur le fond : partir de l'idée, bloquer ce dont on ignore les droits, faire valider avant de produire. J'ai gardé la méthode, les états, les 40 tests, la grille de la semaine et les dix familles. Le propriétaire m'a autorisé à trancher ; voici où je l'ai fait.
+
+| Le pack | Ce que j'ai constaté | Ma décision |
+|---|---|---|
+| 728 « angles » tous différents | Il n'y a que **37 phrases génériques** collées derrière un nom de concept. « Itinéraire concret avec carte, étapes… » revient 25 fois. | La grille et les dates restent. Les idées sont réécrites une par une. |
+| 7 publications par semaine dès le 4 janvier | En 2026, les vidéos ont eu 9 « j'aime » en valeur médiane, contre 264 en 2022. Les pires résultats viennent d'une rafale les 5 et 6 mars. | Montée progressive : 3 par semaine en janvier, 4 en février, 5 en mars. On passe à 7 seulement si la médiane remonte. |
+| 3 Stories par jour, 2 193 lignes | Une seule consigne identique sur toutes les lignes. | 3 est un maximum. Une Story de service quand l'info est vérifiée, sinon rien. |
+| 30 briefs, zéro média | 9 des 12 Reels demandent des images qui n'existent pas. | 12 vrais Reels montés avec ce qui existe, et des fiches de tournage pour le reste. |
+| Aucune analyse de votre compte (accès non fourni) | Le compte a déjà un record : 8 356 « j'aime » pour « On compte les jours ». C'est l'attente du voyage qui marche, plus que le paysage. | Le compte à rebours et le retour au pays deviennent un fil régulier, avec nos images et sans mèmes empruntés. |
+| Aucune mention de l'éclipse | Éclipse totale à Djerba le lundi 2 août 2027. | Un carrousel dès le pilote, puis un rendez-vous par mois jusqu'au jour J. |
+| Les notes « naturel » et « chaleur » ≥ 8/10 | Un modèle qui se note lui-même se donne toujours 8. | Relecture par un agent qui n'a rien écrit, et votre avis tranche. Les notes ne remplacent jamais un veto. |
+| Cinq couleurs à revoir (#003344, #DCA12D…) | La charte est déjà tirée du vrai logo, que nous avons. | On garde la nôtre : chaux, encre, or en petites touches. Le logo reste celui d'origine. |
+
+## La règle du texte (demande du propriétaire, valable jusqu'à fin 2028)
+
+« La photo doit raconter 90 % de l'histoire. Fais ressentir Djerba plutôt que l'expliquer. »
+
+| Où | Plafond |
+|---|---|
+| Photo, Story | aucun texte, ou 5 mots |
+| Carrousel | une idée par image, 15 mots au plus, souvent aucun |
+| Reel | 7 mots par écran, seulement s'ils servent |
+| Légende | 150 signes, crédit photo en plus |
+
+Le moteur refuse tout contenu qui dépasse (`moteur/controles.py`, `sobriete`). Pas de sous-titre, d'encadré ni de ton de presse. Seule exception : le carrousel de midi, parce que des horaires et des numéros de pharmacie doivent se lire.
+
+Dans le pilote, les carrousels UNESCO, budget, sans voiture et la recette étaient trop bavards. Ils sont remplacés par des carrousels de photos et gardés dans `archive/pilote-v3a/`. Les 50 modèles et les anciennes publications à cadres ne servent plus ; rien n'est effacé.
+
+## Ce que ces chiffres ne disent pas
+Seuls les « j'aime » et les commentaires sont lisibles aujourd'hui. Instagram refuse la portée, la durée de visionnage, les partages et les enregistrements tant que l'application n'a pas la permission `instagram_manage_insights`. Les écarts entre années sont des constats, pas des preuves de cause.

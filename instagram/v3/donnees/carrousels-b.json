@@ -1,0 +1,652 @@
+[
+ {
+  "id": "C02",
+  "titre": "Quelle plage selon le vent ?",
+  "public": "Voyageurs sur place",
+  "legende": "Avant de charger la voiture, regarde d'où vient le vent. De mars à octobre il souffle surtout d'est et de nord-est, l'hiver plutôt d'ouest. Ça change l'état de l'eau selon le côté de l'île. Et si tu as une bouée ou un paddle, méfie-toi de l'eau plate : le vent peut te pousser au large. Le drapeau et les surveillants passent avant ce guide.",
+  "alt": "Guide en sept images : carte de Djerba avec trois côtés de l'île, effet du vent selon la saison, sens des drapeaux de baignade et liste de vérification.",
+  "slides": [
+   {
+    "n": 1,
+    "type": "couverture",
+    "titre": "À Djerba, regarde le vent avant la plage",
+    "texte": "Le même jour, l'eau peut bouger d'un côté de l'île et rester plate de l'autre. Voilà comment lire le vent, et pourquoi l'eau plate n'est pas toujours la plus sûre.",
+    "points": [],
+    "visuel_souhaite": "Vraie photo d'une plage de Djerba un jour de vent, lieu confirmé",
+    "claims": [
+     "FB-001",
+     "FB-008"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "carte",
+    "titre": "Trois côtés, trois orientations",
+    "texte": "Sidi Mahrez regarde le nord-est. Aghir regarde plutôt l'est. Sidi Jmour est sur la côte ouest. Repère ton côté, puis cherche d'où vient le vent du jour.",
+    "points": [
+     {
+      "nom": "Sidi Mahrez",
+      "lat": 33.854,
+      "lon": 10.9884,
+      "etiquette": "Nord-est"
+     },
+     {
+      "nom": "Phare de Taguermess",
+      "lat": 33.8228,
+      "lon": 11.0428,
+      "etiquette": "Pointe est"
+     },
+     {
+      "nom": "Aghir",
+      "lat": 33.7594,
+      "lon": 11.0131,
+      "etiquette": "Est"
+     },
+     {
+      "nom": "Mosquée Sidi Jmour",
+      "lat": 33.8314,
+      "lon": 10.7481,
+      "etiquette": "Ouest"
+     }
+    ],
+    "visuel_souhaite": "Carte OpenStreetMap avec une flèche vers la mer pour chaque côte",
+    "claims": [
+     "FB-003",
+     "FB-004",
+     "FB-005",
+     "FB-006",
+     "FB-007",
+     "FB-008"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "texte",
+    "titre": "De mars à octobre, surtout vent d'est",
+    "texte": "Le vent vient souvent d'est ou de nord-est. Il arrive de la mer à Sidi Mahrez et Aghir : attends-toi à des vagues. À l'ouest, il vient de la terre : l'eau est plus plate au bord, mais il pousse vers le large.",
+    "points": [],
+    "visuel_souhaite": "Schéma : flèches venant de l'est et du nord-est sur la carte",
+    "claims": [
+     "FB-001",
+     "FB-002",
+     "FB-008"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "texte",
+    "titre": "De novembre à février, ça s'inverse",
+    "texte": "Le vent vient plus souvent d'ouest ou de nord-ouest. C'est à Aghir qu'il souffle alors de la terre. Bouée, matelas, paddle : laisse-les sur le sable quand le vent porte vers le large.",
+    "points": [],
+    "visuel_souhaite": "Même schéma, flèches venant de l'ouest et du nord-ouest",
+    "claims": [
+     "FB-001",
+     "FB-002",
+     "FB-008",
+     "FB-009"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "liste",
+    "titre": "Le drapeau décide, pas ton œil",
+    "lignes": [
+     "Vert : conditions relativement sûres.",
+     "Orange : vigilance extrême, parle au surveillant.",
+     "Rouge : baignade interdite.",
+     "Pas de surveillant : ne te baigne pas. En 2026, 46 % des noyades en Tunisie ont eu lieu sans surveillance.",
+     "Urgence : 198."
+    ],
+    "points": [],
+    "visuel_souhaite": "Trois drapeaux dessinés, avec le mot écrit à côté de la couleur",
+    "claims": [
+     "FB-010",
+     "FB-011",
+     "FB-012"
+    ]
+   },
+   {
+    "n": 6,
+    "type": "texte",
+    "titre": "Tu as un doute ? Garde la mer pour demain",
+    "texte": "Va marcher dans le vieux centre de Houmt-Souk. C'est l'une des sept zones de l'île inscrites à l'UNESCO, et le vent y compte beaucoup moins que sur le sable.",
+    "points": [
+     {
+      "nom": "Houmt-Souk",
+      "lat": 33.8751,
+      "lon": 10.8586,
+      "etiquette": "Centre ancien"
+     }
+    ],
+    "visuel_souhaite": "Vraie photo d'une rue du centre de Houmt-Souk, droits confirmés",
+    "claims": [
+     "FB-023",
+     "FB-015"
+    ]
+   },
+   {
+    "n": 7,
+    "type": "recap",
+    "titre": "Avant de partir, vérifie ces quatre points",
+    "lignes": [
+     "Le bulletin du jour de l'Institut national de la météorologie.",
+     "D'où vient le vent : mer ou terre ?",
+     "Le drapeau et la présence d'un surveillant.",
+     "Rien de gonflable si le vent part au large.",
+     "Repères de saison, pas une garantie. Vérifié le 25/12/2026."
+    ],
+    "points": [],
+    "visuel_souhaite": "Liste à cocher, date de vérification visible",
+    "claims": [
+     "FB-001",
+     "FB-009",
+     "FB-010",
+     "FB-013"
+    ]
+   }
+  ],
+  "manque": [
+   "Relecture de la règle du vent par un moniteur ou maître-nageur local.",
+   "Adresse officielle de l'INM à vérifier.",
+   "Plages réellement surveillées à Djerba, avec dates et horaires : inconnu.",
+   "Seguia : retirée, sources contradictoires.",
+   "Point de Sidi Mahrez à contrôler sur OpenStreetMap."
+  ],
+  "sources": [
+   "https://www.researchgate.net/publication/317646662_Etude_de_la_dynamique_sedimentaire_dans_la_frange_littorale_de_Jerba_Ras_Taguermess_-_Ras_Marmour",
+   "https://www.webdo.tn/fr/actualite/chroniques/a-djerba-soufflent-vents/187065/",
+   "https://resortradissonbluthalassodjerba.tn-hotel.com/location.html",
+   "https://tn.geoview.info/phare_de_taguermess,352842146n",
+   "https://cd.toponavi.com/184461",
+   "https://www.routard.com/fr/guide/afrique/tunisie/djerba-jerba/aghir",
+   "https://whc.unesco.org/fr/list/1640/cartes/",
+   "https://www.dm.martinique.developpement-durable.gouv.fr/IMG/pdf/loisirs_nautiques_en_mer_6p_2024.pdf",
+   "https://www.lapresse.tn/2026/05/19/plages-dangereuses-attention-aux-fausses-sensations-de-calme-en-mer/",
+   "https://www.lapresse.tn/2026/09/09/protection-civile-chiffres-record-enregistres-cet-ete-tous-les-incendies-maitrises-en-depit-des-difficultes-climatiques/",
+   "https://idaraty.tn/tab7ira/se-proteger",
+   "https://www.lapresse.tn/2026/06/26/meteo-pour-les-estivants-voici-les-plages-propices-aux-baignades-durant-ce-week-end/",
+   "https://whc.unesco.org/document/205694",
+   "https://whc.unesco.org/en/list/1640/maps/"
+  ]
+ },
+ {
+  "id": "C05",
+  "titre": "Djerba au patrimoine mondial : ce que ça veut dire",
+  "public": "Culture, habitants, diaspora",
+  "legende": "Ce n'est pas « toute l'île » qui est inscrite : ce sont sept zones et 24 monuments. Et ce que l'UNESCO a retenu, c'est surtout une façon d'habiter, avec des maisons dispersées, des quartiers et leurs mosquées. Si ta famille a un menzel, comment vous appelez les différentes parties de la maison ?",
+  "alt": "Guide en sept images : date d'inscription, carte de six lieux inscrits, explication des mots houma, menzel et houch, exemples de Temlel et d'El Ghriba, règles de visite.",
+  "slides": [
+   {
+    "n": 1,
+    "type": "couverture",
+    "titre": "Djerba à l'UNESCO : qu'est-ce qui est inscrit ?",
+    "texte": "Depuis le 18 septembre 2023, Djerba est au patrimoine mondial. Pas pour ses plages : pour sa façon d'installer les maisons, les champs et les mosquées. Et pas toute l'île.",
+    "points": [],
+    "visuel_souhaite": "Vraie photo d'un menzel ou d'une mosquée de l'île, lieu et droits confirmés",
+    "claims": [
+     "FB-014",
+     "FB-015"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "carte",
+    "titre": "Sept zones et 24 monuments",
+    "texte": "Les monuments sont 22 mosquées, la synagogue El Ghriba et l'église Saint-Nicolas. La carte montre six repères, pas la liste complète.",
+    "points": [
+     {
+      "nom": "Temlel",
+      "lat": 33.7951,
+      "lon": 11.0054,
+      "etiquette": "Zone rurale"
+     },
+     {
+      "nom": "Khazroun, Sedghiene, Guecheine",
+      "lat": 33.8149,
+      "lon": 10.9345,
+      "etiquette": "Zones rurales"
+     },
+     {
+      "nom": "Mejmej",
+      "lat": 33.8001,
+      "lon": 10.8236,
+      "etiquette": "Zone rurale"
+     },
+     {
+      "nom": "Houmt-Souk",
+      "lat": 33.8751,
+      "lon": 10.8586,
+      "etiquette": "Centre ancien"
+     },
+     {
+      "nom": "Mosquée Fadhloun",
+      "lat": 33.8247,
+      "lon": 10.9592,
+      "etiquette": "Monument"
+     },
+     {
+      "nom": "Synagogue El Ghriba",
+      "lat": 33.8139,
+      "lon": 10.8589,
+      "etiquette": "Monument"
+     }
+    ],
+    "visuel_souhaite": "Carte sobre, zones et monuments avec deux symboles différents",
+    "claims": [
+     "FB-015",
+     "FB-016",
+     "FB-020",
+     "FB-021",
+     "FB-022",
+     "FB-023",
+     "FB-024",
+     "FB-025"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "liste",
+    "titre": "Trois mots pour comprendre",
+    "lignes": [
+     "Houma : le quartier. Il réunit plusieurs menzels.",
+     "Menzel : le domaine d'une famille, avec ses terres.",
+     "Houch : la maison, au milieu. Fermée vers l'extérieur, avec des tours aux angles.",
+     "Ce modèle s'est développé du IXe au XVIIIe siècle."
+    ],
+    "points": [],
+    "visuel_souhaite": "Schéma emboîté : houma, puis menzel, puis houch",
+    "claims": [
+     "FB-017",
+     "FB-018",
+     "FB-019"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "texte",
+    "titre": "Temlel, un quartier rural de la liste",
+    "texte": "À l'est de l'île, Temlel couvre 236 hectares. On y trouve des menzels, ces domaines où la famille vivait et travaillait. Beaucoup de maisons restent privées : regarde depuis le chemin, n'entre pas sans invitation.",
+    "points": [
+     {
+      "nom": "Temlel",
+      "lat": 33.7951,
+      "lon": 11.0054,
+      "etiquette": "236 ha"
+     }
+    ],
+    "visuel_souhaite": "Vraie photo prise à Temlel, sans montrer l'intérieur d'une propriété",
+    "claims": [
+     "FB-020",
+     "FB-017",
+     "FB-026"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "texte",
+    "titre": "El Ghriba fait partie des 24 monuments",
+    "texte": "La synagogue est inscrite dans la même liste que les 22 mosquées et l'église Saint-Nicolas. Trois religions, un seul dossier : c'est aussi ça, l'histoire de l'île.",
+    "points": [
+     {
+      "nom": "Synagogue El Ghriba",
+      "lat": 33.8139,
+      "lon": 10.8589,
+      "etiquette": "Monument"
+     }
+    ],
+    "visuel_souhaite": "Vraie photo de l'extérieur d'El Ghriba, droits confirmés",
+    "claims": [
+     "FB-025",
+     "FB-016"
+    ]
+   },
+   {
+    "n": 6,
+    "type": "liste",
+    "titre": "Avant d'entrer quelque part",
+    "lignes": [
+     "Mosquée en activité : en général, réservée aux musulmans. Regarde de l'extérieur.",
+     "El Ghriba : couvre tête, épaules et genoux. Fermée aux visiteurs le samedi, souvent le vendredi après-midi.",
+     "Horaires variables : vérifie avant d'y aller.",
+     "Demande avant de photographier quelqu'un."
+    ],
+    "points": [],
+    "visuel_souhaite": "Liste simple sur fond clair, sans photo de fidèles",
+    "claims": [
+     "FB-027",
+     "FB-028"
+    ]
+   },
+   {
+    "n": 7,
+    "type": "recap",
+    "titre": "À retenir, et où vérifier",
+    "lignes": [
+     "Inscription : 18 septembre 2023.",
+     "Sept zones et 24 monuments, pas l'île entière.",
+     "Le cœur du dossier : la houma et ses menzels.",
+     "Carte complète : site du patrimoine mondial de l'UNESCO, bien numéro 1640."
+    ],
+    "points": [],
+    "visuel_souhaite": "Récapitulatif avec le nom exact du bien et son numéro",
+    "claims": [
+     "FB-014",
+     "FB-015",
+     "FB-017"
+    ]
+   }
+  ],
+  "manque": [
+   "Un menzel précis, avec accord du propriétaire : aucun confirmé.",
+   "Conditions d'accès à la mosquée Fadhloun : sources opposées.",
+   "Horaires officiels d'El Ghriba.",
+   "Le caractère privé des maisons de Temlel et les deux conseils de politesse (entrer sur invitation, demander avant une photo) sont du bon sens, sans source : à faire valider par un habitant."
+  ],
+  "sources": [
+   "https://whc.unesco.org/fr/decisions/8418/",
+   "https://whc.unesco.org/document/205694",
+   "https://whc.unesco.org/en/list/1640/",
+   "https://whc.unesco.org/en/list/1640/maps/",
+   "https://www.webdo.tn/fr/actualite/chroniques/pourquoi-les-mosquees-sont-elles-fermees-aux-non-musulmans/206436/",
+   "https://www.routard.com/fr/guide/afrique/tunisie/djerba-jerba/hara-sghira/synagogue-de-la-ghriba"
+  ]
+ },
+ {
+  "id": "C06",
+  "titre": "Valise et budget pour Djerba",
+  "public": "Première visite, petits budgets",
+  "legende": "Voici les prix relevés le 25 décembre 2026 et le calcul, comme ça tu peux refaire le compte avec les tiens. Ce sont des fourchettes de guides, pas un devis. Deux choses à ne pas rater : le passeport, obligatoire même en voyage organisé pour les Français, et les dinars, que tu ne peux pas ramener chez toi.",
+  "alt": "Guide en huit images : vêtements par saison, taxis, repas, entrées de musées, trois budgets par jour, règles sur les dinars et liste avant départ.",
+  "slides": [
+   {
+    "n": 1,
+    "type": "couverture",
+    "titre": "Djerba : ta valise et ton budget par jour",
+    "texte": "Quoi mettre dans le sac selon le mois, et combien prévoir sur place. Les prix ont été relevés le 25 décembre 2026 et le calcul est montré : tu peux l'adapter.",
+    "points": [],
+    "visuel_souhaite": "Photo réelle d'une valise ouverte ou d'une rue de Houmt-Souk, droits confirmés",
+    "claims": [
+     "FB-029",
+     "FB-043",
+     "FB-048"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "tableau",
+    "titre": "Ce que tu mets dans le sac",
+    "lignes": [
+     "Décembre à mars : 18 à 21 °C l'après-midi. Pull et veste.",
+     "Avril, mai : 24 à 27 °C. Tenues légères.",
+     "Juin à septembre : 31 à 34 °C. Chapeau et crème.",
+     "Octobre, novembre : 28 puis 23 °C. Maillot utile, mer à 27 puis 24 °C."
+    ],
+    "points": [],
+    "visuel_souhaite": "Tableau de quatre lignes, une par saison",
+    "claims": [
+     "FB-029",
+     "FB-030"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "texte",
+    "titre": "Le taxi, au compteur",
+    "texte": "Une course en ville tourne autour de 2 à 6 dinars. Le compteur démarre à 0,900 dinar, tarif encore en vigueur en novembre 2026. Depuis l'aéroport, les prix annoncés varient trop : demande avant de monter.",
+    "points": [],
+    "visuel_souhaite": "Vraie photo d'un taxi à Djerba, plaque et visage floutés",
+    "claims": [
+     "FB-031",
+     "FB-032"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "tableau",
+    "titre": "Manger : les prix trouvés",
+    "lignes": [
+     "Brik à l'œuf ou casse-croûte au thon : 1 à 2 dinars.",
+     "Café : 1,5 à 3 dinars.",
+     "Repas local simple : 8 à 18 dinars.",
+     "Un autre guide compte 20 à 30 dinars le repas. Regarde la carte avant de t'asseoir."
+    ],
+    "points": [],
+    "visuel_souhaite": "Tableau de prix avec date, photo réelle d'une brik si droits confirmés",
+    "claims": [
+     "FB-034",
+     "FB-035",
+     "FB-036",
+     "FB-037"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "liste",
+    "titre": "Visites : les tarifs changent en janvier",
+    "lignes": [
+     "Au 1er janvier 2027, pour les visiteurs étrangers :",
+     "Catégorie A : 45 dinars au lieu de 30.",
+     "Catégorie B : 30 au lieu de 20.",
+     "C, D, E : toujours 10, 8 et 5.",
+     "Excursion d'une demi-journée : à partir de 30 €."
+    ],
+    "points": [],
+    "visuel_souhaite": "Tableau simple des catégories, avant et après",
+    "claims": [
+     "FB-041",
+     "FB-042"
+    ]
+   },
+   {
+    "n": 6,
+    "type": "tableau",
+    "titre": "Trois budgets par jour et par personne",
+    "lignes": [
+     "Dinars, chambre à deux, sans vol ni sorties.",
+     "Serré, 42 à 85 : lit 25-45, repas et cafés 13-28, taxi 4-12.",
+     "Tranquille, 93 à 165 : lit 42-75, repas 43-66, taxi 8-24.",
+     "Hôtel, 189 à 334 : lit et taxe 138-244, repas 43-66, taxi 8-24."
+    ],
+    "points": [],
+    "visuel_souhaite": "Trois colonnes avec le détail du calcul",
+    "claims": [
+     "FB-048",
+     "FB-034",
+     "FB-035",
+     "FB-036",
+     "FB-037",
+     "FB-031",
+     "FB-038",
+     "FB-039",
+     "FB-040",
+     "FB-043"
+    ]
+   },
+   {
+    "n": 7,
+    "type": "texte",
+    "titre": "Tes dinars restent en Tunisie",
+    "texte": "1 € valait 3,3353 dinars le 18 décembre 2026. Sortir des dinars est interdit. Change peu à la fois et garde le reçu de la banque, un ticket de distributeur ne suffit pas pour rechanger. Déclare tes espèces en arrivant.",
+    "points": [],
+    "visuel_souhaite": "Billets réels photographiés à plat, sans numéro lisible",
+    "claims": [
+     "FB-043",
+     "FB-044",
+     "FB-045"
+    ]
+   },
+   {
+    "n": 8,
+    "type": "recap",
+    "titre": "La liste avant de fermer la valise",
+    "lignes": [
+     "Français : passeport valable au moins 3 mois à l'entrée. La carte d'identité ne suffit plus.",
+     "Autre nationalité : vérifie auprès de ton ministère.",
+     "Prise française : pas d'adaptateur.",
+     "Un peu de marge pour les imprévus.",
+     "Vérifié le 25/12/2026."
+    ],
+    "points": [],
+    "visuel_souhaite": "Liste à cocher, date de vérification visible",
+    "claims": [
+     "FB-046",
+     "FB-047",
+     "FB-044",
+     "FB-045"
+    ]
+   }
+  ],
+  "manque": [
+   "URL des données NOAA à rattacher.",
+   "Prix d'un trajet depuis l'aéroport : sources contradictoires.",
+   "Catégorie du musée de Djerba dans la grille 2027.",
+   "Prix de l'eau en 2026.",
+   "Prix de chambre à relever sur de vraies dates.",
+   "Documents pour les autres Européens non détaillés.",
+   "Petit-déjeuner, eau et imprévus à ajouter aux budgets."
+  ],
+  "sources": [
+   "https://generationvoyage.fr/budget-djerba/",
+   "https://businessnews.com.tn/2026/11/03/taxis-individuels-de-09-a-17-dinar-au-compteur-la-colere-monte-face-aux-promesses-non-tenues/1426793/",
+   "https://traveling-to.com/tunisia/djerba/",
+   "https://www.thetunisiaguide.com/travel-info/tunisia-budget-guide/",
+   "https://bookingtunisia.com/hotels/djerba/cheap/",
+   "https://www.combien-coute.net/cout-de-la-vie/tunisie/djerba/",
+   "https://managers.tn/2024/03/05/taxe-de-sejour-dans-les-hotels-quelques-precisions-a-considerer",
+   "https://businessnews.com.tn/2026/12/22/tunisie-les-tarifs-des-musees-et-sites-archeologiques-en-hausse-pour-les-touristes-etrangers-en-2027/1434871/",
+   "https://www.djerbaguide.com/djerba-pas-cher-excursions-et-activites-a-petit-budget/",
+   "https://www.tunisienumerique.com/taux-de-change-dinar-tunisien-2026-12-18/",
+   "https://www.gov.uk/foreign-travel-advice/tunisia/entry-requirements",
+   "https://www.diplomatie.gouv.fr/fr/information-par-pays/tunisie/conseils-aux-voyageurs-entree-sejour",
+   "https://www.ou-et-quand.net/preparer-son-voyage/tunisie/electricite/"
+  ]
+ },
+ {
+  "id": "G02",
+  "titre": "Un rouz jerbi, étape par étape",
+  "public": "Gourmands, diaspora, voyageurs",
+  "legende": "Le rouz jerbi cuit à la vapeur, dans le couscoussier. Cette version à la dinde est celle publiée par La Tunisienne. Chez toi, il y a peut-être du foie, des épinards ou du calamar. Tu mets quoi dans le tien ?",
+  "alt": "Recette en sept images : ingrédients pour quatre personnes, trempage du riz, mélange, cuisson à la vapeur pendant une heure et autres versions.",
+  "slides": [
+   {
+    "n": 1,
+    "type": "couverture",
+    "titre": "Rouz jerbi : le riz qui cuit à la vapeur",
+    "texte": "Ici, le riz ne va pas dans l'eau de cuisson. On le mélange cru avec la viande, les légumes et les épices, puis tout cuit ensemble dans le haut du couscoussier.",
+    "points": [],
+    "visuel_souhaite": "Vraie photo du plat fini, cuisiné selon cette version",
+    "claims": [
+     "FB-051",
+     "FB-052"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "texte",
+    "titre": "D'où vient cette version",
+    "texte": "C'est la recette publiée par le site La Tunisienne, attribuée à Sonia par Afrik.com. Elle est à la dinde, pour quatre personnes. D'autres familles font autrement, et c'est très bien comme ça.",
+    "points": [],
+    "visuel_souhaite": "Vraie photo du couscoussier et des ingrédients",
+    "claims": [
+     "FB-049",
+     "FB-050"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "liste",
+    "titre": "Les ingrédients pour quatre",
+    "lignes": [
+     "Riz : 250 g, dinde : 200 g",
+     "3 carottes, 50 g de pois chiches",
+     "Persil ou coriandre, 5 gousses d'ail, laurier (3 feuilles)",
+     "1,5 cuillère à soupe de tomate concentrée, 1 de harissa",
+     "1,5 cuillère à café de tabel-karouia",
+     "10 cl d'huile d'olive, sel, poivre"
+    ],
+    "points": [],
+    "visuel_souhaite": "Vue de dessus des vrais ingrédients pesés",
+    "claims": [
+     "FB-049"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "etapes",
+    "titre": "D'abord, le riz trempe",
+    "lignes": [
+     "Couvre le riz d'eau tiède et laisse-le 30 minutes.",
+     "Mets 3 litres d'eau à bouillir en bas du couscoussier.",
+     "Coupe la dinde et les carottes en petits morceaux. Ajoute le persil haché et les pois chiches."
+    ],
+    "points": [],
+    "visuel_souhaite": "Une photo du riz qui trempe, une photo de la découpe",
+    "claims": [
+     "FB-051"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "etapes",
+    "titre": "Ensuite, on mélange tout",
+    "lignes": [
+     "Pile l'ail avec le tabel-karouia.",
+     "Égoutte le riz et verse-le sur la viande.",
+     "Ajoute la tomate, la harissa, le laurier, le sel et le poivre.",
+     "Verse l'huile d'olive en dernier et mélange bien."
+    ],
+    "points": [],
+    "visuel_souhaite": "Une photo des mains qui mélangent dans un grand plat",
+    "claims": [
+     "FB-051"
+    ]
+   },
+   {
+    "n": 6,
+    "type": "etapes",
+    "titre": "Une heure de vapeur, sans l'oublier",
+    "lignes": [
+     "Mets le mélange dans le panier et couvre.",
+     "Laisse cuire 1 heure à feu vif.",
+     "Remue tous les quarts d'heure, sinon ça ne cuit pas partout pareil.",
+     "Sers chaud, avec des piments ou poivrons frits si tu aimes."
+    ],
+    "points": [],
+    "visuel_souhaite": "Une photo du panier couvert, une photo du riz remué",
+    "claims": [
+     "FB-052"
+    ]
+   },
+   {
+    "n": 7,
+    "type": "recap",
+    "titre": "Et les autres versions",
+    "lignes": [
+     "Agneau, foie, petits pois et épinards : version de 196 flavors.",
+     "Calamar, pois chiches et épinards : version publiée par Afrik.com.",
+     "Aux fruits de mer, 196 flavors enlève le foie.",
+     "Recette de ce guide : La Tunisienne."
+    ],
+    "points": [],
+    "visuel_souhaite": "Deux vraies photos de versions différentes, droits confirmés",
+    "claims": [
+     "FB-050",
+     "FB-053",
+     "FB-054"
+    ]
+   }
+  ],
+  "manque": [
+   "Accord d'une vraie personne si on veut écrire « nous a partagé ».",
+   "Pois chiches : trempés, cuits ou en boîte ? La page source n'est pas visible en entier, à vérifier avant de cuisiner.",
+   "Photos réelles de chaque geste, avec cette version précise.",
+   "Prévenir La Tunisienne et vérifier la page complète avant publication."
+  ],
+  "sources": [
+   "https://www.latunisienne.fr/riz-de-djerba-rouz-jerbi/",
+   "https://www.afrik.com/rouz-jerbi-riz-djerbien",
+   "https://www.196flavors.com/fr/tunisie-rouz-jerbi-riz-djerbien/",
+   "https://www.afrik.com/riz-djerbien-au-calamar"
+  ]
+ }
+]

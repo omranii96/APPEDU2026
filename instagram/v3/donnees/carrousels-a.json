@@ -1,0 +1,707 @@
+[
+ {
+  "id": "C01",
+  "titre": "Deux jours à Djerba, sans courir",
+  "public": "Première visite",
+  "legende": "Le programme est court exprès. Regarde juste quel jour tu tombes avant de le suivre : le marché de Houmt Souk, c'est lundi et jeudi, et la Ghriba ne se visite pas le samedi. Si ton deuxième jour est un samedi, échange les deux. Les prix et les horaires ont été relevés le 25 décembre 2026, passe un coup de fil avant de te déplacer.",
+  "alt": "Carrousel de huit pages : un programme de deux jours à Djerba avec carte, étapes à Houmt Souk, Erriadh et Guellala, temps de route, plan en cas de pluie et prix datés.",
+  "slides": [
+   {
+    "n": 1,
+    "type": "couverture",
+    "titre": "Deux jours à Djerba, sans courir",
+    "texte": "Jour 1 : Houmt Souk, puis la plage. Jour 2 : Erriadh, puis Guellala. Depuis Houmt Souk, l'étape la plus loin est à 20 km, environ 25 minutes de route.",
+    "points": [
+     {
+      "nom": "Houmt Souk",
+      "lat": 33.8758,
+      "lon": 10.8574,
+      "etiquette": "Jour 1"
+     },
+     {
+      "nom": "Erriadh",
+      "lat": 33.8139,
+      "lon": 10.8594,
+      "etiquette": "Jour 2, matin"
+     },
+     {
+      "nom": "Guellala",
+      "lat": 33.7325,
+      "lon": 10.8656,
+      "etiquette": "Jour 2, après-midi"
+     }
+    ],
+    "visuel_souhaite": "Carte OpenStreetMap de l'île avec les trois points, attribution visible",
+    "claims": [
+     "FA-019",
+     "FA-046",
+     "FA-048",
+     "FA-049"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "etapes",
+    "titre": "Jour 1 : commence tôt à Houmt Souk",
+    "lignes": [
+     "9 h : la criée au poisson. Les prix se crient du haut d'une chaise.",
+     "10 h : les souks. Lundi et jeudi, il y a aussi le grand marché.",
+     "11 h 30 : à pied vers le port et le fort Borj El Kebir."
+    ],
+    "points": [
+     {
+      "nom": "Houmt Souk",
+      "lat": 33.8758,
+      "lon": 10.8574,
+      "etiquette": "Criée et souks"
+     },
+     {
+      "nom": "Borj El Kebir",
+      "lat": 33.8839,
+      "lon": 10.8603,
+      "etiquette": "Fort, près du port"
+     }
+    ],
+    "visuel_souhaite": "Photo réelle de la criée ou du port de Houmt Souk, droits vérifiés",
+    "claims": [
+     "FA-021",
+     "FA-023",
+     "FA-024",
+     "FA-026",
+     "FA-046",
+     "FA-047"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "texte",
+    "titre": "Midi : ton poisson, grillé à côté",
+    "texte": "Au marché, tu peux choisir ton poisson et le faire griller dans un resto voisin. Demande le prix au kilo et celui de la cuisson avant. Ensuite, plage de Sidi Mahrez, à 9 km.",
+    "points": [],
+    "visuel_souhaite": "Photo réelle d'un étal de poisson à Houmt Souk ou d'une assiette sur place",
+    "claims": [
+     "FA-025",
+     "FA-027"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "etapes",
+    "titre": "Jour 2 : Erriadh, puis les potiers",
+    "lignes": [
+     "Matin : la Ghriba, de 9 h à midi. Fermée le samedi. Couvre épaules et genoux.",
+     "Juste après : les fresques de Djerbahood, à pied, sans billet. Compte 1 h 15.",
+     "Après-midi : les potiers de Guellala, environ 1 h 30."
+    ],
+    "points": [
+     {
+      "nom": "Erriadh",
+      "lat": 33.8139,
+      "lon": 10.8594,
+      "etiquette": "Matin"
+     },
+     {
+      "nom": "Guellala",
+      "lat": 33.7325,
+      "lon": 10.8656,
+      "etiquette": "Après-midi"
+     }
+    ],
+    "visuel_souhaite": "Deux photos réelles : une rue d'Erriadh, un atelier de Guellala",
+    "claims": [
+     "FA-029",
+     "FA-030",
+     "FA-032",
+     "FA-048",
+     "FA-049"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "tableau",
+    "titre": "Combien de temps entre deux étapes ?",
+    "lignes": [
+     "Aéroport, Houmt Souk : 9 km, 15 à 20 min",
+     "Houmt Souk, Erriadh : 6,6 km, 7 min",
+     "Houmt Souk, Guellala : 20 km, 25 min",
+     "Houmt Souk, Midoun : 17 km, 18 min",
+     "Temps sans circulation. Prends de la marge."
+    ],
+    "points": [],
+    "visuel_souhaite": "Tableau sobre, sans photo",
+    "claims": [
+     "FA-015",
+     "FA-016",
+     "FA-017",
+     "FA-018",
+     "FA-019"
+    ]
+   },
+   {
+    "n": 6,
+    "type": "texte",
+    "titre": "S'il pleut ou s'il y a du vent",
+    "texte": "Remplace la plage par Djerba Explore, à Midoun. Son musée a 13 salles. Ouvert de 9 h à 17 h, fermé le lundi. Et évite de compter sur le bac d'Ajim : il s'arrête par grand vent.",
+    "points": [
+     {
+      "nom": "Djerba Explore",
+      "lat": 33.8198,
+      "lon": 11.0462,
+      "etiquette": "Plan pluie"
+     }
+    ],
+    "visuel_souhaite": "Photo réelle du musée Lalla Hadria, avec autorisation",
+    "claims": [
+     "FA-014",
+     "FA-035",
+     "FA-038",
+     "FA-052"
+    ]
+   },
+   {
+    "n": 7,
+    "type": "tableau",
+    "titre": "Quelques prix pour te situer",
+    "lignes": [
+     "Bus aéroport, Houmt Souk : 1 DT",
+     "Taxi Houmt Souk, Erriadh : environ 5 DT",
+     "Taxi Houmt Souk, Guellala : 13 à 15 DT",
+     "Djerba Explore : 37 DT, enfant 24 DT",
+     "Djerbahood : gratuit",
+     "Taxis estimés de jour. Relevé le 25/12/2026, à vérifier."
+    ],
+    "points": [],
+    "visuel_souhaite": "Tableau de prix, date bien visible",
+    "claims": [
+     "FA-001",
+     "FA-019",
+     "FA-020",
+     "FA-029",
+     "FA-036"
+    ]
+   },
+   {
+    "n": 8,
+    "type": "recap",
+    "titre": "Garde ça pour ton arrivée",
+    "lignes": [
+     "Lundi ou jeudi : grand marché à Houmt Souk.",
+     "Vendredi matin : marché à Midoun.",
+     "Samedi : pas de visite à la Ghriba.",
+     "Lundi : Djerba Explore est fermé.",
+     "Taxi : plus 50 % entre 21 h et 5 h."
+    ],
+    "points": [],
+    "visuel_souhaite": "Récapitulatif avec logo discret et ligne de sources",
+    "claims": [
+     "FA-005",
+     "FA-021",
+     "FA-022",
+     "FA-030",
+     "FA-035"
+    ]
+   }
+  ],
+  "manque": [
+   "Budget par profil (petit, moyen, confort) : aucun prix de repas ou d'hébergement fiable en dinars.",
+   "Horaires et prix du Borj El Kebir et du musée du patrimoine : rubrique vide sur le site officiel.",
+   "Nom et horaires d'un restaurant près du marché.",
+   "Temps de route mesurés : OSRM et OpenStreetMap inaccessibles, les temps viennent de Rome2Rio et de guides.",
+   "Distance par la route entre Erriadh et Guellala.",
+   "Photos avec droits vérifiés."
+  ],
+  "sources": [
+   "https://djerba.holiday/destinations/djerba/guellala",
+   "https://latitudelongitude.org/tn/houmt-souk/",
+   "https://en.wikipedia.org/wiki/El_Ghriba_Synagogue",
+   "https://travel.sygic.com/en/poi/el-ghriba-synagogue-poi:8402331",
+   "https://aroundus.com/p/9636733-guellala-museum",
+   "https://bamwor.com/en/countries/tunisia/cities/guellala",
+   "https://generationvoyage.fr/djerba-local/",
+   "https://www.ethicvillagedjerba.com/blog/marches-souks-djerba/",
+   "https://www.djerba-tunisie.com/houmt-souk-en-1-journee/",
+   "https://guide-voyage-tunisie.com/en/the-fish-market-of-houmt-souk",
+   "https://en.wikipedia.org/wiki/Borj_El_Kebir",
+   "https://www.patrimoinedetunisie.com.tn/en/monuments/ghazi-mustapha-borj-djerba/",
+   "https://aroundus.com/p/9629418-borj-el-kebir",
+   "https://travel.sygic.com/fr/poi/borj-el-kebir-poi:8868",
+   "https://guide-voyage-tunisie.com/gvt/fresh-fish-grill",
+   "https://www.arrivalguides.com/fr/Travelguide/djerba/doandsee/plage-de-sidi-mahrez-91367",
+   "https://pixidia.com/exp-act/djerbahood-a-erriadh/",
+   "https://www.flyedelweiss.com/ch/fr/destinations/djerba/tips-art.html",
+   "https://www.routard.com/fr/guide/afrique/tunisie/djerba-jerba/hara-sghira/synagogue-de-la-ghriba",
+   "https://www.arrivalguides.com/fr/Travelguide/djerba/doandsee/synagogue-d-el-ghriba-5749",
+   "https://pixidia.com/exp-act/poterie-de-guellala-2/",
+   "https://www.omio.fr/aeroports/tunisie/houmt-souk/aeroport-international-de-djerba-zarzis-dje-ivtty",
+   "https://airmundo.com/en/djerba-airport/taxi/",
+   "http://www.oaca.nat.tn/index.php?id=1163",
+   "https://www.rome2rio.com/s/Djerba-Tunisia/Djerba-Midoun",
+   "https://www.rome2rio.com/s/Djerba-Tunisia/Erriadh",
+   "https://www.lapresse.tn/2026/04/02/djerba-suspension-des-bacs-en-raison-du-mauvais-temps/",
+   "https://www.lapresse.tn/2026/03/16/vents-violents-suspension-temporaire-du-trafic-des-bacs-de-djerba/",
+   "https://www.djerbaexplore.com/en/pratical_info/",
+   "https://www.djerbaexplore.com/en/lalla_hadria_musuem_2/",
+   "https://travel.sygic.com/es/poi/djerba-explore-park-poi:8795",
+   "https://www.oaca.nat.tn/web/aeroport-djerba/quitter-l-aeroport",
+   "https://kapitalis.com/tunisie/?p=5427615",
+   "https://www.oaca.nat.tn/web/aeroport-djerba/serendreaeroport",
+   "https://www.musement.com/uk/djerba/djerba-guided-tour-with-pick-up-455985"
+  ]
+ },
+ {
+  "id": "C03",
+  "titre": "Djerba sans voiture",
+  "public": "Voyageurs autonomes",
+  "legende": "On peut se passer de voiture à Djerba, à condition d'accepter d'attendre un peu. Le bus coûte presque rien mais il passe rarement, donc le taxi fait le gros du travail. Regarde les nouvelles avant de venir : les taxis de l'île ont fait grève une semaine début novembre 2026. Tarifs et horaires relevés le 25 décembre 2026.",
+  "alt": "Carrousel de sept pages : se déplacer à Djerba sans voiture, avec carte, bus de l'aéroport, règles des taxis, bus et louages, bac d'Ajim, exemple de journée et liste de vérification.",
+  "slides": [
+   {
+    "n": 1,
+    "type": "couverture",
+    "titre": "Djerba sans voiture, comment on fait",
+    "texte": "Le taxi pour presque tout, le bus quand l'heure tombe bien. De Houmt Souk, tu rejoins Erriadh en 7 minutes, Midoun en 18 et Guellala en 25 environ.",
+    "points": [
+     {
+      "nom": "Aéroport",
+      "lat": 33.875,
+      "lon": 10.7753,
+      "etiquette": "Aéroport"
+     },
+     {
+      "nom": "Houmt Souk",
+      "lat": 33.8758,
+      "lon": 10.8574,
+      "etiquette": "Point de départ"
+     },
+     {
+      "nom": "Erriadh",
+      "lat": 33.8139,
+      "lon": 10.8594,
+      "etiquette": "7 min"
+     },
+     {
+      "nom": "Midoun",
+      "lat": 33.8081,
+      "lon": 10.9923,
+      "etiquette": "18 min"
+     },
+     {
+      "nom": "Guellala",
+      "lat": 33.7325,
+      "lon": 10.8656,
+      "etiquette": "25 min"
+     }
+    ],
+    "visuel_souhaite": "Carte OpenStreetMap avec les cinq points, attribution visible",
+    "claims": [
+     "FA-017",
+     "FA-018",
+     "FA-019",
+     "FA-045",
+     "FA-046",
+     "FA-048",
+     "FA-049",
+     "FA-050"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "liste",
+    "titre": "À l'aéroport : bus ou taxi",
+    "lignes": [
+     "Bus pour Houmt Souk, 1 DT : 7 h 30, 8 h 30, 12 h 40, 17 h 40, 18 h 40.",
+     "Le dernier est à 18 h 40. Après, c'est taxi.",
+     "Horaires du site de l'aéroport, sans précision pour le dimanche. Demande sur place."
+    ],
+    "points": [
+     {
+      "nom": "Aéroport",
+      "lat": 33.875,
+      "lon": 10.7753,
+      "etiquette": "9 km de Houmt Souk"
+     },
+     {
+      "nom": "Houmt Souk",
+      "lat": 33.8758,
+      "lon": 10.8574,
+      "etiquette": "Arrivée du bus"
+     }
+    ],
+    "visuel_souhaite": "Photo réelle de la sortie de l'aéroport ou pictogrammes bus et taxi",
+    "claims": [
+     "FA-001"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "liste",
+    "titre": "Taxi : ce que le compteur doit afficher",
+    "lignes": [
+     "En ville, il démarre à 0,900 DT.",
+     "À l'aéroport, à 4,500 DT, selon leur site.",
+     "De 21 h à 5 h : 50 % en plus.",
+     "Bagage de plus de 10 kg : 1 DT.",
+     "Fais confirmer le compteur. Tarifs à vérifier avant de partir."
+    ],
+    "points": [],
+    "visuel_souhaite": "Photo réelle d'un taxi de l'île, plaque et visage masqués",
+    "claims": [
+     "FA-003",
+     "FA-004",
+     "FA-005",
+     "FA-006"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "liste",
+    "titre": "Bus et louages depuis Houmt Souk",
+    "lignes": [
+     "Bus pour Midoun : 5 par jour, 25 minutes.",
+     "Bus pour Ajim : un toutes les 4 heures environ, 25 minutes.",
+     "Les louages partent de la gare routière.",
+     "Photographie les horaires affichés, y compris ceux du retour."
+    ],
+    "points": [
+     {
+      "nom": "Houmt Souk",
+      "lat": 33.8758,
+      "lon": 10.8574,
+      "etiquette": "Gare routière en ville"
+     },
+     {
+      "nom": "Midoun",
+      "lat": 33.8081,
+      "lon": 10.9923,
+      "etiquette": "5 bus par jour"
+     },
+     {
+      "nom": "Ajim",
+      "lat": 33.7264,
+      "lon": 10.7566,
+      "etiquette": "Bus peu fréquent"
+     }
+    ],
+    "visuel_souhaite": "Photo réelle de la gare routière de Houmt Souk",
+    "claims": [
+     "FA-010",
+     "FA-011",
+     "FA-012"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "texte",
+    "titre": "Le bac d'Ajim, seulement si tu quittes l'île",
+    "texte": "Il relie Ajim à Jorf, sur le continent. L'été, compte une demi-heure à trois heures d'attente en voiture (chiffres 2025). Par grand vent, il s'arrête. L'autre sortie est la chaussée d'El Kantara, vers Zarzis.",
+    "points": [
+     {
+      "nom": "Ajim",
+      "lat": 33.7264,
+      "lon": 10.7566,
+      "etiquette": "Côté Djerba"
+     }
+    ],
+    "visuel_souhaite": "Photo réelle du bac à Ajim, droits vérifiés",
+    "claims": [
+     "FA-013",
+     "FA-014",
+     "FA-051"
+    ]
+   },
+   {
+    "n": 6,
+    "type": "etapes",
+    "titre": "Une journée test avec trois taxis",
+    "lignes": [
+     "Matin : Houmt Souk, Erriadh. Environ 5 DT.",
+     "Midi : Erriadh, Houmt Souk. Environ 5 DT.",
+     "Après-midi : Houmt Souk, Midoun. Environ 11 DT, ou le bus.",
+     "Calcul au tarif de jour, sans attente. Course non testée."
+    ],
+    "points": [
+     {
+      "nom": "Houmt Souk",
+      "lat": 33.8758,
+      "lon": 10.8574,
+      "etiquette": "Départ"
+     },
+     {
+      "nom": "Erriadh",
+      "lat": 33.8139,
+      "lon": 10.8594,
+      "etiquette": "Matin"
+     },
+     {
+      "nom": "Midoun",
+      "lat": 33.8081,
+      "lon": 10.9923,
+      "etiquette": "Après-midi"
+     }
+    ],
+    "visuel_souhaite": "Schéma des trois trajets sur fond de carte",
+    "claims": [
+     "FA-010",
+     "FA-020",
+     "FA-046",
+     "FA-048",
+     "FA-050"
+    ]
+   },
+   {
+    "n": 7,
+    "type": "recap",
+    "titre": "À vérifier la veille",
+    "lignes": [
+     "Bus de l'aéroport : oaca.nat.tn",
+     "Bus de l'île : srtm.tn ou la gare routière",
+     "Taxis : pas de grève annoncée ?",
+     "Tarif : une hausse est demandée depuis novembre 2026.",
+     "Arrivée après 21 h : prévois le tarif de nuit."
+    ],
+    "points": [],
+    "visuel_souhaite": "Liste à cocher et ligne de sources",
+    "claims": [
+     "FA-001",
+     "FA-005",
+     "FA-008",
+     "FA-009",
+     "FA-010"
+    ]
+   }
+  ],
+  "manque": [
+   "Texte officiel de l'arrêté tarifaire des taxis (JORT) : non trouvé.",
+   "Horaires détaillés et prix des bus SRTM : srtm.tn inaccessible d'ici.",
+   "Jours de circulation du bus de l'aéroport.",
+   "Prix des louages et des taxis collectifs sur l'île.",
+   "Horaires et tarifs du bac, y compris pour les piétons : aucune publication officielle trouvée.",
+   "Bus vers Erriadh et Guellala : aucune source.",
+   "Trajet testé sur place : à faire avant publication."
+  ],
+  "sources": [
+   "https://www.rome2rio.com/s/Djerba-Tunisia/Djerba-Midoun",
+   "https://www.rome2rio.com/s/Djerba-Tunisia/Erriadh",
+   "https://djerba.holiday/destinations/djerba/guellala",
+   "https://en.wikipedia.com/wiki/Djerba_Airport",
+   "https://latitudelongitude.org/tn/houmt-souk/",
+   "https://en.wikipedia.org/wiki/El_Ghriba_Synagogue",
+   "https://travel.sygic.com/en/poi/el-ghriba-synagogue-poi:8402331",
+   "https://aroundus.com/p/9636733-guellala-museum",
+   "https://bamwor.com/en/countries/tunisia/cities/guellala",
+   "https://latitudelongitude.org/tn/midoun/",
+   "https://www.oaca.nat.tn/web/aeroport-djerba/quitter-l-aeroport",
+   "https://kapitalis.com/tunisie/?p=5427615",
+   "https://www.oaca.nat.tn/web/aeroport-djerba/serendreaeroport",
+   "https://businessnews.com.tn/2026/11/03/taxis-individuels-de-09-a-17-dinar-au-compteur-la-colere-monte-face-aux-promesses-non-tenues/1426793/",
+   "https://www.rome2rio.com/s/Djerba/Midoun",
+   "https://www.rome2rio.com/s/Ajim/Houmt-El-Souk",
+   "https://www.petitfute.com/d1637-djerba-et-sa-region/c1122-voyage-transports",
+   "https://www.routard.com/forums/t/comment-se-deplacer-a-djerba-louages-taxis-bus-trains-metros/2462",
+   "https://www.mediaterranee.com/1352026-bac-de-djerba-jusqua-3-h-dattente-le-pont-annonce-de-nouveau.html",
+   "https://www.lapresse.tn/2026/04/02/djerba-suspension-des-bacs-en-raison-du-mauvais-temps/",
+   "https://www.lapresse.tn/2026/03/16/vents-violents-suspension-temporaire-du-trafic-des-bacs-de-djerba/",
+   "https://www.h2020-flow.eu/Tunisia.php",
+   "https://webdo.tn/fr/actualite/national/taxi-individuel-lunion-reclame-une-hausse-du-tarif-du-compteur-a-1700-millimes/406514",
+   "https://www.tuniscope.com/article/444315/actu-arabe/arabe/taxi-042612",
+   "https://www.lapresse.tn/2026/11/03/djerba-les-louages-requisitionnes-pour-pallier-la-greve-des-taxis-individuels/"
+  ]
+ },
+ {
+  "id": "C04",
+  "titre": "Une journée à Djerba avec les enfants",
+  "public": "Parents",
+  "legende": "Une sortie le matin, une vraie pause, et on voit ensuite. Avec des petits, c'est déjà bien. Appelle Djerba Explore avant d'y aller, leurs pages ne donnent pas toutes la même heure de fermeture : +216 75 745 277. Prix relevés le 25 décembre 2026. Tes enfants ont quel âge ? On peut proposer une version plus précise.",
+  "alt": "Carrousel de sept pages : une journée en famille à Djerba selon l'âge, avec Djerba Explore, les potiers de Guellala, la criée de Houmt Souk, un plan pluie et une liste de sécurité.",
+  "slides": [
+   {
+    "n": 1,
+    "type": "couverture",
+    "titre": "Djerba avec des enfants : une sortie par jour",
+    "texte": "Trois idées pour le matin, une pause à l'ombre, puis la plage. Choisis selon l'âge et la fatigue, pas selon la liste à cocher.",
+    "points": [
+     {
+      "nom": "Djerba Explore",
+      "lat": 33.8198,
+      "lon": 11.0462,
+      "etiquette": "Crocodiles et musée"
+     },
+     {
+      "nom": "Guellala",
+      "lat": 33.7325,
+      "lon": 10.8656,
+      "etiquette": "Potiers"
+     },
+     {
+      "nom": "Houmt Souk",
+      "lat": 33.8758,
+      "lon": 10.8574,
+      "etiquette": "Criée et souks"
+     }
+    ],
+    "visuel_souhaite": "Photo réelle de famille de dos sur l'île, accord écrit, ou carte des trois lieux",
+    "claims": [
+     "FA-046",
+     "FA-049",
+     "FA-052"
+    ]
+   },
+   {
+    "n": 2,
+    "type": "tableau",
+    "titre": "Quel âge, quelle sortie ?",
+    "lignes": [
+     "Avant 4 ans : Djerba Explore, entrée gratuite pour eux. Reste une heure.",
+     "De 4 à 12 ans : le spectacle de reptiles ou les potiers.",
+     "Ados : la criée de Houmt Souk, puis les fresques d'Erriadh.",
+     "Enfant fatigué : plage directement."
+    ],
+    "points": [],
+    "visuel_souhaite": "Tableau trois âges, pictogrammes simples",
+    "claims": [
+     "FA-023",
+     "FA-029",
+     "FA-032",
+     "FA-036",
+     "FA-037"
+    ]
+   },
+   {
+    "n": 3,
+    "type": "liste",
+    "titre": "Djerba Explore, à Midoun",
+    "lignes": [
+     "Billet crocodiles, musée et patrimoine : 37 DT dès 12 ans, 24 DT de 4 à 12 ans, gratuit avant.",
+     "Ouvert de 9 h à 17 h, fermé le lundi.",
+     "Reptiles à 11 h, sauf le mardi.",
+     "Relevé sur leur site le 25/12/2026."
+    ],
+    "points": [
+     {
+      "nom": "Djerba Explore",
+      "lat": 33.8198,
+      "lon": 11.0462,
+      "etiquette": "Djerba Explore"
+     }
+    ],
+    "visuel_souhaite": "Photo réelle du parc, avec autorisation",
+    "claims": [
+     "FA-035",
+     "FA-036",
+     "FA-037",
+     "FA-052"
+    ]
+   },
+   {
+    "n": 4,
+    "type": "texte",
+    "titre": "Voir tourner un pot à Guellala",
+    "texte": "Regarder les potiers est gratuit, l'achat est facultatif. Compte 1 h 30. Les ateliers sont en partie enterrés, donc plus frais. Vas-y le matin en été, et tiens les petits loin des fours et des étagères.",
+    "points": [
+     {
+      "nom": "Guellala",
+      "lat": 33.7325,
+      "lon": 10.8656,
+      "etiquette": "20 km de Houmt Souk"
+     }
+    ],
+    "visuel_souhaite": "Photo réelle d'un potier consentant à Guellala",
+    "claims": [
+     "FA-031",
+     "FA-032",
+     "FA-049"
+    ]
+   },
+   {
+    "n": 5,
+    "type": "texte",
+    "titre": "La criée au poisson de Houmt Souk",
+    "texte": "Sois là entre 9 h et 10 h. Les vendeurs crient les prix, assis en hauteur, et les acheteurs répondent par gestes. Tiens les petits par la main. Le sol peut être mouillé : chaussures fermées.",
+    "points": [
+     {
+      "nom": "Houmt Souk",
+      "lat": 33.8758,
+      "lon": 10.8574,
+      "etiquette": "Criée au marché"
+     }
+    ],
+    "visuel_souhaite": "Photo réelle de la criée",
+    "claims": [
+     "FA-023",
+     "FA-024",
+     "FA-046"
+    ]
+   },
+   {
+    "n": 6,
+    "type": "liste",
+    "titre": "Pause, plage ou plan pluie",
+    "lignes": [
+     "Été : pas de soleil direct entre 11 h et 16 h.",
+     "Ensuite, Sidi Mahrez : sable et eau peu profonde.",
+     "Trop de vent ou pluie : musée de Guellala, annoncé ouvert de 8 h à 18 h.",
+     "Compte 1 h 30 à 2 h."
+    ],
+    "points": [],
+    "visuel_souhaite": "Photo réelle de Sidi Mahrez en fin de journée",
+    "claims": [
+     "FA-028",
+     "FA-033",
+     "FA-034",
+     "FA-040"
+    ]
+   },
+   {
+    "n": 7,
+    "type": "recap",
+    "titre": "Avant de sortir avec eux",
+    "lignes": [
+     "Eau, chapeau, crème.",
+     "Dans l'eau, un adulte à portée de bras, même là où ils ont pied.",
+     "Jamais seuls dans une voiture garée.",
+     "SAMU 190, police 197, protection civile 198."
+    ],
+    "points": [],
+    "visuel_souhaite": "Liste à cocher et ligne de sources",
+    "claims": [
+     "FA-041",
+     "FA-042"
+    ]
+   }
+  ],
+  "manque": [
+   "Âge minimum, prix et consignes de sécurité des balades à cheval : non publiés ou non datés.",
+   "Bateau pirate vers l'île aux flamants : ni prix, ni saison, ni conditions trouvés.",
+   "Prix d'entrée du musée de Guellala : pas de source fiable.",
+   "Surveillance de baignade à Sidi Mahrez : aucune information.",
+   "Accès poussette et toilettes sur les trois lieux.",
+   "Pharmacie de nuit : un numéro trouvé, une seule source ancienne, à appeler avant de publier.",
+   "Confirmation par téléphone des prix et de l'heure de fermeture de Djerba Explore.",
+   "Conseil « un adulte à portée de bras » : bon sens, sans source officielle citée."
+  ],
+  "sources": [
+   "https://latitudelongitude.org/tn/houmt-souk/",
+   "https://aroundus.com/p/9636733-guellala-museum",
+   "https://bamwor.com/en/countries/tunisia/cities/guellala",
+   "https://travel.sygic.com/es/poi/djerba-explore-park-poi:8795",
+   "https://generationvoyage.fr/djerba-local/",
+   "https://www.djerba-tunisie.com/houmt-souk-en-1-journee/",
+   "https://pixidia.com/exp-act/djerbahood-a-erriadh/",
+   "https://www.flyedelweiss.com/ch/fr/destinations/djerba/tips-art.html",
+   "https://pixidia.com/exp-act/poterie-de-guellala-2/",
+   "https://www.djerbaexplore.com/en/pratical_info/",
+   "https://www.avygeo.com/fr/guide/afrique/tunisie/53110-guellala",
+   "https://guide-voyage-tunisie.com/en/the-fish-market-of-houmt-souk",
+   "https://www.lemagvoyage.fr/tunisie/ou-se-baigner-djerba-les-5-plus-belles-plages/",
+   "https://www.fr.lastminute.com/idees-voyage/afrique/djerba/meilleures-plages",
+   "https://www.arrivalguides.com/fr/Travelguide/djerba/doandsee/musee-guellala-5748",
+   "https://www.easyvoyage.co.uk/news/article-10223",
+   "https://fr.vikidia.org/wiki/Mus%C3%A9e_de_Guellala",
+   "https://www.webdo.tn/fr/actualite/national/canicule-en-tunisie-jusqua-46c-attendus-ce-dimanche-le-ministere-de-la-sante-appelle-a-la-vigilance/400940/",
+   "https://www.tuniscope.com/article/435190/actualites/societe/chaleur-332513",
+   "https://www.tuniscope.com/article/435900/vie/conseils/sante-chaleur-153449",
+   "https://www.diplomatie.gouv.fr/fr/information-par-pays/tunisie/conseils-aux-voyageurs-contacts-utiles",
+   "https://www.eda.admin.ch/content/dam/countries/countries-content/tunisia/fr/Krisenmerkblatt_TUNISIE_FR.pdf"
+  ]
+ }
+]

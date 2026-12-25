@@ -1,0 +1,37 @@
+26|p:petit-déjeuner, marché, déjeuner, thé, dîner;e:une journée dans l'assiette, version été;h:une journée dans l'assiette, version hiver;avec un pêcheur;avec une étudiante
+28|le rouz jerbi, du marché au couscoussier;le tour de main : mélanger sans casser le riz;la version poulpe;le rouz de ta mère contre celui de ta tante
+30|le pain, l'huile d'olive, le miel, le thé;le petit-déjeuner d'un café de village;le petit-déj du dimanche en famille
+31|le poisson, de la criée à la braise;le poisson, nettoyé en 20 secondes par un pro;ce que le pêcheur mange, lui
+35|la brik, son seul;la brik : l'œuf coule ou il ne coule pas;manger une brik sans s'en mettre partout
+36|le petit resto sans enseigne;trois tables, un seul plat, midi pile;le patron cuisine, sert et raconte
+37|h:le couscous au poisson, son et vapeur;couscous : qui prend la tête du poisson ?
+39|e:le goûter salé après la plage;e:la glace du retour, qui coule;h:le bambalouni qui brûle les doigts
+40|la criée, comme si tu y étais;marché aux poissons : apprendre 5 noms;marché central, 8 h, une liste de courses
+42|la bsissa, trois ingrédients, une cuillère;la bsissa que tu emportes dans la valise
+44|e:une terrasse à 19 h;une terrasse sur un port;h:une terrasse en plein soleil de janvier
+45|le plat que ta grand-mère fait sans recette;les mesures de grand-mère : une poignée, un peu, assez;un plat du vendredi;ce qu'elle met dans la boîte quand tu repars
+47|e:une nouvelle adresse, testée et payée;a:une nouvelle adresse, l'avis franc;p:une ouverture, le premier service
+48|p:un dîner à deux au bord de l'eau;h:un dîner à deux au coin du feu
+50|la recette d'un abonné, chez lui;la recette d'une abonnée de Lyon, version djerbienne;la recette ratée, on en rit
+41|a:l'olive du matin, l'huile du soir;le test du pain et de l'huile
+33|e:déjeuner complet avec un petit billet;un dîner à deux, ticket affiché
+38|p:une table de rupture du jeûne, invitée et filmée avec accord;h:préparer la chorba
+46|harissa : qui tient trois cuillères ?;la harissa faite maison, du piment au bocal
+34|les gâteaux, de la plaque au plateau;p:les gâteaux de l'Aïd, toute la famille à table
+43|le café qui ne presse personne;le thé aux pignons, versé de haut
+49|ce que la douane a vu passer : huile, bsissa, harissa
+76|e:réveil face à la mer, rideau qui bouge;h:réveil face à la mer, sous la couette
+78|e:la piscine avant tout le monde;p:une piscine cachée derrière un mur blanc
+81|e:le all-inclusive, ce qu'on y fait vraiment
+85|e:petit-déjeuner au bord de l'eau, son du matin;p:confiture, pain chaud, chat qui surveille
+88|e:une journée sans programme, chrono arrêté;h:un dimanche sans programme
+91|une chambre, une fenêtre;la fenêtre avant, la fenêtre après l'ouverture des volets
+94|un houch, un livre, personne;e:le hamac, 20 secondes;h:un coin de soleil contre un mur
+95|le soir au village, chaises sorties;e:le soir sur la corniche;la partie de cartes au café
+77|p:pousser la porte d'une maison d'hôtes;a:la cour, le citronnier, le chat
+84|p:un toit-terrasse, le thé, l'appel au loin
+70|h:hammam puis thé, la vraie recette du repos
+27|cinq bouchées, cinq noms à retenir
+29|la meilleure brik selon trois taxis;le meilleur poisson selon trois pêcheurs
+32|e:une assiette et la mer derrière, trois adresses
+67|un cours de cuisine chez l'habitante

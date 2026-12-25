@@ -1,0 +1,51 @@
+206|choisis ta journée : quatre matins, quatre soirs;h:choisis ta journée d'hiver
+208|e:choisis ta plage;p:choisis ton coin de lagune
+212|vrai ou faux : l'histoire;vrai ou faux : la mer;vrai ou faux : la cuisine;vrai ou faux : les légendes
+214|tes vacances avec 100 dinars;100 dinars à deux, une journée
+219|une île, trois budgets;un repas, trois budgets
+221|e:vos plages, le classement;a:vos plages, le classement d'après l'été
+224|une photo, une histoire : le port;une photo, une histoire : un mariage;une photo, une histoire : une école;une photo, une histoire : un four
+226|un village, cinq découvertes : Ajim;un village, cinq découvertes : Midoun;un village, cinq découvertes : Guellala;un village, cinq découvertes : Erriadh;un village, cinq découvertes : Sedouikech;un village, cinq découvertes : El May;un village, cinq découvertes : Mellita
+229|50 expériences : de 1 à 10;50 expériences : de 11 à 20;50 expériences : de 21 à 30;50 expériences : de 31 à 40;50 expériences : de 41 à 50
+230|moins de 20 dinars : manger;moins de 20 dinars : bouger;moins de 20 dinars : rapporter
+232|vos photos du mois, janvier à mars;e:vos photos de l'été;a:vos photos d'automne;h:vos photos d'hiver
+227|Djerba en 100 photos : les portes;Djerba en 100 photos : les mains;Djerba en 100 photos : les toits
+223|h:calendrier de l'Avent : une petite chose par jour
+205|les bonnes nouvelles de la semaine;p:les bonnes nouvelles du printemps
+127|ce qui manque quand on est loin
+132|e:vos étés, vos photos;vos photos d'enfance ici
+134|les objets de chez mamie;les objets de la cuisine, leur nom d'ici
+138|les photos qui nous ont scotchés;p:les photos de vos parents, de vos grands-parents
+122|six expressions et quand les dire;six expressions pour râler gentiment;six expressions de marché
+131|cinq Djerbiens, cinq villes
+136|quiz : ton village en cinq indices;quiz : reconnais la mosquée ou le marabout, avec respect
+210|un détail, un lieu : les réponses en dernière page;un détail, un lieu : spécial Houmt Souk
+11|la plage préférée des gens d'ici, leurs mots
+142|les adresses de Houmt Souk selon vous;les adresses de Midoun selon vous
+64|gratuit et beau, version printemps;gratuit et beau, version pluie
+74|ce que les touristes oublient
+146|Houmt Souk rue par rue;Houmt Souk : les fondouks
+151|le houch, pièce par pièce;le menzel : pourquoi la maison est au milieu du champ
+153|les mosquées souterraines, avec les règles de visite;les mosquées fortifiées de la côte
+155|patrimoine mondial : ce qui est classé, et pourquoi
+159|l'île sur les cartes anciennes
+160|une photo ancienne, le même endroit aujourd'hui;1960, commenté par ceux qui y étaient
+162|le chapeau, la fouta, la melia : qui porte quoi;le chapeau de paille, son histoire
+164|les bijoux, leur nom, leur usage
+165|les portes, comment les lire
+170|des lieux que tu as vus sans savoir;les puits, les citernes, l'eau de l'île
+156|les métiers qui restent;les métiers qui reviennent
+150|Djerbahood : dix murs, dix pays
+29|e:manger à Houmt Souk selon les habitants;manger à Midoun selon les habitants
+32|e:manger face à la mer
+43|les cafés où rester
+47|p:les nouvelles tables du printemps;a:les nouvelles tables de l'automne
+55|p:à deux, dix idées simples;h:à deux, en hiver
+77|p:des maisons d'hôtes avec une âme
+82|h:dormir à deux, cinq ambiances
+86|a:dormir dans un endroit pas banal
+93|dormir loin des grands hôtels
+184|le même champ, quatre saisons
+17|la même plage, quatre saisons
+6|sept bleus, sept endroits
+34|les gâteaux, leur nom, leur fête

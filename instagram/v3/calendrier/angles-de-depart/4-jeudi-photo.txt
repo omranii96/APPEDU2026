@@ -1,0 +1,60 @@
+7|e:une plage à 6 h;h:une plage en janvier;a:une trace de pas
+13|e:la voie lactée;h:la lune sur la mer
+16|la mer sans retouche;un mur blanc, une ombre;un jour gris
+19|h:la route mouillée;h:un ciel d'orage;a:une flaque, un ciel
+24|fond d'écran : bleu;fond d'écran : sable;fond d'écran : palme;fond d'écran : nuit
+46|un bol de harissa, du pain
+84|p:une terrasse, deux chaises;e:une terrasse le soir
+87|une arche d'hôtel à contre-jour;un escalier blanc
+92|p:un jardin de citronniers;p:un bougainvillier
+128|e:un hublot;h:un tapis à bagages
+176|p:un coquelicot;p:un amandier en fleur;p:un tapis de fleurs jaunes
+6|e:l'eau vue du ponton;l'eau vue du ciel
+8|un village à l'heure dorée;des palmiers à l'heure dorée
+9|le premier rayon;h:un lever rose
+10|une barque au couchant;e:des silhouettes dans l'eau
+12|la lagune, minimaliste;une ligne d'horizon
+14|un reflet de barque;un reflet de minaret
+18|h:un flamant seul;h:un vol de flamants;a:cent points roses
+20|e:un sillage
+21|une piste, un mur, un palmier;un chemin d'oliviers
+26|une table vue de haut
+30|le pain qui sort du four
+31|un étal de poissons;une braise
+34|un plateau de gâteaux
+35|une brik dorée
+42|une cuillère de bsissa
+44|e:un verre de thé, la mer
+45|des mains qui roulent la semoule
+51|un cheval dans l'eau
+52|e:trente voiles de kite
+59|des mains dans l'argile
+60|une gargoulette à poulpe;un filet qui sèche
+66|une voûte vue de dedans;un puits
+71|un étal d'épices;une balance de marché;des paniers empilés
+76|e:un rideau, la mer
+78|e:une piscine vide
+88|e:une serviette, un livre
+134|une théière qui a vécu;une radio ancienne
+138|la photo d'un abonné;e:la photo d'une abonnée;h:la photo d'un abonné, en hiver
+146|un fondouk;une ruelle de Houmt Souk à midi
+148|le bac au loin;un marin d'Ajim, avec accord
+149|un four de potier
+150|un mur de Djerbahood
+153|un dôme et un olivier;une mosquée de plage au soir
+156|un métier à tisser;un chapeau en cours
+158|le phare
+160|une archive, son année, son auteur;une archive du port;une archive de marché
+162|un chapeau de paille accroché
+164|un bijou ancien
+165|une porte ouverte;une porte fermée;un heurtoir
+166|la chaussée vue du ciel
+171|h:les flamants au couchant
+172|p:un oiseau, son nom
+174|a:un régime de dattes
+175|a:des filets sous un olivier;a:des mains pleines d'olives
+177|e:une figue de Barbarie ouverte
+178|la lagune en pastel
+182|un champ, un âne
+184|h:un champ vert de janvier;e:le même champ, jaune
+227|Djerba en 100 photos : une main;Djerba en 100 photos : un toit;Djerba en 100 photos : une ombre;Djerba en 100 photos : un chat

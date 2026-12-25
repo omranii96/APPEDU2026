@@ -1,0 +1,58 @@
+"""Assemble les 30 contenus du pilote : fiches.py + images.json -> pilote.json, et le registre des medias utilises.
+python3 construire.py --compte DOSSIER   (DOSSIER contient videos.json et photos.json du compte ; hors depot)"""
+import argparse, csv, json, re
+from pathlib import Path
+import fiches as F
+ICI = Path(__file__).resolve().parent; V3 = ICI.parent
+A = argparse.ArgumentParser(); A.add_argument("--compte", required=True); K = Path(A.parse_args().compte)
+J = lambda f: json.loads(Path(f).read_text("utf-8"))
+VID = {v["n"]: v for v in J(K / "videos.json")}; PHO = {p["n"]: p for p in J(K / "photos.json")}
+ligne = [l.split(";") for l in (V3.parent / "quotidien/photos-libres/CREDITS.csv").read_text("utf-8-sig").splitlines()[1:]]
+LIB = {l[0][:-4]: l for l in ligne if len(l) >= 3}; VDM = {m["asset_id"]: m for m in J(V3 / "mediatheque/01_REGISTRE_MEDIAS.json")}
+SOURCES = {f["id"]: f for g in "abc" for f in J(V3 / f"donnees/faits-{g}.json")}
+URL_L = {"CC0": "https://creativecommons.org/publicdomain/zero/1.0/", "domaine public": "https://creativecommons.org/publicdomain/mark/1.0/"}
+LIEUX = "Houmt Souk|Houmt-Souk|Erriadh|Djerbahood|Guellala|Ajim|Aghir|Midoun|Sidi Jmour|Sidi Mahrez|Seguia|Borj|Ras R|Lella Hadhria|Ghriba"
+STILL = {"taxi3": "057", "bac1": "060"}   # image tiree d'une video du compte
+assets = {}
+def compte(kind, n):
+    d = (VID if kind == "V" else PHO)[int(n)]; i = f"{kind}-{n}"; m = re.search(LIEUX, d.get("cap") or "")
+    assets[i] = dict(id=i, type="video" if kind == "V" else "photo", source_page=d["permalink"], date_capture=None, date_publication=d["date"], auteur=None, licence=None, droits_statut="RIGHTS_UNKNOWN",
+        lieu=m[0] if m else None, preuve_geo=f"lieu cité dans la légende d'origine du compte : {m[0]}" if m else None, cout=0, note=F.DR); return i
+def media(p):
+    p = str(p); k = p.replace("/V/", "").replace(".jpg", "")
+    if k in VDM:
+        m = VDM[k]; assets[k] = dict(id=k, type="photo", fichier=f"mediatheque/{k}.jpg", source_page=m["page_source"], source_fichier=m["url_original"], auteur=m["auteur"], licence=m["licence"], licence_url=m["licence_url"], preuve=m["credit_a_reporter"], date_collecte=m["date_verification"],
+            commercial=True, adaptation=True, partage_compatible=True, decision_partage="Image recadrée partagée sous la même licence, dite dans la légende.", droits_personnes="sans objet", droits_oeuvres="sans objet", droits_statut="OK",
+            lieu=re.sub(r"GPS[^;]*; ?|,? ?(20\d\d|;.*)", "", m["localisation_et_date"]).strip() or "Djerba", gps=[33.70636, 10.861904] if k == "VDM-P011" else None, preuve_geo="lieu déclaré par l'auteur sur sa fiche Wikimedia Commons", cout=0); return k
+    if k in LIB:
+        l = LIB[k]; m = re.match(r"(.*?) ?\(([^()]*)\)$", l[1]); lic = m[2]; v = re.search(r"CC (BY(?:-SA)?) ([\d.]+)", lic)
+        assets[k] = dict(id=k, type="photo", fichier=f"../quotidien/photos-libres/{k}.jpg", source_page=l[2], auteur=m[1].strip(), licence=lic, licence_url=f"https://creativecommons.org/licenses/{v[1].lower()}/{v[2]}/" if v else URL_L.get(lic),
+            preuve="fiche Wikimedia Commons lue à la collecte", commercial=True, adaptation=True, droits_personnes="sans objet" if k not in ("c061", "c087") else "à vérifier : personnes de 1960, non nommées", droits_oeuvres="sans objet", droits_statut="OK", lieu="Djerba", preuve_geo="fiche et catégorie Wikimedia Commons sur Djerba", cout=0); return k
+    n = STILL.get(k, k); return compte("V" if p.startswith("/V/") else "P", n)
+B = lambda code, motif: dict(code=code, motif=motif); LIENS = lambda c: sorted({SOURCES[k]["url"] for k in c if SOURCES[k].get("url")})
+CONFIRMER = B("RIGHTS_UNKNOWN", "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites.")
+MONT = {m["id"]: [re.sub("<[^>]+>", " ", x[1]) for x in m["textes"]] for m in J(V3 / "montage/montages.json")}
+posts = []
+def post(id_, titre, format_, famille, public, concept, legende, fichiers, assets_, **k): posts.append(dict(id=id_, titre=titre, format=format_, famille=famille, public=public, concept=concept, langue="fr", legende=legende, fichiers=fichiers, assets=assets_, cout=0, **k))
+def blocages(ids, *plus): return ([CONFIRMER] if any(i[:2] in ("V-", "P-") for i in ids) else []) + list(plus)
+for i, t, fam, pub, con, plans, son, script, leg, pourquoi, savoir, alt in F.R:
+    a = [compte("V", n) for n in plans.split(" · ")]; post(i, t, "reel", fam, pub, con, leg, [f"rendus/{i}.mp4"], a, script=script, mots_image=MONT[i], son=son, promesse=pourquoi, a_savoir=savoir, alt=alt, claims=[], sources=[], blocages=blocages(a))
+for i, t, fam, pub, con, ph, leg, pourquoi, savoir in F.P:
+    a = [media(ph)]; post(i, t, "photo", fam, pub, con, leg, [f"rendus/{i}.jpg"], a, promesse=pourquoi, a_savoir=savoir, alt=F.ALT[i], claims=[], sources=[assets[a[0]]["source_page"]], blocages=blocages(a))
+RECADRE = lambda ids: any((assets[i].get("licence") or "").startswith("CC BY") for i in ids)
+for c in J(ICI / "images.json"):
+    titre, fam, pub, con, leg, pourquoi, alt = F.C[c["id"]]; a = list(dict.fromkeys(media(s[0]) for s in c["slides"] if s[0] != "ECLIPSE")); cl = ["FC-001", "FC-003"] if c["id"] == "C07" else []
+    if cl: assets["ILLU-eclipse"] = dict(id="ILLU-eclipse", type="illustration", auteur="Visit Djerba", licence="proprietaire", source_page="gabarits/images.py", preuve="dessin en code", commercial=True, adaptation=True, droits_personnes="sans objet", droits_oeuvres="sans objet", droits_statut="OK", cout=0); a.append("ILLU-eclipse")
+    if RECADRE(a): assert "CC BY" in leg, c["id"]
+    plus = [B("RIGHTS_UNKNOWN", "Des personnes de 1960 sont visibles, sans nom. Vous décidez si on publie.")] if c["id"] == "Q01" else []
+    n = len(c["slides"]); post(c["id"], titre, "photo" if n == 1 else "carrousel", fam, pub, con, leg, [f"rendus/{c['id']}-{k+1}.jpg" for k in range(n)], a, promesse=pourquoi, alt=alt, mots_image=[re.sub('<[^>]+>', ' ', s[2]) for s in c["slides"]], claims=cl, sources=LIENS(cl), blocages=blocages(a, *plus))
+a = [media("098"), media("c009")]; q, r = F.Q
+post(q[0], q[1], "story", q[2], q[3], q[4], q[6], ["rendus/Q02-1.jpg"], a, script=q[5], promesse=q[7], mots_image=["On filme quoi ?"], alt="Des couffins au marché en haut, un potier à son tour en bas.", claims=[], sources=[], blocages=blocages(a))
+for x in (r, *F.G): post(x[0], x[1], "reel", x[2], x[3], x[4], x[6], [], [], script=x[5], promesse=x[7], alt="", claims=[], sources=[], blocages=[B("MISSING_ASSET", "À filmer. La fiche est prête dans tournage.md.")])
+ordre = {k: i for i, k in enumerate("RPCQG")}; posts.sort(key=lambda p: (ordre[p["id"][0]], p["id"])); assert len(posts) == 30, len(posts)
+for p in posts:
+    for f in p["fichiers"]: assert (ICI / f).is_file(), f
+    assert "—" not in p["legende"] and len(p["legende"].split("\n\nPhoto")[0]) <= 150, p["id"]
+w = lambda f, d: Path(f).write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", "utf-8")
+w(ICI / "pilote.json", posts); w(V3 / "donnees/medias-pilote.json", list(assets.values()))
+print(len(posts), "contenus,", len(assets), "medias ;", sum(bool(p["fichiers"]) for p in posts), "rendus")

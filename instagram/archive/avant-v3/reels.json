@@ -1,0 +1,57 @@
+[
+{"id":"r-lexique","titre":"5 mots, et tu fais déjà partie de la famille","resume":"Cinq mots tunisiens, un par plan","legende":"Tu en retiens combien, sans revenir en arrière ?\n\nAslema en arrivant, labes pour prendre des nouvelles, barcha quand tu te ressers, aychek pour dire merci, bislema quand il faut y aller.\n\nEnvoie-le à celui qui part avec toi. Il répond à l’oral.",
+ "plans":[
+ {"k":"photo","d":2.2,"p":"c007.jpg","c":"50% 0%","t":"5 mots, et tu fais déjà partie de la famille.","coul":"or","px":88,"y":1000},
+ {"k":"mot","d":1.9,"p":"c170.jpg","t":"Aslema","s":"Bonjour, même à ceux que tu ne connais pas.","coul":"vague","c":"50% 40%"},
+ {"k":"mot","d":2.1,"p":"c080.jpg","t":"Labes ?","s":"Ça va ? Réponse : labes. Voilà, tu parles tunisien.","coul":"corail","c":"88% 50%"},
+ {"k":"mot","d":2.0,"p":"c264.jpg","t":"Barcha","s":"Beaucoup. Tu verras, avec les poteries.","coul":"or","c":"50% 60%","fonce":1,"haut":1},
+ {"k":"mot","d":1.9,"p":"c075.jpg","t":"Aychek","s":"Merci. Et là, on te ressert.","coul":"vague","c":"50% 50%"},
+ {"k":"mot","d":2.1,"p":"c136.jpg","t":"Bislema","s":"Au revoir. Compte 45 minutes devant la porte.","coul":"encre","c":"82% 50%"},
+ {"k":"fin","d":1.8,"t":"On ajoute lequel ?"}]},
+{"id":"r-journee","titre":"Une journée avec nous, ça te dit ?","resume":"9 h, 11 h, 15 h, le soir : quatre arrêts","legende":"Le programme est souple. Si on t’offre un thé, tout se décale.\n\nPour la criée de Houmt Souk, viens avant 10 h : après, c’est fini.\n\nTu changerais quoi, toi ?",
+ "plans":[
+ {"k":"photo","d":2.0,"p":"c161.jpg","t":"Une journée avec nous, ça te dit ?","coul":"corail","px":92,"y":1010},
+ {"k":"heure","d":2.6,"p":"c059.jpg","h":"9 h","lieu":"Houmt Souk","t":"La criée. Ne te gratte pas le nez, tu risques d’acheter un mulet.","c":"40% 50%"},
+ {"k":"heure","d":2.4,"p":"c193.jpg","h":"11 h","lieu":"Erriadh","t":"La Ghriba, puis on se perd dans les ruelles. Exprès.","coul":"vague","c":"50% 50%"},
+ {"k":"heure","d":2.4,"p":"c172.jpg","h":"15 h","lieu":"Guellala","t":"« Je regarde juste. » Tu repars avec trois bols.","coul":"corail","c":"50% 60%"},
+ {"k":"heure","d":2.6,"p":"c000.jpg","h":"Le soir","lieu":"Là où il y a un banc","t":"On se tait deux minutes. Bon, une.","c":"50% 60%"},
+ {"k":"fin","d":1.8,"t":"On passe te prendre à quelle heure ?"}]},
+{"id":"r-avion","titre":"Ce moment où tu aperçois enfin Djerba…","resume":"Du hublot jusqu’au sol","legende":"Il y a ceux qui filment, et ceux qui sont déjà debout dans l’allée. Tu es qui ?\n\nEnvoie-le à la personne qui viendra te chercher.\n\n(Le hublot triche un peu : la photo vient de la Station spatiale internationale.)",
+ "plans":[
+ {"k":"hublot","d":3.6,"p":"c003.jpg","t":"Ce moment où tu aperçois enfin Djerba…","c":"60% 40%"},
+ {"k":"photo","d":2.2,"p":"c119.jpg","t":"Tu sors, et là, l’odeur.","c":"50% 60%","y":1130},
+ {"k":"photo","d":2.0,"p":"c022.jpg","t":"Ton téléphone sonne. « Tu es où ? »","coul":"corail","c":"60% 60%","y":300},
+ {"k":"photo","d":2.4,"p":"c066.jpg","t":"Voilà. T’es chez toi.","coul":"or","c":"35% 50%","y":1130},
+ {"k":"fin","d":1.8,"t":"C’est pour quand ?"}]},
+{"id":"r-devine","titre":"C’est quoi, ça ? Tu as 3 secondes","resume":"Trois devinettes avec compte à rebours et réponses","legende":"Trois sur trois ? On te donne la nationalité.\n\nMontre-le à quelqu’un qui dit connaître l’île par cœur, et regarde sa tête à la deuxième.",
+ "plans":[
+ {"k":"quiz","d":5.2,"p":"c200.jpg","t":"C’est quoi, ça ? Tu as 3 secondes.","choix":["Un plafond de la Ghriba","Une assiette peinte","Une roue de charrette"],"bon":0,"c":"50% 48%","z":1.7},
+ {"k":"quiz","d":5.0,"p":"c054.jpg","t":"Et ça ? Celle-là, on s’est fait avoir.","choix":["Une fontaine","Une boîte aux lettres","Un tableau"],"bon":1},
+ {"k":"quiz","d":5.0,"p":"c120.jpg","t":"Dernière. Il est où, ce phare ?","choix":["Ajim","Houmt Souk","Taguermess"],"bon":2},
+ {"k":"fin","d":2.0,"t":"Combien sur 3 ? Sois honnête."}]},
+{"id":"r-semaine","titre":"On avait dit une semaine, pas toute la vie !","resume":"Une discussion avec le patron","legende":"Toute ressemblance avec ton dernier séjour serait purement fortuite.\n\nMentionne celui qui a déjà utilisé l’excuse de la clim. On ne dira rien à ton patron. 😂",
+ "plans":[
+ {"k":"bulles","d":10.5,"p":"c022.jpg","t":"On avait dit une semaine, pas toute la vie !","qui":"Le patron","c":"60% 60%","bulles":[["eux","Tu rentres bien lundi ?"],["toi","Oui oui"],["eux","C’est quoi ce bruit ?"],["toi","La clim."],["eux","Elle a des mouettes, ta clim ?"]]},
+ {"k":"fin","d":2.0,"t":"Il a compris, tu crois ?"}]},
+{"id":"r-grands-parents","titre":"Djerba, à l’époque de nos grands-parents…","resume":"Quatre photos de 1960, comme un album","legende":"Ces photos ont été prises en 1960 par un voyageur, Hannes Grobe.\n\nMontre-les à tes grands-parents et filme leur réaction. Si tu veux bien partager, on veut les entendre.",
+ "plans":[
+ {"k":"polaroid","d":3.0,"p":"c061.jpg","t":"Djerba, à l’époque de nos grands-parents…","c":"55% 50%"},
+ {"k":"polaroid","d":2.8,"p":"c087.jpg","t":"Le parking du port. Une place de libre !","c":"65% 50%","coul":"vague"},
+ {"k":"polaroid","d":2.8,"p":"c063.jpg","t":"Tes parents reconnaissent peut-être cet endroit.","c":"30% 50%","coul":"or"},
+ {"k":"polaroid","d":3.0,"p":"c135.jpg","t":"Et toi, qu’est-ce qui te manque le plus ?","coul":"corail"},
+ {"k":"fin","d":2.0,"t":"Montre-leur, et raconte-nous."}]},
+{"id":"r-vrai-faux","titre":"Tu connais Djerba ? Prouve-le","resume":"Trois idées reçues, trois coups de tampon","legende":"Combien de bonnes réponses ? On ne vérifie pas, on te croit sur parole.\n\nDonne-nous une idée reçue sur l’île, on la passe au tampon la prochaine fois.",
+ "plans":[
+ {"k":"photo","d":1.8,"p":"c001.jpg","t":"Tu connais Djerba ? Prouve-le.","coul":"or","px":96,"y":1000},
+ {"k":"vf","d":4.0,"p":"c071.jpg","t":"« On fait le tour en une heure »","v":"FAUX","s":"514 km² ! C’est la plus grande île d’Afrique du Nord.","c":"70% 50%"},
+ {"k":"vf","d":3.8,"p":"c056.jpg","t":"« Sans avion, on ne peut pas venir »","v":"FAUX","s":"Il y a le bac d’Ajim, et la route au sud-est.","c":"40% 50%"},
+ {"k":"vf","d":4.4,"p":"c041.jpg","t":"« Ulysse est passé par ici »","v":"VA SAVOIR","s":"D’après la légende, ses marins ne voulaient plus rentrer. On les comprend.","c":"2% 50%"},
+ {"k":"fin","d":1.8,"t":"Alors, combien ?"}]},
+{"id":"r-sous-terre","titre":"Tu savais qu’il y avait ça sous nos pieds à Midoun ?","resume":"On descend à la lampe dans l’huilerie Fessili","legende":"Une huilerie entière, sous la terre, pour presser les olives.\n\nRenseigne-toi sur les horaires avant d’y aller. Et si ton grand-père en a connu une en marche, on veut l’histoire.",
+ "plans":[
+ {"k":"lampe","d":3.2,"p":"c235.jpg","t":"Tu savais qu’il y avait ça sous nos pieds ?","de":[50,75],"a":[50,36]},
+ {"k":"lampe","d":3.2,"p":"c229.jpg","t":"Une huilerie, sous Midoun !","de":[15,55],"a":[58,40]},
+ {"k":"lampe","d":3.0,"p":"c251.jpg","t":"La famille Fessili l’a donnée à la commune.","de":[85,30],"a":[45,46]},
+ {"k":"lampe","d":2.8,"p":"c239.jpg","t":"Tu descends le premier ?","de":[50,10],"a":[50,42]},
+ {"k":"fin","d":1.8,"t":"Garde-le pour Midoun."}]}
+]

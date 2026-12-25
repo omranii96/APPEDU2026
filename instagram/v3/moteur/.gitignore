@@ -1,0 +1,6 @@
+*.sqlite*
+exports/
+demo/
+__pycache__/
+historique.json
+decisions.json

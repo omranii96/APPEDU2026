@@ -1,0 +1,54 @@
+96|première fois à Djerba : le guide complet;h:première fois, en plein hiver
+97|24 heures : une escale bien remplie;24 heures sans voiture
+98|p:48 heures en amoureux;48 heures en famille
+99|3 jours sans courir;3 jours, version gourmande
+100|une semaine, jour par jour;a:une semaine en automne;une semaine avec des ados
+101|le budget d'une semaine, trois niveaux, prix relevés;ce qui coûte moins cher que tu crois;le budget taxi, avec les vrais trajets
+102|on vient quand ? Air, mer, monde;le mois idéal selon ton plan
+103|où dormir selon tes envies, sur une carte;village ou plage : le match
+104|taxi, louage, bus, scooter : lequel pour quoi;louer une voiture : les 7 questions à poser
+105|le bac ou la chaussée;p:Tunis-Djerba par la route, les étapes
+106|e:avec un bébé;e:avec des enfants de 6 à 12 ans
+107|les erreurs du premier séjour;les erreurs de taxi, de change, de coup de soleil
+108|e:la valise d'été, une page;h:la valise d'hiver, celle qu'on rate;ce que tu n'as pas besoin d'emporter
+109|quelle plage par vent d'est;quelle plage par vent d'ouest;e:la plage à l'ombre de midi
+110|h:que faire de décembre à février;p:que faire de mars à mai;e:que faire en plein été;a:que faire en octobre et novembre
+111|un dimanche à Djerba, ce qui est ouvert
+112|h:il pleut : 6 vraies idées
+113|dix choses gratuites, sur une carte
+114|les marchés, jour par jour;au marché : les saisons des fruits, légumes et poissons
+115|les souvenirs qui ne finissent pas dans un tiroir;reconnaître un vrai tapis, une vraie poterie
+116|choisir une excursion : les questions à poser avant de payer;p:désert : partir de Djerba, ce qu'il faut savoir
+117|sans voiture : trois itinéraires;sans voiture : où loger
+118|papiers, argent, téléphone : la page à garder;carte SIM et internet, comment ça marche
+119|les numéros à enregistrer
+120|en fauteuil : les lieux testés, un par un;e:mer accessible : ce qui existe vraiment
+2|e:les plages, le comparatif honnête;e:les plages où il y a de l'ombre et de l'eau
+9|où voir le lever du soleil, quatre endroits
+10|où voir le coucher du soleil, cinq endroits
+33|10, 20, 50 dinars : trois repas;e:un pique-nique au marché
+49|l'huile, la bsissa, la harissa : comment les emporter
+41|a:choisir son huile d'olive;a:lire une étiquette d'huile
+27|sept plats à goûter, comment les demander;le petit lexique du menu
+38|p:pendant le Ramadan, en tant que visiteur
+79|hôtel ou maison d'hôtes, le vrai match
+80|dormir selon son budget
+83|e:dormir avec des enfants
+89|h:télétravailler d'ici : débit, tables, calme;a:un mois de travail au soleil, le budget
+56|e:huit idées avec des enfants
+57|e:entre amis, trois jours
+69|h:hors saison, ce qui reste ouvert
+65|moins de 50 dinars, six sorties
+72|p:trois balades à pied, distances et eau;a:une boucle à vélo, étape par étape
+181|e:profiter sans abîmer;la plage : ce qu'on ramasse, ce qu'on laisse
+190|p:les nouvelles lignes de la saison;a:les lignes d'hiver
+191|p:les vols directs, la carte à jour
+187|e:canicule : ta journée heure par heure
+195|p:ce week-end, sept idées datées;e:ce week-end, version nuit
+196|p:l'agenda du printemps;e:l'agenda de l'été;a:l'agenda de l'automne
+202|h:les expos de l'hiver
+204|payer, retirer, changer : le guide
+172|h:reconnaître dix oiseaux
+179|p:reconnaître dix plantes
+52|e:débuter le kite : âge, prix, vent
+62|a:Djerba-Sahara : deux, trois ou quatre jours

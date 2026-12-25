@@ -6,22 +6,16 @@ def page(corps, fond): return M.page(corps, fond).replace("height:1920px", "heig
 def pied(texte, coul): return bloc(texte, f"left:64px;top:1262px;width:800px;color:{coul};font-size:26px;line-height:1.25") + logo("right:64px;top:1196px", 112, None if coul == N else L)
 OMBRE = "linear-gradient(180deg,#051F2F66 0,#051F2F00 20%,#051F2F00 46%,#051F2FE0 100%)"
 def plein(chemin, cadrage, corps, haut=None): return page(M.photo(chemin, "inset:0", cadrage) + f'<div class=a style="inset:0;background:{haut or OMBRE}"></div>' + corps, N)
-def couverture(D, demain, fond=None):
-    f = []
-    if "arrivees" in D: f.append((len(D["arrivees"]["vols"]), "vols à l’arrivée"))
-    if "departs" in D: f.append((len(D["departs"]["vols"]), "vols au départ"))
-    if "pharmacies" in D: n = len(D["pharmacies"]["liste"]); f.append((n, f"pharmacie{'s' if n > 1 else ''} cette nuit"))
-    if "meteo" in D: f.insert(0, (f'{D["meteo"]["max"]}°', M.MOTS[D["meteo"]["ciel"]].lower()))
-    faits = "".join(f'<div style="flex:1"><div class=c style="font-size:120px">{n}</div><div class=b style="font-size:29px;line-height:1.1;margin-top:8px">{t}</div></div>' for n, t in f)
-    corps = bloc(f'<div class=t style="font-size:132px">Demain<br>à Djerba</div><div class=b style="font-size:44px;margin:20px 0 40px">{e(date_fr(demain))}</div><div style="display:flex;gap:22px">{faits}</div>', f"left:64px;right:64px;bottom:60px;color:{L}") + logo("right:56px;top:52px", 128, L)
-    return plein(fond["chemin"], fond["cadrage"], corps, "linear-gradient(180deg,#051F2F55 0,#051F2F00 22%,#051F2F00 34%,#051F2FF0 88%)") if fond else page(ile(860, "left:110px;top:-60px", W) + corps, N)
+def couverture(D, demain, fond=None):   # la photo d'abord : un mot, la date, la temperature
+    t = f'<div class=c style="font-size:150px;margin-top:22px">{D["meteo"]["max"]}°</div>' if "meteo" in D else ""
+    corps = bloc(f'<div class=t style="font-size:132px">Demain</div><div class=b style="font-size:44px;margin-top:14px">{e(date_fr(demain))}</div>{t}', f"left:64px;right:64px;bottom:72px;color:{L}")
+    return plein(fond["chemin"], fond["cadrage"], corps) if fond else page(ile(860, "left:110px;top:-60px", W) + corps, N)
 def meteo(d, jour):
     fond = W if d["ciel"] in ("soleil", "eclaircies") else N
     mom = "".join(f'<div style="flex:1;text-align:center"><div class=sm>{e(m["nom"])}</div><div style="height:126px;position:relative">{ciel(m["ciel"], 108, "left:calc(50% - 54px);top:10px")}</div><div class=b style="font-size:56px">{m["temp"]}°</div></div>' for m in d["moments"])
-    infos = "".join(f'<div style="display:flex;justify-content:space-between;padding:15px 0;{"border-top:3px solid " + N + "33" if i else ""}"><span>{e(a)}</span><b class=b>{e(b)}</b></div>' for i, (a, b) in enumerate(d["infos"]))
     return page(bloc("On met quoi<br>demain ?", f"left:64px;top:72px;color:{L};font-size:92px", "t") + bloc(e(date_fr(jour)), f"left:64px;top:268px;color:{L};font-size:40px")
         + bloc(f'{d["max"]}°', f"left:52px;top:336px;color:{L};font-size:270px", "c") + ciel(d["ciel"], 330, "right:64px;top:300px") + bloc(e(M.MOTS[d["ciel"]]), f"left:64px;top:578px;width:900px;color:{L};font-size:54px", "b")
-        + bloc(mom, f"left:64px;right:64px;top:660px;display:flex;color:{L}") + bloc(infos, f"left:64px;right:64px;top:912px;background:{L};padding:8px 36px;border-radius:28px;font-size:36px")
+        + bloc(mom, f"left:64px;right:64px;top:820px;display:flex;color:{L}")
         + pied(f'<b class=b style="font-size:28px">{e(d["conseil"])}</b><br>Prévisions : MET Norway, CC BY 4.0', L).replace("top:1262px", "top:1206px"), fond)
 def vols(d, jour, sens):
     n = len(d["vols"]); nb = -(-n // 12); pas = -(-n // nb); arr = sens == "arrivees"; R = []
@@ -49,10 +43,7 @@ def composer(D, auj, demain, fond=None):
     if len(P_) > 10: raise Q.Absente(f"{len(P_)} images : Instagram en accepte 10 au plus par l’API")
     return P_
 def legende(D, auj, demain, phrase="", fond=None):
-    l = [f"Demain à Djerba, {date_fr(demain)}."]
-    if "meteo" in D: l.append(f"{D['meteo']['max']}° au plus chaud. {D['meteo']['conseil']}")
-    v = [f"{len(D[s]['vols'])} vols {t}" for s, t in (("arrivees", "à l’arrivée"), ("departs", "au départ")) if s in D]
-    if v: l.append(" et ".join(v) + ". Vérifie ton horaire avec ta compagnie.")
-    if "pharmacies" in D: l.append("Pharmacies " + ("de garde et de nuit" if any(p["garde"] == "jour" for p in D["pharmacies"]["liste"]) else "de nuit") + f", {date_fr(auj)} (appelle avant) :\n" + "\n".join(f"{p['nom']}, {p['zone']} : {p['tel']}" for p in D["pharmacies"]["liste"]))
-    s = (["OACA (vols)"] if v else []) + (["MET Norway, CC BY 4.0 (météo)"] if "meteo" in D else []) + (["pharmaciedegarde.tn et djerba.com.tn (pharmacies)"] if "pharmacies" in D else [])
-    return "\n\n".join(x for x in [*l, phrase, "Envoie-le à quelqu’un qui atterrit demain." if "arrivees" in D else "", "Sources : " + ", ".join(s) + "." + (f"\n{fond['credit']}, recadrée." if fond else "")] if x)
+    """Courte : les horaires et les numeros sont sur les images, on ne les recopie pas."""
+    s = (["OACA"] if "arrivees" in D or "departs" in D else []) + (["MET Norway, CC BY 4.0"] if "meteo" in D else []) + (["pharmaciedegarde.tn et djerba.com.tn"] if "pharmacies" in D else [])
+    l = [phrase or "Tu atterris demain ? On t’attend.", "Pharmacies : appelle avant de te déplacer." if "pharmacies" in D else "", "Sources : " + ", ".join(s) + "." + (f"\n{fond['credit']}, recadrée." if fond else "")]
+    return "\n\n".join(x for x in l if x)

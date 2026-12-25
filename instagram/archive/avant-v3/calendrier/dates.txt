@@ -1,0 +1,38 @@
+2027-02-07|P|Demain, c’est Ramadan. Tu commences où, cette année ?|Un mot simple, on se souhaite un bon mois|1 table ou 1 rue du soir|Date selon la lune
+2027-03-02|C|Le 2 août, il va faire nuit en plein matin à Djerba|L'éclipse totale expliquée, à garder et à envoyer|3 photos de ciel ou d'horizon|Durée exacte à recouper
+2027-03-10|P|Aïdkom mabrouk ! Il reste des gâteaux ou c’est fini ?|Les vœux, et la question qui compte|1 plateau de gâteaux|Date selon la lune
+2027-03-20|P|20 mars : on met le drapeau, et on appelle la famille|Fête de l'Indépendance|1 drapeau|
+2027-04-18|C|Un mois pour visiter ce qu’on a sous le nez|Le mois du patrimoine, côté Djerba|5 lieux de patrimoine|Programme à vérifier
+2027-05-06|R|Éclipse : tu as réservé, ou tu vas pleurer en juillet ?|Trois mois avant, on compare les chambres qui restent|1 calendrier, 1 téléphone|Ne rien dire des disponibilités sans vérifier
+2027-05-17|P|Aïd mabrouk à toute la famille, même à celui qui arrive à midi|Les vœux de l'Aïd el-Kébir|1 table de famille, accord|Date selon la lune
+2027-05-25|C|La Ghriba en fête, on t’explique|Le pèlerinage, avec respect, et ce qu'un visiteur doit savoir|4 photos autorisées|Dates et accès annoncés au printemps
+2027-05-30|P|Appelle ta mère. On attend, vas-y|Fête des mères|1 photo de mains ou de cuisine|
+2027-06-15|C|Éclipse du 2 août : tu te mets où pour bien la voir ?|Horizon, ombre, eau, parking, toilettes : la vraie vie|5 lieux repérés un matin vers 10 h|Repérage à faire
+2027-07-06|C|Tes lunettes de soleil ne suffisent pas pour l’éclipse|Les bonnes lunettes, la norme, les enfants, le téléphone|3 photos de lunettes adaptées|Consignes officielles à citer
+2027-07-25|P|25 juillet : la mer est pleine, et nous aussi|Fête de la République, version plage|1 plage animée|
+2027-07-27|C|Lundi, 10 h du matin, il fera nuit : le programme|Heure, durée, trajet, eau, chapeau|4 photos des lieux choisis|Heures officielles à recopier
+2027-08-01|P|Demain matin, tu seras avec qui ?|Veille de l'éclipse|1 lever de soleil|
+2027-08-02|R|On était là|L'éclipse filmée côté visages, publiée le jour même|Les gens, la lumière, le son. Ne pas filmer le soleil sans filtre|Jour J
+2027-08-05|R|Vos têtes quand il a fait nuit|Le montage de vos vidéos|Vidéos reçues avec accord|
+2027-08-08|P|Montre-nous ta photo de l’éclipse, même la ratée|Surtout la ratée|1 photo du jour J|
+2027-08-12|R|Assidat zgougou : qui décore le mieux ?|La veille du Mouled, concours de cuillères|Une cuisine, accord|Date selon la lune
+2027-08-13|P|Aujourd’hui, on te parle d’elle|Fête de la femme : une Djerbienne, son prénom, son métier|1 portrait, accord signé|
+2027-09-03|C|Trois jours pour fêter le patrimoine de Djerba|Le programme, trié par nous|5 photos|Dates du 3 au 5 à confirmer
+2027-09-18|P|Djerba au patrimoine mondial : tu te souviens du jour ?|L'inscription UNESCO de septembre 2023|1 vue de village|
+2027-12-26|P|On a survécu à 2027 et à tes valises trop lourdes|Ton meilleur souvenir ici cette année ?|1 valise|
+2027-12-30|R|2027 à Djerba, en une minute|Vos moments et les nôtres|Les rushes de l'année|
+2028-01-02|P|2028 : tu viens quand ? On note|On écrit ta réponse et on te la rappelle|1 carnet|
+2028-01-27|R|La veille de Ramadan, au marché|Tout le monde a la même liste|Le marché, 4 plans|Date selon la lune
+2028-02-26|P|Aïd mabrouk ! Les enfants, vous avez récolté combien ?|Les vœux, côté petites poches|1 plateau ou 1 tenue|Date selon la lune
+2028-02-29|C|Un jour de plus cette année. Tu le passes comment ?|29 février : 5 idées pour un jour cadeau|5 photos d'hiver|
+2028-03-19|P|Demain, 20 mars : qui sort le drapeau ?|Fête de l'Indépendance|1 drapeau|
+2028-04-18|C|On pousse la porte d’un lieu qu’on n’avait jamais visité|Mois du patrimoine, deuxième tour|5 photos d'un lieu ouvert|Programme à vérifier
+2028-05-05|P|Aïd mabrouk ! Qui est de corvée de barbecue ?|Les vœux de l'Aïd el-Kébir|1 table, accord|Date selon la lune
+2028-05-14|P|Aujourd’hui, on passe par la Ghriba, doucement|Le pèlerinage, avec respect|1 photo autorisée|Dates annoncées au printemps
+2028-05-28|P|Ta mère, son plat, et ce qu’elle dit quand tu n’en reprends pas|Fête des mères|1 plat|
+2028-06-18|P|Ton père t’a appris quoi, ici ?|Fête des pères : pêcher, conduire, râler|1 barque ou 1 outil|
+2028-08-02|P|Il y a un an, il faisait nuit à 10 h du matin|Tu étais où pendant l'éclipse ?|1 photo de l'éclipse, avec accord|
+2028-08-03|R|Le zgougou, du pot à la cuillère|Le Mouled au son|Une cuisine, accord|Date selon la lune
+2028-08-13|P|Trois générations, une cuisine, un seul chef|Fête de la femme|1 portrait, accord signé|
+2028-12-28|R|Deux ans avec vous, on a tout gardé|Le montage de vos plus beaux moments|Les rushes des deux années|
+2028-12-31|P|Merci. Et maintenant, on fait quoi en 2029 ?|Vous votez, on prépare|1 photo d'équipe ou de mer|
