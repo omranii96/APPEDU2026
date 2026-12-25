@@ -31,9 +31,21 @@ Dans le pilote, les carrousels UNESCO, budget, sans voiture et la recette étaie
 ## Ce que ces chiffres ne disent pas
 Seuls les « j'aime » et les commentaires sont lisibles aujourd'hui. Instagram refuse la portée, la durée de visionnage, les partages et les enregistrements tant que l'application n'a pas la permission `instagram_manage_insights`. Les écarts entre années sont des constats, pas des preuves de cause.
 
-## L'identité, en petit
+## L'identité : des cadres, vos couleurs, peu de mots
+Le 25 décembre 2026, le propriétaire a refusé les images sans cadre. Une image Visit Djerba se reconnaît donc sans lire le nom du compte. `gabarits/cadres.py` contient tout :
 
-Le logo d'origine, 150 px, en haut à droite, sur chaque image et du début à la fin de chaque Reel : blanc, ou encre si le fond est clair. Police Archivo. Le dernier signe de ponctuation est doré. Rien d'autre : ni cadre, ni bandeau, ni filtre de couleur. Le code est dans `gabarits/signature.py` et vaut pour toute la production.
+| Cadre | D'où il vient | Pour quoi |
+|---|---|---|
+| Vague | la vague du logo | le quotidien : lieux, mer, nature |
+| Arche | les portes de l'île | portes, architecture, terrasses |
+| Couleur | un mot géant sur sa couleur | séries de couleurs |
+| Tirage | la photo qu'on rapporte | amis, familles, souvenirs |
+| Timbre | la carte postale | saisons, villages |
+| Pellicule | l'album de famille | images anciennes |
+| Duo | deux photos, une vague | stories « tu choisis » |
+| Reel | liseré, languette du logo, vague en bas | toutes les vidéos |
+
+Fonds : chaux, encre, vague, or, corail. Dans la grille, jamais deux fois le même cadre de suite. Typo Archivo large et grasse, ponctuation finale dorée. La photo garde la plus grande place, et la règle du texte ne change pas : trois à cinq mots.
 
 ## Les images du compte
 Le propriétaire a déclaré le 25 décembre 2026 que les photos et vidéos du compte lui appartiennent toutes. Exceptions, toujours bloquées : toute publication dont la légende crédite quelqu'un d'autre, porte la signature d'un tiers, ou est une capture d'écran (`pilote/compte.py`). Une déclaration d'auteur ne prouve pas un lieu : sans lieu écrit, l'image attend une confirmation.

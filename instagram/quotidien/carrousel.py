@@ -2,14 +2,20 @@
 import modeles as M
 from modeles import G, L, N, P, W, bloc, ciel, date_fr, e, ile, logo
 import sources as Q
+def cadres():
+    import sys; from pathlib import Path
+    d = str(Path(__file__).resolve().parents[1] / "v3/gabarits")
+    if d not in sys.path: sys.path.append(d)
+    import cadres as X; return X
 def page(corps, fond): return M.page(corps, fond).replace("height:1920px", "height:1350px")
 def pied(texte, coul): return bloc(texte, f"left:64px;top:1262px;width:800px;color:{coul};font-size:26px;line-height:1.25") + logo("right:64px;top:1196px", 112, None if coul == N else L)
 OMBRE = "linear-gradient(180deg,#051F2F66 0,#051F2F00 20%,#051F2F00 46%,#051F2FE0 100%)"
 def plein(chemin, cadrage, corps, haut=None): return page(M.photo(chemin, "inset:0", cadrage) + f'<div class=a style="inset:0;background:{haut or OMBRE}"></div>' + corps, N)
-def couverture(D, demain, fond=None):   # la photo d'abord : un mot, la date, la temperature
-    t = f'<div class=c style="font-size:150px;margin-top:22px">{D["meteo"]["max"]}°</div>' if "meteo" in D else ""
-    corps = bloc(f'<div class=t style="font-size:132px">Demain</div><div class=b style="font-size:44px;margin-top:14px">{e(date_fr(demain))}</div>{t}', f"left:64px;right:64px;bottom:72px;color:{L}") + logo("right:52px;top:52px", 150, L)
-    return plein(fond["chemin"], fond["cadrage"], corps) if fond else page(ile(860, "left:110px;top:-60px", W) + corps, N)
+def couverture(D, demain, fond=None):   # le cadre « vague » de la charte : la photo, un mot, la date, la temperature dans le soleil
+    X = cadres(); f = X.N; photo = X.cadre_vague(fond["chemin"], fond["cadrage"], f) if fond else ile(860, "left:110px;top:60px", W)
+    t = X.bloc(f"left:48px;top:1010px;width:250px;height:250px;border-radius:50%;background:{X.G};color:{X.N};display:grid;place-items:center;font-size:104px;letter-spacing:-.05em", f'{D["meteo"]["max"]}°', "t") if "meteo" in D else ""
+    g = 326 if t else 56
+    return X.page(photo + t + X.bloc(f"left:{g}px;top:1172px;width:{850 - g}px;font-size:92px", "Demain", "t") + X.bloc(f"left:{g + 4}px;top:1274px;font-size:36px;font-weight:600", e(date_fr(demain))) + X.logo("right:48px;top:1154px", f, 134), f)
 def meteo(d, jour):
     fond = W if d["ciel"] in ("soleil", "eclaircies") else N
     mom = "".join(f'<div style="flex:1;text-align:center"><div class=sm>{e(m["nom"])}</div><div style="height:126px;position:relative">{ciel(m["ciel"], 108, "left:calc(50% - 54px);top:10px")}</div><div class=b style="font-size:56px">{m["temp"]}°</div></div>' for m in d["moments"])

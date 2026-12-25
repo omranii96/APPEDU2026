@@ -2,26 +2,22 @@
 """Monte de vrais plans filmes (jamais de photo zoomee) : montages.json + un dossier de videos -> MP4 1080x1920.
 python3 montage.py --rushes DOSSIER --dest DOSSIER [ID ...]     Plan : [video, debut, fin, {haut, bas, x, sat, lum}]
 Le son d'origine n'est repris ("son": true) que s'il est naturel, verifie au spectre puis a l'oreille ; sinon piste muette."""
-import argparse, base64, json, subprocess, sys
+import argparse, json, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-ICI = Path(__file__).resolve().parent; sys.path.insert(0, str(ICI.parent / "gabarits")); import signature as SG; W, H = 1080, 1920
-POLICE = ICI.parents[1] / "charte/fonts/fontsource-variable-archivo-6.0.0/package/files/archivo-latin-wdth-normal.woff2"
-STYLES = {"ciel": "left:90px;right:170px;top:400px;font-weight:700;font-size:74px;line-height:1.08;letter-spacing:-.02em",
-          "phrase": "left:90px;right:170px;top:1130px;font-weight:700;font-size:74px;line-height:1.08;letter-spacing:-.02em",
-          "lieu": "left:90px;top:400px;font-weight:700;font-size:62px;letter-spacing:-.01em",
-          "num": "left:84px;top:1290px;font-weight:300;font-size:210px;line-height:1;letter-spacing:-.05em"}
+ICI = Path(__file__).resolve().parent; sys.path.insert(0, str(ICI.parent / "gabarits")); import cadres as K; W, H = 1080, 1920
 def sh(*a): 
     r = subprocess.run(a, capture_output=True, text=True)
     if r.returncode: raise SystemExit(r.stderr[-1500:])
     return r.stdout
 def textes(M, d):
-    f = base64.b64encode(POLICE.read_bytes()).decode(); J = []
+    J = []
     for m in M:
         for i, (s, t, *_ ) in enumerate(m["textes"]):
-            J.append([str(d / f"{m['id']}-{i}.png"), f'<style>@font-face{{font-family:A;src:url(data:font/woff2;base64,{f});font-weight:100 900;font-stretch:62% 125%}}*{{margin:0}}body{{width:{W}px;height:{H}px;background:transparent}}p{{position:absolute;font-family:A;color:#fff;text-shadow:0 1px 4px #0009,0 2px 34px #000b;{STYLES[s]}}}</style><p>{SG.ponctuer(t)}</p>'])
-        J.append([str(d / f"{m['id']}-logo.png"), SG.html(m.get("logo", "blanc"), 250, h=H)])
-    (d / "t.json").write_text(json.dumps(J)); (d / "t.js").write_text("const{chromium}=require('playwright'),J=require('./t.json');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});for(const[f,h]of J){await p.setContent(h);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:f,omitBackground:true})}await b.close()})()")
+            J.append([str(d / f"{m['id']}-{i}.png"), K.html_reel(K.etiquette_reel(t, s))])
+        J.append([str(d / f"{m['id']}-logo.png"), K.html_reel(K.calque_reel(m.get("fond", "encre")))])
+    for f, h in J: Path(f.replace(".png", ".html")).write_text(h, "utf-8")
+    (d / "t.json").write_text(json.dumps(J)); (d / "t.js").write_text("const{chromium}=require('playwright'),J=require('./t.json');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});for(const[f,h]of J){await p.goto('file://'+f.replace('.png','.html'));await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:f,omitBackground:true})}await b.close()})()")
     sh("node", str(d / "t.js"))
 def monter(m, R, D, d):
     E, F = [], []; n = len(m["plans"])

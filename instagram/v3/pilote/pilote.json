@@ -12,7 +12,7 @@
    "rendus/R01.mp4"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -48,7 +48,7 @@
    "rendus/R02.mp4"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -81,7 +81,7 @@
    "rendus/R03.mp4"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -116,7 +116,7 @@
    "rendus/R04.mp4"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -151,7 +151,7 @@
    "rendus/R05.mp4"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -186,7 +186,7 @@
    "rendus/R06.mp4"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -221,7 +221,7 @@
    "rendus/R07.mp4"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -269,7 +269,7 @@
    "rendus/R08.mp4"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -304,7 +304,7 @@
    "rendus/R09.mp4"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -339,7 +339,7 @@
    "rendus/R10.mp4"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -374,7 +374,7 @@
    "rendus/R11.mp4"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -410,7 +410,7 @@
    "rendus/R12.mp4"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -445,7 +445,7 @@
    "rendus/P01.jpg"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -477,7 +477,7 @@
    "rendus/P02.jpg"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -509,7 +509,7 @@
    "rendus/P03.jpg"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -541,7 +541,7 @@
    "rendus/P04.jpg"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -573,7 +573,7 @@
    "rendus/P05.jpg"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -605,7 +605,7 @@
    "rendus/P06.jpg"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -641,7 +641,7 @@
    "rendus/C01-5.jpg"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -664,6 +664,7 @@
    "",
    "Et on reste dîner."
   ],
+  "cadre": "vague",
   "claims": [],
   "sources": [],
   "blocages": []
@@ -686,7 +687,7 @@
    "rendus/C03-6.jpg"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -711,6 +712,7 @@
    "",
    ""
   ],
+  "cadre": "arche",
   "claims": [],
   "sources": [],
   "blocages": []
@@ -733,7 +735,7 @@
    "rendus/C05-6.jpg"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -758,6 +760,7 @@
    "Turquoise",
    "Ocre"
   ],
+  "cadre": "couleur",
   "claims": [],
   "sources": [],
   "blocages": []
@@ -780,7 +783,7 @@
    "rendus/C06-6.jpg"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -805,6 +808,7 @@
    "Celui qui boude.",
    "Et moi, qui reste."
   ],
+  "cadre": "tirage",
   "claims": [],
   "sources": [],
   "blocages": []
@@ -823,7 +827,7 @@
    "rendus/C07-2.jpg"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -840,6 +844,7 @@
    "La nuit, à 10 h.",
    "2 août 2027. Tu viens ?"
   ],
+  "cadre": "vague",
   "claims": [
    "FC-001",
    "FC-003"
@@ -866,7 +871,7 @@
    "rendus/C08-4.jpg"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -887,6 +892,7 @@
    "En novembre",
    "En hiver"
   ],
+  "cadre": "timbre",
   "claims": [],
   "sources": [],
   "blocages": []
@@ -905,7 +911,7 @@
    "rendus/Q01-2.jpg"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -922,6 +928,7 @@
    "Djerba, 1960.",
    ""
   ],
+  "cadre": "pellicule",
   "claims": [],
   "sources": [],
   "blocages": []
@@ -939,7 +946,7 @@
    "rendus/Q02-1.jpg"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -1023,7 +1030,7 @@
    "rendus/G02-1.jpg"
   ],
   "logo": {
-   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "fichier": "../charte/logo/logo-visitdjerba-couleur.png",
    "boite": [
     150,
     191.25
@@ -1038,6 +1045,7 @@
   "mots_image": [
    ""
   ],
+  "cadre": "vague",
   "claims": [],
   "sources": [],
   "blocages": []

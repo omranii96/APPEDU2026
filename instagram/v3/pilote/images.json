@@ -1,10 +1,336 @@
 [
-{"id":"C01","slides":[["155","50% 60%","Deux jours ici."],["233","50% 50%","Le souk"],["086","50% 60%","Un plouf"],["122","50% 60%",""],["171","50% 70%","Et on reste dîner."]]},
-{"id":"C03","slides":[["197","60% 50%","Tu ouvres laquelle ?"],["145","50% 50%",""],["199","60% 50%",""],["156","55% 50%",""],["196","60% 50%",""],["243","60% 50%",""]]},
-{"id":"C05","slides":[["146","50% 60%","Une île, cinq couleurs."],["c059","45% 50%","Rose"],["107","20% 50%","Bleu"],["268","50% 60%","Blanc"],["007","50% 50%","Turquoise"],["173","50% 60%","Ocre"]]},
-{"id":"C06","slides":[["088","50% 60%","On est partis à six."],["092","50% 60%","Celui qui dort."],["240","50% 60%","Celle qui achète tout."],["206","50% 60%","Les deux qu’on a perdus."],["096","45% 50%","Celui qui boude."],["203","50% 50%","Et moi, qui reste."]]},
-{"id":"C07","slides":[["ECLIPSE","","La nuit, à 10 h."],["VDM-P004","50% 50%","2 août 2027. Tu viens ?"]]},
-{"id":"C08","slides":[["222","50% 50%","En février"],["094","50% 60%","En été"],["VDM-P015","50% 50%","En novembre"],["c136","60% 50%","En hiver"]]},
-{"id":"Q01","slides":[["c061","50% 50%","Djerba, 1960."],["c063","60% 50%",""]]},
-{"id":"G02","slides":[["134","100% 50%","","left:0;right:0;top:-70px;height:1420px"]]}
+ {
+  "id": "C01",
+  "modele": "vague",
+  "slides": [
+   {
+    "photo": "155",
+    "pos": "50% 60%",
+    "mots": "Deux jours ici.",
+    "fond": "chaux"
+   },
+   {
+    "photo": "233",
+    "pos": "50% 50%",
+    "mots": "Le souk",
+    "fond": "or"
+   },
+   {
+    "photo": "086",
+    "pos": "50% 60%",
+    "mots": "Un plouf",
+    "fond": "vague"
+   },
+   {
+    "photo": "122",
+    "pos": "50% 60%",
+    "mots": "",
+    "fond": "corail"
+   },
+   {
+    "photo": "171",
+    "pos": "50% 70%",
+    "mots": "Et on reste dîner.",
+    "fond": "encre"
+   }
+  ]
+ },
+ {
+  "id": "C03",
+  "modele": "arche",
+  "slides": [
+   {
+    "photo": "197",
+    "pos": "60% 50%",
+    "mots": "Tu ouvres laquelle ?",
+    "fond": "encre",
+    "num": 1
+   },
+   {
+    "photo": "145",
+    "pos": "50% 50%",
+    "mots": "",
+    "fond": "corail",
+    "num": 2
+   },
+   {
+    "photo": "199",
+    "pos": "60% 50%",
+    "mots": "",
+    "fond": "vague",
+    "num": 3
+   },
+   {
+    "photo": "156",
+    "pos": "55% 50%",
+    "mots": "",
+    "fond": "or",
+    "num": 4
+   },
+   {
+    "photo": "196",
+    "pos": "60% 50%",
+    "mots": "",
+    "fond": "corail",
+    "num": 5
+   },
+   {
+    "photo": "243",
+    "pos": "60% 50%",
+    "mots": "",
+    "fond": "encre",
+    "num": 6
+   }
+  ]
+ },
+ {
+  "id": "C05",
+  "modele": "couleur",
+  "slides": [
+   {
+    "photo": "146",
+    "pos": "50% 60%",
+    "mots": "Une île, cinq couleurs.",
+    "fond": "chaux"
+   },
+   {
+    "photo": "c059",
+    "pos": "45% 50%",
+    "mots": "Rose",
+    "fond": "rose"
+   },
+   {
+    "photo": "107",
+    "pos": "20% 50%",
+    "mots": "Bleu",
+    "fond": "bleu"
+   },
+   {
+    "photo": "268",
+    "pos": "50% 60%",
+    "mots": "Blanc",
+    "fond": "encre"
+   },
+   {
+    "photo": "007",
+    "pos": "50% 50%",
+    "mots": "Turquoise",
+    "fond": "turquoise"
+   },
+   {
+    "photo": "173",
+    "pos": "50% 60%",
+    "mots": "Ocre",
+    "fond": "ocre"
+   }
+  ]
+ },
+ {
+  "id": "C06",
+  "modele": "tirage",
+  "slides": [
+   {
+    "photo": "088",
+    "pos": "50% 60%",
+    "mots": "On est partis à six.",
+    "fond": "or",
+    "angle": -1.6
+   },
+   {
+    "photo": "092",
+    "pos": "50% 60%",
+    "mots": "Celui qui dort.",
+    "fond": "vague",
+    "angle": 1.4
+   },
+   {
+    "photo": "240",
+    "pos": "50% 60%",
+    "mots": "Celle qui achète tout.",
+    "fond": "corail",
+    "angle": -1.2
+   },
+   {
+    "photo": "206",
+    "pos": "50% 60%",
+    "mots": "Les deux qu’on a perdus.",
+    "fond": "encre",
+    "angle": 1.8
+   },
+   {
+    "photo": "096",
+    "pos": "45% 50%",
+    "mots": "Celui qui boude.",
+    "fond": "vague",
+    "angle": -1.5
+   },
+   {
+    "photo": "203",
+    "pos": "50% 50%",
+    "mots": "Et moi, qui reste.",
+    "fond": "or",
+    "angle": 1.3
+   }
+  ]
+ },
+ {
+  "id": "C07",
+  "modele": "vague",
+  "fond": "encre",
+  "slides": [
+   {
+    "photo": "ECLIPSE",
+    "pos": "50% 50%",
+    "mots": "La nuit, à 10 h."
+   },
+   {
+    "photo": "VDM-P004",
+    "pos": "50% 50%",
+    "mots": "2 août 2027. Tu viens ?"
+   }
+  ]
+ },
+ {
+  "id": "C08",
+  "modele": "timbre",
+  "slides": [
+   {
+    "photo": "222",
+    "pos": "50% 50%",
+    "mots": "En février",
+    "fond": "corail"
+   },
+   {
+    "photo": "094",
+    "pos": "50% 60%",
+    "mots": "En été",
+    "fond": "or"
+   },
+   {
+    "photo": "VDM-P015",
+    "pos": "50% 50%",
+    "mots": "En novembre",
+    "fond": "vague"
+   },
+   {
+    "photo": "c136",
+    "pos": "60% 50%",
+    "mots": "En hiver",
+    "fond": "encre"
+   }
+  ]
+ },
+ {
+  "id": "Q01",
+  "modele": "pellicule",
+  "slides": [
+   {
+    "photo": "c061",
+    "pos": "50% 50%",
+    "mots": "Djerba, 1960."
+   },
+   {
+    "photo": "c063",
+    "pos": "60% 50%",
+    "mots": ""
+   }
+  ]
+ },
+ {
+  "id": "G02",
+  "modele": "vague",
+  "fond": "or",
+  "slides": [
+   {
+    "photo": "134",
+    "pos": "92% 100%/auto 1330px",
+    "mots": ""
+   }
+  ]
+ },
+ {
+  "id": "Q02",
+  "modele": "duo",
+  "slides": [
+   {
+    "photo": "098",
+    "pos": "50% 50%",
+    "photo2": "c009",
+    "pos2": "50% 45%",
+    "mots": "On filme quoi ?"
+   }
+  ]
+ },
+ {
+  "id": "P01",
+  "modele": "arche",
+  "fond": "corail",
+  "slides": [
+   {
+    "photo": "@P01",
+    "pos": "50% 50%",
+    "mots": ""
+   }
+  ]
+ },
+ {
+  "id": "P02",
+  "modele": "vague",
+  "fond": "chaux",
+  "slides": [
+   {
+    "photo": "@P02",
+    "pos": "50% 50%",
+    "mots": ""
+   }
+  ]
+ },
+ {
+  "id": "P03",
+  "modele": "vague",
+  "fond": "vague",
+  "slides": [
+   {
+    "photo": "@P03",
+    "pos": "50% 50%",
+    "mots": ""
+   }
+  ]
+ },
+ {
+  "id": "P04",
+  "modele": "vague",
+  "fond": "or",
+  "slides": [
+   {
+    "photo": "@P04",
+    "pos": "50% 50%",
+    "mots": "Houmt Souk"
+   }
+  ]
+ },
+ {
+  "id": "P05",
+  "modele": "vague",
+  "fond": "chaux",
+  "slides": [
+   {
+    "photo": "@P05",
+    "pos": "50% 50%",
+    "mots": "Lella Hadhria"
+   }
+  ]
+ },
+ {
+  "id": "P06",
+  "modele": "vague",
+  "fond": "encre",
+  "slides": [
+   {
+    "photo": "@P06",
+    "pos": "50% 50%",
+    "mots": ""
+   }
+  ]
+ }
 ]

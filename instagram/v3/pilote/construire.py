@@ -34,7 +34,7 @@ def media(p):
 B = lambda code, motif: dict(code=code, motif=motif); LIENS = lambda c: sorted({SOURCES[k]["url"] for k in c if SOURCES[k].get("url")})
 MONT = {m["id"]: [re.sub("<[^>]+>", " ", x[1]) for x in m["textes"]] for m in J(V3 / "montage/montages.json")}
 posts = []
-def post(id_, titre, format_, famille, public, concept, legende, fichiers, assets_, **k): posts.append(dict(id=id_, titre=titre, format=format_, famille=famille, public=public, concept=f"PILOTE-{id_}" if concept == "hors référentiel" else concept, langue="fr", legende=legende, fichiers=fichiers, logo=dict(fichier="../charte/logo/logo-visitdjerba-blanc.png", boite=[150, 191.25]) if fichiers else None, assets=assets_, cout=0, **k))
+def post(id_, titre, format_, famille, public, concept, legende, fichiers, assets_, **k): posts.append(dict(id=id_, titre=titre, format=format_, famille=famille, public=public, concept=f"PILOTE-{id_}" if concept == "hors référentiel" else concept, langue="fr", legende=legende, fichiers=fichiers, logo=dict(fichier="../charte/logo/logo-visitdjerba-couleur.png", boite=[150, 191.25]) if fichiers else None, assets=assets_, cout=0, **k))
 def blocages(ids, *plus):
     s = [i for i in ids if assets.get(i, {}).get("type") != "illustration" and not assets.get(i, {}).get("lieu")]
     return ([B("GEO_UNKNOWN", "Lieu à confirmer : " + ", ".join(s) + ".")] if s else []) + list(plus)
@@ -44,11 +44,12 @@ for i, t, fam, pub, con, ph, leg, pourquoi, savoir in F.P:
     a = [media(ph)]; post(i, t, "photo", fam, pub, con, leg, [f"rendus/{i}.jpg"], a, promesse=pourquoi, a_savoir=savoir, alt=F.ALT[i], claims=[], sources=[assets[a[0]]["source_page"]], blocages=blocages(a))
 RECADRE = lambda ids: any((assets[i].get("licence") or "").startswith("CC BY") for i in ids)
 for c in J(ICI / "images.json"):
-    titre, fam, pub, con, leg, pourquoi, alt = F.C[c["id"]]; a = list(dict.fromkeys(media(s[0]) for s in c["slides"] if s[0] != "ECLIPSE")); cl = ["FC-001", "FC-003"] if c["id"] == "C07" else []
-    if cl: assets["ILLU-eclipse"] = dict(id="ILLU-eclipse", type="illustration", auteur="Visit Djerba", licence="proprietaire", source_page="gabarits/images.py", preuve="dessin en code", commercial=True, adaptation=True, droits_personnes="sans objet", droits_oeuvres="sans objet", droits_statut="OK", cout=0); a.append("ILLU-eclipse")
+    if c["id"] not in F.C: continue   # photos simples et story : fiches a part
+    titre, fam, pub, con, leg, pourquoi, alt = F.C[c["id"]]; a = list(dict.fromkeys(media(s["photo"]) for s in c["slides"] if s["photo"] != "ECLIPSE")); cl = ["FC-001", "FC-003"] if c["id"] == "C07" else []
+    if cl: assets["ILLU-eclipse"] = dict(id="ILLU-eclipse", type="illustration", auteur="Visit Djerba", licence="proprietaire", source_page="gabarits/cadres.py", preuve="dessin en code", commercial=True, adaptation=True, droits_personnes="sans objet", droits_oeuvres="sans objet", droits_statut="OK", cout=0); a.append("ILLU-eclipse")
     if RECADRE(a): assert "CC BY" in leg, c["id"]
     plus = []  # Q01 : passants de 1960, le proprietaire a choisi de garder
-    n = len(c["slides"]); post(c["id"], titre, "photo" if n == 1 else "carrousel", fam, pub, con, leg, [f"rendus/{c['id']}-{k+1}.jpg" for k in range(n)], a, promesse=pourquoi, alt=alt, mots_image=[re.sub('<[^>]+>', ' ', s[2]) for s in c["slides"]], claims=cl, sources=LIENS(cl), blocages=blocages(a, *plus))
+    n = len(c["slides"]); post(c["id"], titre, "photo" if n == 1 else "carrousel", fam, pub, con, leg, [f"rendus/{c['id']}-{k+1}.jpg" for k in range(n)], a, promesse=pourquoi, alt=alt, mots_image=[re.sub('<[^>]+>', ' ', s["mots"]) for s in c["slides"]], cadre=c["modele"], claims=cl, sources=LIENS(cl), blocages=blocages(a, *plus))
 a = [media("098"), media("c009")]; q, r = F.Q
 post(q[0], q[1], "story", q[2], q[3], q[4], q[6], ["rendus/Q02-1.jpg"], a, script=q[5], promesse=q[7], mots_image=["On filme quoi ?"], alt="Des couffins au marché en haut, un potier à son tour en bas.", claims=[], sources=[], blocages=blocages(a))
 for x in (r, *F.G): post(x[0], x[1], "reel", x[2], x[3], x[4], x[6], [], [], script=x[5], promesse=x[7], alt="", claims=[], sources=[], blocages=[B("MISSING_ASSET", "À filmer. La fiche est prête dans tournage.md.")])

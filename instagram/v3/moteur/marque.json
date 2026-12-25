@@ -1,5 +1,9 @@
 [
  {
+  "nom": "Logo d'origine, version couleur",
+  "sha256": "0709a89941f9bf807817f03ca251ddfdff0fb18e8039ccaa586cf285e924e3f5"
+ },
+ {
   "nom": "Logo d'origine, version blanc",
   "sha256": "86fdb2aaaee41903c6a3c56c29f19a5367a2e1a4a0457a1f27da4e3f75e854fd"
  },

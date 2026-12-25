@@ -997,7 +997,7 @@
   "type": "illustration",
   "auteur": "Visit Djerba",
   "licence": "proprietaire",
-  "source_page": "gabarits/images.py",
+  "source_page": "gabarits/cadres.py",
   "preuve": "dessin en code",
   "commercial": true,
   "adaptation": true,

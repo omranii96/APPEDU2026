@@ -74,6 +74,21 @@ def feed():
             d += D.timedelta(1)
     return R, err, C, P
 
+CADRES = dict(vague='Vague', arche='Arche', couleur='Couleur', tirage='Tirage', timbre='Timbre', pellicule='Pellicule', reel='Reel')
+def cadrer(R):
+    """Donne a chaque post un cadre de la charte (gabarits/cadres.py) et un fond. Le sujet decide ; ensuite, jamais deux fois le meme cadre avec le meme fond de suite."""
+    SUJET = [('pellicule', r"archive|autrefois|ancienne? photo|photos? anciennes?|19[0-8]\d|grand-mère|grand-père"), ('arche', r"\bportes?\b|\barches?\b|mosquée|menzel|houch|voûte|coupole|minaret"),
+             ('couleur', r"couleur|\bbleus?\b|\brose\b|\bocre\b|\bblancs?\b|turquoise"), ('timbre', r"saison|printemps|automne|carte postale|village"), ('tirage', r"\bamis\b|bande|souvenir|voyage|famille|retour")]
+    TOUR = ['vague', 'tirage', 'vague', 'timbre', 'vague', 'arche']; COUL = ['chaux', 'vague', 'or', 'encre', 'corail']; t = c = 0; avant = None; suite = 0
+    for r in R:
+        if r['format'] == 'Reel': r['cadre'], r['fond'] = CADRES['reel'], ('vague' if int(r['date'][-2:]) % 3 == 0 else 'encre'); continue
+        s = (r['titre_de_travail'] + ' ' + r['image']).lower(); k = next((k for k, m in SUJET if re.search(m, s)), None)
+        if k == 'couleur' and r['format'] == 'Photo': k = None
+        if not k or k == avant: k = TOUR[t % len(TOUR)]; t += 1
+        if k == avant: k = TOUR[t % len(TOUR)]; t += 1
+        avant = k; r['cadre'] = CADRES[k]; choix = [x for x in COUL if not (k in ('tirage', 'timbre', 'arche') and x == 'chaux')]
+        r['fond'] = 'encre' if k == 'pellicule' else 'la couleur du mot' if k == 'couleur' else choix[c % len(choix)]; c += 1
+
 def controler(R, err, C, P):
     ok = True
     def test(nom, pb, detail=None):
@@ -104,6 +119,9 @@ def controler(R, err, C, P):
     test('titres de 2 à 11 mots', [(r['date'],r['titre_de_travail']) for r in R if not 2<=mots(r['titre_de_travail'])<=11])
     test('brief d’au moins 80 signes', [r['date'] for r in R if len(r['idee'])<80])
     q = sum('?' in r['legende'] for r in R); test('moins de 20 % de légendes en question', [q] if q>145 else [], q)
+    # --- identité
+    F = [r for r in R if r['format']!='Reel']; test('chaque post a son cadre et son fond', [r['date'] for r in R if not r.get('cadre') or not r.get('fond')], dict(Counter(r['cadre'] for r in F)))
+    test('jamais le même cadre deux fois de suite dans la grille', [F[i]['date'] for i in range(1,len(F)) if F[i]['cadre']==F[i-1]['cadre']])
     # --- rotation
     test('jamais plus de 2 fois la même famille de suite', [R[i]['date'] for i in range(2,728) if R[i]['famille']==R[i-1]['famille']==R[i-2]['famille']])
     test('jamais 3 fois le même public de suite', [R[i]['date'] for i in range(2,len(R)) if R[i]['public']==R[i-1]['public']==R[i-2]['public']])
@@ -187,7 +205,7 @@ def classeur(R, S, nbs):
     from openpyxl.utils import get_column_letter as L
     wb = Workbook(); ws = wb.active; ws.title = 'Lisez-moi'
     tx = [('Visit Djerba : calendrier 2027 et 2028',1),('',0),
-      ('La photo raconte. Le texte se fait tout petit.',1),
+      ('La photo raconte, dans un cadre Visit Djerba. Le texte se fait tout petit.',1),
       ('Mots sur l’image : vide le plus souvent. Quand la case est vide, on n’écrit rien.',0),
       ('Carrousel : les mots de la première slide, puis « / » s’il y en a sur une autre. Toutes les autres slides restent sans texte.',0),
       ('Légende : prête à relire, une ou deux phrases courtes. Si la scène filmée est différente, on change la légende.',0),
@@ -207,7 +225,7 @@ def classeur(R, S, nbs):
     TIT = dict(date='Date',jour='Jour',id='Identifiant',format='Format',concept_id='N° concept',titre_de_travail='Titre de travail',image='Image',
       mots_image='Mots sur l’image',legende='Légende',idee='Brief interne',public='Public',famille='Famille',lieu='Lieu',note_interne='Note interne',
       pratique='Pratique',axe_mensuel='Thème du mois',statut='Statut',publication='Publication',slot='Story',type='Type',interaction='Interaction',
-      condition='Condition',lien_feed='Post du jour',origine='Origine')
+      condition='Condition',cadre='Cadre',fond='Couleur du cadre',lien_feed='Post du jour',origine='Origine')
     W = dict(date=12,jour=6,format=11,titre_de_travail=28,image=30,mots_image=24,legende=44,idee=52,note_interne=44,condition=42,public=18,
       famille=17,lieu=18,axe_mensuel=22,publication=17,id=15,type=15,slot=7,pratique=9)
     CO = dict(Reel='DCEBF1',Carrousel='F8EBCD',Photo='E5EFE3',SERVICE='DCEBF1',EDITORIAL='F8EBCD',COMMUNAUTE='E5EFE3')
@@ -227,13 +245,13 @@ def classeur(R, S, nbs):
         for i,k in enumerate(cols,1): w.column_dimensions[L(i)].width = W.get(k,14)
         w.freeze_panes = w.cell(2,gel); w.auto_filter.ref = w.dimensions
         w.page_setup.orientation='landscape'; w.page_setup.fitToHeight=0; w.sheet_properties.pageSetUpPr.fitToPage=True; w.print_title_rows='1:1'
-    cf = ['date','jour','format','image','mots_image','legende','lieu','titre_de_travail','idee','note_interne','public','famille','pratique','axe_mensuel','concept_id','id','statut','publication']
+    cf = ['date','jour','format','cadre','fond','image','mots_image','legende','lieu','titre_de_travail','idee','note_interne','public','famille','pratique','axe_mensuel','concept_id','id','statut','publication']
     for a in ('2027','2028'): feuille(a, [r for r in R if r['date'][:4]==a], cf, 4)
     feuille('Stories', S, ['date','jour','slot','type','idee','mots_image','interaction','condition','lien_feed','axe_mensuel','concept_id','origine','id','statut','publication'], 5)
     wb.save(ICI/'calendrier.xlsx')
 
 if __name__ == '__main__':
-    R, err, C, P = feed(); ok = controler(R, err, C, P)
+    R, err, C, P = feed(); cadrer(R); ok = controler(R, err, C, P)
     S, li, dat = stories(R); ok2 = controler_stories(S, li, dat)
     ecrire_csv(ICI/'feed.csv', R); ecrire_csv(ICI/'stories.csv', S); classeur(R, S, len({l[4] for l in li}|{v[1] for v in dat.values()}))
     print('\nRÉSULTAT :', 'tous les contrôles passent' if ok and ok2 else 'des contrôles échouent'); sys.exit(0 if ok and ok2 else 1)
