@@ -1,0 +1,2053 @@
+[
+{
+"t": 0,
+"file": "audio/kit/vent.wav",
+"db": -3,
+"tag": "move",
+"note": "vent"
+},
+{
+"t": 0.634,
+"file": "audio/kit/pas_3.wav",
+"db": -6.018397723432086,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 0.704,
+"file": "audio/kit/pas_2.wav",
+"db": -9.075112083629802,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 0.704,
+"file": "audio/kit/souffle_0.wav",
+"db": -14.460496025335377,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 0.888,
+"file": "audio/kit/pas_9.wav",
+"db": -7.314866158632183,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 0.959,
+"file": "audio/kit/pas_9.wav",
+"db": -10.336177851900468,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 1.168,
+"file": "audio/kit/pas_13.wav",
+"db": -6.326919155952446,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 1.233,
+"file": "audio/kit/pas_8.wav",
+"db": -9.41417259738326,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 1.233,
+"file": "audio/kit/souffle_1.wav",
+"db": -13.308596268913117,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 1.403,
+"file": "audio/kit/pas_11.wav",
+"db": -7.3243412311938805,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 1.468,
+"file": "audio/kit/pas_13.wav",
+"db": -9.125922082432487,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 1.675,
+"file": "audio/kit/pas_13.wav",
+"db": -7.12345893994119,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 1.746,
+"file": "audio/kit/pas_10.wav",
+"db": -9.620944059117784,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 1.746,
+"file": "audio/kit/souffle_2.wav",
+"db": -14.307905685319009,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 1.93,
+"file": "audio/kit/pas_8.wav",
+"db": -7.525158197781968,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 2.0,
+"file": "audio/kit/pas_0.wav",
+"db": -8.821471311576019,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 2.217,
+"file": "audio/kit/pas_12.wav",
+"db": -5.106257319616162,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 2.288,
+"file": "audio/kit/pas_0.wav",
+"db": -9.246830851210719,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 2.288,
+"file": "audio/kit/souffle_3.wav",
+"db": -12.34352822780259,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 2.472,
+"file": "audio/kit/pas_0.wav",
+"db": -6.441073721916839,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 2.542,
+"file": "audio/kit/pas_4.wav",
+"db": -9.318127278336332,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 2.6,
+"file": "audio/kit/hurlement_loin.wav",
+"db": -9,
+"tag": "appear",
+"note": "hurlement_loin"
+},
+{
+"t": 2.752,
+"file": "audio/kit/pas_6.wav",
+"db": -5.714676290971994,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 2.817,
+"file": "audio/kit/pas_6.wav",
+"db": -9.01259148999814,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 2.817,
+"file": "audio/kit/souffle_4.wav",
+"db": -14.207637070807369,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 2.987,
+"file": "audio/kit/pas_12.wav",
+"db": -7.057725838485713,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 3.052,
+"file": "audio/kit/pas_2.wav",
+"db": -8.302833349154895,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 3.259,
+"file": "audio/kit/pas_2.wav",
+"db": -6.262791469376777,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 3.329,
+"file": "audio/kit/pas_4.wav",
+"db": -7.586299652754493,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 3.329,
+"file": "audio/kit/souffle_5.wav",
+"db": -12.978271048512822,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 3.513,
+"file": "audio/kit/pas_6.wav",
+"db": -6.55256853575542,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 3.584,
+"file": "audio/kit/pas_13.wav",
+"db": -9.747434503936237,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 3.8,
+"file": "audio/kit/pas_6.wav",
+"db": -6.064943161776094,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 3.871,
+"file": "audio/kit/pas_8.wav",
+"db": -8.53731473148659,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 3.871,
+"file": "audio/kit/souffle_6.wav",
+"db": -11.713163196399949,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 4.055,
+"file": "audio/kit/pas_9.wav",
+"db": -7.9190338085554215,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 4.125,
+"file": "audio/kit/pas_5.wav",
+"db": -8.795044658412584,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 4.335,
+"file": "audio/kit/pas_13.wav",
+"db": -6.80078573541735,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 4.4,
+"file": "audio/kit/pas_9.wav",
+"db": -8.321816144593704,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 4.4,
+"file": "audio/kit/souffle_7.wav",
+"db": -11.78591204646329,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 4.57,
+"file": "audio/kit/pas_2.wav",
+"db": -6.753460324171232,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 4.635,
+"file": "audio/kit/pas_5.wav",
+"db": -8.088417631727346,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 4.842,
+"file": "audio/kit/pas_9.wav",
+"db": -7.239810475822221,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 4.912,
+"file": "audio/kit/souffle_8.wav",
+"db": -14.309618268564313,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 4.913,
+"file": "audio/kit/pas_10.wav",
+"db": -9.472187540811005,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 5.097,
+"file": "audio/kit/pas_13.wav",
+"db": -6.029819913701483,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 5.167,
+"file": "audio/kit/pas_4.wav",
+"db": -9.787606345034487,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 5.377,
+"file": "audio/kit/pas_13.wav",
+"db": -5.903103891949989,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 5.442,
+"file": "audio/kit/pas_7.wav",
+"db": -9.77870476722568,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 5.442,
+"file": "audio/kit/souffle_9.wav",
+"db": -13.2185747153582,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 5.612,
+"file": "audio/kit/pas_12.wav",
+"db": -8.33346996064369,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 5.677,
+"file": "audio/kit/pas_2.wav",
+"db": -10.449686614910304,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 5.87,
+"file": "audio/kit/pas_6.wav",
+"db": -5.318082438429497,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 5.929,
+"file": "audio/kit/pas_0.wav",
+"db": -8.487528905001795,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 5.929,
+"file": "audio/kit/souffle_10.wav",
+"db": -12.847445676902563,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 6.085,
+"file": "audio/kit/pas_12.wav",
+"db": -8.38764939125991,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 6.145,
+"file": "audio/kit/pas_11.wav",
+"db": -9.03406225646,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 6.328,
+"file": "audio/kit/pas_4.wav",
+"db": -6.23644906587989,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 6.388,
+"file": "audio/kit/pas_0.wav",
+"db": -9.225824866309152,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 6.388,
+"file": "audio/kit/souffle_11.wav",
+"db": -13.907845430714742,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 6.543,
+"file": "audio/kit/pas_1.wav",
+"db": -8.229701735083706,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 6.6,
+"file": "audio/kit/hurlement_meute.wav",
+"db": -8,
+"tag": "appear",
+"note": "hurlement_meute"
+},
+{
+"t": 6.603,
+"file": "audio/kit/pas_8.wav",
+"db": -10.421555594561706,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 6.772,
+"file": "audio/kit/pas_6.wav",
+"db": -6.770969003243984,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 6.821,
+"file": "audio/kit/pas_4.wav",
+"db": -9.609502522466087,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 6.821,
+"file": "audio/kit/souffle_12.wav",
+"db": -11.624021720774635,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 6.948,
+"file": "audio/kit/pas_0.wav",
+"db": -6.050284306187573,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 6.997,
+"file": "audio/kit/pas_5.wav",
+"db": -9.71542370020977,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 7.154,
+"file": "audio/kit/pas_13.wav",
+"db": -6.555526901469543,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 7.208,
+"file": "audio/kit/pas_7.wav",
+"db": -7.825271198152136,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 7.208,
+"file": "audio/kit/souffle_13.wav",
+"db": -14.192281522897048,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 7.35,
+"file": "audio/kit/pas_6.wav",
+"db": -6.8902782040306825,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 7.404,
+"file": "audio/kit/pas_9.wav",
+"db": -8.797572907819207,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 7.564,
+"file": "audio/kit/pas_12.wav",
+"db": -6.232432960135851,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 7.612,
+"file": "audio/kit/pas_6.wav",
+"db": -8.414273975038691,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 7.612,
+"file": "audio/kit/souffle_14.wav",
+"db": -13.72530138072832,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 7.74,
+"file": "audio/kit/pas_11.wav",
+"db": -7.90591095133804,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 7.789,
+"file": "audio/kit/pas_4.wav",
+"db": -9.406385600980421,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 7.939,
+"file": "audio/kit/pas_4.wav",
+"db": -6.128923830782845,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 7.988,
+"file": "audio/kit/pas_0.wav",
+"db": -8.029008835270808,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 7.988,
+"file": "audio/kit/souffle_15.wav",
+"db": -12.603458394111653,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 8.115,
+"file": "audio/kit/pas_9.wav",
+"db": -7.712809018417208,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 8.164,
+"file": "audio/kit/pas_6.wav",
+"db": -8.960505146734357,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 8.321,
+"file": "audio/kit/pas_0.wav",
+"db": -5.916167877105231,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 8.375,
+"file": "audio/kit/pas_5.wav",
+"db": -8.83437392575823,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 8.375,
+"file": "audio/kit/souffle_16.wav",
+"db": -12.285897132243896,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 8.517,
+"file": "audio/kit/pas_10.wav",
+"db": -6.206653506447059,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 8.571,
+"file": "audio/kit/pas_9.wav",
+"db": -8.732624376585253,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 8.667,
+"file": "audio/kit/meute_91.wav",
+"db": -26.942322582487343,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 8.73,
+"file": "audio/kit/pas_0.wav",
+"db": -6.026557608310565,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 8.779,
+"file": "audio/kit/pas_10.wav",
+"db": -9.946868569342316,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 8.779,
+"file": "audio/kit/souffle_17.wav",
+"db": -12.695635989605814,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 8.833,
+"file": "audio/kit/meute_20.wav",
+"db": -25.95722081959495,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 8.875,
+"file": "audio/kit/meute_0.wav",
+"db": -24.294505735062494,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 8.907,
+"file": "audio/kit/pas_5.wav",
+"db": -7.872194304541324,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 8.955,
+"file": "audio/kit/pas_7.wav",
+"db": -9.753409251707199,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 9.083,
+"file": "audio/kit/meute_92.wav",
+"db": -24.324891558332457,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 9.112,
+"file": "audio/kit/pas_2.wav",
+"db": -6.590112276650108,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 9.125,
+"file": "audio/kit/meute_38.wav",
+"db": -27.15764547213869,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 9.167,
+"file": "audio/kit/pas_5.wav",
+"db": -8.10473217872616,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 9.167,
+"file": "audio/kit/souffle_18.wav",
+"db": -14.185384822511523,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 9.208,
+"file": "audio/kit/meute_21.wav",
+"db": -24.961889684533194,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 9.208,
+"file": "audio/kit/meute_57.wav",
+"db": -25.077539231270094,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 9.25,
+"file": "audio/kit/meute_1.wav",
+"db": -22.88253386430148,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 9.308,
+"file": "audio/kit/pas_13.wav",
+"db": -7.010946235356158,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 9.362,
+"file": "audio/kit/pas_4.wav",
+"db": -8.531745210715377,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 9.375,
+"file": "audio/kit/meute_93.wav",
+"db": -23.71911402246297,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 9.417,
+"file": "audio/kit/meute_39.wav",
+"db": -26.71810004121965,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 9.522,
+"file": "audio/kit/pas_13.wav",
+"db": -7.432696987476675,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 9.542,
+"file": "audio/kit/meute_58.wav",
+"db": -24.37757537880086,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 9.571,
+"file": "audio/kit/pas_9.wav",
+"db": -8.290667874083422,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 9.571,
+"file": "audio/kit/souffle_19.wav",
+"db": -13.69186559531029,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 9.583,
+"file": "audio/kit/meute_113.wav",
+"db": -27.105052454759644,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 9.625,
+"file": "audio/kit/meute_22.wav",
+"db": -21.90929505655059,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 9.667,
+"file": "audio/kit/meute_2.wav",
+"db": -18.503138422899724,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 9.698,
+"file": "audio/kit/pas_2.wav",
+"db": -7.724958261474767,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 9.708,
+"file": "audio/kit/meute_94.wav",
+"db": -21.023812559432535,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 9.747,
+"file": "audio/kit/pas_3.wav",
+"db": -8.865691792148954,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 9.792,
+"file": "audio/kit/meute_40.wav",
+"db": -24.45515406866612,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 9.904,
+"file": "audio/kit/pas_5.wav",
+"db": -7.0315141477051455,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 9.917,
+"file": "audio/kit/meute_23.wav",
+"db": -21.534245673188835,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 9.917,
+"file": "audio/kit/meute_59.wav",
+"db": -21.75560412124003,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 9.958,
+"file": "audio/kit/pas_6.wav",
+"db": -8.376152521035328,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 9.958,
+"file": "audio/kit/souffle_20.wav",
+"db": -12.475217808033403,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 9.958,
+"file": "audio/kit/meute_3.wav",
+"db": -17.915105307285927,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 9.958,
+"file": "audio/kit/meute_95.wav",
+"db": -20.94936356295235,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 9.958,
+"file": "audio/kit/meute_114.wav",
+"db": -25.08187470619262,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.0,
+"file": "audio/kit/meute_131.wav",
+"db": -25.73183745757718,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.083,
+"file": "audio/kit/meute_41.wav",
+"db": -24.117827691932376,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.1,
+"file": "audio/kit/pas_1.wav",
+"db": -8.245395768420321,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 10.125,
+"file": "audio/kit/meute_77.wav",
+"db": -26.24403165757522,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.154,
+"file": "audio/kit/pas_5.wav",
+"db": -8.127127331984163,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 10.167,
+"file": "audio/kit/meute_60.wav",
+"db": -21.769379877205445,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.25,
+"file": "audio/kit/meute_96.wav",
+"db": -18.507005457861396,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.292,
+"file": "audio/kit/meute_4.wav",
+"db": -12.979822049053741,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.292,
+"file": "audio/kit/meute_24.wav",
+"db": -18.22377139563099,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.292,
+"file": "audio/kit/meute_115.wav",
+"db": -24.542866896691844,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.292,
+"file": "audio/kit/meute_132.wav",
+"db": -25.669728958242356,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.328,
+"file": "audio/kit/pas_3.wav",
+"db": -6.403923168596533,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 10.388,
+"file": "audio/kit/pas_13.wav",
+"db": -7.598273136293809,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 10.388,
+"file": "audio/kit/souffle_21.wav",
+"db": -12.794795309355061,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 10.458,
+"file": "audio/kit/meute_42.wav",
+"db": -21.425683699951364,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.458,
+"file": "audio/kit/meute_78.wav",
+"db": -25.87983808231647,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.5,
+"file": "audio/kit/meute_61.wav",
+"db": -19.487110815951986,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.5,
+"file": "audio/kit/meute_97.wav",
+"db": -19.028797747156446,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.542,
+"file": "audio/kit/meute_5.wav",
+"db": -13.840455175780473,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.542,
+"file": "audio/kit/meute_25.wav",
+"db": -18.60021354757804,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.543,
+"file": "audio/kit/pas_1.wav",
+"db": -7.658224412387798,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 10.583,
+"file": "audio/kit/meute_133.wav",
+"db": -24.167968957959793,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.603,
+"file": "audio/kit/pas_10.wav",
+"db": -9.954950673786955,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 10.667,
+"file": "audio/kit/meute_116.wav",
+"db": -22.508129481357958,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.708,
+"file": "audio/kit/meute_43.wav",
+"db": -21.569844937088085,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.708,
+"file": "audio/kit/meute_62.wav",
+"db": -20.190193199930846,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.75,
+"file": "audio/kit/meute_98.wav",
+"db": -17.34163174378832,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.786,
+"file": "audio/kit/pas_4.wav",
+"db": -6.937430393192788,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 10.833,
+"file": "audio/kit/meute_6.wav",
+"db": -9.109163786326793,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.833,
+"file": "audio/kit/meute_134.wav",
+"db": -24.599712081507363,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.846,
+"file": "audio/kit/pas_1.wav",
+"db": -9.915227712511502,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 10.846,
+"file": "audio/kit/souffle_22.wav",
+"db": -13.949241060084233,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 10.875,
+"file": "audio/kit/meute_26.wav",
+"db": -15.380681911794419,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.875,
+"file": "audio/kit/meute_79.wav",
+"db": -23.763630775199807,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.958,
+"file": "audio/kit/meute_99.wav",
+"db": -18.54615263151739,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 10.958,
+"file": "audio/kit/meute_117.wav",
+"db": -22.43399079034944,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.0,
+"file": "audio/kit/meute_63.wav",
+"db": -18.717269240201198,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.002,
+"file": "audio/kit/pas_3.wav",
+"db": -7.712147764735348,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 11.042,
+"file": "audio/kit/meute_7.wav",
+"db": -11.91470249679,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.042,
+"file": "audio/kit/meute_44.wav",
+"db": -18.79886482501801,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.061,
+"file": "audio/kit/pas_13.wav",
+"db": -8.403809052429436,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 11.1,
+"file": "audio/kit/hurlement_final.wav",
+"db": -11,
+"tag": "appear",
+"note": "hurlement_final"
+},
+{
+"t": 11.125,
+"file": "audio/kit/meute_27.wav",
+"db": -16.413096848165246,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.125,
+"file": "audio/kit/meute_135.wav",
+"db": -23.38965681585738,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.167,
+"file": "audio/kit/meute_80.wav",
+"db": -23.892998806198683,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.208,
+"file": "audio/kit/meute_64.wav",
+"db": -20.000252895714922,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.208,
+"file": "audio/kit/meute_100.wav",
+"db": -17.231098948973354,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.245,
+"file": "audio/kit/pas_4.wav",
+"db": -6.649725831910476,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 11.292,
+"file": "audio/kit/meute_8.wav",
+"db": -8.133158322125396,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.292,
+"file": "audio/kit/meute_45.wav",
+"db": -19.55322257071804,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.292,
+"file": "audio/kit/meute_118.wav",
+"db": -20.9219337121674,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.304,
+"file": "audio/kit/pas_13.wav",
+"db": -8.395156858758368,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 11.304,
+"file": "audio/kit/souffle_23.wav",
+"db": -13.62417132738834,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 11.333,
+"file": "audio/kit/meute_136.wav",
+"db": -24.252662633032354,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.417,
+"file": "audio/kit/meute_28.wav",
+"db": -13.798583406609094,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.417,
+"file": "audio/kit/meute_101.wav",
+"db": -18.499005426826297,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.458,
+"file": "audio/kit/meute_65.wav",
+"db": -18.907558873875455,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.46,
+"file": "audio/kit/pas_12.wav",
+"db": -6.951669898903318,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 11.5,
+"file": "audio/kit/meute_9.wav",
+"db": -12.117138320668063,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.52,
+"file": "audio/kit/pas_9.wav",
+"db": -10.175777155509733,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 11.542,
+"file": "audio/kit/meute_81.wav",
+"db": -22.17395639465891,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.542,
+"file": "audio/kit/meute_119.wav",
+"db": -21.1729663924743,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.583,
+"file": "audio/kit/meute_46.wav",
+"db": -17.12444834339096,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.583,
+"file": "audio/kit/meute_137.wav",
+"db": -23.379859773422883,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.667,
+"file": "audio/kit/meute_29.wav",
+"db": -15.73771626319626,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.667,
+"file": "audio/kit/meute_66.wav",
+"db": -20.251687225780728,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.667,
+"file": "audio/kit/meute_102.wav",
+"db": -17.32915387880255,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.703,
+"file": "audio/kit/pas_12.wav",
+"db": -5.375069542393564,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 11.75,
+"file": "audio/kit/meute_10.wav",
+"db": -8.492545353632096,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.762,
+"file": "audio/kit/souffle_0.wav",
+"db": -11.738162851037108,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 11.763,
+"file": "audio/kit/pas_7.wav",
+"db": -9.134114298332866,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 11.792,
+"file": "audio/kit/meute_47.wav",
+"db": -18.742030072834616,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.792,
+"file": "audio/kit/meute_82.wav",
+"db": -23.000574589223618,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.792,
+"file": "audio/kit/meute_120.wav",
+"db": -20.262132112795804,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.792,
+"file": "audio/kit/meute_138.wav",
+"db": -24.331516738755536,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.833,
+"file": "audio/kit/meute_103.wav",
+"db": -18.580695695355843,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.917,
+"file": "audio/kit/meute_30.wav",
+"db": -13.380180082057027,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.917,
+"file": "audio/kit/meute_67.wav",
+"db": -19.305394726062048,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.918,
+"file": "audio/kit/pas_6.wav",
+"db": -7.774003106732458,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 11.958,
+"file": "audio/kit/meute_11.wav",
+"db": -12.635239482799566,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 11.978,
+"file": "audio/kit/pas_9.wav",
+"db": -9.476194708877351,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 12.0,
+"file": "audio/kit/meute_121.wav",
+"db": -20.74572467126803,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.042,
+"file": "audio/kit/meute_48.wav",
+"db": -16.619443965951724,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.042,
+"file": "audio/kit/meute_139.wav",
+"db": -23.431317619588082,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.083,
+"file": "audio/kit/meute_68.wav",
+"db": -20.59604779384803,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.083,
+"file": "audio/kit/meute_83.wav",
+"db": -21.81245830957998,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.083,
+"file": "audio/kit/meute_104.wav",
+"db": -17.467531128568684,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.125,
+"file": "audio/kit/meute_31.wav",
+"db": -15.419861937928934,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.161,
+"file": "audio/kit/pas_2.wav",
+"db": -7.001072354527902,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 12.208,
+"file": "audio/kit/meute_12.wav",
+"db": -9.187291040746068,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.221,
+"file": "audio/kit/pas_7.wav",
+"db": -7.641830410202228,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 12.221,
+"file": "audio/kit/souffle_1.wav",
+"db": -11.54272204799852,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 12.25,
+"file": "audio/kit/meute_122.wav",
+"db": -20.02844855386769,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.25,
+"file": "audio/kit/meute_140.wav",
+"db": -24.337963061916415,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.292,
+"file": "audio/kit/meute_49.wav",
+"db": -18.331895641040187,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.292,
+"file": "audio/kit/meute_105.wav",
+"db": -18.705507448395686,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.333,
+"file": "audio/kit/meute_69.wav",
+"db": -19.724257478343812,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.333,
+"file": "audio/kit/meute_84.wav",
+"db": -22.81146258983422,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.375,
+"file": "audio/kit/meute_13.wav",
+"db": -13.067980027169163,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.377,
+"file": "audio/kit/pas_9.wav",
+"db": -6.032715862428011,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 12.417,
+"file": "audio/kit/meute_32.wav",
+"db": -12.858562513214782,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.417,
+"file": "audio/kit/meute_123.wav",
+"db": -20.623140498834207,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.436,
+"file": "audio/kit/pas_6.wav",
+"db": -9.102821250443139,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 12.542,
+"file": "audio/kit/meute_50.wav",
+"db": -16.12067123382913,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.542,
+"file": "audio/kit/meute_70.wav",
+"db": -20.97327542135252,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.542,
+"file": "audio/kit/meute_106.wav",
+"db": -17.572459666953797,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.542,
+"file": "audio/kit/meute_141.wav",
+"db": -23.382787982892125,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.62,
+"file": "audio/kit/pas_11.wav",
+"db": -6.944773159319197,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 12.625,
+"file": "audio/kit/meute_14.wav",
+"db": -9.82031490038872,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.625,
+"file": "audio/kit/meute_85.wav",
+"db": -21.623138681014204,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.667,
+"file": "audio/kit/meute_33.wav",
+"db": -14.973857827307635,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.667,
+"file": "audio/kit/meute_124.wav",
+"db": -19.852527668404242,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.679,
+"file": "audio/kit/pas_11.wav",
+"db": -8.858321889551382,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 12.679,
+"file": "audio/kit/souffle_2.wav",
+"db": -12.868416853076173,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 12.708,
+"file": "audio/kit/meute_107.wav",
+"db": -18.821087466723036,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.75,
+"file": "audio/kit/meute_51.wav",
+"db": -18.003922427579447,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.75,
+"file": "audio/kit/meute_142.wav",
+"db": -24.246208999831932,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.792,
+"file": "audio/kit/meute_71.wav",
+"db": -20.080260112400392,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.833,
+"file": "audio/kit/meute_15.wav",
+"db": -13.392143703663354,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.833,
+"file": "audio/kit/meute_86.wav",
+"db": -22.679410407502296,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.833,
+"file": "audio/kit/meute_125.wav",
+"db": -20.55380182049914,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.835,
+"file": "audio/kit/pas_12.wav",
+"db": -6.842531998678773,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 12.895,
+"file": "audio/kit/pas_8.wav",
+"db": -8.091584803740647,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 12.917,
+"file": "audio/kit/meute_34.wav",
+"db": -12.416678780013687,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 12.958,
+"file": "audio/kit/meute_108.wav",
+"db": -17.61642050167317,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.0,
+"file": "audio/kit/meute_52.wav",
+"db": -15.784040327387402,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.0,
+"file": "audio/kit/meute_72.wav",
+"db": -21.219259131272405,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.0,
+"file": "audio/kit/meute_143.wav",
+"db": -23.24527120428965,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.078,
+"file": "audio/kit/pas_3.wav",
+"db": -5.346172189934783,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 13.083,
+"file": "audio/kit/meute_126.wav",
+"db": -19.779276172410476,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.125,
+"file": "audio/kit/meute_16.wav",
+"db": -10.27827498805937,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.125,
+"file": "audio/kit/meute_87.wav",
+"db": -21.522441510486637,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.125,
+"file": "audio/kit/meute_109.wav",
+"db": -18.942731342399803,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.138,
+"file": "audio/kit/pas_13.wav",
+"db": -8.528305702452284,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 13.138,
+"file": "audio/kit/souffle_3.wav",
+"db": -11.789172154598974,
+"tag": "move",
+"note": "souffle"
+},
+{
+"t": 13.167,
+"file": "audio/kit/meute_35.wav",
+"db": -14.614413211834172,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.208,
+"file": "audio/kit/meute_53.wav",
+"db": -17.807513487149237,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.208,
+"file": "audio/kit/meute_144.wav",
+"db": -24.09132351317009,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.25,
+"file": "audio/kit/meute_73.wav",
+"db": -20.217878901992396,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.25,
+"file": "audio/kit/meute_127.wav",
+"db": -20.593252023677056,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.293,
+"file": "audio/kit/pas_4.wav",
+"db": -8.20000919308156,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 13.333,
+"file": "audio/kit/meute_17.wav",
+"db": -13.484936763447545,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.333,
+"file": "audio/kit/meute_88.wav",
+"db": -22.63537218436801,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.353,
+"file": "audio/kit/pas_3.wav",
+"db": -10.387307974786602,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 13.375,
+"file": "audio/kit/meute_110.wav",
+"db": -17.68008340700938,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.458,
+"file": "audio/kit/meute_36.wav",
+"db": -12.12565286983277,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.458,
+"file": "audio/kit/meute_54.wav",
+"db": -15.66507031552337,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.458,
+"file": "audio/kit/meute_74.wav",
+"db": -21.260840745714262,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.5,
+"file": "audio/kit/meute_128.wav",
+"db": -19.859699950021387,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.5,
+"file": "audio/kit/meute_145.wav",
+"db": -23.034330549584045,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.537,
+"file": "audio/kit/pas_11.wav",
+"db": -6.219255553114138,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 13.583,
+"file": "audio/kit/meute_18.wav",
+"db": -10.370226710941413,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.583,
+"file": "audio/kit/meute_111.wav",
+"db": -19.105532572815765,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.596,
+"file": "audio/kit/pas_3.wav",
+"db": -7.758582087539878,
+"tag": "land",
+"note": "patte"
+},
+{
+"t": 13.625,
+"file": "audio/kit/meute_89.wav",
+"db": -21.545615413632746,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.667,
+"file": "audio/kit/meute_37.wav",
+"db": -14.36357512617027,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.667,
+"file": "audio/kit/meute_55.wav",
+"db": -17.808745021837794,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.667,
+"file": "audio/kit/meute_129.wav",
+"db": -20.740792535752668,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.708,
+"file": "audio/kit/meute_75.wav",
+"db": -20.103850692708374,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.708,
+"file": "audio/kit/meute_146.wav",
+"db": -23.891725045218507,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.792,
+"file": "audio/kit/meute_19.wav",
+"db": -13.25079849985212,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.792,
+"file": "audio/kit/meute_112.wav",
+"db": -17.826559879252912,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.833,
+"file": "audio/kit/meute_90.wav",
+"db": -22.713533789559865,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.917,
+"file": "audio/kit/meute_56.wav",
+"db": -15.831026548110547,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.917,
+"file": "audio/kit/meute_76.wav",
+"db": -21.0986973297464,
+"tag": "land",
+"note": "meute"
+},
+{
+"t": 13.917,
+"file": "audio/kit/meute_130.wav",
+"db": -20.058393183120238,
+"tag": "land",
+"note": "meute"
+}
+]

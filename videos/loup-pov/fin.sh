@@ -1,0 +1,2 @@
+cd "$(dirname "$0")"
+ffmpeg -v error -y -framerate 24 -i final/%04d.png -i audio/mix.wav -filter_complex "[0:v]scale=1280:720:flags=lanczos,curves=all='0/0 0.18/0.12 0.5/0.52 0.75/0.86 1/1',eq=saturation=1.12,unsharp=5:5:0.35,vignette=PI/5.5,noise=alls=3:allf=t,fade=t=in:d=0.5,fade=t=out:st=13.1:d=0.9,tpad=stop_mode=add:stop_duration=1.5:color=black,format=yuv420p[v];[1:a]afade=t=in:d=0.4,afade=t=out:st=14:d=1.5[a]" -map "[v]" -map "[a]" -c:v libx264 -crf 17 -preset slow -c:a aac -b:a 192k -movflags +faststart -t 15.5 loup-pov.mp4
