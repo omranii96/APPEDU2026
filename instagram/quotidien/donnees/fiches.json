@@ -1,0 +1,155 @@
+{
+ "restaurant": [],
+ "hotel": [],
+ "excursion": [],
+ "activite": [],
+ "spot": [
+  {
+   "nom": "Le port d’Ajim",
+   "lieu": "Ajim",
+   "pourquoi": "Viens tôt : les barques rentrent, les filets sèchent au soleil.",
+   "gps": [
+    10.752,
+    33.722
+   ],
+   "photo": "c046.jpg",
+   "cadrage": "60% 50%",
+   "commons": "File:Port Ajim Djerba 58.jpg",
+   "credit": "Photo : Houss 2020, CC0, Wikimedia Commons"
+  },
+  {
+   "nom": "La mosquée Targo",
+   "lieu": "Djerba",
+   "pourquoi": "Du blanc, du bleu, et une ombre qui tourne. Reste dehors, et prends ton temps.",
+   "gps": null,
+   "photo": "c183.jpg",
+   "cadrage": "38% 50%",
+   "commons": "File:Targo Mosque 01.jpg",
+   "credit": "Photo : Rais67, CC BY 4.0, Wikimedia Commons"
+  },
+  {
+   "nom": "Le phare de Taguermess",
+   "lieu": "Côte est",
+   "pourquoi": "Rouge et blanc, on le voit de loin. Le meilleur repère de la côte.",
+   "gps": null,
+   "photo": "c120.jpg",
+   "cadrage": "50% 50%",
+   "commons": "File:Il faro di djerba - panoramio.jpg",
+   "credit": "Photo : Antonio Cioffi, CC BY 3.0, Wikimedia Commons"
+  },
+  {
+   "nom": "Zaouia Sidi Ali",
+   "lieu": "Aghir",
+   "pourquoi": "Un dôme blanc posé au bord de l’eau. Beau à toute heure, encore plus le matin.",
+   "gps": [
+    11.015,
+    33.757
+   ],
+   "photo": "c145.jpg",
+   "cadrage": "42% 50%",
+   "commons": "File:زاوية سيدي علي بأغير 10.jpg",
+   "credit": "Photo : نعيم قربوسي, CC0, Wikimedia Commons"
+  },
+  {
+   "nom": "Djerbahood",
+   "lieu": "Erriadh",
+   "pourquoi": "Un village devenu galerie. Perds-toi : chaque ruelle a son mur.",
+   "gps": [
+    10.856,
+    33.821
+   ],
+   "photo": "c004.jpg",
+   "cadrage": "50% 50%",
+   "commons": "File:Jerba hood.jpg",
+   "credit": "Photo : Noomen9, CC0, Wikimedia Commons"
+  },
+  {
+   "nom": "Les potiers",
+   "lieu": "Guellala",
+   "pourquoi": "Les jarres s’alignent dans la rue. Demande à voir tourner une pièce.",
+   "gps": [
+    10.858,
+    33.729
+   ],
+   "photo": "c079.jpg",
+   "cadrage": "30% 50%",
+   "commons": "File:Tunesien1983-19 hg.jpg",
+   "credit": "Photo : H. Grobe, CC BY 3.0, Wikimedia Commons"
+  },
+  {
+   "nom": "Mosquée Al-Hajjia",
+   "lieu": "Guellala",
+   "pourquoi": "Une porte, un escalier, un bleu qu’on n’oublie pas.",
+   "gps": [
+    10.858,
+    33.729
+   ],
+   "photo": "c160.jpg",
+   "cadrage": "50% 50%",
+   "commons": "File:Al-Hajjia Mosque 03.jpg",
+   "credit": "Photo : Rais67, CC BY 4.0, Wikimedia Commons"
+  },
+  {
+   "nom": "El Ghriba",
+   "lieu": "Erriadh",
+   "pourquoi": "Arches bleues et silence. Tête couverte, chaussures à l’entrée.",
+   "gps": [
+    10.856,
+    33.821
+   ],
+   "photo": "c193.jpg",
+   "cadrage": "42% 50%",
+   "commons": "File:El Ghriba Synagogue, Djerba, Tunisia, Africa (la ghariba).jpg",
+   "credit": "Photo : Dr. Ondřej Havelka (cestovatel), CC BY 4.0, Wikimedia Commons"
+  },
+  {
+   "nom": "L’arbre en fleurs",
+   "lieu": "Houmt Souk",
+   "pourquoi": "Un café à l’ombre d’un rose impossible. On s’assoit, on ne repart plus.",
+   "gps": [
+    10.857,
+    33.876
+   ],
+   "photo": "c059.jpg",
+   "cadrage": "30% 50%",
+   "commons": "File:Flowering tree in Houmt Souk-sparklenose.jpg",
+   "credit": "Photo : Bellyglad from Tunisia, CC BY 2.0, Wikimedia Commons"
+  },
+  {
+   "nom": "Mosquée El Oued",
+   "lieu": "Guellala",
+   "pourquoi": "Son mihrab est dehors, pour prier au frais. Regarde bien le mur.",
+   "gps": [
+    10.858,
+    33.729
+   ],
+   "photo": "c172.jpg",
+   "cadrage": "70% 50%",
+   "commons": "File:El Oued Mosque 03.jpg",
+   "credit": "Photo : Rais67, CC BY 4.0, Wikimedia Commons"
+  },
+  {
+   "nom": "Mosquée Ben Yaâla",
+   "lieu": "Djerba",
+   "pourquoi": "Cinq petits dômes et un minaret, comme dessinés à la main.",
+   "gps": null,
+   "photo": "c071.jpg",
+   "cadrage": "60% 50%",
+   "commons": "File:Ben Yaâla Mosque 02.jpg",
+   "credit": "Photo : Rais67, CC BY 4.0, Wikimedia Commons"
+  },
+  {
+   "nom": "Moulin El Fsili",
+   "lieu": "Midoun",
+   "pourquoi": "On y pressait les olives sous terre. La lumière descend par l’escalier.",
+   "gps": [
+    10.992,
+    33.808
+   ],
+   "photo": "c224.jpg",
+   "cadrage": "50% 50%",
+   "commons": "File:معصرة الفصيلي جربة ميدون 05.jpg",
+   "credit": "Photo : محمود بن صالح رابحي, CC0, Wikimedia Commons"
+  }
+ ]
+}

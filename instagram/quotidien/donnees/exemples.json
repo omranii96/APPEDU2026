@@ -1,0 +1,324 @@
+{
+ "meteo": {
+  "ciel": "eclaircies",
+  "max": 18,
+  "moments": [
+   {
+    "nom": "Matin",
+    "temp": 12,
+    "ciel": "soleil"
+   },
+   {
+    "nom": "Après-midi",
+    "temp": 18,
+    "ciel": "eclaircies"
+   },
+   {
+    "nom": "Soir",
+    "temp": 14,
+    "ciel": "nuages"
+   }
+  ],
+  "infos": [
+   [
+    "Vent",
+    "20 km/h, nord-ouest"
+   ],
+   [
+    "Lever du soleil",
+    "7 h 21"
+   ],
+   [
+    "Coucher du soleil",
+    "17 h 17"
+   ]
+  ],
+  "conseil": "Parfait pour marcher dans Djerbahood."
+ },
+ "vols-arrivees": {
+  "vols": [
+   {
+    "heure": "07:00",
+    "ville": "Paris Orly",
+    "compagnie": "Compagnie",
+    "vol": "XX 100",
+    "statut": ""
+   },
+   {
+    "heure": "08:25",
+    "ville": "Lyon",
+    "compagnie": "Compagnie",
+    "vol": "XX 101",
+    "statut": ""
+   },
+   {
+    "heure": "09:50",
+    "ville": "Tunis",
+    "compagnie": "Compagnie",
+    "vol": "XX 102",
+    "statut": ""
+   },
+   {
+    "heure": "10:15",
+    "ville": "Marseille",
+    "compagnie": "Compagnie",
+    "vol": "XX 103",
+    "statut": "Retardé"
+   },
+   {
+    "heure": "11:40",
+    "ville": "Bruxelles",
+    "compagnie": "Compagnie",
+    "vol": "XX 104",
+    "statut": ""
+   },
+   {
+    "heure": "12:05",
+    "ville": "Genève",
+    "compagnie": "Compagnie",
+    "vol": "XX 105",
+    "statut": ""
+   },
+   {
+    "heure": "13:30",
+    "ville": "Nice",
+    "compagnie": "Compagnie",
+    "vol": "XX 106",
+    "statut": ""
+   },
+   {
+    "heure": "14:55",
+    "ville": "Tunis",
+    "compagnie": "Compagnie",
+    "vol": "XX 107",
+    "statut": ""
+   },
+   {
+    "heure": "15:20",
+    "ville": "Francfort",
+    "compagnie": "Compagnie",
+    "vol": "XX 108",
+    "statut": ""
+   },
+   {
+    "heure": "16:45",
+    "ville": "Nantes",
+    "compagnie": "Compagnie",
+    "vol": "XX 109",
+    "statut": ""
+   },
+   {
+    "heure": "17:10",
+    "ville": "Tunis",
+    "compagnie": "Compagnie",
+    "vol": "XX 110",
+    "statut": ""
+   }
+  ],
+  "source": "nom de la source",
+  "releve": "6 h 30"
+ },
+ "vols-departs": {
+  "vols": [
+   {
+    "heure": "08:00",
+    "ville": "Tunis",
+    "compagnie": "Compagnie",
+    "vol": "XX 200",
+    "statut": ""
+   },
+   {
+    "heure": "09:35",
+    "ville": "Nantes",
+    "compagnie": "Compagnie",
+    "vol": "XX 201",
+    "statut": ""
+   },
+   {
+    "heure": "10:10",
+    "ville": "Francfort",
+    "compagnie": "Compagnie",
+    "vol": "XX 202",
+    "statut": ""
+   },
+   {
+    "heure": "11:45",
+    "ville": "Tunis",
+    "compagnie": "Compagnie",
+    "vol": "XX 203",
+    "statut": ""
+   },
+   {
+    "heure": "12:20",
+    "ville": "Nice",
+    "compagnie": "Compagnie",
+    "vol": "XX 204",
+    "statut": ""
+   },
+   {
+    "heure": "13:55",
+    "ville": "Genève",
+    "compagnie": "Compagnie",
+    "vol": "XX 205",
+    "statut": ""
+   },
+   {
+    "heure": "14:30",
+    "ville": "Bruxelles",
+    "compagnie": "Compagnie",
+    "vol": "XX 206",
+    "statut": ""
+   },
+   {
+    "heure": "15:05",
+    "ville": "Marseille",
+    "compagnie": "Compagnie",
+    "vol": "XX 207",
+    "statut": ""
+   },
+   {
+    "heure": "16:40",
+    "ville": "Tunis",
+    "compagnie": "Compagnie",
+    "vol": "XX 208",
+    "statut": ""
+   },
+   {
+    "heure": "17:15",
+    "ville": "Lyon",
+    "compagnie": "Compagnie",
+    "vol": "XX 209",
+    "statut": ""
+   },
+   {
+    "heure": "18:50",
+    "ville": "Paris Orly",
+    "compagnie": "Compagnie",
+    "vol": "XX 210",
+    "statut": ""
+   }
+  ],
+  "source": "nom de la source",
+  "releve": "6 h 30"
+ },
+ "pharmacies": {
+  "liste": [
+   {
+    "nom": "Nom de la pharmacie",
+    "zone": "Houmt Souk",
+    "adresse": "adresse",
+    "tel": "00 000 000",
+    "garde": "nuit"
+   },
+   {
+    "nom": "Nom de la pharmacie",
+    "zone": "Midoun",
+    "adresse": "adresse",
+    "tel": "00 000 000",
+    "garde": "nuit"
+   },
+   {
+    "nom": "Nom de la pharmacie",
+    "zone": "Houmt Souk",
+    "adresse": "adresse",
+    "tel": "00 000 000",
+    "garde": "jour"
+   },
+   {
+    "nom": "Nom de la pharmacie",
+    "zone": "Midoun",
+    "adresse": "adresse",
+    "tel": "00 000 000",
+    "garde": "jour"
+   },
+   {
+    "nom": "Nom de la pharmacie",
+    "zone": "Ajim",
+    "adresse": "adresse",
+    "tel": "00 000 000",
+    "garde": "jour"
+   }
+  ],
+  "source": "nom de la source",
+  "verifie": "date"
+ },
+ "restaurant": {
+  "nom": "Nom du restaurant",
+  "pourquoi": "Ta raison d’y aller, en une phrase simple.",
+  "infos": [
+   [
+    "le quartier",
+    "Houmt Souk"
+   ],
+   [
+    "à goûter",
+    "Le plat"
+   ],
+   [
+    "budget",
+    "Prix"
+   ]
+  ],
+  "photo": "u223.jpg",
+  "cadrage": "50% 88%"
+ },
+ "hotel": {
+  "nom": "Nom de l’hôtel",
+  "pourquoi": "Ce qu’on ressent en arrivant, en une phrase.",
+  "infos": [
+   [
+    "le quartier",
+    "Midoun"
+   ],
+   [
+    "on aime",
+    "Le détail"
+   ],
+   [
+    "dès",
+    "Prix"
+   ]
+  ],
+  "photo": "c075.jpg"
+ },
+ "excursion": {
+  "nom": "Nom de l’excursion",
+  "pourquoi": "Ce que tu vas vivre, pas la liste des arrêts.",
+  "infos": [
+   [
+    "Départ",
+    "Heure"
+   ],
+   [
+    "Durée",
+    "Durée"
+   ],
+   [
+    "Prix",
+    "Prix"
+   ]
+  ],
+  "photo": "c079.jpg",
+  "action": "Écris le mot-clé en message",
+  "cadrage": "30% 60%"
+ },
+ "activite": {
+  "nom": "Nom de l’activité",
+  "pourquoi": "La sensation d’abord, la logistique ensuite.",
+  "infos": [
+   [
+    "le lieu",
+    "Midoun"
+   ],
+   [
+    "durée",
+    "Durée"
+   ],
+   [
+    "dès",
+    "Prix"
+   ]
+  ],
+  "photo": "c022.jpg"
+ }
+}

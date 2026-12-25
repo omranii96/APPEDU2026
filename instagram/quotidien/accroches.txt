@@ -1,0 +1,136 @@
+# sujet | levier | langue | phrase. Sujets : tout, plage, soir, ruelle, village, port, table, hotel, sortie, mer, artisan, patrimoine, ciel, animal, archive, hiver, meteo, vols, pharmacie, spot
+tout|voyage|fr|Bon, on part quand ? ✈️
+tout|voyage|fr|Tu viens quand ? On prépare le thé.
+tout|voyage|fr|Il manque juste toi ici.
+tout|voyage|fr|Dernière fois que tu es venu·e : ce mois-ci, cette année, ou on n’en parle pas ?
+tout|voyage|fr|Il te reste combien de jours de congés ? On ne juge pas.
+tout|voyage|fr|Billet déjà pris, ou encore 14 onglets ouverts ?
+tout|voyage|fr|On laisse tout et on part ?
+tout|voyage|fr|Tu restes combien de jours ? « Toute la vie » est une réponse.
+tout|proche|fr|Tu prends qui dans ta valise ?
+tout|proche|fr|Il y a quelqu’un qui te doit des vacances. On veut un prénom.
+tout|proche|fr|Le premier prénom qui te vient, là, tout de suite ?
+tout|proche|fr|Tu viens avec qui ? On veut des noms 😂
+tout|proche|fr|Dans ton groupe, qui dit « on verra » ?
+tout|proche|fr|Qui, chez toi, fait sa valise trois semaines avant ?
+tout|proche|fr|Tu l’envoies à qui, celle-là ?
+tout|souvenir|fr|Ta première fois à Djerba, c’était quand ?
+tout|souvenir|fr|Une odeur qui te ramène direct ici ?
+tout|souvenir|fr|Tu te souviens de ton dernier soir sur l’île ?
+tout|souvenir|fr|Le mot que ta grand-mère disait tout le temps, c’était quoi ?
+tout|souvenir|fr|Qu’est-ce que tu ramènes toujours dans ta valise retour ?
+tout|souvenir|fr|Ta plus belle bêtise en vacances ici ? On garde le secret.
+tout|souvenir|fr|Une journée à Djerba à revivre : tu prends laquelle ?
+tout|fierte|fr|Tu nous lis d’où, aujourd’hui ?
+tout|fierte|fr|Les Djerbiens, vous êtes où ? ❤️
+tout|fierte|fr|Né·e à Djerba, ou adopté·e par Djerba ?
+tout|fierte|fr|Houmt Souk, Midoun, Ajim, Guellala, Erriadh… tu es de quel coin ?
+tout|fierte|fr|Tu vis loin : c’est quoi le premier truc que tu fais en arrivant ?
+tout|fierte|fr|Un truc que seuls les Djerbiens comprennent ?
+tout|completer|fr|Djerba, pour moi, c’est…
+tout|completer|fr|Je sais que je suis arrivé·e quand…
+tout|completer|fr|Djerba en un mot. Le premier qui sort.
+tout|completer|fr|Impossible de repartir sans…
+tout|humour|fr|Avoue, tu regardes ça au bureau.
+tout|humour|fr|Raconte ton Djerba en trois emojis. On devine la suite.
+tout|humour|fr|« Juste une dernière baignade », saison 4. Qui se reconnaît ?
+tout|humour|fr|Ton excuse pour rater le vol retour ? On note les meilleures.
+tout|humour|fr|Tu arrives pour une semaine. Tu repars quand, en vrai ?
+tout|avis|fr|On te montre quoi la prochaine fois ?
+tout|avis|fr|Le coin de l’île dont personne ne parle assez ?
+tout|avis|fr|Une question que tu te poses avant de venir ? Demande, on répond.
+plage|choix|fr|Baignade à 7 h ou à 19 h ?
+plage|choix|fr|Parasol ou plein soleil ?
+plage|choix|fr|Tu entres d’un coup, ou centimètre par centimètre ?
+plage|proche|fr|Qui garde les affaires, chez toi ?
+plage|local|fr|Ta plage à toi, tu la dis ou tu la gardes ?
+plage|souvenir|fr|Qui a appris à nager ici ?
+mer|choix|fr|Tu rames, ou tu filmes ceux qui rament ?
+mer|proche|fr|Tu mets qui à l’avant du bateau ?
+mer|humour|fr|Pied marin, ou pied à terre ?
+mer|choix|fr|Mer calme, ou un peu de vagues ?
+soir|proche|fr|Tu regardes celui-là avec qui ?
+soir|choix|fr|Lever ou coucher ? Il faut choisir.
+soir|souvenir|fr|Ton plus beau coucher de soleil, tu étais où ?
+soir|completer|fr|Là, il ne manque que…
+soir|humour|fr|Combien de photos du même soleil dans ton téléphone ?
+ruelle|devine|fr|Allez, devine où on est.
+ruelle|devine|fr|Tu reconnais, ou on t’emmène ?
+ruelle|souvenir|fr|Qui a déjà joué dans cette rue ?
+ruelle|choix|fr|Porte bleue ou porte jaune ?
+ruelle|humour|fr|Tu t’es déjà perdu·e ici ? Exprès, ça compte aussi.
+village|fierte|fr|Quelqu’un du village ici ? Lève la main.
+village|local|fr|Un bon café dans le coin, tu dis lequel ?
+village|souvenir|fr|Tu avais de la famille par ici ?
+port|choix|fr|Réveil à 5 h avec les pêcheurs : tu viens ou tu dors ?
+port|souvenir|fr|Qui avait un pêcheur dans la famille ?
+port|choix|fr|Tu lui donnes quel nom, à cette barque ?
+port|devine|fr|C’est quel port ? Les habitués, laissez les autres chercher deux minutes.
+table|choix|fr|Citron dessus, ou à côté ?
+table|choix|fr|Tu commences par quoi ?
+table|local|fr|La meilleure brik de l’île, c’est où ? Attention, débat.
+table|souvenir|fr|Le plat de ta mère qu’aucun restaurant n’égale ?
+table|choix|fr|Harissa : un peu, beaucoup, ou « encore » ?
+table|proche|fr|Avec qui tu partages ? Ou pas.
+table|local|fr|Ton adresse à toi, tu la partages ?
+hotel|choix|fr|Piscine ou mer ? Tu as cinq secondes.
+hotel|choix|fr|Petite maison d’hôtes ou grand hôtel ?
+hotel|humour|fr|Tu descends au petit-déjeuner à l’ouverture ou à 9 h 58 ?
+hotel|projection|fr|Tu te réveilles ici demain. Tu fais quoi en premier ?
+hotel|avis|fr|C’est quoi, pour toi, une belle chambre ?
+sortie|choix|fr|Départ à 8 h : motivé·e, ou « déjà » ?
+sortie|proche|fr|Qui tu convaincs de venir ?
+sortie|avis|fr|Tu l’as déjà faite ? Raconte aux autres.
+sortie|choix|fr|Plutôt tout voir, ou tout savourer ?
+artisan|avis|fr|Tu la mets où chez toi, celle-là ?
+artisan|souvenir|fr|Il y en avait une comme ça chez tes grands-parents ?
+artisan|choix|fr|Brute ou peinte ?
+artisan|humour|fr|Tu négocies, ou tu paies et tu souris ?
+artisan|fierte|fr|Tu connais un artisan qu’on devrait aller voir ?
+patrimoine|devine|fr|Tu connais son nom ?
+patrimoine|souvenir|fr|Tu passais devant petit·e ?
+patrimoine|avis|fr|Tu avais déjà remarqué ce détail ?
+patrimoine|local|fr|Un lieu de l’île que tu voudrais qu’on protège ?
+ciel|devine|fr|Tu habites où sur cette carte ?
+ciel|devine|fr|Trouve ta plage. On attend.
+animal|humour|fr|Tu lui donnes quel prénom ?
+animal|humour|fr|Il pense à quoi, à ton avis ?
+animal|souvenir|fr|Tu as déjà vu les flamants en vrai ?
+archive|souvenir|fr|Quelqu’un reconnaît l’endroit ?
+archive|souvenir|fr|Montre-la à la personne la plus âgée de ta famille. Elle dit quoi ?
+archive|fierte|fr|Tu as une vieille photo de l’île dans un tiroir ?
+hiver|voyage|fr|Il fait combien chez toi, là ?
+hiver|humour|fr|Tu as mis le chauffage ? Nous, des lunettes de soleil.
+hiver|choix|fr|Djerba en janvier : oui, ou grand oui ?
+meteo|hiver|fr|Il fait combien chez toi ?
+meteo|humour|fr|Pull ou lunettes, chez toi ?
+meteo|choix|fr|Avec ce temps, tu fais quoi : plage, souk ou sieste ?
+meteo|proche|fr|Tu l’envoies à qui, juste pour l’embêter ?
+vols|voyage|fr|Tu es dans lequel ? 🙋
+vols|proche|fr|Tu vas chercher quelqu’un à l’aéroport ?
+vols|humour|fr|Tu applaudis à l’atterrissage ? Sois honnête.
+vols|souvenir|fr|La première chose que tu sens en sortant de l’avion ?
+vols|completer|fr|Dans mon bagage, il y a toujours…
+spot|devine|fr|Tu connais, ou on t’emmène ?
+spot|avis|fr|Tu y vas à quelle heure, toi ?
+spot|local|fr|On met quel spot demain ?
+spot|proche|fr|Tu y emmènes qui ?
+tout|voyage|en|So, when are you coming?
+tout|proche|en|Who are you bringing? We want names.
+tout|fierte|en|Where are you watching from today?
+tout|souvenir|en|First time in Djerba: what year?
+tout|completer|en|Djerba in one word. Go.
+tout|humour|en|Be honest, you’re at work right now.
+plage|choix|en|7 am swim or 7 pm swim?
+ruelle|devine|en|Know this one, or should we show you?
+soir|proche|en|Who’s sitting next to you for this one?
+meteo|hiver|en|What’s the weather like where you are?
+vols|voyage|en|Are you on one of these?
+table|choix|en|What are you ordering first?
+tout|voyage|tn|وقتاش تجي لجربة؟
+tout|fierte|tn|الجربيّة وينكم؟
+tout|fierte|tn|تتفرّج فينا من أنهي بلاد؟
+tout|souvenir|tn|أحلى ذكرى عندك في جربة؟
+tout|completer|tn|جربة في كلمة وحدة؟
+tout|proche|tn|شكون تحب يكون معاك هنا؟
+ruelle|devine|tn|تعرف البلاصة هاذي؟

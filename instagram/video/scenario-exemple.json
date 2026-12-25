@@ -1,0 +1,101 @@
+{
+ "titre": "Tu viens quand ?",
+ "plans": [
+  {
+   "type": "affiche",
+   "duree": 2.0,
+   "fond": "encre",
+   "encre": "corail",
+   "mot": "Djerba",
+   "mot_taille": 386,
+   "mot_y": 260,
+   "media": "ile.png",
+   "largeur": 860,
+   "y": 500,
+   "mouvement": "zoom",
+   "texte": "Tu la voyais|comme ça ?",
+   "texte_y": 1450,
+   "texte_taille": 84,
+   "texte_encre": "chaux"
+  },
+  {
+   "type": "affiche",
+   "duree": 1.9,
+   "fond": "chaux",
+   "encre": "or_",
+   "mot": "Aslema",
+   "mot_taille": 372,
+   "mot_y": 260,
+   "media": "c085.png",
+   "largeur": 960,
+   "y": 705,
+   "dx": 0,
+   "mouvement": "pose",
+   "sol": "encre",
+   "sol_y": 1420,
+   "texte": "Entre, on t’attendait.",
+   "texte_y": 1530,
+   "texte_taille": 66,
+   "texte_encre": "chaux"
+  },
+  {
+   "type": "photo",
+   "duree": 1.9,
+   "media": "c160.jpg",
+   "cadrage": "56% 50%",
+   "texte": "Ici, le bleu|a des escaliers.",
+   "sens": 1
+  },
+  {
+   "type": "affiche",
+   "duree": 2.1,
+   "fond": "or_",
+   "encre": "encre",
+   "mot": "Rien",
+   "mot_taille": 470,
+   "mot_y": 250,
+   "media": "c041.png",
+   "largeur": 1010,
+   "y": 660,
+   "mouvement": "tangue",
+   "sol": "vague",
+   "sol_y": 1230,
+   "texte": "de prévu.|Parfait.",
+   "texte_y": 1440,
+   "texte_taille": 104,
+   "texte_encre": "chaux"
+  },
+  {
+   "type": "photo",
+   "duree": 1.9,
+   "media": "c046.jpg",
+   "cadrage": "62% 50%",
+   "texte": "Le bureau,|vu d’Ajim.",
+   "sens": -1
+  },
+  {
+   "type": "photo",
+   "duree": 1.8,
+   "media": "c145.jpg",
+   "cadrage": "42% 50%",
+   "texte": "Le voisin|le plus calme.",
+   "texte_y": 1440,
+   "sens": 1
+  },
+  {
+   "type": "photo",
+   "duree": 2.1,
+   "media": "c066.jpg",
+   "cadrage": "14% 50%",
+   "texte": "Bon.|Tu viens quand ?",
+   "texte_taille": 104,
+   "sens": -1
+  },
+  {
+   "type": "fin",
+   "duree": 2.3,
+   "fond": "chaux"
+  }
+ ],
+ "credits": "Images : NASA Earth Observatory ; Philippe Heckel (CC BY 2.0), Rais67 (CC BY 4.0), Mr. Poverino (CC BY 3.0), Houss 2020 et نعيم قربوسي (CC0), via Wikimedia Commons"
+}
