@@ -1,14 +1,22 @@
-import sym as S, re
-v=open("kit/logo/visitdjerba-vertical-negatif.svg").read()
-W=re.findall(r'<path (?:transform="[^"]+" )?d="[^"]+" fill="#FBFAF6"/>',v[v.index('translate(0 1240)'):])
-C="M352 196C210 214 40 190 -50 100C-130 20 -128 -70 -60 -150C10 -232 112 -270 112 -372C112 -470 10 -496 -46 -432C-80 -400 -140 -390 -130 -220"
-svg=f'''<svg id="anim" viewBox="-330 -640 1120 1990" xmlns="http://www.w3.org/2000/svg"><defs><mask id="nm" maskUnits="userSpaceOnUse" x="-300" y="-620" width="1100" height="1500"><path id="dr" d="{C}" fill="none" stroke="#fff" stroke-width="150" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask><mask id="im" maskUnits="userSpaceOnUse" x="-300" y="-600" width="1100" height="1500"><rect x="-300" y="-600" width="1100" height="1500" fill="#fff"/><path id="gap" d="{S.NECK}" fill="#000" stroke="#000" stroke-width="20" mask="url(#nm)"/></mask><clipPath id="hz"><rect x="-330" y="-640" width="1120" height="1010"/></clipPath></defs>
-<g clip-path="url(#hz)"><circle id="su" cx="352" cy="-176" r="84" fill="{S.PINK}"/></g><g id="is"><path d="{S.BODY}" fill="{S.GOLD}" mask="url(#im)"/></g><g id="lg"><path d="{S.LEG}" fill="{S.LIME}"/><path d="{S.FOOT}" fill="{S.LIME}"/></g><g mask="url(#nm)"><path d="{S.NECK}" fill="{S.LIME}"/><path d="{S.HEAD}" fill="{S.LIME}"/><path d="{S.BEAK}" fill="{S.GOLD}"/><path d="{S.TIP}" fill="{S.LIME}"/></g>
-<g transform="translate(-160 900) scale(.78)">{"".join(f'<g class="wd">{p}</g>' for p in W)}</g></svg>'''
-js='''const E=x=>{x=Math.min(1,Math.max(0,x));return 1-Math.pow(1-x,4)},$q=s=>document.querySelector(s);
-function frame(t){const a=E(t/.9),b=E((t-.5)/1.2),s=E((t-.9)/1.3),l=E((t-.3)/.8);
-$q('#is').style.opacity=a;$q('#is').setAttribute('transform',`translate(0 ${60*(1-a)})`);$q('#dr').setAttribute('stroke-dashoffset',1-b);
-$q('#su').setAttribute('cy',480-656*s);$q('#lg').style.opacity=l;
-document.querySelectorAll('.wd').forEach((g,i)=>{const w=E((t-1.6-i*.12)/.7);g.style.opacity=w;g.style.transform=`translateY(${30*(1-w)}px)`})}'''
+# animation du logo actuel : chaque forme garde sa place, ses couleurs et ses proportions
+import lsvg,ile
+def grp(o):
+    x0,y0,x1,y1=o["bb"]
+    if y0>640: return "tx"
+    if y0>=600: return "sa"
+    if x0>500 and y0>455: return "pa"
+    if x1<480 and y1<330: return "so" if y1<295 else "nu"
+    if x0<345 and y1<450: return "il"
+    if x0<320: return "v1"
+    if x0>505 and y0>380: return "v2"
+    return "co"
+x0,y0,x1,y1=lsvg.BB
+g="".join(f'<g class="{k}"{" clip-path=%surl(#c-%s)%s"%(chr(34),k,chr(34)) if k in("co","pa") else ""}>{lsvg.inner(sel=lambda o,k=k:grp(o)==k)}</g>' for k in("so","nu","il","co","v2","v1","pa","sa","tx"))
+svg=f'<svg id="anim" viewBox="{x0} {y0} {x1-x0} {y1-y0}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Visit Djerba animé"><defs><clipPath id="c-co"><rect id="rco" x="480" y="140" width="240" height="320"/></clipPath><clipPath id="c-pa"><rect id="rpa" x="500" y="455" width="140" height="165"/></clipPath></defs>{g}</svg>'
+js="""const E=x=>{x=Math.min(1,Math.max(0,x));return 1-Math.pow(1-x,4)},$q=s=>document.querySelector('#anim '+s);
+function frame(t){const p=(a,d)=>E((t-a)/d),mv=(c,o,x,y)=>{const e=$q(c);e.style.opacity=o;e.setAttribute('transform',`translate(${x} ${y})`)};
+let a=p(0,.8);mv('.v1',a,-70*(1-a),0);a=p(.1,.8);mv('.v2',a,70*(1-a),0);a=p(.3,.9);mv('.il',a,0,30*(1-a));
+a=p(.6,1.1);$q('#rco').setAttribute('y',460-320*a);a=p(.7,1.1);mv('.so',a,0,90*(1-a));a=p(1.1,.7);mv('.nu',a,-30*(1-a),0);
+a=p(1.1,.6);mv('.sa',a,0,0);a=p(1.2,.8);$q('#rpa').setAttribute('y',620-165*a);a=p(1.6,.8);mv('.tx',a,0,22*(1-a))}"""
 open("motion_svg.txt","w").write(svg); open("motion_js.txt","w").write(js)
-open("motion.html","w").write(f'<style>body{{margin:0;background:{S.NAVY};display:grid;place-items:center;height:1920px}}svg{{height:1560px}}</style>{svg}<script>{js}</script>')
+open("motion.html","w").write(f'<style>body{{margin:0;background:{ile.LIME};display:grid;place-items:center;height:1920px}}svg{{width:820px}}</style>{svg}<script>{js}</script>')

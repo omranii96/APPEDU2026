@@ -1,9 +1,10 @@
 # Charte Visit Djerba, sources
 
-- `logo/` : logos SVG (textes vectorisés).
-- `sym.py` : symbole et couleurs ; `kit.py` : génère les logos ; `tpl.py` : modèles Instagram (HTML 1080 px) ;
-  `motion.py` : animation ; `page.py` : page de la charte.
-- `isle_ref.py` : place un lieu (longitude, latitude) sur la silhouette de l'île.
+Le logo est le logo actuel du compte, inchangé (`logo.jpg`). Ne pas le remplacer.
 
-`python3 kit.py` écrit dans `kit/logo/` (dépendances : numpy, fonttools, brotli).
-Les photos ne sont pas dans ce dépôt public : `tpl.py` attend `ph/{porte,plage,fresque,lagon}.jpg` et `page.py` attend `site/img/`.
+- `logo.py` : vectorise `logo.jpg` vers `logo.json` (contours et dégradés) ; `lsvg.py` : produit les SVG ; `logo/` : fichiers prêts.
+- `ile.py` : couleurs et contour de l'île ; `isle_ref.py` : place un lieu (longitude, latitude) sur ce contour.
+- `tpl.py` : modèles Instagram (HTML 1080 px) ; `motion.py` : animation du logo ; `page.py` : page de la charte.
+
+Dépendances : numpy, scipy, pillow, potracer. Les photos ne sont pas dans ce dépôt public :
+`tpl.py` attend `ph/{porte,plage,fresque,lagon}.jpg` et `page.py` attend `site/img/`.
