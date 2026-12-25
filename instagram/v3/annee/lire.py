@@ -8,7 +8,7 @@ def fiches():
     for l in (ICI / "2027.txt").read_text("utf-8").splitlines():
         if re.fullmatch(r"W\d+", l): s, j = int(l[1:]), 0; continue
         if not l or l[0] == "#": continue
-        t, src, mots, legende, *cadre = [x.strip() for x in l.split("|")]
+        t, src, mots, legende, *cadre = [re.sub(r" (?=[?!:])", "\u00a0", x.strip()) for x in l.split("|")]
         d = D.date(2027, 1, 4) + D.timedelta(7 * (s - 1) + JOURS[j]); j += 1
         f = dict(id=f"{d:%m%d}{t}", date=str(d), format=dict(P="Photo", C="Carrousel", R="Reel")[t], legende=legende)
         c = cadre[0].split() if cadre and cadre[0] else []

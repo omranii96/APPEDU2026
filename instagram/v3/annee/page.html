@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visit Djerba 2027</title>
+<meta name="claude:search" content="L'année Instagram 2027 de Visit Djerba, mois par mois, présentée comme la grille du compte. On ouvre une publication pour voir ses images ou sa vidéo, sa date et sa légende, et on marque celles à revoir. Grandes photos de mer, de portes et de souks.">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap");
+:root{color-scheme:light dark;--bg:light-dark(#FBFAF6,#051F2F);--ink:light-dark(#051F2F,#FBFAF6);--mut:light-dark(#4B606C,#A9BAC3);--line:light-dark(#051F2F2b,#FBFAF633);--sea:light-dark(#1C6F91,#79C0DC);--on:light-dark(#fff,#051F2F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-weight:750;font-stretch:125%;letter-spacing:-.03em;font-size:clamp(32px,6vw,52px);line-height:1.02}
+.w{max-width:1000px;margin:auto;padding-inline:16px}header{padding-block:32px 20px}header p{margin-top:12px;color:var(--mut);max-width:38em}
+nav{display:flex;gap:6px;overflow-x:auto;padding-block:10px;position:sticky;top:0;background:var(--bg);z-index:2}
+button{font:600 16px Archivo,Arial,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);cursor:pointer;flex:none}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--on)}
+button:focus-visible{outline:3px solid #DE9623;outline-offset:2px}
+#g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:8px}
+#g button{all:unset;cursor:pointer;position:relative;aspect-ratio:4/5;overflow:hidden;background:#1C6F91}#g button:focus-visible{outline:4px solid #DE9623;outline-offset:-4px}
+#g img:not([src]){visibility:hidden}#g img{width:100%;height:100%;object-fit:cover;display:block}
+#g span{position:absolute;left:6px;top:6px;background:#051F2Fd9;color:#fff;font-size:13px;font-weight:600;padding:2px 8px;border-radius:12px}
+#g .r{outline:5px solid #F0705F;outline-offset:-5px}
+footer{padding-block:28px 60px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--mut)}
+dialog{border:0;padding:0;width:min(960px,100vw);max-width:100vw;max-height:100dvh;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#051F2Fe6}
+.d{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#051F2F}.car>*{flex:none;width:100%;scroll-snap-align:start;object-fit:contain;max-height:86dvh}video{aspect-ratio:9/16}
+.t{padding:22px;display:flex;flex-direction:column;gap:14px;align-items:start}.t h2{font-size:20px;font-weight:650}.t p{white-space:pre-line;font-size:19px;overflow-wrap:anywhere}.t small{color:var(--mut);font-size:15px}
+.b{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+@media(max-width:700px){.d{grid-template-columns:minmax(0,1fr)}.car>*{max-height:66dvh}}
+</style></head><body><div class="w"><header><h1>Visit Djerba, 2027</h1><p>Quatre publications par semaine, à regarder comme sur le compte. Touche une image pour l'ouvrir. Si quelque chose ne te plaît pas, marque-la « à revoir ».</p></header>
+<nav id="n" aria-label="Mois"></nav><main id="g"></main><footer><button id="cp">Copier la liste à revoir</button><span id="st" role="status"></span></footer></div>
+<dialog id="dl" aria-label="Publication"><div class="d"><div class="car" id="car" tabindex="0"></div><div class="t"><h2 id="q"></h2><small id="f"></small><p id="l"></p><div class="b"><button id="rv" aria-pressed="false">À revoir</button><button id="pv">Précédente</button><button id="nx">Suivante</button><button id="x">Fermer</button></div></div></div></dialog>
+<script>{
+const P=/*DATA*/[],$=i=>document.getElementById(i),M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+let R={},mois=0,cur=0;try{R=JSON.parse(localStorage.vd2027||'{}')}catch(e){}
+const C={},mm=p=>p.id.slice(0,2),paquet=n=>C[n]??=fetch(n+'.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(o=>{const u={};for(const k in o)u[k]=URL.createObjectURL(new Blob([Uint8Array.from(atob(o[k]),c=>c.charCodeAt(0))],{type:n[0]=='v'?'video/mp4':'image/jpeg'}));return u}).catch(e=>{delete C[n];$('st').textContent='Chargement interrompu. Rouvre le mois pour réessayer.';return{}});
+const remplir=()=>document.querySelectorAll('[data-s]').forEach(async e=>{const [n,f]=e.dataset.s.split('/');delete e.dataset.s;const u=(await paquet(n))[f];if(u&&e.isConnected)e.src=u});
+const mo=p=>p.d>'2027-12-31'?11:+p.d.slice(5,7)-1,dt=p=>{const [a,m,j]=p.d.split('-').map(Number),d=new Date(a,m-1,j);return J[d.getDay()]+' '+j+' '+M[m-1]};
+const fmt=p=>p.f=='Reel'?'Reel':p.n>1?'Carrousel, '+p.n+' images':'Photo';
+function grille(){$('n').innerHTML=M.map((m,i)=>`<button data-m="${i}" aria-pressed="${i==mois}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('');
+$('g').innerHTML=P.map((p,i)=>mo(p)!=mois?'':`<button data-i="${i}" class="${R[p.id]?'r':''}" aria-label="${fmt(p)}, ${dt(p)}"><img alt="" data-s="i${mm(p)}/${p.f=='Reel'?p.id:p.id+'-1'}.jpg"><span>${+p.d.slice(8)}${p.f=='Reel'?' · vidéo':p.n>1?' · '+p.n:''}</span></button>`).join('');remplir()}
+function ouvrir(i){cur=(i+P.length)%P.length;const p=P[cur];$('car').innerHTML=p.f=='Reel'?`<video controls playsinline loop preload="metadata" data-s="v${mm(p)}/${p.id}.mp4"></video>`:Array.from({length:p.n},(_,k)=>`<img alt="Image ${k+1}" data-s="i${mm(p)}/${p.id}-${k+1}.jpg">`).join('');remplir();$('car').scrollLeft=0;
+$('q').textContent=dt(p)+', 19 h';$('f').textContent=fmt(p);$('l').textContent=p.l;$('rv').setAttribute('aria-pressed',!!R[p.id]);if(!$('dl').open)$('dl').showModal()}
+$('n').onclick=e=>{const b=e.target.closest('button');if(b){mois=+b.dataset.m;grille();$('n').children[mois].focus()}};
+$('g').onclick=e=>{const b=e.target.closest('button');if(b)ouvrir(+b.dataset.i)};
+$('rv').onclick=()=>{const p=P[cur];if(R[p.id])delete R[p.id];else R[p.id]=1;$('rv').setAttribute('aria-pressed',!!R[p.id]);try{localStorage.vd2027=JSON.stringify(R)}catch(e){}grille()};
+$('pv').onclick=()=>ouvrir(cur-1);$('nx').onclick=()=>ouvrir(cur+1);$('x').onclick=()=>$('dl').close();$('dl').onclose=()=>{$('car').innerHTML=''};
+$('cp').onclick=async()=>{const t=P.filter(p=>R[p.id]).map(p=>'À revoir : '+dt(p)+' ('+p.id+')').join('\n')||'Rien à revoir.';try{await navigator.clipboard.writeText(t);$('st').textContent='Copié. Colle-le dans la conversation.'}catch(e){$('st').textContent=t}};
+grille()}</script></body></html>

@@ -34,7 +34,7 @@ W7
 P | 222 | | Mets tes lunettes, il y a du pollen et du soleil.
 C | 253=Goûte avant de choisir.; 259; 180; 187 | | Tu voulais juste du cumin.
 R | 180:2.6 182 183:2.6 184:2.6 | Ce soir, on grille. | Celui qui surveille la braise mange le premier. C'est la règle.
-R | 252:6 | | Rentre. Ils t'attendent pour manger.
+R | 104:6 | | Rentre. Ils t'attendent pour manger.
 W8
 P | 223 | | Elle n'a rien demandé à personne. Elle a poussé.
 C | 204=Le soir, ça repart.; WM-413; 063 | | Après le repas, tout le monde ressort.
@@ -68,13 +68,13 @@ R | 78:3 77:3 79:3 | | Encore dix minutes. Il y a dix minutes aussi, c'était di
 W14
 P | 228 | | Tu passes dessous et tu ralentis. On fait tous ça.
 C | D286=Lequel pour ta mère ?; 122; 260; 100 | | Elle va dire qu'il ne fallait pas. Prends-le quand même. | vague corail
-R | 253:6.5 | | Personne ne parle. C'est bon signe.
+R | 110:3 119:3.4 | | Personne ne parle. C'est bon signe.
 P | 107 | | Bleu, blanc, et une roue qui a beaucoup voyagé.
 W15
 P | 262 | | Regarde leur tête. Lundi pour tout le monde.
 C | WM-030=On traverse ?; WM-483; WM-484; WM-486 | | Le bac. Le meilleur moment, c'est quand tout le monde descend de voiture.
 R | 88 87 | Dès que tu vois ça, c'est bon. | Le bac. Et tout de suite, « on arrive » dans le groupe de la famille.
-R | 261:3 262:3.4 264 265:2.6 266:2.6 | | Ça ne fait presque pas de bruit. Toi, si.
+R | 263:3 262:3.4 264 265:2.6 266:2.6 | | Ça ne fait presque pas de bruit. Toi, si.
 W16
 P | 153 | | Marche. Encore. Voilà, tu as de l'eau aux chevilles.
 C | 146=On t'ouvre la cour.; 148; 147; 091 | | Tu avais dit que tu visitais. Tu ne ressors pas.
@@ -84,7 +84,7 @@ W17
 P | 020 | | La table est libre. Ça ne va pas durer.
 C | D174=Un tour sur la plage ?; D171; D172; 032 | | Le cheval blanc adore les photos. Celui de derrière, moins.
 R | 249:1.6 250:4.5 251:3.4 | Lui aussi voulait se baigner. | Tu gardes les chaussures au sec, ou pas ?
-R | 109:2.8 110:2.8 111:2.8 | | Le ponton craque un peu. C'est normal, il est vieux.
+R | 109:3.6 111:3.6 | | Le ponton craque un peu. C'est normal, il est vieux.
 W18
 P | 089 | | Tu n'as pas la table avec vue. Tu as la table dans le bateau.
 C | WM-146=Marée basse.; WM-287; WM-121; WM-143 | | La mer est sortie. Elle revient.
@@ -168,7 +168,7 @@ R | 295:4 296:4 | | Vert ou bleu ? On débat encore.
 W34
 P | WM-125 | | Celui de gauche ne loue pas de transat. Il dort.
 C | 074=Le soleil s'en va, eux aussi.; D177; D176; D175 | | En file, sans dépasser. | vague vague
-R | 172:2.4 173:3.4 174:3 | | Quelqu'un a dit « chut ».
+R | 171:3.4 172:2.4 174:3 | | Quelqu'un a dit « chut ».
 P | 160 | | Déjeuner sous la dentelle.
 W35
 P | WM-154 | | Il a fait son temps. Il a gardé sa couleur.
@@ -184,7 +184,7 @@ W37
 P | 247 | | Celui qui range tout ça mérite son café.
 C | 189=Regarde les détails.; 152; 246; 069; 225 | | Tu passes devant vingt fois. À la vingt et unième, tu t'arrêtes.
 R | 118:3 119:3 120:4 | | Le barbecue du voisin sent très bon.
-R | 267:2.2 268 269:2.6 | | Le premier qui rit prend la poussière.
+R | 269:3.8 | | Le premier qui rit prend la poussière.
 W38
 P | 182 | | Ceux-là, ils ne vieillissent pas.
 C | WM-183=Tout doucement.; WM-037; WM-036; WM-020; 110 | | Sept heures du matin. Quelqu'un est déjà dehors.
@@ -214,7 +214,7 @@ W43
 P | 251 | | Deux belles choses qui ne se connaissaient pas.
 C | 248=On prend son temps.; 121; 229; 231 | | Des vieux murs, des palmiers, et personne qui t'attend.
 R | 222:4 223 | | Quelqu'un a pensé au thé ? | reel encre
-R | 313 315 317:3 | | Le soleil descend, personne ne freine.
+R | 313 317:4 | | Le soleil descend, personne ne freine.
 W44
 P | 085 | | Un peu de gris, beaucoup de couleurs.
 C | WM-072=Bientôt l'huile nouvelle.; WM-262; WM-221; WM-255 | | Le vieux pressoir de Midoun, creusé sous la terre. Il y fait toujours bon.
@@ -233,7 +233,7 @@ P | WM-108 | | Combien de marches ? Personne n'a jamais compté.
 W47
 P | 009 | | Le poisson a trouvé sa place au soleil.
 C | WMP-001=Fil après fil.; WMP-004; WMP-007; WM-099 | | Compte les fils. Bon courage.
-R | 160:3 169 168 | | On rentre. Enfin, on dit ça depuis une heure. | reel vague
+R | 166:4 168 | | On rentre. Enfin, on dit ça depuis une heure. | reel vague
 R | 97 83:3 | | Fais-la écouter à quelqu'un qui a froid.
 W48
 P | WM-033 | | Il a la plus belle lumière de l'île, et il cherche à manger.
@@ -243,7 +243,7 @@ P | 199 | | Vert, rouge, blanc. Elle s'est habillée toute seule.
 W49
 P | WM-184 | | La lumière est allumée. Rentre.
 C | WM-057=Houmt Souk, les petites rues.; WM-046; 124; WM-394; 106 | | On devait juste acheter du pain.
-R | 59:4 60:4 | | Reste jusqu'au bout. Il finit bien.
+R | 59:4.4 | | Reste jusqu'au bout. Il finit bien.
 R | 103:7 | | Une minute de plus, et on rentre. Promis.
 W50
 P | 087 | | Vu du ciel, on dirait que quelqu'un a tout rangé.
@@ -254,7 +254,7 @@ W51
 P | 126 | | La maison est petite, il a insisté.
 C | 095=Un soir, n'importe où ici.; 099; WM-195; D104 | | Ta place, c'est laquelle ?
 R | 70:3.6 71:3.6 | | L'air est froid et tu es bien.
-R | 134:2 120:2 108:1.8 60:2 102:2 98:2 71:2 | Lequel ? | Sept couchers de soleil. Tu gardes lequel ?
+R | 134:2 120:2 108:1.8 59:2 102:2 98:2 71:2 | Lequel ? | Sept couchers de soleil. Tu gardes lequel ?
 W52
 P | 156 | | On ferme doucement. À l'année prochaine.
 C | 155=2027, c'était ça.; 039; 089; 166; 074 | | Et toi, ta photo de l'année ? Envoie-la, on la partage. | tirage or

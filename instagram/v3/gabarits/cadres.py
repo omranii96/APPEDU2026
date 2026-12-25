@@ -12,7 +12,7 @@ CSS = """.t{font-family:A;font-weight:750;font-stretch:125%;letter-spacing:-.03e
 .k{font-family:A;font-weight:850;font-stretch:62%;letter-spacing:-.015em;line-height:.8;text-transform:uppercase;white-space:nowrap}"""
 def encre(f): return N if f in CLAIRS else C
 def accent(f): return {G: C, R: C, C: G}.get(f, G)
-def nb(m): return len(re.sub(r"<[^>]+>", " ", m).replace(" ?", "?").split())
+def nb(m): return len(re.sub(r"<[^>]+>", " ", m).replace("\u00a0", "").replace(" ?", "?").split())
 def ponct(t, c=G): return re.sub(r"([.?!])\s*$", rf'<span style="color:{c}">\1</span>', t)
 def bloc(st, x="", cl=""): return f'<div class="a {cl}" style="{st}">{x}</div>'
 def corps_(m, large, grand, mini=44):

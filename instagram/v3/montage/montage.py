@@ -28,8 +28,8 @@ def monter(m, R, D, d):
         y0, y1 = o.get("haut", 0) * h, o.get("bas", 1) * h; hh = y1 - y0; ww = hh * W / H
         if ww > w: ww = w; hh2 = w * H / W; y0 += (hh - hh2) / 2; hh = hh2
         L += [f"crop={int(ww)//2*2}:{int(hh)//2*2}:{int((w-ww)*o.get('x',.5))}:{int(y0)}", f"scale={W}:{H}:flags=lanczos", f"eq=saturation={o.get('sat', 1)}:brightness={o.get('lum', 0)}:contrast={1 + 1.5 * o.get('lum', 0)}", "unsharp=5:5:0.35", "fps=30", "setsar=1", "format=yuv420p", "settb=AVTB,setpts=PTS-STARTPTS"]
-        F.append(f"[{i}:v]" + ",".join(L) + f"[p{i}]")
-    F.append("".join(f"[p{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[c0]"); duree = sum(p[2] - p[1] for p in m["plans"])
+        F.append(f"[{i}:v]" + ",".join(L) + (f",split=3[x{i}][y{i}][z{i}];[y{i}]reverse,setpts=PTS-STARTPTS[r{i}];[x{i}][r{i}][z{i}]concat=n=3:v=1:a=0" if o.get("boomerang") else "") + f"[p{i}]")
+    F.append("".join(f"[p{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[c0]"); duree = sum((p[2] - p[1]) * (3 if len(p) > 3 and p[3].get("boomerang") else 1) for p in m["plans"])
     for i, (s, t, a, b) in enumerate(m["textes"]):
         k = 0.01 if s == "num" else 0.35; E += ["-framerate", "2", "-loop", "1", "-t", f"{duree}", "-i", str(d / f"{m['id']}-{i}.png")]
         F.append(f"[{n+i}:v]format=rgba,fps=30" + ("" if s == "num" else f",fade=in:st={a}:d={k}:alpha=1,fade=out:st={b-k}:d={k}:alpha=1") + f"[t{i}]")

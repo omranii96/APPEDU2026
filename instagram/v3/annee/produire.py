@@ -6,13 +6,13 @@ from lire import fiches
 ICI = Path(__file__).resolve().parent; V3 = ICI.parent; sys.path.insert(0, str(V3 / "gabarits")); sys.path.insert(0, str(V3 / "montage"))
 POS = json.loads((ICI / "cadrages.json").read_text()) if (ICI / "cadrages.json").exists() else {}   # sujet decentre : position de la photo
 TERRE = {*range(8, 14), *range(16, 22), 24, 41, *range(72, 81), *range(90, 97), *range(157, 165), 169, 170, *range(187, 205), *range(225, 244), *range(259, 274), 279, 280, *range(312, 318)}   # pas de bruit de mer sur ces plans
-ZOOM = {176: dict(haut=.42, bas=.86, x=.12)}
+ZOOM = {203: dict(boomerang=1), 59: dict(haut=.2, bas=1), 176: dict(haut=.42, bas=.86, x=.12)}
 def video(k, V): return str(V[0] / k[1:]) if k[0] == "V" and k[1:].isdigit() else str(V[1] / k)
 def reel(f, V, sons):
     P = json.loads((ICI / "plans.json").read_text()); L = []
     for i, s in f["plans"]:
         k, a, b, h, bb = P[i]; o = dict(haut=h, bas=bb) | ZOOM.get(i, {}); d = min(s or 99, b - a); L.append([video(k, V), a, round(a + d, 2), o])
-    d = sum(p[2] - p[1] for p in L); m = f["mots"]; w = m.split(); mil = (len(w) + 1) // 2
+    d = sum(p[2] - p[1] for p in L); m = f["mots"]; w = m.split(" "); mil = (len(w) + 1) // 2
     if len(m) > 13 and len(w) > 2: m = " ".join(w[:mil]) + "<br>" + " ".join(w[mil:]) if len(m) < 27 else "<br>".join(__import__("textwrap").wrap(m, 15, break_long_words=False))
     fin = round(min(d - .1, 3.2), 2); r = dict(id=f["id"], plans=L, cadre=f["cadre"], fond=f["fond"], textes=[["phrase" if f["cadre"] else "titre", m, .15, fin]] if m else [])
     a = sons.get(f["id"]) or (None if TERRE & {i for i, _ in f["plans"]} else sons.get("mer"))
