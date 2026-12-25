@@ -259,7 +259,8 @@ Claude Docs, Asana.
 | https://github.com/EL4CTEO/rust-blender-mcp | Serveur MCP `blender-rust` (dans `.mcp.json`) : 21 outils, plus rapide, annulation automatique en cas d'échec | 🖥️ Blender 4.2 ou plus |
 
 Les deux serveurs MCP sont des connecteurs, pas des skills : ils n'agissent que si Blender tourne sur la même
-machine que Claude Code, avec leur extension installée.
+machine que Claude Code, avec leur extension installée. [`install-blender.sh`](install-blender.sh) installe Blender 5.3.1
+et les deux extensions (Linux ; réseau : `download.blender.org`).
 
 ## 18. Grandes listes pour découvrir d'autres skills
 

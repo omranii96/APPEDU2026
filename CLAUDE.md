@@ -19,4 +19,5 @@ Le hook `.claude/hooks/skill-router-reminder.sh` rappelle cette règle à chaque
 
 - `SKILLS-CATALOGUE.md` : catalogue des sources de skills, par domaine.
 - `install-skills.sh` : installe les skills par catégorie (`NAMESPACE=1` pour le mode bibliothèque).
+- `install-blender.sh` : installe Blender et ses deux extensions MCP (serveurs déclarés dans `.mcp.json`).
 - `.claude/skills/` : skills du projet, dont `skill-router`.

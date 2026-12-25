@@ -195,7 +195,8 @@ avant de les choisir.
 
 ## 19. 3D et Blender
 Tous en biblio. Vérifier d'abord que Blender est là (`blender --version`, ou outils MCP `blender` / `blender-rust`) :
-sans lui, ces skills ne produisent que des scripts.
+s'il manque, lancer `bash install-blender.sh` à la racine du dépôt (~1 min), qui installe aussi les extensions des
+deux serveurs MCP. Sans carte graphique, garder des rendus Cycles petits et courts.
 
 | Demande | Principal | Appui |
 |---|---|---|
