@@ -56,7 +56,7 @@ def vols(d, jour, sens):
 def _vols(d, jour, arr, vols, page_n, nb):
     lig = "".join(f'<div style="display:grid;grid-template-columns:180px 1fr 230px;align-items:center;height:{min(106, 970 // max(9, len(vols)))}px;border-top:3px solid {L}33"><b class=b style="font-size:50px;color:{G}">{e(v["heure"])}</b><span><b class=b style="font-size:{38 if len(v["ville"]) < 18 else 30}px;display:block;line-height:1">{e(v["ville"])}</b><span style="font-size:26px;line-height:1;display:block;margin-top:4px">{e(v.get("compagnie"))}</span></span><span style="text-align:right;font-size:30px;line-height:1.15">{e(v["vol"])}{"<br><b style=color:"+P+">"+e(v["statut"])+"</b>" if v.get("statut") else ""}</span></div>' for v in vols)
     avion = f'<svg class=a viewBox="0 0 100 100" style="right:70px;top:250px;width:170px;transform:rotate({135 if arr else 45}deg)"><path d="M50 4c5 0 7 8 7 18v14l37 24v9L57 58v20l11 9v7l-18-5-18 5v-7l11-9V58L6 69v-9l37-24V22C43 12 45 4 50 4z" fill="{G}"/></svg>'
-    return page(bloc("Ils arrivent<br>à Djerba" if arr else "Ils quittent<br>l’île", f"left:64px;top:240px;color:{L};font-size:96px", "t") + avion
+    return page(bloc("Ils arrivent<br>à Djerba" if arr else "Ils quittent<br>l<span style=margin-right:.09em>’</span>île", f"left:64px;top:240px;color:{L};font-size:96px", "t") + avion
         + bloc(e(date_fr(jour)) + (" · arrivées" if arr else " · départs") + (f" · {page_n}/{nb}" if nb > 1 else ""), f"left:64px;top:446px;color:{L};font-size:40px")
         + bloc(lig, f"left:64px;right:64px;top:530px;color:{L}")
         + bloc("Un horaire peut changer : vérifie avec ta compagnie avant de partir.", f"left:64px;top:1540px;width:700px;color:{L};font-size:34px")

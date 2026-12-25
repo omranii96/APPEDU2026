@@ -104,7 +104,7 @@ hiver|humour|fr|Tu as mis le chauffage ? Nous, des lunettes de soleil.
 hiver|choix|fr|Djerba en janvier : oui, ou grand oui ?
 meteo|hiver|fr|Il fait combien chez toi ?
 meteo|humour|fr|Pull ou lunettes, chez toi ?
-meteo|choix|fr|Avec ce temps, tu fais quoi : plage, souk ou sieste ?
+meteo|choix|fr|Avec ce temps, tu fais quoi : balade, souk ou sieste ?
 meteo|proche|fr|Tu l’envoies à qui, juste pour l’embêter ?
 vols|voyage|fr|Tu es dans lequel ? 🙋
 vols|proche|fr|Tu vas chercher quelqu’un à l’aéroport ?

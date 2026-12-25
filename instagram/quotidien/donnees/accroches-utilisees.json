@@ -1,0 +1,32 @@
+[
+ {
+  "jour": "2026-12-26",
+  "cle": "1-meteo",
+  "texte": "Tu l’envoies à qui, juste pour l’embêter ?",
+  "levier": "proche"
+ },
+ {
+  "jour": "2026-12-26",
+  "cle": "2-vols-arrivees",
+  "texte": "La première chose que tu sens en sortant de l’avion ?",
+  "levier": "souvenir"
+ },
+ {
+  "jour": "2026-12-26",
+  "cle": "3-vols-departs",
+  "texte": "Tu vas chercher quelqu’un à l’aéroport ?",
+  "levier": "proche"
+ },
+ {
+  "jour": "2026-12-26",
+  "cle": "6-hotel",
+  "texte": "Piscine ou mer ? Tu as cinq secondes.",
+  "levier": "choix"
+ },
+ {
+  "jour": "2026-12-26",
+  "cle": "9-spot",
+  "texte": "Tu connais, ou on t’emmène ?",
+  "levier": "devine"
+ }
+]

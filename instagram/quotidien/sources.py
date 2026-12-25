@@ -1,5 +1,5 @@
 """Donnees des rubriques. Regle : une donnee absente, perimee ou douteuse fait sauter la rubrique, jamais inventer."""
-import json, math, os, urllib.request
+import json, time, urllib.error, math, os, urllib.request
 from collections import Counter
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -8,9 +8,13 @@ ICI = Path(__file__).parent; TUNIS = ZoneInfo("Africa/Tunis"); LAT, LON = 33.875
 class Absente(Exception): "Rubrique non publiable aujourd'hui ; le message dit pourquoi."
 def lire(url, **tetes):
     r = urllib.request.Request(url, headers={"User-Agent": os.environ.get("METEO_UA", "visit-media-search/1.0"), **tetes})
-    try:
-        with urllib.request.urlopen(r, timeout=30) as f: return f.read()
-    except Exception as x: raise Absente(f"source injoignable ({x})") from x
+    for attente in (5, 15, 0):
+        try:
+            with urllib.request.urlopen(r, timeout=30) as f: return f.read()
+        except urllib.error.HTTPError as x:  # « trop de requetes » : on patiente comme le site le demande, puis on renonce
+            if x.code not in (429, 503) or not attente: raise Absente(f"source injoignable ({x})") from x
+            d = x.headers.get("Retry-After") or ""; time.sleep(min(int(d) if d.isdigit() else attente, 30))
+        except Exception as x: raise Absente(f"source injoignable ({x})") from x
 
 def soleil(j, lever=False):
     n = j.timetuple().tm_yday; g = 2 * math.pi / 365 * (n - 1)
@@ -38,7 +42,7 @@ def meteo(j, brut=None):
     mx = max(map(T, jour)); vent = max((v["instant"]["details"]["wind_speed"] * 3.6, v["instant"]["details"]["wind_from_direction"]) for v in jour.values())
     mm = sum(v.get("next_1_hours", {}).get("details", {}).get("precipitation_amount", 0) for v in jour.values())
     ciels = Counter(genre(ici(h)) for h in jour if h <= 19); c = "orage" if ciels["orage"] else "pluie" if ciels["pluie"] >= 3 or mm >= 1 else ciels.most_common(1)[0][0]
-    conseil = ("Orages possibles : pas de sortie en mer sans avis du capitaine." if c == "orage" else "Un musée le matin, un thé à l’abri l’après-midi." if c == "pluie"
+    conseil = ("Orages possibles : pas de sortie en mer sans avis du capitaine." if c == "orage" else "Prévois un plan à l’abri : musée, souk couvert ou thé." if c == "pluie"
         else "Ça souffle : choisis une plage abritée." if vent[0] >= 35 else "Chapeau, eau, et de l’ombre entre midi et 16 h." if mx >= 31
         else "Parfait pour marcher dans Djerbahood." if mx <= 22 else "Une journée à finir les pieds dans l’eau.")
     return dict(ciel=c, max=mx, moments=[dict(nom=n, temp=T(h), ciel="lune" if h == 19 and genre(ici(h)) in ("soleil", "eclaircies") and int(soleil(j).split()[0]) < 19 else genre(ici(h))) for n, h in (("Matin", 9), ("Après-midi", 14), ("Soir", 19))],
