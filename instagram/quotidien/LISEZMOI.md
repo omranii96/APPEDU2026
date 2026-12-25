@@ -1,6 +1,13 @@
 # Rubriques du jour
 
-`python3 jour.py --soir`, chaque soir après 19 h 30 : pharmacies de cette nuit, puis météo, vols et adresses de demain. Images et légendes dans `sortie/DATE/`. Rien n'est publié.
+`python3 jour.py --midi`, chaque jour pour 12 h, prépare dans `sortie/` (rien n'est publié) :
+
+1. le carrousel du jour, 1080×1350, 10 images au plus : couverture photo, météo et vols de demain, pharmacies de cette nuit, avec `legende.txt` ;
+2. les adresses et le spot de demain ;
+3. un carrousel photo plein cadre par lieu, thème ou envie, en alternance.
+
+`python3 jour.py --sujet ajim bleu calme` crée des carrousels précis. Sujets, phrases et photos : `donnees/carrousels.json`.
+Photos : `photos-libres/`, licences libres, auteurs dans `CREDITS.csv` ; le crédit est repris dans chaque légende.
 
 Règle : une source officielle, ou deux sources concordantes, sinon la rubrique est sautée. Chaque relevé garde sa preuve dans `donnees/releves/`.
 

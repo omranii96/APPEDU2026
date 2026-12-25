@@ -1,0 +1,611 @@
+[
+ {
+  "id": "ajim",
+  "genre": "lieu",
+  "titre": "Ajim,<br>côté port",
+  "sous": "Le port des barques.",
+  "photos": [
+   {
+    "photo": "c046.jpg",
+    "commons": "File:Port Ajim Djerba 58.jpg",
+    "cadrage": "60% 50%",
+    "texte": "",
+    "credit": "Houss 2020 (CC0)"
+   },
+   {
+    "photo": "c047.jpg",
+    "commons": "File:Port Ajim Djerba 61.jpg",
+    "cadrage": "60% 50%",
+    "texte": "Bleu, blanc, corde. Rien n’a l’air rangé, tout l’est.",
+    "credit": "Houss 2020 (CC0)"
+   },
+   {
+    "photo": "c041.jpg",
+    "commons": "File:Port Ajim Djerba 28.jpg",
+    "cadrage": "25% 50%",
+    "texte": "Une barque, et toute la mer pour elle.",
+    "credit": "Houss 2020 (CC0)"
+   },
+   {
+    "photo": "c036.jpg",
+    "commons": "File:Port Ajim Djerba 13.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Les jours sans vent, l’eau ne bouge plus.",
+    "credit": "Houss 2020 (CC0)"
+   },
+   {
+    "photo": "c040.jpg",
+    "commons": "File:Port Ajim Djerba 25.jpg",
+    "cadrage": "20% 50%",
+    "texte": "On vient pour dix minutes. On reste.",
+    "credit": "Houss 2020 (CC0)"
+   }
+  ],
+  "question": "Tu montes à bord ou tu restes à quai ?"
+ },
+ {
+  "id": "guellala",
+  "genre": "lieu",
+  "titre": "Guellala,<br>les mains<br>dans la terre",
+  "sous": "Le village des potiers.",
+  "photos": [
+   {
+    "photo": "c069.jpg",
+    "commons": "File:Main du Potier.jpg",
+    "cadrage": "40% 50%",
+    "texte": "",
+    "credit": "Henzo80 (CC BY 4.0)"
+   },
+   {
+    "photo": "c009.jpg",
+    "commons": "File:Atelier de poterie (50916).jpg",
+    "cadrage": "50% 60%",
+    "texte": "Un tour, de l’argile, et beaucoup de patience.",
+    "credit": "Noomen9 (CC0)"
+   },
+   {
+    "photo": "c079.jpg",
+    "commons": "File:Tunesien1983-19 hg.jpg",
+    "cadrage": "30% 50%",
+    "texte": "Les jarres attendent dehors, comme des voisines.",
+    "credit": "H. Grobe (CC BY 3.0)"
+   },
+   {
+    "photo": "c160.jpg",
+    "commons": "File:Al-Hajjia Mosque 03.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Dans le même village : la mosquée Al-Hajjia et son bleu.",
+    "credit": "Rais67 (CC BY 4.0)"
+   },
+   {
+    "photo": "c161.jpg",
+    "commons": "File:Al-Hajjia Mosque 04.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Lève la tête au bout du passage.",
+    "credit": "Rais67 (CC BY 4.0)"
+   },
+   {
+    "photo": "c172.jpg",
+    "commons": "File:El Oued Mosque 03.jpg",
+    "cadrage": "70% 50%",
+    "texte": "Mosquée El Oued. Regarde le mur : on priait aussi dehors.",
+    "credit": "Rais67 (CC BY 4.0)"
+   }
+  ],
+  "question": "Tu repars avec une jarre ou un petit bol ?"
+ },
+ {
+  "id": "erriadh",
+  "genre": "lieu",
+  "titre": "Erriadh,<br>mur après mur",
+  "sous": "Le village de Djerbahood et d’El Ghriba.",
+  "photos": [
+   {
+    "photo": "c004.jpg",
+    "commons": "File:Jerba hood.jpg",
+    "cadrage": "50% 50%",
+    "texte": "",
+    "credit": "Noomen9 (CC0)"
+   },
+   {
+    "photo": "c008.jpg",
+    "commons": "File:Street art Djerba Hood.jpg",
+    "cadrage": "60% 50%",
+    "texte": "Une lettre qui pousse comme une plante.",
+    "credit": "SASSI89 (CC0)"
+   },
+   {
+    "photo": "c007.jpg",
+    "commons": "File:Salam djerba hood.jpg",
+    "cadrage": "40% 40%",
+    "texte": "Même les panneaux ont un chat.",
+    "credit": "SASSI89 (CC0)"
+   },
+   {
+    "photo": "c193.jpg",
+    "commons": "File:El Ghriba Synagogue, Djerba, Tunisia, Africa (la ghariba).jpg",
+    "cadrage": "42% 50%",
+    "texte": "El Ghriba. Tout ce bleu, d’un coup.",
+    "credit": "Dr. Ondřej Havelka (cestovatel) (CC BY 4.0)"
+   },
+   {
+    "photo": "c192.jpg",
+    "commons": "File:El Ghriba Synagogue, Djerba, Tunisia, Africa.jpg",
+    "cadrage": "40% 50%",
+    "texte": "Lève les yeux : les carreaux montent jusqu’au plafond.",
+    "credit": "Dr. Ondřej Havelka (cestovatel) (CC BY 4.0)"
+   },
+   {
+    "photo": "c200.jpg",
+    "commons": "File:El Ghriba-04-sparklenose.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Un motif qu’on pourrait rater. Prends ton temps.",
+    "credit": "Bellyglad from Tunisia (CC BY 2.0)"
+   },
+   {
+    "photo": "c191.jpg",
+    "commons": "File:El Ghriba Synagogue.jpg",
+    "cadrage": "45% 50%",
+    "texte": "Dehors, tout redevient simple : blanc, et bleu.",
+    "credit": "Dr. Ondřej Havelka (cestovatel) (CC BY 4.0)"
+   }
+  ],
+  "question": "Ruelles peintes ou El Ghriba en premier ?"
+ },
+ {
+  "id": "midoun",
+  "genre": "lieu",
+  "titre": "Midoun,<br>sous la terre",
+  "sous": "L’huilerie El Fsili.",
+  "photos": [
+   {
+    "photo": "c224.jpg",
+    "commons": "File:معصرة الفصيلي جربة ميدون 05.jpg",
+    "cadrage": "50% 50%",
+    "texte": "",
+    "credit": "محمود بن صالح رابحي (CC0)"
+   },
+   {
+    "photo": "c235.jpg",
+    "commons": "File:معصرة الفصيلي جربة ميدون 16.jpg",
+    "cadrage": "50% 50%",
+    "texte": "On descend. Il fait déjà plus frais.",
+    "credit": "محمود بن صالح رابحي (CC0)"
+   },
+   {
+    "photo": "c251.jpg",
+    "commons": "File:معصرة زيت الفسيلي ميدون جربة 25.jpg",
+    "cadrage": "50% 50%",
+    "texte": "La meule, au milieu. Tout tournait autour.",
+    "credit": "Ammarabbassi (CC0)"
+   },
+   {
+    "photo": "c229.jpg",
+    "commons": "File:معصرة الفصيلي جربة ميدون 10.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Bois, pierre, chaux. C’est tout.",
+    "credit": "محمود بن صالح رابحي (CC0)"
+   },
+   {
+    "photo": "c259.jpg",
+    "commons": "File:معصرة زيت الفسيلي ميدون جربة 34.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Tressé à la main, pour travailler.",
+    "credit": "Ammarabbassi (CC0)"
+   },
+   {
+    "photo": "c255.jpg",
+    "commons": "File:معصرة زيت الفسيلي ميدون جربة 30.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Et les jarres, restées là.",
+    "credit": "Ammarabbassi (CC0)"
+   }
+  ],
+  "question": "Tu savais qu’on pressait l’huile sous terre ?"
+ },
+ {
+  "id": "aghir",
+  "genre": "lieu",
+  "titre": "Aghir,<br>face à la mer",
+  "sous": "La zaouia Sidi Ali, au bord de l’eau.",
+  "photos": [
+   {
+    "photo": "c145.jpg",
+    "commons": "File:زاوية سيدي علي بأغير 10.jpg",
+    "cadrage": "42% 50%",
+    "texte": "",
+    "credit": "نعيم قربوسي (CC0)"
+   },
+   {
+    "photo": "c150.jpg",
+    "commons": "File:زاوية سيدي علي بأغير 15.jpg",
+    "cadrage": "30% 50%",
+    "texte": "La mer juste derrière. Vraiment juste derrière.",
+    "credit": "نعيم قربوسي (CC0)"
+   },
+   {
+    "photo": "c136.jpg",
+    "commons": "File:زاوية سيدي علي بأغير 01.jpg",
+    "cadrage": "80% 50%",
+    "texte": "Un palmier, des nuages, personne.",
+    "credit": "نعيم قربوسي (CC0)"
+   }
+  ],
+  "question": "Tu y vas le matin ou en fin de journée ?"
+ },
+ {
+  "id": "bleu",
+  "genre": "theme",
+  "titre": "Le bleu<br>de Djerba",
+  "sous": "Il est partout. On t’en montre six.",
+  "photos": [
+   {
+    "photo": "c160.jpg",
+    "commons": "File:Al-Hajjia Mosque 03.jpg",
+    "cadrage": "50% 50%",
+    "texte": "",
+    "credit": "Rais67 (CC BY 4.0)"
+   },
+   {
+    "photo": "c054.jpg",
+    "commons": "File:Mailbox at Djerba.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Le bleu qui reçoit le courrier.",
+    "credit": "Benoît Prieur (CC0)"
+   },
+   {
+    "photo": "c193.jpg",
+    "commons": "File:El Ghriba Synagogue, Djerba, Tunisia, Africa (la ghariba).jpg",
+    "cadrage": "42% 50%",
+    "texte": "Le bleu d’El Ghriba.",
+    "credit": "Dr. Ondřej Havelka (cestovatel) (CC BY 4.0)"
+   },
+   {
+    "photo": "c183.jpg",
+    "commons": "File:Targo Mosque 01.jpg",
+    "cadrage": "38% 50%",
+    "texte": "Le bleu des portes, posé sur du blanc.",
+    "credit": "Rais67 (CC BY 4.0)"
+   },
+   {
+    "photo": "c056.jpg",
+    "commons": "File:Seaport at Djerba.jpg",
+    "cadrage": "30% 50%",
+    "texte": "Le bleu qui part en mer.",
+    "credit": "Benoît Prieur (CC0)"
+   },
+   {
+    "photo": "c075.jpg",
+    "commons": "File:Midoun-05-kleche.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Le bleu discret d’une cour, à Midoun.",
+    "credit": "Philippe HECKEL from France (CC BY 2.0)"
+   }
+  ],
+  "question": "Lequel tu peins chez toi ?"
+ },
+ {
+  "id": "mosquees",
+  "genre": "theme",
+  "titre": "Blanches,<br>toutes<br>différentes",
+  "sous": "Cinq mosquées de l’île.",
+  "photos": [
+   {
+    "photo": "c071.jpg",
+    "commons": "File:Ben Yaâla Mosque 02.jpg",
+    "cadrage": "60% 50%",
+    "texte": "",
+    "credit": "Rais67 (CC BY 4.0)"
+   },
+   {
+    "photo": "c183.jpg",
+    "commons": "File:Targo Mosque 01.jpg",
+    "cadrage": "38% 50%",
+    "texte": "Targo. Un dé blanc posé contre le ciel.",
+    "credit": "Rais67 (CC BY 4.0)"
+   },
+   {
+    "photo": "c172.jpg",
+    "commons": "File:El Oued Mosque 03.jpg",
+    "cadrage": "70% 50%",
+    "texte": "El Oued, à Guellala.",
+    "credit": "Rais67 (CC BY 4.0)"
+   },
+   {
+    "photo": "c178.jpg",
+    "commons": "File:Gueblaine Mosque 03.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Gueblaine, à Guellala. Son minaret a mis une couronne.",
+    "credit": "Rais67 (CC BY 4.0)"
+   },
+   {
+    "photo": "c160.jpg",
+    "commons": "File:Al-Hajjia Mosque 03.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Al-Hajjia, à Guellala. Celle qui a choisi le bleu.",
+    "credit": "Rais67 (CC BY 4.0)"
+   }
+  ],
+  "question": "Laquelle tu reconnais ?"
+ },
+ {
+  "id": "jarres",
+  "genre": "theme",
+  "titre": "La jarre,<br>toute une vie",
+  "sous": "De la terre jusqu’à la lampe.",
+  "photos": [
+   {
+    "photo": "c230.jpg",
+    "commons": "File:معصرة الفصيلي جربة ميدون 11.jpg",
+    "cadrage": "70% 50%",
+    "texte": "",
+    "credit": "محمود بن صالح رابحي (CC0)"
+   },
+   {
+    "photo": "c069.jpg",
+    "commons": "File:Main du Potier.jpg",
+    "cadrage": "40% 50%",
+    "texte": "Elle naît comme ça.",
+    "credit": "Henzo80 (CC BY 4.0)"
+   },
+   {
+    "photo": "c079.jpg",
+    "commons": "File:Tunesien1983-19 hg.jpg",
+    "cadrage": "30% 50%",
+    "texte": "Elle attend au soleil, à Guellala.",
+    "credit": "H. Grobe (CC BY 3.0)"
+   },
+   {
+    "photo": "c264.jpg",
+    "commons": "File:معصرة زيت الفسيلي ميدون جربة 39.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Elle garde les provisions.",
+    "credit": "Ammarabbassi (CC0)"
+   },
+   {
+    "photo": "c255.jpg",
+    "commons": "File:معصرة زيت الفسيلي ميدون جربة 30.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Elle vieillit à l’ombre.",
+    "credit": "Ammarabbassi (CC0)"
+   },
+   {
+    "photo": "c239.jpg",
+    "commons": "File:معصرة الفصيلي جربة ميدون 20.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Et parfois, elle s’allume.",
+    "credit": "محمود بن صالح رابحي (CC0)"
+   }
+  ],
+  "question": "Tu en as une chez toi ?"
+ },
+ {
+  "id": "soirs",
+  "genre": "theme",
+  "titre": "Le soleil<br>s’en va",
+  "sous": "Trois soirs sur l’île.",
+  "photos": [
+   {
+    "photo": "c066.jpg",
+    "commons": "File:Djerba - sunset - panoramio.jpg",
+    "cadrage": "30% 50%",
+    "texte": "",
+    "credit": "Mr. Poverino (CC BY 3.0)"
+   },
+   {
+    "photo": "c000.jpg",
+    "commons": "File:An empty chair at sunset waiting for the sea lovers.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Un banc, deux palmiers. Place libre.",
+    "credit": "Zerofilter (CC0)"
+   },
+   {
+    "photo": "c024.jpg",
+    "commons": "File:Djerba Midoun, Tunisia - panoramio (6).jpg",
+    "cadrage": "50% 50%",
+    "texte": "Depuis le bateau, on ne parle plus.",
+    "credit": "Michel Mougey (CC BY 3.0)"
+   }
+  ],
+  "question": "Tu le regardes avec qui ?"
+ },
+ {
+  "id": "1960",
+  "genre": "theme",
+  "titre": "Djerba,<br>1960",
+  "sous": "Quatre photos d’époque.",
+  "photos": [
+   {
+    "photo": "c063.jpg",
+    "commons": "File:Tunis1960-145 hg.jpg",
+    "cadrage": "70% 50%",
+    "texte": "",
+    "credit": "H. Grobe (CC BY 3.0)"
+   },
+   {
+    "photo": "c061.jpg",
+    "commons": "File:Tunis1960-094 hg.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Le chapeau de paille, déjà.",
+    "credit": "H. Grobe (CC BY 3.0)"
+   },
+   {
+    "photo": "c087.jpg",
+    "commons": "File:Tunis1960-098 hg.jpg",
+    "cadrage": "60% 50%",
+    "texte": "Le chameau attend au bord de l’eau.",
+    "credit": "H. Grobe (CC BY 3.0)"
+   },
+   {
+    "photo": "c135.jpg",
+    "commons": "File:Tunis1960-140 hg.jpg",
+    "cadrage": "40% 50%",
+    "texte": "Les figuiers de Barbarie n’ont pas bougé.",
+    "credit": "H. Grobe (CC BY 3.0)"
+   }
+  ],
+  "question": "Tu la montres à tes parents ?"
+ },
+ {
+  "id": "ciel",
+  "genre": "theme",
+  "titre": "Tu la vois<br>d’ici ?",
+  "sous": "Djerba vue de l’espace.",
+  "photos": [
+   {
+    "photo": "c001.jpg",
+    "commons": "File:Djerba Island.jpeg",
+    "cadrage": "50% 50%",
+    "texte": "",
+    "credit": "NASA Earth Observatory images by Lauren Dauphin, using Lands (domaine public)"
+   },
+   {
+    "photo": "c003.jpg",
+    "commons": "File:ISD highres ISS002 ISS002-749-82 3.JPG",
+    "cadrage": "60% 40%",
+    "texte": "En bas, elle touche presque le continent.",
+    "credit": " (domaine public)"
+   }
+  ],
+  "question": "Montre-nous où tu dors, où tu manges, où tu nages."
+ },
+ {
+  "id": "photo",
+  "genre": "interet",
+  "titre": "Tu aimes<br>la photo ?",
+  "sous": "Six cadres à faire toi-même.",
+  "photos": [
+   {
+    "photo": "c059.jpg",
+    "commons": "File:Flowering tree in Houmt Souk-sparklenose.jpg",
+    "cadrage": "30% 50%",
+    "texte": "",
+    "credit": "Bellyglad from Tunisia (CC BY 2.0)"
+   },
+   {
+    "photo": "c161.jpg",
+    "commons": "File:Al-Hajjia Mosque 04.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Le passage sombre, le minaret au bout. Guellala.",
+    "credit": "Rais67 (CC BY 4.0)"
+   },
+   {
+    "photo": "c120.jpg",
+    "commons": "File:Il faro di djerba - panoramio.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Le phare de Taguermess, avec les palmiers devant.",
+    "credit": "Antonio Cioffi (CC BY 3.0)"
+   },
+   {
+    "photo": "c145.jpg",
+    "commons": "File:زاوية سيدي علي بأغير 10.jpg",
+    "cadrage": "42% 50%",
+    "texte": "Un dôme, la mer, rien d’autre. Aghir.",
+    "credit": "نعيم قربوسي (CC0)"
+   },
+   {
+    "photo": "c235.jpg",
+    "commons": "File:معصرة الفصيلي جربة ميدون 16.jpg",
+    "cadrage": "50% 50%",
+    "texte": "L’escalier vers la lumière. Midoun.",
+    "credit": "محمود بن صالح رابحي (CC0)"
+   },
+   {
+    "photo": "c046.jpg",
+    "commons": "File:Port Ajim Djerba 58.jpg",
+    "cadrage": "60% 50%",
+    "texte": "Les barques, au ras de l’eau. Ajim.",
+    "credit": "Houss 2020 (CC0)"
+   }
+  ],
+  "question": "Laquelle tu tentes en premier ?"
+ },
+ {
+  "id": "calme",
+  "genre": "interet",
+  "titre": "Tu cherches<br>le calme ?",
+  "sous": "Il est là.",
+  "photos": [
+   {
+    "photo": "c036.jpg",
+    "commons": "File:Port Ajim Djerba 13.jpg",
+    "cadrage": "50% 50%",
+    "texte": "",
+    "credit": "Houss 2020 (CC0)"
+   },
+   {
+    "photo": "c150.jpg",
+    "commons": "File:زاوية سيدي علي بأغير 15.jpg",
+    "cadrage": "30% 50%",
+    "texte": "À Aghir, le bruit c’est la mer.",
+    "credit": "نعيم قربوسي (CC0)"
+   },
+   {
+    "photo": "c075.jpg",
+    "commons": "File:Midoun-05-kleche.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Une cour à l’ombre, à Midoun.",
+    "credit": "Philippe HECKEL from France (CC BY 2.0)"
+   },
+   {
+    "photo": "c041.jpg",
+    "commons": "File:Port Ajim Djerba 28.jpg",
+    "cadrage": "25% 50%",
+    "texte": "À Ajim, une barque qui ne va nulle part.",
+    "credit": "Houss 2020 (CC0)"
+   },
+   {
+    "photo": "c000.jpg",
+    "commons": "File:An empty chair at sunset waiting for the sea lovers.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Et un banc pour finir la journée.",
+    "credit": "Zerofilter (CC0)"
+   }
+  ],
+  "question": "Tu y emmènes quelqu’un, ou surtout personne ?"
+ },
+ {
+  "id": "mains",
+  "genre": "interet",
+  "titre": "Tu aimes ce<br>qui est fait<br>main ?",
+  "sous": "Regarde ça de près.",
+  "photos": [
+   {
+    "photo": "c009.jpg",
+    "commons": "File:Atelier de poterie (50916).jpg",
+    "cadrage": "50% 60%",
+    "texte": "",
+    "credit": "Noomen9 (CC0)"
+   },
+   {
+    "photo": "c069.jpg",
+    "commons": "File:Main du Potier.jpg",
+    "cadrage": "40% 50%",
+    "texte": "Deux mains, et la forme arrive.",
+    "credit": "Henzo80 (CC BY 4.0)"
+   },
+   {
+    "photo": "c259.jpg",
+    "commons": "File:معصرة زيت الفسيلي ميدون جربة 34.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Un panier tressé, à l’huilerie de Midoun.",
+    "credit": "Ammarabbassi (CC0)"
+   },
+   {
+    "photo": "c239.jpg",
+    "commons": "File:معصرة الفصيلي جربة ميدون 20.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Chaque trou de lumière, percé un par un.",
+    "credit": "محمود بن صالح رابحي (CC0)"
+   },
+   {
+    "photo": "c200.jpg",
+    "commons": "File:El Ghriba-04-sparklenose.jpg",
+    "cadrage": "50% 50%",
+    "texte": "Un motif peint, à El Ghriba.",
+    "credit": "Bellyglad from Tunisia (CC BY 2.0)"
+   }
+  ],
+  "question": "Tu voudrais essayer quoi ?"
+ }
+]

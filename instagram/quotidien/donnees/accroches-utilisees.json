@@ -28,5 +28,11 @@
   "cle": "9-spot",
   "texte": "Tu connais, ou on t’emmène ?",
   "levier": "devine"
+ },
+ {
+  "jour": "2026-12-25",
+  "cle": "carrousel",
+  "texte": "Tu applaudis à l’atterrissage ? Sois honnête.",
+  "levier": "humour"
  }
 ]

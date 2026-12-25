@@ -1,15 +1,18 @@
 """Prepare les 8 rubriques d'une journee. Ne publie rien.
 python3 jour.py                     aujourd'hui (heure de Djerba)
-python3 jour.py --soir              le rendez-vous quotidien : pharmacies de ce soir, puis meteo, vols et adresses de demain
+python3 jour.py --midi              le rendez-vous quotidien : le carrousel (meteo et vols de demain, pharmacies de cette nuit), puis les adresses de demain
+python3 jour.py --sujet ajim bleu   carrousels photo par lieu, theme ou envie (donnees/carrousels.json)
 python3 jour.py --date 2026-12-26   une date      |  --demo : exemples fictifs, tamponnes EXEMPLE
 Sortie : sortie/AAAA-MM-JJ/*.jpg + legendes.json ; code 1 s'il manque une rubrique."""
 import argparse, json, subprocess, sys, tempfile, urllib.parse
 from datetime import date, datetime, timedelta
 from pathlib import Path
-import accroches as A, collecte as C, modeles as M, sources as Q
+import accroches as A, carrousel as K, collecte as C, modeles as M, sources as Q
 ICI = Path(__file__).parent; PHOTOS = ICI / "photos"
 def photo(f):
     """Photo locale (photos/<nom>) ou, si la fiche donne « commons », telechargee une fois depuis Wikimedia Commons."""
+    libre = ICI / "photos-libres" / f["photo"]  # licences libres, credits dans photos-libres/CREDITS.csv
+    if libre.exists(): return str(libre.resolve())
     p = PHOTOS / f["photo"]
     if not p.exists() and f.get("commons"):
         PHOTOS.mkdir(exist_ok=True)
@@ -58,10 +61,45 @@ def preparer(j, demo=False, seules=None, sauf=()):
     tout["pretes"].update(leg); tout["manquantes"].update(manque); f.write_text(json.dumps(tout, ensure_ascii=False, indent=1), "utf-8")
     print(f"{j} : {len(leg)} rubriques, {len(pages)} images dans {out}"); [print("  sautée :", k, "—", v) for k, v in manque.items()]
     return manque
+def carrousel(auj):
+    dem = auj + timedelta(days=1); D, manque = {}, {}; out = ICI / "sortie" / f"{auj}-carrousel"; out.mkdir(parents=True, exist_ok=True)
+    for f in out.glob("*.*"): f.unlink()
+    for nom, f in (("meteo", lambda: Q.meteo(dem)), ("arrivees", lambda: C.vols(dem, "arrivees")), ("departs", lambda: C.vols(dem, "departs")), ("pharmacies", lambda: C.pharmacies(auj))):
+        try: D[nom] = f()
+        except Q.Absente as x: manque[nom] = str(x)
+        except Exception as x: manque[nom] = f"source modifiée ou illisible, rubrique écartée par prudence ({type(x).__name__}: {x})"
+    n = 0
+    try:
+        try: s = Q.fiche("spot", dem); fond = dict(chemin=photo(s), cadrage=s["cadrage"], credit=s["credit"])
+        except Exception: fond = None  # sans photo, la couverture dessine l'ile
+        P = K.composer(D, auj, dem, fond); n = len(P); ph = (A.choisir(["vols"], auj, cle="carrousel") or [""])[0]
+        rendre(P, out)
+        if ph: A.noter(auj, "carrousel", ph)
+        (out / "legende.txt").write_text(K.legende(D, auj, dem, ph, fond), "utf-8")
+    except Q.Absente as x: manque["carrousel"] = str(x)
+    print(f"Carrousel du {auj} : {n} images dans {out}"); [print("  sautée :", k, "—", v) for k, v in manque.items()]
+    return manque
+def rendre(pages, out):
+    out.mkdir(parents=True, exist_ok=True)
+    for f in out.glob("*.*"): f.unlink()
+    with tempfile.TemporaryDirectory() as t:
+        for i, h in enumerate(pages): Path(t, f"{i+1:02}.html").write_text(h, "utf-8")
+        subprocess.run(["node", str(ICI / "rendu.js"), t, str(out), "1350"], check=True)
+def sujet(quoi):
+    """Un carrousel photo : un identifiant (ajim, bleu, calme...), ou la date pour celui du jour."""
+    T = json.loads((ICI / "donnees" / "carrousels.json").read_text("utf-8"))
+    if isinstance(quoi, date):  # lieu, theme, envie, en alternance ; une boucle complete avant de revenir
+        G = [[x for x in T if x["genre"] == g] for g in ("lieu", "theme", "interet")]; O = [g[i] for i in range(max(map(len, G))) for g in G if i < len(g)]; c = O[quoi.toordinal() % len(O)]
+    else: c = next((x for x in T if x["id"] == quoi), None) or sys.exit("Sujets : " + ", ".join(x["id"] for x in T))
+    out = ICI / "sortie" / "carrousels" / c["id"]
+    try: F = [photo(p) for p in c["photos"]]
+    except Q.Absente as x: print(f"  sauté : carrousel {c['id']} — {x}"); return 1
+    rendre(K.photos(c, F), out); (out / "legende.txt").write_text(K.legende_photos(c), "utf-8"); print(f"Carrousel « {c['id']} » : {len(F)} images dans {out}"); return 0
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("--date"); a.add_argument("--demo", action="store_true"); a.add_argument("--soir", action="store_true"); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("--date"); a.add_argument("--demo", action="store_true"); a.add_argument("--midi", action="store_true"); a.add_argument("--sujet", nargs="+"); a = a.parse_args()
     auj = datetime.now(Q.TUNIS).date()
-    if a.soir: m = {**preparer(auj, seules=["pharmacies"]), **preparer(auj + timedelta(days=1), sauf=["pharmacies"])}
+    if a.sujet: return max(map(sujet, a.sujet))
+    if a.midi: m = {**carrousel(auj), **preparer(auj + timedelta(days=1), seules=list(A.SUJETS)[4:])}; sujet(auj)
     else: m = preparer(date.fromisoformat(a.date) if a.date else auj, a.demo)
     return 1 if m else 0
 if __name__ == "__main__": sys.exit(main())
