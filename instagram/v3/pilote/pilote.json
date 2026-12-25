@@ -26,12 +26,7 @@
   "alt": "Une main fait un signe devant un hublot, puis une balançoire en bois au-dessus d'une eau turquoise.",
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "R02",
@@ -59,8 +54,8 @@
   "sources": [],
   "blocages": [
    {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+    "code": "GEO_UNKNOWN",
+    "motif": "Lieu à confirmer : V-031."
    }
   ]
  },
@@ -90,12 +85,7 @@
   "alt": "L'eau d'un port et une balise rouge, puis un bac et une voiture qui embarque.",
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "R04",
@@ -123,12 +113,7 @@
   "alt": "Deux transats bleus sous un parasol de paille, puis une plage vide et une mer calme.",
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "R05",
@@ -156,12 +141,7 @@
   "alt": "Vue depuis le dos d'un cheval qui marche dans une eau transparente.",
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "R06",
@@ -189,12 +169,7 @@
   "alt": "L'avant d'un bateau à moteur sur une eau turquoise, un autre bateau au loin.",
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "R07",
@@ -237,8 +212,8 @@
   "sources": [],
   "blocages": [
    {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+    "code": "GEO_UNKNOWN",
+    "motif": "Lieu à confirmer : V-088, V-066."
    }
   ]
  },
@@ -248,7 +223,7 @@
   "format": "reel",
   "famille": "Travel Diary",
   "public": "diaspora",
-  "concept": "hors référentiel",
+  "concept": "PILOTE-R08",
   "langue": "fr",
   "legende": "« Ça, c'était pas là l'année dernière. »",
   "fichiers": [
@@ -268,12 +243,7 @@
   "alt": "Une route bordée de palmiers vue depuis une voiture, avec des taxis jaunes.",
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "R09",
@@ -301,12 +271,7 @@
   "alt": "Des lits bleus sous des paillotes, du sable blanc et la mer turquoise.",
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "R10",
@@ -334,12 +299,7 @@
   "alt": "Des filets de pêche emmêlés, des barques bleues, puis le soleil bas derrière une jetée.",
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "R11",
@@ -347,7 +307,7 @@
   "format": "reel",
   "famille": "Travel Diary",
   "public": "familles",
-  "concept": "hors référentiel",
+  "concept": "PILOTE-R11",
   "langue": "fr",
   "legende": "Ils étaient là avant toi.",
   "fichiers": [
@@ -368,20 +328,15 @@
   "alt": "Un cheval puis un dromadaire marchent au bord de l'eau, sur la plage.",
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "R12",
-  "titre": "Ici, personne ne pose sa serviette",
+  "titre": "Baignade déconseillée",
   "format": "reel",
   "famille": "Travel Diary",
   "public": "familles",
-  "concept": "hors référentiel",
+  "concept": "PILOTE-R12",
   "langue": "fr",
   "legende": "Djerba Explore. On te laisse y aller en premier.",
   "fichiers": [
@@ -393,7 +348,7 @@
   "cout": 0,
   "script": "Les crocodiles au soleil, puis celui qui rentre dans l'eau.",
   "mots_image": [
-   "Ici, personne ne pose sa serviette."
+   "Baignade déconseillée."
   ],
   "son": "à ajouter dans Instagram",
   "promesse": "La surprise du lot. Remplace un Reel où l'on reconnaissait des baigneurs.",
@@ -401,12 +356,7 @@
   "alt": "Des crocodiles allongés sur le sable, l'un d'eux au bord d'une eau verte.",
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "P01",
@@ -414,7 +364,7 @@
   "format": "photo",
   "famille": "Luxury Editorial",
   "public": "habitués",
-  "concept": "hors référentiel",
+  "concept": "PILOTE-P01",
   "langue": "fr",
   "legende": "Déjeuner la tête en l'air.",
   "fichiers": [
@@ -433,8 +383,8 @@
   ],
   "blocages": [
    {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+    "code": "GEO_UNKNOWN",
+    "motif": "Lieu à confirmer : P-095."
    }
   ]
  },
@@ -469,7 +419,7 @@
   "format": "photo",
   "famille": "Pure Photography",
   "public": "tous",
-  "concept": "hors référentiel",
+  "concept": "PILOTE-P03",
   "langue": "fr",
   "legende": "L'hiver, la piste est à toi.",
   "fichiers": [
@@ -488,8 +438,8 @@
   ],
   "blocages": [
    {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+    "code": "GEO_UNKNOWN",
+    "motif": "Lieu à confirmer : P-109."
    }
   ]
  },
@@ -518,8 +468,8 @@
   ],
   "blocages": [
    {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+    "code": "GEO_UNKNOWN",
+    "motif": "Lieu à confirmer : P-111."
    }
   ]
  },
@@ -554,7 +504,7 @@
   "format": "photo",
   "famille": "Pure Photography",
   "public": "familles",
-  "concept": "hors référentiel",
+  "concept": "PILOTE-P06",
   "langue": "fr",
   "legende": "Tu voulais nager ? Marche d'abord.\n\nPhoto : Eyakaddour, CC BY-SA 4.0, recadrée.",
   "fichiers": [
@@ -592,13 +542,13 @@
   "assets": [
    "P-155",
    "P-233",
-   "P-090",
+   "P-086",
    "P-122",
    "P-171"
   ],
   "cout": 0,
   "promesse": "On se projette en cinq images, sans horaires ni tableau.",
-  "alt": "Une ruelle blanche sous un bougainvillier violet ; deux hommes à vélo dans le souk ; un ponton sur l'eau turquoise ; une boutique de poteries ; une table dressée les pieds dans l'eau.",
+  "alt": "Une ruelle blanche sous un bougainvillier violet ; deux hommes à vélo dans le souk ; deux barques bleues sur une eau claire ; une boutique de poteries ; une table dressée les pieds dans l'eau.",
   "mots_image": [
    "Deux jours ici.",
    "Le souk",
@@ -610,8 +560,8 @@
   "sources": [],
   "blocages": [
    {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+    "code": "GEO_UNKNOWN",
+    "motif": "Lieu à confirmer : P-233, P-086."
    }
   ]
  },
@@ -621,7 +571,7 @@
   "format": "carrousel",
   "famille": "Pure Photography",
   "public": "tout le monde",
-  "concept": "hors référentiel",
+  "concept": "PILOTE-C03",
   "langue": "fr",
   "legende": "Réponds avec un numéro. Pas le droit d'en choisir deux.",
   "fichiers": [
@@ -655,8 +605,8 @@
   "sources": [],
   "blocages": [
    {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+    "code": "GEO_UNKNOWN",
+    "motif": "Lieu à confirmer : P-197, P-199, P-196, P-243."
    }
   ]
  },
@@ -666,9 +616,9 @@
   "format": "carrousel",
   "famille": "Pure Photography",
   "public": "tout le monde",
-  "concept": "hors référentiel",
+  "concept": "PILOTE-C05",
   "langue": "fr",
-  "legende": "Il t'en reste une en tête, là, non ?\n\nPhoto rose : Bellyglad, CC BY 2.0, recadrée.",
+  "legende": "Il t'en reste une en tête, là, non ?\n\nPhoto rose : Bellyglad from Tunisia, CC BY 2.0, recadrée.",
   "fichiers": [
    "rendus/C05-1.jpg",
    "rendus/C05-2.jpg",
@@ -678,7 +628,7 @@
    "rendus/C05-6.jpg"
   ],
   "assets": [
-   "P-038",
+   "P-146",
    "c059",
    "P-107",
    "P-268",
@@ -687,7 +637,7 @@
   ],
   "cout": 0,
   "promesse": "L'île sans un seul paragraphe. Remplace le carrousel UNESCO.",
-  "alt": "Un bougainvillier rouge et une porte bleue ; un café sous un arbre rose ; une roue et une porte bleue ; une façade blanche ; l'eau turquoise ; une piste ocre au soleil.",
+  "alt": "Une cour blanche fleurie autour d'un bassin ; un café sous un arbre rose ; une roue et une porte bleue ; une façade blanche ; l'eau turquoise ; une piste ocre au soleil.",
   "mots_image": [
    "Une île, cinq couleurs.",
    "Rose",
@@ -700,8 +650,8 @@
   "sources": [],
   "blocages": [
    {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+    "code": "GEO_UNKNOWN",
+    "motif": "Lieu à confirmer : P-107, P-007, P-173."
    }
   ]
  },
@@ -711,7 +661,7 @@
   "format": "carrousel",
   "famille": "Travel Diary",
   "public": "bandes d'amis, familles",
-  "concept": "hors référentiel",
+  "concept": "PILOTE-C06",
   "langue": "fr",
   "legende": "Envoie ça au groupe. Chacun se reconnaîtra.",
   "fichiers": [
@@ -745,8 +695,8 @@
   "sources": [],
   "blocages": [
    {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+    "code": "GEO_UNKNOWN",
+    "motif": "Lieu à confirmer : P-203."
    }
   ]
  },
@@ -756,7 +706,7 @@
   "format": "carrousel",
   "famille": "Island Guide",
   "public": "tout le monde",
-  "concept": "hors référentiel",
+  "concept": "PILOTE-C07",
   "langue": "fr",
   "legende": "Éclipse totale à Djerba, le lundi 2 août 2027. Tu gardes tes lunettes d'éclipse tant qu'il reste un bout de soleil.\n\nPhoto : Noomen9, CC BY-SA 4.0, recadrée.",
   "fichiers": [
@@ -801,16 +751,16 @@
   ],
   "assets": [
    "P-222",
-   "P-163",
+   "P-094",
    "VDM-P015",
    "c136"
   ],
   "cout": 0,
   "promesse": "On donne envie de venir à un autre moment, sans graphique.",
-  "alt": "Un arbre en fleurs ; un cheval dans l'eau turquoise ; des olives sur l'arbre ; un palmier devant des nuages d'hiver.",
+  "alt": "Un arbre en fleurs ; une plage vue sous un filet blanc, des parasols de paille ; des olives sur l'arbre ; un palmier devant des nuages d'hiver.",
   "mots_image": [
    "En février",
-   "En juillet",
+   "En été",
    "En novembre",
    "En hiver"
   ],
@@ -818,8 +768,8 @@
   "sources": [],
   "blocages": [
    {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+    "code": "GEO_UNKNOWN",
+    "motif": "Lieu à confirmer : P-094."
    }
   ]
  },
@@ -862,7 +812,7 @@
   "format": "story",
   "famille": "This or That",
   "public": "communauté",
-  "concept": "hors référentiel",
+  "concept": "PILOTE-Q02",
   "langue": "fr",
   "legende": "",
   "fichiers": [
@@ -883,8 +833,8 @@
   "sources": [],
   "blocages": [
    {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
+    "code": "GEO_UNKNOWN",
+    "motif": "Lieu à confirmer : P-098."
    }
   ]
  },
@@ -942,7 +892,7 @@
   "format": "photo",
   "famille": "Food & Lifestyle",
   "public": "gourmands",
-  "concept": "hors référentiel",
+  "concept": "PILOTE-G02",
   "langue": "fr",
   "legende": "Une dorade, du citron, et la mer à trois mètres.",
   "fichiers": [
@@ -959,12 +909,7 @@
   ],
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "G03",

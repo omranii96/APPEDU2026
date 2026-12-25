@@ -1,0 +1,191 @@
+# type|saisons (h p e a, r = Ramadan estimé, * = toute l'année)|jours (1 lundi à 7 dimanche, * = tous)|concept|idée (pour C : la question telle qu'on la pose)|interaction|condition
+# SERVICE : une seule ligne utile sur une belle image du jour
+S|*|1|186|La météo de la semaine sur une photo du ciel de ce matin.|aucune|Prévision datée du matin
+S|h|1|203|L'heure à laquelle il fait nuit ce soir, sur une rue déjà bleue.|aucune|Calcul astronomique du lieu
+S|e|1|187|Un ventilateur, une pastèque, et l'heure où ça redevient supportable dehors.|aucune|Prévision officielle ; alerte éventuelle
+S|p|1|188|Un pied dans l'eau et la température du jour.|aucune|Relevé daté, même source
+S|a|1|188|On se baigne encore ? La mer ce matin et sa température.|aucune|Relevé daté
+S|*|2|114|Le marché de demain : le nom du village sur un couffin vide.|aucune|Jour de marché confirmé
+S|*|2|191|Le tableau des arrivées à l'aéroport et quelqu'un qui attend devant.|aucune|Autorisation ; image du jour
+S|h|2|108|Tu arrives cette semaine ? Une écharpe ou pas, en une photo.|aucune|Prévision à trois jours
+S|e|2|189|Un drapeau qui claque ou qui dort : le vent du jour en trois secondes.|aucune|Vidéo du jour ; pas un avis de sécurité
+S|*|3|200|Le bac d'Ajim ce matin : la file, en une photo, avec l'heure.|aucune|Constat sur place ; retirer après deux heures
+S|*|3|199|La pharmacie de garde de ce soir, avec le lien officiel.|lien|Liste officielle du jour ; sinon ne rien publier
+S|a|3|189|Les palmes ce matin : ça bouge un peu, beaucoup, ou pas du tout.|aucune|Vidéo du jour
+S|p|3|203|Le soleil se couche un peu plus tard ce soir. L'heure, sur le ciel d'hier.|aucune|Calcul astronomique
+S|*|4|204|Le taux de change du jour, posé sur une photo de monnaie et de café.|aucune|Banque centrale, date et heure
+S|*|4|202|Ce qui se passe demain soir : une seule affiche, photographiée dans la rue.|lien|Confirmation de l'organisateur
+S|e|4|188|Le thermomètre dans la mer, ce matin, sans commentaire.|aucune|Mesure faite sur place
+S|h|4|189|Le port ce matin : ça tape ou c'est calme, en dix secondes.|aucune|Vidéo du jour
+S|*|5|187|Le ciel du week-end en deux mots : un pour samedi, un pour dimanche.|aucune|Prévision du vendredi
+S|*|5|195|Une sortie pour ce week-end, une seule, avec le lien.|lien|Confirmation ; sinon rien
+S|*|5|111|Un rideau de fer baissé : fais tes courses samedi, dimanche c'est fermé.|aucune|Appel aux commerces le jour même
+S|e|6|109|La plage la plus calme ce matin, filmée il y a dix minutes.|aucune|Vidéo du jour, lieu exact
+S|h|6|112|Il pleut à Houmt Souk ? Un endroit au chaud, ouvert cet après-midi.|aucune|Seulement s'il pleut ; ouverture confirmée
+S|p|6|109|Pique-nique ou pas ? Le ciel à neuf heures.|aucune|Photo du jour
+S|a|6|195|Un chemin au soleil et l'heure où il fait bon y marcher.|aucune|Lieu et accès
+S|*|6|104|Un taxi, la nuit, et le numéro d'un chauffeur qui est d'accord.|aucune|Accord du chauffeur
+S|*|7|203|L'heure du coucher du soleil ce soir, sur le ciel d'hier.|aucune|Calcul du jour
+S|*|7|199|Un souci ce dimanche ? Les urgences et la pharmacie de garde en lien.|lien|Sources officielles du jour
+S|*|7|205|Une bonne nouvelle de l'île, une seule, avec une photo.|lien|Source datée ; sinon rien
+S|r|*|203|L'heure de la rupture du jeûne ce soir, sur une rue de Djerba.|aucune|Horaire officiel ; date de Ramadan à confirmer
+S|r|2|111|Une vitrine allumée après la rupture du jeûne et son nom.|aucune|Accord ; ouverture du jour
+S|r|4|195|Où on sort ce soir après neuf heures : une place, une chaise, un thé.|aucune|Vidéo ou photo du jour
+# EDITORIAL : une image, presque jamais de mots
+E|h|*|126|La buée sur la fenêtre d'une cuisine et une voix derrière qui demande si tu as mis des chaussettes.|aucune|Accord ; voix réelle
+E|h|*|44|Le meilleur coin de soleil de la place d'El May à 11 h, trouvé en suivant les anciens.|aucune|Accord des personnes
+E|h|*|39|Un beignet partagé en deux parts pas du tout égales.|aucune|Vidéo réelle
+E|h|*|184|Un champ tout vert, filmé à hauteur de genou, avec le vent dedans.|aucune|Vidéo du jour
+E|h|*|171|Trente secondes de lagune au téléobjectif, sans parler, depuis notre place habituelle.|aucune|À distance ; présence réelle
+E|h|*|60|Un pêcheur montre ses gants d'hiver, et le trou dans le gauche.|aucune|Accord
+E|h|*|43|Un café aux vitres embuées où personne n'est pressé de sortir.|aucune|Accord du café
+E|h|*|162|Un manteau par-dessus une fouta, vu au marché ce matin.|aucune|Accord de la personne
+E|h|*|175|Le bidon d'huile neuve qui voyage de maison en maison, avec les prénoms au marqueur.|aucune|Accord
+E|h|*|5|Dix secondes de mer qui tape, filmées à l'abri d'un mur.|aucune|Sécurité
+E|h|*|23|Un jour d'hiver où quelqu'un se baigne quand même. On lui demande juste si ça va.|aucune|Accord
+E|h|*|73|Une couverture de plus au pied d'un lit de maison d'hôtes.|aucune|Accord
+E|h|*|70|Une théière qui chauffe pendant que la pluie tombe dans la cour, vue de la porte.|aucune|Vidéo du jour
+E|h|*|146|Houmt Souk à 8 h : on compte les boutiques ouvertes en marchant.|aucune|Jour ordinaire
+E|p|*|176|Une seule fleur, prise au ras du sol, et le nom du village.|aucune|Photo du jour
+E|p|*|54|Un guidon, une route plate et le bruit du vent dans le micro.|aucune|Caméra fixée au vélo
+E|p|*|1|Un orteil dans l'eau encore froide et la tête qui va avec.|aucune|Accord
+E|p|*|172|Un oiseau entendu ce matin et quelqu'un qui l'imite très mal.|aucune|Accord
+E|p|*|92|Le bougainvillier d'un voisin qui a décidé de passer chez l'autre voisin.|aucune|Accord si maison reconnaissable
+E|p|*|152|Un mur à moitié repeint. On revient demain pour l'autre moitié.|aucune|Revenir vraiment le lendemain
+E|p|*|182|Ce qui sort de terre cette semaine dans un champ de Mahboubine.|aucune|Photo du jour
+E|p|*|30|Un petit-déjeuner posé sur un muret, avec un chat qui étudie la situation.|aucune|Vidéo réelle
+E|p|*|78|Le jour où on remplit la piscine : trois heures de tuyau en quinze secondes.|aucune|Accord
+E|p|*|174|Celui qui grimpe au palmier demande qu'on lui lance sa bouteille d'eau.|aucune|Sécurité ; accord
+E|p|*|180|Cinq objets ramassés sur dix mètres de plage, posés en ligne.|aucune|Ramasser et jeter vraiment
+E|p|*|44|Un café rouvre sa terrasse : la première chaise qu'on déplie.|aucune|Date réelle
+E|p|*|17|Une plage avant la saison, avec les traces du vent dans le sable.|aucune|Photo du jour
+E|p|*|85|La confiture des oranges du jardin, encore tiède, et un doigt dedans.|aucune|Fruit réel de la maison
+E|e|*|177|Trois figues de Barbarie ouvertes en dix secondes.|aucune|Accord du vendeur
+E|e|*|39|Une glace qui perd contre le soleil, sans pitié.|aucune|Vidéo réelle
+E|e|*|11|Le coffre d'une famille qui va à la plage, vidé pièce par pièce.|aucune|Accord
+E|e|*|185|Quinze secondes de cigales et rien d'autre à voir qu'une branche.|aucune|Son du jour
+E|e|*|126|Les volets fermés à 14 h, une rue vide, un seul chat en service.|aucune|Rue réelle
+E|e|*|88|Un matelas gonflable qui part sans son propriétaire.|aucune|Objet récupéré
+E|e|*|13|La cour, la nuit, les pieds de tout le monde sur la même table basse.|aucune|Accord
+E|e|*|26|Une pastèque choisie à l'oreille : le vendeur tape, on écoute, on fait semblant d'avoir compris.|aucune|Accord du vendeur
+E|e|*|52|Une voile de kite qui sèche et prend plus de place que la voiture.|aucune|Vidéo réelle
+E|e|*|145|Le sable dans la salle de bain, preuve d'une bonne journée.|aucune|Photo réelle
+E|e|*|163|Un mariage entendu de loin et des fenêtres qui s'ouvrent pour écouter.|aucune|Pas de morceau identifiable ; pas d'invités filmés
+E|e|*|76|Les rideaux qui bougent dans une chambre où quelqu'un dort encore.|aucune|Accord
+E|e|*|217|Midoun à une heure du matin, plus de monde qu'à midi.|aucune|Vidéo du soir même
+E|e|*|124|Un sachet de figues qui espère passer en cabine.|aucune|Accord
+E|a|*|183|Une datte goûtée au pied de l'arbre et la main qui en reprend une.|aucune|Accord du propriétaire
+E|a|*|41|Du pain qui boit l'huile, filmé jusqu'au bout.|aucune|Vidéo réelle
+E|a|*|175|Les filets qu'on secoue au-dessus d'un sac, le bruit d'abord, l'image après.|aucune|Accord
+E|a|*|19|Des gens qui sortent sur le pas de la porte pour sentir la pluie.|aucune|Jour réel ; accord
+E|a|*|114|Une grenade ouverte au couteau, et des doigts tout rouges.|aucune|Vidéo réelle
+E|a|*|68|Un point rose au loin et une voix qui dit « tu les vois, là ? non, là ».|aucune|Présence réelle ; distance
+E|a|*|23|La mer d'automne et les trois derniers baigneurs.|aucune|Vidéo du jour
+E|a|*|77|Les transats qu'on rentre pour l'hiver, sauf un.|aucune|Accord
+E|a|*|238|Le cahier neuf d'un écolier et la première tache.|aucune|Accord des parents ; prénom caché
+E|a|*|157|Le moteur du moulin quand il démarre, son à fond.|aucune|Moulin réellement en marche
+E|a|*|174|Une palme sèche devenue balai, dans les mains de celle qui balaie avec.|aucune|Accord
+E|a|*|184|La même route qu'en août, vide, filmée depuis le même virage.|aucune|Image d'août à garder
+E|*|1|146|Un rideau de fer qui s'ouvre à Houmt Souk et le premier bonjour du commerçant.|aucune|Accord
+E|*|1|15|Dix secondes de vent dans une palme, à regarder avant ta réunion.|aucune|Vidéo sans texte
+E|*|1|3|Quelqu'un qui attend aux arrivées avec un sac de pain.|aucune|Accord ; aéroport d'accord
+E|*|1|150|Un détail de fresque à Erriadh, de si près qu'on ne sait pas ce que c'est.|aucune|Artiste crédité
+E|*|2|104|Un trajet en louage vu de la place du milieu.|aucune|Accord des voisins
+E|*|2|165|Une poignée de porte, le nom de la rue, rien d'autre.|aucune|Accord si maison habitée
+E|*|2|115|Un petit panier qu'on finit de tresser devant nous.|aucune|Accord
+E|*|2|149|Un pot encore mou qu'on n'a pas le droit de toucher. Quelqu'un touche.|aucune|Accord du potier
+E|*|2|201|Une boutique qui vient d'ouvrir : la vitrine et le sourire du premier jour.|aucune|Ouverture constatée ; publicité signalée si payée
+E|*|3|35|La brik qui sort de l'huile, trois secondes, son au maximum.|aucune|Son réel
+E|*|3|31|Le poisson du jour au marché et la main qui le présente fièrement.|aucune|Accord
+E|*|3|46|Quelqu'un dit que cette harissa ne pique pas, avec les yeux qui pleurent.|aucune|Adulte volontaire
+E|*|3|28|Le fond du plat de riz, la partie que tout le monde veut.|aucune|Vidéo réelle
+E|*|3|45|Une grand-mère montre avec les doigts la quantité de sel. On n'est pas plus avancés.|aucune|Accord
+E|*|4|224|Une photo du téléphone, prise en marchant, avec le lieu écrit dessus.|aucune|Lieu exact
+E|*|4|153|Le même minaret vu de trois rues différentes.|aucune|Vue de l'extérieur
+E|*|4|71|Trois couleurs vues au marché, trois photos à la suite.|aucune|Photos du jour
+E|*|4|166|Dix secondes d'eau des deux côtés de la route à El Kantara.|aucune|Passager qui filme
+E|*|4|160|Une photo ancienne à gauche, le même endroit ce matin à droite.|aucune|Droits de l'archive ; lieu prouvé
+E|*|5|53|L'équipage prépare le bateau de demain : les cordes, la glace, le café.|aucune|Accord
+E|*|5|51|Un cheval qui refuse d'avancer et son cavalier qui fait semblant que c'est prévu.|aucune|Accord
+E|*|5|71|Un sac de courses vidé sur une table, tout ce qu'il faut pour le week-end.|aucune|Courses réelles
+E|*|5|11|Un chemin de sable, filmé jusqu'au moment où on voit la mer.|aucune|Lieu cité si les habitants sont d'accord
+E|*|5|59|Coulisses du Reel du jour : la prise où tout tombe.|aucune|Vrai raté de tournage
+E|*|6|56|Un enfant raconte sa journée avec les bras.|aucune|Accord des parents
+E|*|6|79|Une fenêtre de chambre qu'on ouvre en grand sur la rue.|aucune|Accord de l'hébergement
+E|*|6|134|Un vieil objet de cuisine sur une table, et la main qui s'en sert.|aucune|Accord
+E|*|6|156|Un établi en désordre et l'artisan qui trouve son outil en une seconde.|aucune|Accord
+E|*|6|72|Des chaussures pleines de sable posées devant une porte.|aucune|Photo réelle
+E|*|7|130|Une table du dimanche juste après le repas, avec les noyaux et les miettes.|aucune|Accord
+E|*|7|95|Des gens assis dehors en fin de journée, de dos, et leurs éclats de rire.|aucune|Accord
+E|*|7|133|Un vocal de mère qui commence par « rien, je voulais juste ».|aucune|Vocal réel donné avec accord, extrait court
+E|*|7|125|Les restes emballés dans du papier alu, un paquet par cousin.|aucune|Accord
+E|*|7|10|Le ciel cinq minutes après le coucher, quand tout le monde est déjà parti.|aucune|Photo du soir même
+E|*|*|185|Un son de l'île, écran noir, cinq secondes.|aucune|Lieu et origine du son notés
+E|*|*|137|Un mot d'ici, dit par trois personnes, trois accents.|aucune|Relecture par un locuteur
+E|*|*|227|Un chat de l'île, son quartier et son occupation du moment.|aucune|Photo réelle
+E|*|*|21|Un bout de chemin, un scooter à l'arrêt, et quelqu'un qui dit bonjour.|aucune|Accord
+E|*|*|43|Deux chaises vides devant un café, puis les habitués qui arrivent.|aucune|Accord
+E|*|*|122|Une façon de dire « ça va » qui veut dire que non, jouée en trois secondes.|aucune|Relecture ; volontaire adulte
+E|*|*|14|Un reflet dans une vitrine : à l'intérieur le pain, dehors la rue.|aucune|Accord de la boutique
+E|*|*|148|Le quai d'Ajim avec quelqu'un qui repeint sa barque, un peu chaque jour.|aucune|Accord ; suivi réel
+E|*|*|64|Un banc libre, là, maintenant, avec la vue qui va avec.|aucune|Photo du jour
+E|*|*|169|Le bruit d'un métier à tisser et deux pieds qui dansent dessous.|aucune|Accord
+E|r|*|38|La rue cinq minutes avant la rupture du jeûne : vide, avec un seul scooter qui se dépêche.|aucune|Date à confirmer ; vidéo du jour
+E|r|*|34|La file devant la pâtisserie le soir et la première boîte qui sort.|aucune|Date à confirmer ; accord
+E|r|*|38|Le plat qu'une voisine fait passer par-dessus le mur.|aucune|Date à confirmer ; accord
+E|r|*|95|Les cartes et le thé, une heure du matin, un seul gagnant et beaucoup de mauvaise foi.|aucune|Date à confirmer ; accord des joueurs
+E|r|*|30|La cuisine allumée avant l'aube, une seule cuillère qui tourne.|aucune|Date à confirmer ; accord
+E|r|*|43|Le premier café du soir, filmé juste sur le visage.|aucune|Date à confirmer ; accord
+E|r|*|71|Le marché de l'après-midi en Ramadan et les couffins qui débordent.|aucune|Date à confirmer ; accord
+# COMMUNAUTE : la question telle qu'on la pose, 15 mots au plus
+C|*|1|129|Tu nous regardes d'où ce matin ?|question|Rarement
+C|*|1|237|Filme le vent, sans filmer un arbre.|partage|Repartager avec accord
+C|*|1|237|Une photo de Djerba sans la mer. Tu as ça ?|partage|Repartager avec accord
+C|*|1|237|Ta plus vieille photo de l'île, tu la retrouves ?|partage|Accord et date
+C|*|1|127|Un son de Djerba qui te manque ? On va l'enregistrer.|question|Tenir la promesse dans la semaine
+C|*|2|135|La salade grillée : fourchette ou couteau ?|sondage|Donner le résultat le lendemain
+C|*|2|117|Fenêtre ou milieu, dans le louage ?|sondage|Résultat réel
+C|*|2|107|Ta plus belle bêtise de premier séjour ?|question|Anonyme si demandé
+C|*|2|212|Djerba ou pas Djerba, cette photo ?|quiz|Lieu prouvé, réponse le soir
+C|*|2|49|Il y a quoi dans ta valise que personne ne comprend ?|question|Accord pour citer
+C|*|3|46|Harissa : avant, pendant ou jamais ?|sondage|Résultat réel
+C|*|3|50|La recette que tu rates toujours ?|question|Demander l'astuce à une cuisinière
+C|*|3|207|Ce matin tu as mangé quoi, honnêtement ?|partage|Repartager avec accord
+C|*|3|37|La tête du poisson : tu la prends ou tu la passes ?|sondage|Résultat réel
+C|*|3|42|Sucré ou salé, le matin ?|sondage|Résultat réel
+C|*|4|138|La photo d'un abonné, en entier, avec son prénom.|aucune|Accord écrit et crédit
+C|*|4|224|Ton fond d'écran, il est d'ici ? Montre.|partage|Accord pour repartager
+C|*|4|210|C'est où, ça ?|quiz|Gros plan ; lieu exact donné le soir
+C|*|4|209|Quel village ? Trois secondes.|quiz|Réponse le soir
+C|*|5|215|Bateau ou poterie ce week-end ?|sondage|Résultat réel
+C|*|5|194|On teste quoi la semaine prochaine ?|question|Tester vraiment
+C|*|5|75|Tu nous organises une journée ? On commence où ?|question|Contact seulement avec accord
+C|*|5|206|Ce soir : la mer ou le village ?|sondage|Résultat réel
+C|*|6|142|Une bonne adresse, mais pas un restaurant ?|question|Adresse visitée avant publication
+C|*|6|136|Ton village a quoi de plus que le voisin ? Reste gentil.|question|Modérer
+C|*|6|96|Première fois bientôt ? Pose ta question.|question|Réponses vérifiées
+C|*|6|103|Tu dors où : famille, location, hôtel ?|sondage|Résultat réel
+C|*|7|133|La phrase de ton père en voiture ?|question|Repartager avec accord
+C|*|7|125|Qui est toujours en retard le dimanche ? Pas de nom.|question|Humour ; pas de nom
+C|*|7|121|Un truc d'ici que tu fais encore, loin d'ici ?|question|Accord pour citer
+C|*|7|137|Un mot de chez toi ?|question|Relecture
+C|h|*|126|L'hiver chez mamie : combien de couvertures ?|sondage|Résultat réel
+C|h|*|240|Déjà venu en hiver ? Raconte.|question|Garder aussi le négatif
+C|h|*|38|Le plat que tu réclames quand il fait froid ?|question|Accord pour citer
+C|h|*|216|Janvier ou juillet, tu gardes lequel ?|sondage|Résultat réel
+C|p|*|1|Déjà mis un pied dans l'eau cette année ?|sondage|Résultat réel
+C|p|*|102|Printemps ou été, toi ?|sondage|Résultat réel
+C|p|*|208|On va voir quelle plage pour toi ?|question|Aller vraiment voir
+C|p|*|92|Ta fleur d'ici préférée ?|question|Accord pour citer
+C|e|*|221|Ta plage. Une seule.|question|Annoncer le nombre de votes
+C|e|*|124|Le poids de ta valise au retour ?|question|Accord pour citer
+C|e|*|132|Dix secondes de ton été, même mal filmées.|partage|Accord écrit
+C|e|*|140|Tes voisins de plage, tu connais leurs prénoms ?|sondage|Résultat réel
+C|e|*|128|Tu arrives quand ?|question|Prénom seulement
+C|a|*|145|Tu as retrouvé du sable où, cette semaine ?|question|Accord pour citer
+C|a|*|49|Il te reste de l'huile de cet été ?|sondage|Résultat réel
+C|a|*|134|Montre un objet de Djerba qui est chez toi.|partage|Accord
+C|a|*|168|Une question pour un ancien du village ? On la lui pose.|question|Rapporter la vraie réponse
+C|r|*|38|Il y a toujours quoi sur ta table, le soir ?|question|Date à confirmer ; accord pour citer
+C|r|*|127|Premier Ramadan loin de la maison : tu as appelé qui ?|question|Date à confirmer ; ton respectueux
+C|r|*|34|Tu prends quoi en premier dans la boîte de gâteaux ?|sondage|Date à confirmer ; résultat réel

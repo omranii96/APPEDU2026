@@ -2,7 +2,7 @@
 python3 construire.py --compte DOSSIER   (DOSSIER contient videos.json et photos.json du compte ; hors depot)"""
 import argparse, csv, json, re
 from pathlib import Path
-import fiches as F
+import fiches as F, compte as CP
 ICI = Path(__file__).resolve().parent; V3 = ICI.parent
 A = argparse.ArgumentParser(); A.add_argument("--compte", required=True); K = Path(A.parse_args().compte)
 J = lambda f: json.loads(Path(f).read_text("utf-8"))
@@ -11,13 +11,15 @@ ligne = [l.split(";") for l in (V3.parent / "quotidien/photos-libres/CREDITS.csv
 LIB = {l[0][:-4]: l for l in ligne if len(l) >= 3}; VDM = {m["asset_id"]: m for m in J(V3 / "mediatheque/01_REGISTRE_MEDIAS.json")}
 SOURCES = {f["id"]: f for g in "abc" for f in J(V3 / f"donnees/faits-{g}.json")}
 URL_L = {"CC0": "https://creativecommons.org/publicdomain/zero/1.0/", "domaine public": "https://creativecommons.org/publicdomain/mark/1.0/"}
-LIEUX = "Houmt Souk|Houmt-Souk|Erriadh|Djerbahood|Guellala|Ajim|Aghir|Midoun|Sidi Jmour|Sidi Mahrez|Seguia|Borj|Ras R|Lella Hadhria|Ghriba"
 STILL = {"taxi3": "057", "bac1": "060"}   # image tiree d'une video du compte
 assets = {}
 def compte(kind, n):
-    d = (VID if kind == "V" else PHO)[int(n)]; i = f"{kind}-{n}"; m = re.search(LIEUX, d.get("cap") or "")
-    assets[i] = dict(id=i, type="video" if kind == "V" else "photo", source_page=d["permalink"], date_capture=None, date_publication=d["date"], auteur=None, licence=None, droits_statut="RIGHTS_UNKNOWN",
-        lieu=m[0] if m else None, preuve_geo=f"lieu cité dans la légende d'origine du compte : {m[0]}" if m else None, cout=0, note=F.DR); return i
+    d = (VID if kind == "V" else PHO)[int(n)]; i = f"{kind}-{n}"
+    lieu = CP.LIEU.get(i); autre = CP.AUTRE.get(i) or (re.search(CP.CREDIT, d.get("cap") or "", re.I) and "la légende d'origine crédite quelqu'un d'autre")
+    assert not autre, f"{i} : {autre}"
+    assets[i] = dict(id=i, type="video" if kind == "V" else "photo", source_page=d["permalink"], date_capture=None, date_publication=d["date"], auteur="Visit Djerba", licence="proprietaire", preuve=CP.AUTEUR, droits_statut="OK", commercial=True, adaptation=True,
+        droits_personnes="sans objet", droits_oeuvres="sans objet", droits_audio=("à écouter avant de publier" if i == "V-031" else "sans objet") if kind == "V" else None,
+        note="Personne de reconnaissable dans les plans utilisés, vérifié à l'image. Son d'origine retiré, sauf V-031.", lieu=lieu, preuve_geo="lieu écrit dans la légende d'origine ou sur la vidéo" if lieu else None, cout=0); return i
 def media(p):
     p = str(p); k = p.replace("/V/", "").replace(".jpg", "")
     if k in VDM:
@@ -30,11 +32,12 @@ def media(p):
             preuve="fiche Wikimedia Commons lue à la collecte", commercial=True, adaptation=True, droits_personnes="sans objet" if k not in ("c061", "c087") else "à vérifier : personnes de 1960, non nommées", droits_oeuvres="sans objet", droits_statut="OK", lieu="Djerba", preuve_geo="fiche et catégorie Wikimedia Commons sur Djerba", cout=0); return k
     n = STILL.get(k, k); return compte("V" if p.startswith("/V/") else "P", n)
 B = lambda code, motif: dict(code=code, motif=motif); LIENS = lambda c: sorted({SOURCES[k]["url"] for k in c if SOURCES[k].get("url")})
-CONFIRMER = B("RIGHTS_UNKNOWN", "Vos images : dites-nous que c'est bien vous qui les avez faites, ou qui les a faites.")
 MONT = {m["id"]: [re.sub("<[^>]+>", " ", x[1]) for x in m["textes"]] for m in J(V3 / "montage/montages.json")}
 posts = []
-def post(id_, titre, format_, famille, public, concept, legende, fichiers, assets_, **k): posts.append(dict(id=id_, titre=titre, format=format_, famille=famille, public=public, concept=concept, langue="fr", legende=legende, fichiers=fichiers, assets=assets_, cout=0, **k))
-def blocages(ids, *plus): return ([CONFIRMER] if any(i[:2] in ("V-", "P-") for i in ids) else []) + list(plus)
+def post(id_, titre, format_, famille, public, concept, legende, fichiers, assets_, **k): posts.append(dict(id=id_, titre=titre, format=format_, famille=famille, public=public, concept=f"PILOTE-{id_}" if concept == "hors référentiel" else concept, langue="fr", legende=legende, fichiers=fichiers, assets=assets_, cout=0, **k))
+def blocages(ids, *plus):
+    s = [i for i in ids if assets.get(i, {}).get("type") != "illustration" and not assets.get(i, {}).get("lieu")]
+    return ([B("GEO_UNKNOWN", "Lieu à confirmer : " + ", ".join(s) + ".")] if s else []) + list(plus)
 for i, t, fam, pub, con, plans, son, script, leg, pourquoi, savoir, alt in F.R:
     a = [compte("V", n) for n in plans.split(" · ")]; post(i, t, "reel", fam, pub, con, leg, [f"rendus/{i}.mp4"], a, script=script, mots_image=MONT[i], son=son, promesse=pourquoi, a_savoir=savoir, alt=alt, claims=[], sources=[], blocages=blocages(a))
 for i, t, fam, pub, con, ph, leg, pourquoi, savoir in F.P:

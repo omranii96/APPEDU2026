@@ -1,0 +1,34 @@
+# date|slot|concept|idée|interaction|condition
+2027-01-01|2|228|Le premier café de 2027 sur l'île et la buée dessus.|aucune|Vidéo du jour
+2027-01-01|3|128|Tu viens quand, en 2027 ?|question|Une seule fois
+2027-02-07|2|38|Une table qu'on prépare et une lune qu'on cherche.|aucune|Date à confirmer selon la lune
+2027-03-09|3|34|Il reste combien de gâteaux chez toi ?|sondage|Veille de l'Aïd, date à confirmer
+2027-03-10|2|135|Aïd mabrouk, dit par six familles, une seconde chacune.|aucune|Date à confirmer selon la lune ; accord
+2027-03-20|2|130|Un drapeau à une fenêtre de Houmt Souk ce matin, 20 mars.|aucune|Photo du jour
+2027-05-17|2|135|Aïd mabrouk : la fumée au-dessus des cours, filmée du toit.|aucune|Date à confirmer selon la lune ; accord
+2027-05-25|1|154|La Ghriba ces jours-ci : une lumière, et le lien vers les accès.|lien|Dates et consignes officielles
+2027-07-02|1|166|Un mois avant le 2 août : une paire de vraies lunettes d'éclipse sur un muret.|aucune|Norme et horaires officiels
+2027-07-19|1|166|Un ciel du matin, et le nombre de jours jusqu'au 2 août.|aucune|Photo du jour
+2027-07-26|1|166|Dans une semaine : le sac est prêt, lunettes d'éclipse sur le dessus.|aucune|Consignes officielles
+2027-07-30|1|166|Le ciel annoncé pour lundi, sans rien promettre.|aucune|Prévision datée
+2027-08-01|1|166|C'est demain matin, vers 10 h 09. Garde tes lunettes d'éclipse à la main.|aucune|Horaires et consignes officiels
+2027-08-01|3|166|Demain matin, tu regardes avec qui ?|question|Accord pour citer
+2027-08-02|1|166|C'est aujourd'hui. Mets tes lunettes d'éclipse et lève la tête.|aucune|À publier avant 8 h 30 ; consignes officielles
+2027-08-02|2|166|Le son de la plage quand la lumière s'en va.|aucune|Jour J ; aucune image du soleil sans filtre
+2027-08-02|3|166|Montre ta tête, pas le soleil.|partage|Accord écrit
+2027-08-03|3|166|Un mot pour hier matin. Un seul.|question|Accord pour citer
+2027-08-13|2|34|Un bol d'assida avant et après le passage des enfants.|aucune|Mouled, date à confirmer selon la lune
+2027-12-31|2|22|Minuit moins dix dans une maison où tout le monde dort déjà.|aucune|Accord
+2027-12-31|3|132|Ta meilleure journée ici en 2027 ?|question|Accord pour citer
+2028-01-27|2|38|Une liste de courses barrée au fur et à mesure, veille de Ramadan.|aucune|Date à confirmer selon la lune
+2028-02-26|2|135|Aïd mabrouk : des petites chaussures neuves qui font du bruit sur le carrelage.|aucune|Date à confirmer selon la lune ; accord
+2028-02-29|3|110|Un jour de plus. Tu en fais quoi ?|question|Accord pour citer
+2028-03-20|2|130|La rue de Midoun avec les drapeaux, dix secondes.|aucune|Vidéo du jour
+2028-04-18|2|170|Une porte qui n'est pas ouverte d'habitude, et une main qui pousse.|aucune|Mois du patrimoine ; accès à vérifier
+2028-05-05|2|135|Aïd mabrouk : celui qui avait promis de laver la grille.|aucune|Date à confirmer selon la lune ; accord
+2028-05-14|1|154|La Ghriba ces jours-ci : une bougie, et le lien vers les accès.|lien|Annonce officielle
+2028-08-02|2|166|Il y a un an à cette heure-ci. La même plage, en plein soleil.|aucune|Même cadrage qu'en 2027
+2028-08-02|3|166|Tu étais où pendant l'éclipse ?|question|Accord pour citer
+2028-08-03|2|34|Une cuillère, un bol, et les premières secondes de silence du Mouled.|aucune|Date à confirmer selon la lune
+2028-12-31|2|228|La dernière lumière de 2028 sur le port, sans discours.|aucune|Vidéo du jour
+2028-12-31|3|206|2029 : on va où en premier ?|question|Publier la réponse en janvier
