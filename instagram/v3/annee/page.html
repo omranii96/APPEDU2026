@@ -37,7 +37,7 @@ const fmt=p=>p.f=='Reel'?'Reel':p.n>1?'Carrousel, '+p.n+' images':'Photo';
 function grille(){$('n').innerHTML=M.map((m,i)=>`<button data-m="${i}" aria-pressed="${i==mois}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('');
 $('g').innerHTML=P.map((p,i)=>mo(p)!=mois?'':`<button data-i="${i}" class="${R[p.id]?'r':''}" aria-label="${fmt(p)}, ${dt(p)}"><img alt="" data-s="i${mm(p)}/${p.f=='Reel'?p.id:p.id+'-1'}.jpg"><span>${+p.d.slice(8)}${p.f=='Reel'?' · vidéo':p.n>1?' · '+p.n:''}</span></button>`).join('');remplir()}
 function ouvrir(i){cur=(i+P.length)%P.length;const p=P[cur];$('car').innerHTML=p.f=='Reel'?`<video controls playsinline loop preload="metadata" data-s="v${mm(p)}/${p.id}.mp4"></video>`:Array.from({length:p.n},(_,k)=>`<img alt="Image ${k+1}" data-s="i${mm(p)}/${p.id}-${k+1}.jpg">`).join('');remplir();$('car').scrollLeft=0;
-$('q').textContent=dt(p)+', 19 h';$('f').textContent=fmt(p);$('l').textContent=p.l;$('rv').setAttribute('aria-pressed',!!R[p.id]);if(!$('dl').open)$('dl').showModal()}
+$('q').textContent=dt(p)+', '+p.h+' h';$('f').textContent=fmt(p);$('l').textContent=p.l;$('rv').setAttribute('aria-pressed',!!R[p.id]);if(!$('dl').open)$('dl').showModal()}
 $('n').onclick=e=>{const b=e.target.closest('button');if(b){mois=+b.dataset.m;grille();$('n').children[mois].focus()}};
 $('g').onclick=e=>{const b=e.target.closest('button');if(b)ouvrir(+b.dataset.i)};
 $('rv').onclick=()=>{const p=P[cur];if(R[p.id])delete R[p.id];else R[p.id]=1;$('rv').setAttribute('aria-pressed',!!R[p.id]);try{localStorage.vd2027=JSON.stringify(R)}catch(e){}grille()};

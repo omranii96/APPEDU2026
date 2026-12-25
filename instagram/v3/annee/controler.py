@@ -6,6 +6,7 @@ from lire import fiches
 ICI = Path(__file__).resolve().parent; V3 = ICI.parent; sys.path.insert(0, str(V3 / "gabarits")); import cadres as K
 REG = {m["id"]: m for m in json.loads((V3 / "mediatheque/media_registry.json").read_text("utf-8"))}
 PILOTE = {"VDM-P004": ("Noomen9", "CC BY-SA 4.0"), "VDM-P015": ("Hegor", "CC BY-SA 3.0")}
+HEURE = {"0802P": "08:00"}   # l'eclipse a lieu le matin
 INTERDITS = {f"D{n:03d}" for n in range(235, 245)}   # Hessi Jerbi : Zarzis, pas Djerba
 def credits(f):
     L = []
@@ -42,7 +43,7 @@ def main(images, reels):
         with ThreadPoolExecutor(4) as x: test("Reels : 1080x1920, piste son, 3 a 90 s", [r for r in x.map(v, [f for f in F if "plans" in f]) if r])
     with open(ICI / "calendrier-2027.csv", "w", encoding="utf-8-sig", newline="") as h:
         w = csv.writer(h, delimiter=";"); w.writerow(["date", "heure", "id", "format", "mots_a_l_image", "legende", "cadre", "images", "statut"])
-        for f in F: w.writerow([f["date"], "19:00", f["id"], f["format"], " / ".join(filter(None, (re.sub("<br>", " ", m) for m in mots(f)))), f["legende"] + credits(f), (f.get("modele") if "slides" in f else "reel") if cadre(f) else "photo pleine", n(f) or "", "produit, a valider"])
+        for f in F: w.writerow([f["date"], HEURE.get(f["id"], "19:00"), f["id"], f["format"], " / ".join(filter(None, (re.sub("<br>", " ", m) for m in mots(f)))), f["legende"] + credits(f), (f.get("modele") if "slides" in f else "reel") if cadre(f) else "photo pleine", n(f) or "", "produit, a valider"])
     return ok
 if __name__ == "__main__":
     A = argparse.ArgumentParser(); A.add_argument("--images"); A.add_argument("--reels"); a = A.parse_args(); sys.exit(not main(a.images, a.reels))
