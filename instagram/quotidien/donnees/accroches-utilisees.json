@@ -34,5 +34,23 @@
   "cle": "carrousel",
   "texte": "Tu applaudis à l’atterrissage ? Sois honnête.",
   "levier": "humour"
+ },
+ {
+  "jour": "2026-12-26",
+  "cle": "carrousel",
+  "texte": "Dans mon bagage, il y a toujours…",
+  "levier": "completer"
+ },
+ {
+  "jour": "2026-12-27",
+  "cle": "6-hotel",
+  "texte": "Tu te réveilles ici demain. Tu fais quoi en premier ?",
+  "levier": "projection"
+ },
+ {
+  "jour": "2026-12-27",
+  "cle": "9-spot",
+  "texte": "Tu y vas à quelle heure, toi ?",
+  "levier": "avis"
  }
 ]

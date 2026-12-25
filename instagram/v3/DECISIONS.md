@@ -58,3 +58,6 @@ Même propriétaire, donc réutilisables ici, à trois conditions : le lieu est 
 
 ## 2027 : quatre publications par semaine
 Le calendrier d'idées prévoyait une publication par jour, dont beaucoup à tourner (interviews, familles, artisans). L'édition 2027 ne garde que ce que de vraies images montrent : 208 publications, en plus du carrousel de midi. Les idées à tourner restent dans `calendrier/feed.csv`.
+
+## 26 décembre 2026 : publication lancée
+Le propriétaire a demandé la publication automatique de 2027 et, tous les jours, du carrousel météo, vols et pharmacies, « généré le jour même pour que ce soit sûr ». `publier.py` refuse un carrousel de plus de trois heures. Les fichiers finis de 2027 sont rangés dans un dépôt privé ; chacun ne devient public qu'au moment de sa publication. Pour retirer une publication : écrire son identifiant dans `annee/retirees.txt`.

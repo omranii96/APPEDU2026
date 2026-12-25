@@ -51,5 +51,5 @@ def composer(D, auj, demain, fond=None):
 def legende(D, auj, demain, phrase="", fond=None):
     """Courte : les horaires et les numeros sont sur les images, on ne les recopie pas."""
     s = (["OACA"] if "arrivees" in D or "departs" in D else []) + (["MET Norway, CC BY 4.0"] if "meteo" in D else []) + (["pharmaciedegarde.tn et djerba.com.tn"] if "pharmacies" in D else [])
-    l = [phrase or "Tu atterris demain ? On t’attend.", "Pharmacies : appelle avant de te déplacer." if "pharmacies" in D else "", "Sources : " + ", ".join(s) + "." + (f"\n{fond['credit']}, recadrée." if fond else "")]
+    l = [phrase or "Tu atterris demain ? On t’attend.", f"Demain, {M.date_fr(demain)} : la météo et les vols." if len(D) > ("pharmacies" in D) else "", "Pharmacies : appelle avant de te déplacer." if "pharmacies" in D else "", "Sources : " + ", ".join(s) + "." + (f"\n{fond['credit']}, recadrée." if fond else "")]
     return "\n\n".join(x for x in l if x)

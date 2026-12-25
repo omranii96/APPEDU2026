@@ -7,7 +7,7 @@ Référence : `pack/01_PROMPT_MAITRE_VISIT_DJERBA.md`, puis 05 (pilote), 06 (sou
 - **Droits inconnus = bloqué.** Les photos et vidéos déjà publiées sur le compte restent `RIGHTS_UNKNOWN` tant que le propriétaire n'a pas confirmé qu'il en est l'auteur.
 - **Jamais un autre lieu présenté comme Djerba.**
 - **Voix** : on tutoie, comme un ami qui habite l'île. Mots de tous les jours, une idée par phrase. Pas de poésie, pas de proverbe, pas de question forcée, pas d'emoji automatique, pas de tiret long. Si on peut remplacer « Djerba » par une autre île sans rien changer, on recommence.
-- **Aucune publication, aucun message envoyé à qui que ce soit.**
+- **Publication** : autorisée par le propriétaire le 26 décembre 2026 pour l'édition 2027 et le carrousel de midi, uniquement par `../publier.py`. Aucun message ni commentaire envoyé à qui que ce soit.
 - Le dépôt est **public** : ni jeton, ni e-mail personnel, ni photo ou vidéo sans licence libre vérifiée.
 - États : IDEA, BRIEFED, SEARCHED, RIGHTS_CLEARED, RENDERED_DRAFT, QA_PASSED, VALIDATION_PENDING, APPROVED, EXPORTED. Blocages : MISSING_ASSET, RIGHTS_UNKNOWN, GEO_UNKNOWN, FACT_EXPIRED, COST_RISK, DUPLICATE, BRAND_MISSING, QA_FAILED.
 

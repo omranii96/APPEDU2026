@@ -1,0 +1,39 @@
+import os, tempfile, unittest
+from datetime import datetime, timedelta
+from pathlib import Path
+from unittest import mock
+import publier as P
+T = lambda s: datetime.fromisoformat(s).replace(tzinfo=P.TUNIS)
+class T_(unittest.TestCase):
+    def setUp(s):
+        s.t = tempfile.TemporaryDirectory(); s.d = Path(s.t.name); s.addCleanup(s.t.cleanup)
+        for n in ("0106C-1", "0106C-2", "0106C-3", "0106C-4", "0106C-5", "0802P-1"): (s.d / f"{n}.jpg").write_bytes(b"x")
+        (s.d / "0108R.mp4").write_bytes(b"x")
+    def test_heures(s):
+        s.assertEqual([p["id"] for p in P.annee(T("2027-01-06T18:50"), s.d)], ["0106C"]); s.assertEqual(P.annee(T("2027-01-06T18:20"), s.d), []); s.assertEqual(P.annee(T("2027-01-07T00:00"), s.d), [])
+        s.assertEqual([p["id"] for p in P.annee(T("2027-01-08T19:10"), s.d)], ["0108R"]); s.assertEqual([p["id"] for p in P.annee(T("2027-08-02T07:50"), s.d)], ["0802P"]); s.assertEqual(P.annee(T("2027-08-02T19:00"), s.d), [])
+    def test_retiree(s): s.assertEqual(P.annee(T("2027-01-06T19:00"), s.d, ["0106C"]), [])
+    def test_absente(s):
+        (s.d / "0106C-3.jpg").unlink()
+        with s.assertRaises(P.Stop): P.annee(T("2027-01-06T19:00"), s.d)
+    def midi(s, now, n=7, age=0):
+        d = s.d / "quotidien/sortie" / f"{now.date()}-carrousel"; d.mkdir(parents=True, exist_ok=True); (d / "legende.txt").write_text("a")
+        for i in range(n): f = d / f"0{i+1}.jpg"; f.write_bytes(b"x"); x = (now - timedelta(hours=age)).timestamp(); os.utime(f, (x, x))
+        with mock.patch.object(P, "ICI", s.d): return P.midi(now)
+    def test_midi(s): s.assertEqual(len(s.midi(T("2027-01-05T11:50"))[0]["fichiers"]), 7)
+    def test_midi_perime(s):
+        with s.assertRaises(P.Stop): s.midi(T("2027-01-05T16:00"), age=5)
+    def test_midi_vide(s):
+        with s.assertRaises(P.Stop): s.midi(T("2027-01-05T11:50"), n=1)
+    def test_midi_nuit(s):
+        with s.assertRaises(P.Stop): s.midi(T("2027-01-05T03:00"))
+    def test_doublon(s):
+        p = dict(id="x", format="Photo", legende="Salut  toi", fichiers=[], alt="")
+        with mock.patch.object(P, "call", return_value={"data": [{"caption": "Salut toi"}]}), mock.patch.object(P, "journal", return_value={}), mock.patch.object(P, "publier") as q: P.lancer([p], T("2027-01-05T11:50"), True); q.assert_not_called()
+    def test_journal(s):
+        p = dict(id="x", format="Photo", legende="A", fichiers=[], alt="")
+        with mock.patch.object(P, "call", return_value={"data": []}), mock.patch.object(P, "journal", return_value={"x": {}}), mock.patch.object(P, "publier") as q: P.lancer([p], T("2027-01-05T11:50"), True); q.assert_not_called()
+    def test_simulation(s):
+        p = dict(id="x", format="Photo", legende="A", fichiers=[], alt="")
+        with mock.patch.object(P, "call", return_value={"data": []}), mock.patch.object(P, "journal", return_value={}), mock.patch.object(P, "publier") as q: P.lancer([p], T("2027-01-05T11:50"), False); q.assert_not_called()
+if __name__ == "__main__": unittest.main()

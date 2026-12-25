@@ -1,0 +1,79 @@
+"""Publie sur @visitedjerba. Sans --apply : simulation, rien n'est envoye.
+  python3 publier.py midi  [--apply]                  le carrousel du jour (meteo, vols, pharmacies), cree AUJOURD'HUI par quotidien/jour.py --midi
+  python3 publier.py annee --stock DOSSIER [--apply]  la publication de v3/annee/calendrier-2027.csv arrivee a l'heure
+Aucun jeton ici : le proxy de l'environnement l'ajoute vers graph.facebook.com.
+Meta lit les fichiers par une adresse publique : ils passent dans diffusion/ (depot public) au moment de la publication, puis en sont retires.
+Jamais deux fois : journal.json, puis la liste des legendes deja sur le compte. Une image manquante, un visuel perime ou un retard trop grand = rien ne part.
+Codes : 0 rien a signaler, 1 un echec a signaler."""
+import argparse, csv, json, shutil, subprocess, sys, time
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+from publish import ACCOUNT, call, norm, url_exists, wait_ready
+ICI = Path(__file__).resolve().parent; TUNIS = ZoneInfo("Africa/Tunis"); BRANCHE = "claude/optimistic-goodall-tpvlyd"
+JOURNAL, DIFF = ICI / "journal.json", ICI / "diffusion"; BRUT = "https://raw.githubusercontent.com/omranii96/APPEDU2026/{sha}/instagram/diffusion/{f}"
+AVANCE, RETARD, AGE_MIDI = timedelta(minutes=25), timedelta(hours=4), timedelta(hours=3)
+class Stop(Exception): pass
+def git(*c): return subprocess.run(["git", "-C", str(ICI), *c], check=True, capture_output=True, text=True).stdout.strip()
+def journal(): return json.loads(JOURNAL.read_text("utf-8")) if JOURNAL.exists() else {}
+def pousser(msg):
+    if git("status", "--porcelain", "--", "journal.json", "diffusion"):
+        git("add", "-A", "-f", "--", *[p for p in ("journal.json", "diffusion") if (ICI / p).exists() or git("ls-files", p)]); git("commit", "-qm", msg)
+    for k in range(4):
+        try: git("push", "-q", "origin", f"HEAD:{BRANCHE}"); return git("rev-parse", "HEAD")
+        except subprocess.CalledProcessError: time.sleep(3 * 2 ** k); git("pull", "-q", "--no-rebase", "--no-edit", "origin", BRANCHE)
+    raise Stop("envoi vers GitHub refuse")
+def midi(now):
+    d = ICI / "quotidien/sortie" / f"{now.date()}-carrousel"; F = sorted(d.glob("0*.jpg")) + sorted(d.glob("10.jpg"))
+    if not F or not (d / "legende.txt").exists(): raise Stop("le carrousel d'aujourd'hui n'existe pas : lance d'abord quotidien/jour.py --midi")
+    ages = [now - datetime.fromtimestamp(f.stat().st_mtime, TUNIS) for f in F]
+    if max(ages) > AGE_MIDI: raise Stop("carrousel trop ancien : relance quotidien/jour.py --midi")
+    if not 3 <= len(F) <= 10: raise Stop(f"{len(F)} image(s) : trop de rubriques manquent, on ne publie pas")
+    if not 10 <= now.hour < 17: raise Stop("hors de la plage 10 h - 17 h")
+    return [dict(id=f"midi-{now.date()}", format="Carrousel", legende=(d / "legende.txt").read_text("utf-8").strip(), fichiers=F, alt=f"Visit Djerba, infos du {now:%d/%m/%Y} : météo, vols et pharmacies")]
+def annee(now, stock, retires=()):
+    L = []
+    for r in csv.DictReader((ICI / "v3/annee/calendrier-2027.csv").open(encoding="utf-8-sig"), delimiter=";"):
+        t = datetime.fromisoformat(f"{r['date']}T{r['heure']}").replace(tzinfo=TUNIS); limite = timedelta(minutes=90) if r["id"] == "0802P" else RETARD
+        if not t - AVANCE <= now < t + limite or r["id"] in retires: continue
+        F = [Path(stock) / f"{r['id']}.mp4"] if r["format"] == "Reel" else [Path(stock) / f"{r['id']}-{i+1}.jpg" for i in range(int(r["images"]))]
+        if abs_ := [f.name for f in F if not f.exists()]: raise Stop(f"{r['id']} : fichiers absents {abs_}")
+        L.append(dict(id=r["id"], format=r["format"], legende=r["legende"], fichiers=F, alt=("Djerba. " + r["mots_a_l_image"]).strip()[:900]))
+    return L
+def conteneur(p, U):
+    m = f"{ACCOUNT}/media"
+    if p["format"] == "Reel": return call(m, post=True, media_type="REELS", video_url=U[0], caption=p["legende"], share_to_feed="true", thumb_offset="1200")["id"]
+    if len(U) == 1: return call(m, post=True, image_url=U[0], caption=p["legende"], alt_text=p["alt"])["id"]
+    K = [call(m, post=True, image_url=u, is_carousel_item="true", alt_text=p["alt"])["id"] for u in U]
+    for k in K: wait_ready(k)
+    return call(m, post=True, media_type="CAROUSEL", children=",".join(K), caption=p["legende"])["id"]
+def publier(p, now):
+    d = DIFF / p["id"]; d.mkdir(parents=True, exist_ok=True); [shutil.copy(f, d / f.name) for f in p["fichiers"]]
+    try:
+        sha = pousser(f"Diffusion {p['id']}"); U = [BRUT.format(sha=sha, f=f"{p['id']}/{f.name}") for f in p["fichiers"]]
+        for u in U:
+            if not any(url_exists(u) or time.sleep(3) for _ in range(6)): raise Stop("fichier pas encore lisible : " + u)
+        c = conteneur(p, U); wait_ready(c, tries=60, pause=8)
+        mid = call(f"{ACCOUNT}/media_publish", post=True, creation_id=c)["id"]   # jamais relance ici : le passage suivant verifie d'abord le compte
+        J = journal(); J[p["id"]] = dict(media=mid, a=datetime.now(TUNIS).isoformat(timespec="minutes")); JOURNAL.write_text(json.dumps(J, ensure_ascii=False, indent=1), "utf-8")
+        try: J[p["id"]]["lien"] = call(mid, fields="permalink")["permalink"]; JOURNAL.write_text(json.dumps(J, ensure_ascii=False, indent=1), "utf-8")
+        except RuntimeError: pass
+        return J[p["id"]].get("lien", mid)
+    finally: shutil.rmtree(d, ignore_errors=True); pousser(f"Journal {p['id']}")
+def lancer(L, now, apply):
+    J, code = journal(), 0
+    if not L: print("Rien à publier maintenant."); return 0
+    ligne = {norm(m.get("caption")) for m in call(f"{ACCOUNT}/media", fields="caption", limit=50)["data"]}
+    for p in L:
+        if p["id"] in J or norm(p["legende"]) in ligne: print("DÉJÀ PUBLIÉ ", p["id"]); continue
+        if not apply: print("SIMULATION ", p["id"], p["format"], [f.name for f in p["fichiers"]], "|", p["legende"][:90].replace("\n", " ")); continue
+        try: print("PUBLIÉ ", p["id"], publier(p, now))
+        except (Stop, RuntimeError, OSError, subprocess.CalledProcessError) as e: print("ÉCHEC ", p["id"], ":", e); code = 1
+    return code
+if __name__ == "__main__":
+    A = argparse.ArgumentParser(); A.add_argument("quoi", choices=["midi", "annee"]); A.add_argument("--stock"); A.add_argument("--apply", action="store_true"); A.add_argument("--now", help="simulation seulement"); a = A.parse_args()
+    if a.now and a.apply: A.error("--now est réservé à la simulation")
+    if a.quoi == "annee" and not a.stock: A.error("--stock manque")
+    now = datetime.fromisoformat(a.now).replace(tzinfo=TUNIS) if a.now else datetime.now(TUNIS); ret = ICI / "v3/annee/retirees.txt"
+    try: sys.exit(lancer(midi(now) if a.quoi == "midi" else annee(now, a.stock, ret.read_text().split() if ret.exists() else ()), now, a.apply))
+    except Stop as e: print("ARRÊT :", e); sys.exit(1)
