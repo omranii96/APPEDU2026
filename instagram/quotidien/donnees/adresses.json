@@ -1,0 +1,1946 @@
+{
+ "edition": "2026-12-16.0",
+ "releve": "2026-12-25",
+ "restaurant": [
+  {
+   "nom": "Aisha gelaterie & salon de thé",
+   "lieu": "Houmt Souk",
+   "tel": "22 737 863",
+   "gps": [
+    10.85576,
+    33.88349
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "AL-Atik Restaurant",
+   "lieu": "Houmt Souk",
+   "tel": "99 113 370",
+   "gps": [
+    10.8596,
+    33.87614
+   ],
+   "site": "https://maps.app.goo.gl/rcUJUtTzXCSVexkx7?g_st=ac",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Artisan Paris Djerba",
+   "lieu": "Midoun",
+   "tel": "52 830 393",
+   "gps": [
+    10.98926,
+    33.81818
+   ],
+   "site": "https://artisan-paris.lovable.app/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "BABA SLIM",
+   "lieu": "Midoun",
+   "tel": "20 940 091",
+   "gps": [
+    10.9863,
+    33.82917
+   ],
+   "site": "http://www.babaslim.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Boho Beach Djerba",
+   "lieu": "Aghir",
+   "tel": "99 093 900",
+   "gps": [
+    11.04231,
+    33.77755
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Cafe 203",
+   "lieu": "Mezraya",
+   "tel": "54 682 024",
+   "gps": [
+    10.98993,
+    33.84215
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Café Jamel Bouissi",
+   "lieu": "Ajim",
+   "tel": "98 573 424",
+   "gps": [
+    10.73907,
+    33.72791
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Cafétéria L'éscale Djerba",
+   "lieu": "Midoun",
+   "tel": "21 053 448",
+   "gps": [
+    10.98295,
+    33.81499
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Délice Resto",
+   "lieu": "Midoun",
+   "tel": "97 906 965",
+   "gps": [
+    10.9898,
+    33.80754
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Djerba Azur",
+   "lieu": "Guellala",
+   "tel": "24 618 209",
+   "gps": [
+    10.87056,
+    33.72921
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Djerba ice",
+   "lieu": "Houmt Souk",
+   "tel": "29 270 182",
+   "gps": [
+    10.85788,
+    33.87542
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "El bo5",
+   "lieu": "Houmt Souk",
+   "tel": "51 736 426",
+   "gps": [
+    10.85729,
+    33.8743
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "الحانوت El Hanout",
+   "lieu": "Houmt Souk",
+   "tel": "54 307 604",
+   "gps": [
+    10.85815,
+    33.87791
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Farmhouse Pizza Djerba",
+   "lieu": "Midoun",
+   "tel": "21 444 451",
+   "gps": [
+    10.97098,
+    33.8173
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Gourmandise Djerba",
+   "lieu": "Midoun",
+   "tel": "29 096 050",
+   "gps": [
+    10.97082,
+    33.81768
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Grillades Zammouri",
+   "lieu": "Midoun",
+   "tel": "97 271 589",
+   "gps": [
+    11.01628,
+    33.8152
+   ],
+   "site": "https://www.instagram.com/GrilladesZammouri/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "L'Etoile Rouge",
+   "lieu": "Midoun",
+   "tel": "24 588 740",
+   "gps": [
+    10.99329,
+    33.83855
+   ],
+   "site": "http://www.nablielectrosat.tn/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "La flambée",
+   "lieu": "Houmt Souk",
+   "tel": "22 991 796",
+   "gps": [
+    10.84455,
+    33.87379
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "La Mer",
+   "lieu": "Mezraya",
+   "tel": "75 757 350",
+   "gps": [
+    10.97785,
+    33.86272
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "La Taverne",
+   "lieu": "Mezraya",
+   "tel": "54 060 606",
+   "gps": [
+    10.98681,
+    33.85168
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Lalalanddjerba",
+   "lieu": "Houmt Souk",
+   "tel": "50 995 123",
+   "gps": [
+    10.85592,
+    33.88263
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Le bistrot Djerba",
+   "lieu": "Midoun",
+   "tel": "58 053 906",
+   "gps": [
+    10.98792,
+    33.83243
+   ],
+   "site": "https://www.lebistrotdjerba.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Le Pêcheur",
+   "lieu": "Houmt Souk",
+   "tel": "20 631 991",
+   "gps": [
+    10.85782,
+    33.88741
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Le Petit Marin",
+   "lieu": "Mellita",
+   "tel": "44 575 759",
+   "gps": [
+    10.74873,
+    33.83351
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Le Petit Navire Restaurant - Poissonnerie",
+   "lieu": "Midoun",
+   "tel": "26 787 873",
+   "gps": [
+    10.99705,
+    33.80969
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Mamy Sugar",
+   "lieu": "Midoun",
+   "tel": "56 309 085",
+   "gps": [
+    11.00992,
+    33.81443
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Mombay Food",
+   "lieu": "Midoun",
+   "tel": "50 321 604",
+   "gps": [
+    10.99621,
+    33.80938
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "My place Djerba",
+   "lieu": "Houmt Souk",
+   "tel": "25 437 994",
+   "gps": [
+    10.85644,
+    33.88184
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "O gourmet",
+   "lieu": "Houmt Souk",
+   "tel": "27 767 011",
+   "gps": [
+    10.85959,
+    33.8755
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Padella Djerba",
+   "lieu": "Midoun",
+   "tel": "28 514 518",
+   "gps": [
+    10.98904,
+    33.80733
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Panella Gelato",
+   "lieu": "Houmt Souk",
+   "tel": "94 721 082",
+   "gps": [
+    10.84901,
+    33.87685
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Pastello",
+   "lieu": "Houmt Souk",
+   "tel": "51 619 620",
+   "gps": [
+    10.86068,
+    33.87593
+   ],
+   "site": "https://instagram.com/pastellodjerba?utm_medium=copy_link",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Restaurant & Café - La Placette",
+   "lieu": "Erriadh",
+   "tel": "94 190 718",
+   "gps": [
+    10.85376,
+    33.82119
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Restaurant Dar Hedia",
+   "lieu": "Midoun",
+   "tel": "54 008 168",
+   "gps": [
+    10.98532,
+    33.82381
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Restaurant De L'ile",
+   "lieu": "Houmt Souk",
+   "tel": "75 650 651",
+   "gps": [
+    10.85918,
+    33.87672
+   ],
+   "site": "http://restaurant-de-lile.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Restaurant El Ferida",
+   "lieu": "Mezraya",
+   "tel": "75 757 537",
+   "gps": [
+    10.97667,
+    33.85868
+   ],
+   "site": "http://www.casinodjerba.com/fr/restaurant-ferida-fr.php",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Restaurant El Houch Midoun",
+   "lieu": "Midoun",
+   "tel": "99 115 013",
+   "gps": [
+    10.98979,
+    33.80927
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Restaurant Elbahja",
+   "lieu": "Houmt Souk",
+   "tel": "25 441 292",
+   "gps": [
+    10.85449,
+    33.8762
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Restaurant Haroun",
+   "lieu": "Houmt Souk",
+   "tel": "75 650 488",
+   "gps": [
+    10.8547,
+    33.88644
+   ],
+   "site": "http://www.restoharoun.com/visite.php",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Restaurant La Paillote Djerba Marina",
+   "lieu": "Houmt Souk",
+   "tel": "22 949 938",
+   "gps": [
+    10.85589,
+    33.88612
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Restaurant La Rose",
+   "lieu": "Mezraya",
+   "tel": "21 716 621",
+   "gps": [
+    10.95928,
+    33.87164
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Restaurant Lagune",
+   "lieu": "Aghir",
+   "tel": "54 440 422",
+   "gps": [
+    11.05864,
+    33.78874
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Restaurant Le Babylone Djerba",
+   "lieu": "Houmt Souk",
+   "tel": "50 382 335",
+   "gps": [
+    10.86464,
+    33.87951
+   ],
+   "site": "https://lebabylone-djerba.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Restaurant Lella Hadhria",
+   "lieu": "Midoun",
+   "tel": "98 777 888",
+   "gps": [
+    11.04394,
+    33.8118
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Restaurant Pasta &Basta",
+   "lieu": "Houmt Souk",
+   "tel": "20 401 562",
+   "gps": [
+    10.85871,
+    33.87623
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Restaurant Poisson d'Or",
+   "lieu": "Guellala",
+   "tel": "20 253 054",
+   "gps": [
+    10.86163,
+    33.72885
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Restaurant Port d'Aghir",
+   "lieu": "Aghir",
+   "tel": "20 302 040",
+   "gps": [
+    11.01439,
+    33.75856
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Restaurant Tipaza Beach",
+   "lieu": "Midoun",
+   "tel": "26 202 258",
+   "gps": [
+    11.05518,
+    33.81065
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Resto Malibou",
+   "lieu": "Houmt Souk",
+   "tel": "75 651 020",
+   "gps": [
+    10.86601,
+    33.8794
+   ],
+   "site": "http://maliburestaurante1.placeweb.site/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Ristorante Scilla",
+   "lieu": "Houmt Souk",
+   "tel": "95 478 338",
+   "gps": [
+    10.86061,
+    33.87902
+   ],
+   "site": "http://www.restaurantscilla.tn/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "So Yummy - Crêperie Djerba",
+   "lieu": "Midoun",
+   "tel": "29 408 080",
+   "gps": [
+    10.96753,
+    33.81949
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Sweety beach club",
+   "lieu": "Mezraya",
+   "tel": "24 373 686",
+   "gps": [
+    10.99237,
+    33.84976
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "ZigZag Djerba",
+   "lieu": "Houmt Souk",
+   "tel": "28 281 717",
+   "gps": [
+    10.86109,
+    33.87747
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  }
+ ],
+ "hotel": [
+  {
+   "nom": "Amwej kite camp",
+   "lieu": "Erriadh",
+   "tel": "54 762 434",
+   "gps": [
+    10.85329,
+    33.82161
+   ],
+   "site": "http://kiteaventure.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Appart Hôtel Dar Said",
+   "lieu": "Midoun",
+   "tel": "75 746 814",
+   "gps": [
+    11.04039,
+    33.82407
+   ],
+   "site": "http://hotelsaid.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Caribbean World Djerba",
+   "lieu": "Mezraya",
+   "tel": "75 757 022",
+   "gps": [
+    10.98575,
+    33.85608
+   ],
+   "site": "https://www.caribbeanworld.com.tn",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Club Calimera Yati Beach",
+   "lieu": "Midoun",
+   "tel": "36 409 262",
+   "gps": [
+    11.04886,
+    33.82744
+   ],
+   "site": "http://www.calimera.com/hotels/calimera-yati-beach",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Dar Bibine",
+   "lieu": "Erriadh",
+   "tel": "94 712 482",
+   "gps": [
+    10.85505,
+    33.82073
+   ],
+   "site": "http://www.darbibine.com",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Dar Chick Yahia Ile De Djerba",
+   "lieu": "Ajim",
+   "tel": "29 882 635",
+   "gps": [
+    10.74403,
+    33.78065
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Dar Dhiafa",
+   "lieu": "Erriadh",
+   "tel": "75 671 166",
+   "gps": [
+    10.85483,
+    33.82157
+   ],
+   "site": "http://www.dardhiafa.tn/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Dar El Manara Djerba Hotel & Aparts",
+   "lieu": "Midoun",
+   "tel": "28 995 049",
+   "gps": [
+    11.03115,
+    33.8261
+   ],
+   "site": "https://djerba.beachhotelsresorts.tn/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Dar Eljerbi",
+   "lieu": "Guellala",
+   "tel": "21 400 484",
+   "gps": [
+    10.873,
+    33.7694
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Dar Ennour",
+   "lieu": "Erriadh",
+   "tel": "21 294 824",
+   "gps": [
+    10.85347,
+    33.82039
+   ],
+   "site": "http://www.dar-ennour.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "DAR LILY maison d'hôtes",
+   "lieu": "Erriadh",
+   "tel": "93 796 065",
+   "gps": [
+    10.85463,
+    33.8204
+   ],
+   "site": "http://www.darlily.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Diar Yassine",
+   "lieu": "Midoun",
+   "tel": "75 730 920",
+   "gps": [
+    10.99978,
+    33.83622
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Djerba Les Dunes",
+   "lieu": "Mezraya",
+   "tel": "75 758 922",
+   "gps": [
+    10.98247,
+    33.85586
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Djerba Orient",
+   "lieu": "Mezraya",
+   "tel": "75 757 440",
+   "gps": [
+    10.96171,
+    33.86544
+   ],
+   "site": "http://djerba-orient.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Djerba Plaza Thalasso & Spa",
+   "lieu": "Midoun",
+   "tel": "75 731 230",
+   "gps": [
+    11.00799,
+    33.83107
+   ],
+   "site": "http://www.djerbaplaza.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Djerba Sun Club",
+   "lieu": "Mezraya",
+   "tel": "75 758 758",
+   "gps": [
+    10.97462,
+    33.85934
+   ],
+   "site": "http://www.jerbasunclub.tn/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "El Mouradi Djerba Menzel",
+   "lieu": "Aghir",
+   "tel": "75 750 300",
+   "gps": [
+    11.05584,
+    33.78021
+   ],
+   "site": "https://elmouradi.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Hari Club Beach Resort",
+   "lieu": "Aghir",
+   "tel": "75 751 502",
+   "gps": [
+    11.03027,
+    33.77116
+   ],
+   "site": "http://www.Hari-Club.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Hasdrubal Prestige Thalassa & Spa Djerba",
+   "lieu": "Mezraya",
+   "tel": "75 759 259",
+   "gps": [
+    10.98024,
+    33.85984
+   ],
+   "site": "http://prestige.hasdrubal-thalassa.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Hippocampe Hotel",
+   "lieu": "Midoun",
+   "tel": "75 735 084",
+   "gps": [
+    10.99993,
+    33.83752
+   ],
+   "site": "http://www.hippocampehotel.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Hotel Arischa",
+   "lieu": "Houmt Souk",
+   "tel": "75 650 384",
+   "gps": [
+    10.8579,
+    33.87776
+   ],
+   "site": "http://www.hotel-arischa.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Hotel Bougainvillier Djerba",
+   "lieu": "Midoun",
+   "tel": "75 745 044",
+   "gps": [
+    11.04318,
+    33.82506
+   ],
+   "site": "http://www.hotelbougainvillier.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Hôtel Club Meninx",
+   "lieu": "Midoun",
+   "tel": "75 732 051",
+   "gps": [
+    11.00446,
+    33.83822
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Hotel Dar Ali",
+   "lieu": "Mezraya",
+   "tel": "75 758 671",
+   "gps": [
+    10.96138,
+    33.86843
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Hotel Dar El Bhar",
+   "lieu": "Mezraya",
+   "tel": "75 757 350",
+   "gps": [
+    10.97744,
+    33.86243
+   ],
+   "site": "http://www.hotel-darelbhar.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Hotel Dar Faiza Djerba",
+   "lieu": "Houmt Souk",
+   "tel": "75 659 733",
+   "gps": [
+    10.85905,
+    33.88272
+   ],
+   "site": "https://darfaiza.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Hotel Dar Mezraya Jerba",
+   "lieu": "Mezraya",
+   "tel": "93 747 550",
+   "gps": [
+    10.95328,
+    33.86033
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Hotel Dar Salem",
+   "lieu": "Mezraya",
+   "tel": "75 757 668",
+   "gps": [
+    10.97078,
+    33.86444
+   ],
+   "site": "http://bit.ly/DarSalem",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Hotel Djerba Resort",
+   "lieu": "Midoun",
+   "tel": "75 730 400",
+   "gps": [
+    10.99408,
+    33.83979
+   ],
+   "site": "http://www.djerba-resort.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Hôtel Djerba Saray",
+   "lieu": "Midoun",
+   "tel": "21 930 687",
+   "gps": [
+    10.99201,
+    33.8372
+   ],
+   "site": "http://www.djerbasaray.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Hôtel El Baraka",
+   "lieu": "Houmt Souk",
+   "tel": "75 627 313",
+   "gps": [
+    10.89771,
+    33.87374
+   ],
+   "site": "http://Www.hotelalbarakadjerba.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Hotel Fahd",
+   "lieu": "Midoun",
+   "tel": "75 733 008",
+   "gps": [
+    10.98191,
+    33.81556
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Hotel FLAMINGO BEACH",
+   "lieu": "Mezraya",
+   "tel": "98 423 076",
+   "gps": [
+    10.96755,
+    33.86717
+   ],
+   "site": "http://www.flamingobeach-hotel.com/en/index.php",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Hotel Holiday Beach Djerba",
+   "lieu": "Mezraya",
+   "tel": "75 758 063",
+   "gps": [
+    10.97288,
+    33.86149
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Hôtel Marhala",
+   "lieu": "Houmt Souk",
+   "tel": "75 650 146",
+   "gps": [
+    10.85934,
+    33.87745
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Hotel Mizwar Djerba",
+   "lieu": "Houmt Souk",
+   "tel": "98 195 965",
+   "gps": [
+    10.85473,
+    33.86757
+   ],
+   "site": "http://www.hotel-mizwar-djerba.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Hotel Riad Meninx",
+   "lieu": "Midoun",
+   "tel": "75 735 112",
+   "gps": [
+    11.00276,
+    33.83666
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Hôtel Télémaque Beach & Spa Djerba",
+   "lieu": "Mezraya",
+   "tel": "75 758 737",
+   "gps": [
+    10.97838,
+    33.86126
+   ],
+   "site": "http://www.telemaque-beach.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Hôtel Villa Azur",
+   "lieu": "Mezraya",
+   "tel": "75 757 257",
+   "gps": [
+    10.97386,
+    33.86401
+   ],
+   "site": "http://e-rev-ltd.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Iberostar Selection Eolia Djerba",
+   "lieu": "Midoun",
+   "tel": "70 273 960",
+   "gps": [
+    10.9996,
+    33.84071
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Iberostar Waves Mehari Djerba",
+   "lieu": "Midoun",
+   "tel": "75 745 238",
+   "gps": [
+    11.02095,
+    33.82708
+   ],
+   "site": "https://www.iberostar.com/en/hotels/djerba/iberostar-mehari-djerba",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Iris Djerba Hotel and Thalasso",
+   "lieu": "Mezraya",
+   "tel": "75 732 802",
+   "gps": [
+    10.99012,
+    33.84267
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Joya Paradise and Spa",
+   "lieu": "Mezraya",
+   "tel": "98 465 488",
+   "gps": [
+    10.99347,
+    33.8417
+   ],
+   "site": "http://www.hotel-joya-paradise.com.tn/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Ksar Djerba",
+   "lieu": "Mezraya",
+   "tel": "75 732 060",
+   "gps": [
+    10.99581,
+    33.84236
+   ],
+   "site": "http://Www.promohotel.tn/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Lancaster Dar Jerba Hotels",
+   "lieu": "Houmt Souk",
+   "tel": "75 745 181",
+   "gps": [
+    10.91014,
+    33.87123
+   ],
+   "site": "http://www.darjerba.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Le Grand Hotel Djerba",
+   "lieu": "Houmt Souk",
+   "tel": "75 620 252",
+   "gps": [
+    10.85706,
+    33.87514
+   ],
+   "site": "http://www.e-rev-ltd.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Les Jardins de Toumana",
+   "lieu": "Mezraya",
+   "tel": "53 360 262",
+   "gps": [
+    10.98645,
+    33.84836
+   ],
+   "site": "https://www.toumana.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Magic Djerba Mare",
+   "lieu": "Mezraya",
+   "tel": "75 731 717",
+   "gps": [
+    10.99709,
+    33.84358
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Magic Iliade Aquapark",
+   "lieu": "Midoun",
+   "tel": "75 745 450",
+   "gps": [
+    11.05372,
+    33.8213
+   ],
+   "site": "https://www.veratour.it/villaggi/tunisia/veraclub-iliade.cfm",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Maison Leila",
+   "lieu": "Mezraya",
+   "tel": "98 816 330",
+   "gps": [
+    10.96036,
+    33.82498
+   ],
+   "site": "https://www.maisonleiladjerba.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Meninx Djerba Resort",
+   "lieu": "Midoun",
+   "tel": "75 732 538",
+   "gps": [
+    11.00452,
+    33.83824
+   ],
+   "site": "https://meninxdjerbaresort.wixsite.com/meninx",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Miramar Djerba",
+   "lieu": "Midoun",
+   "tel": "75 731 635",
+   "gps": [
+    11.00613,
+    33.83326
+   ],
+   "site": "http://www.miramar-djerba.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Miramar Le Petit Palais",
+   "lieu": "Mezraya",
+   "tel": "29 395 691",
+   "gps": [
+    10.98323,
+    33.8555
+   ],
+   "site": "http://www.miramar-petit-palais.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Palm Beach Club Djerba",
+   "lieu": "Mezraya",
+   "tel": "75 757 965",
+   "gps": [
+    10.98777,
+    33.85309
+   ],
+   "site": "http://www.fram.fr/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Plage Cedriana hotel",
+   "lieu": "Midoun",
+   "tel": "75 733 501",
+   "gps": [
+    10.99804,
+    33.84016
+   ],
+   "site": "http://www.hotelcedriana.com",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Radisson Blu Palace Resort and Thalasso, Djerba",
+   "lieu": "Mezraya",
+   "tel": "75 757 600",
+   "gps": [
+    10.95905,
+    33.87049
+   ],
+   "site": "https://www.radissonhotels.com/en-us/hotels/radisson-blu-resort-djerba",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Residence Dar El Bacha Djerba",
+   "lieu": "Mezraya",
+   "tel": "29 657 234",
+   "gps": [
+    10.90656,
+    33.85279
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Résidence Nour",
+   "lieu": "Mezraya",
+   "tel": "28 190 650",
+   "gps": [
+    10.98414,
+    33.85202
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Robinson Djerba Bahiya",
+   "lieu": "Midoun",
+   "tel": "75 745 500",
+   "gps": [
+    11.054,
+    33.8228
+   ],
+   "site": "http://www.robinson.com/de/de/cluburlaub/tunesien/djerba-bahiya",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Royal Karthago Resort and Thalasso",
+   "lieu": "Aghir",
+   "tel": "75 751 000",
+   "gps": [
+    11.04083,
+    33.77872
+   ],
+   "site": "http://royalkarthago.com/fr",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Seabel Aladin Djerba",
+   "lieu": "Aghir",
+   "tel": "75 750 180",
+   "gps": [
+    11.02164,
+    33.76448
+   ],
+   "site": "http://www.seabelhotels.com/fr/seabel-aladin/accueil/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Sidi Mansour Resort & Spa",
+   "lieu": "Midoun",
+   "tel": "75 745 555",
+   "gps": [
+    11.04059,
+    33.82545
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "TMK Marine Beach by Turismark",
+   "lieu": "Midoun",
+   "tel": "36 011 062",
+   "gps": [
+    11.00604,
+    33.83729
+   ],
+   "site": "https://www.tmkhotels.com/en",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "TUI BLUE Palm Beach Palace",
+   "lieu": "Mezraya",
+   "tel": "75 758 989",
+   "gps": [
+    10.98996,
+    33.85112
+   ],
+   "site": "https://www.tui-blue.com/palm-beach-palace",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Ulysse Djerba Thalasso and Spa",
+   "lieu": "Mezraya",
+   "tel": "75 758 777",
+   "gps": [
+    10.96242,
+    33.86993
+   ],
+   "site": "http://www.ulysse-thalasso.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Venice Beach",
+   "lieu": "Midoun",
+   "tel": "75 732 738",
+   "gps": [
+    10.99673,
+    33.84152
+   ],
+   "site": "http://www.venicebeachdjerba.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Villa Jasmin",
+   "lieu": "Houmt Souk",
+   "tel": "54 683 007",
+   "gps": [
+    10.84333,
+    33.85987
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Yadis Djerba Golf Thalasso et Spa",
+   "lieu": "Midoun",
+   "tel": "75 747 410",
+   "gps": [
+    11.01541,
+    33.82833
+   ],
+   "site": "http://www.yadis.com/fr.12.yadis-djerba-golf-thalasso-spa.html",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Zenon Hotel Djerba",
+   "lieu": "Mezraya",
+   "tel": "75 756 252",
+   "gps": [
+    10.98587,
+    33.85193
+   ],
+   "site": "http://www.zenonhoteldjerba.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps",
+    "djerba.com.tn"
+   ],
+   "confirme": true
+  },
+  {
+   "nom": "Zitouna Stables & Guest Ranch",
+   "lieu": "Mezraya",
+   "tel": "24 660 728",
+   "gps": [
+    10.93908,
+    33.85123
+   ],
+   "site": "http://www.djerbazitouna.com/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  }
+ ],
+ "activite": [
+  {
+   "nom": "Centre Culturel Mediterraneen",
+   "lieu": "Houmt Souk",
+   "tel": "75 623 953",
+   "gps": [
+    10.85918,
+    33.87864
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "Dar Jilani",
+   "lieu": "Houmt Souk",
+   "tel": "54 289 001",
+   "gps": [
+    10.89573,
+    33.87196
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "French Alliance de Djerba",
+   "lieu": "Houmt Souk",
+   "tel": "50 077 494",
+   "gps": [
+    10.85281,
+    33.87413
+   ],
+   "site": "https://www.alliancefr-djerba.tn/cours-de-francais-a-djerba/cours-francais-enfants-ados/",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  },
+  {
+   "nom": "The Art Corner",
+   "lieu": "Mezraya",
+   "tel": "50 374 829",
+   "gps": [
+    10.96221,
+    33.86489
+   ],
+   "site": "",
+   "maj": "2026-12-07",
+   "sources": [
+    "Overture Maps"
+   ],
+   "confirme": false
+  }
+ ]
+}

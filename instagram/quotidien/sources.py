@@ -1,5 +1,5 @@
 """Donnees des rubriques. Regle : une donnee absente, perimee ou douteuse fait sauter la rubrique, jamais inventer."""
-import csv, json, math, os, urllib.request
+import json, math, os, urllib.request
 from collections import Counter
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -44,21 +44,6 @@ def meteo(j, brut=None):
     return dict(ciel=c, max=mx, moments=[dict(nom=n, temp=T(h), ciel="lune" if h == 19 and genre(ici(h)) in ("soleil", "eclaircies") and int(soleil(j).split()[0]) < 19 else genre(ici(h))) for n, h in (("Matin", 9), ("Après-midi", 14), ("Soir", 19))],
         infos=[("Vent", f"{round(vent[0]/5)*5} km/h, {rose(vent[1])}"), ("Lever du soleil", soleil(j, True)), ("Coucher du soleil", soleil(j))], conseil=conseil)
 
-def table(nom):
-    p = ICI / "donnees" / nom
-    if not p.exists(): raise Absente(f"fichier {nom} absent")
-    with p.open(encoding="utf-8-sig", newline="") as f: return [{k: (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(f)]
-def vols(j, sens):
-    L = [r for r in table("vols.csv") if r["date"] == j.isoformat() and r["sens"] == sens]
-    if not L: raise Absente(f"aucun vol relevé pour le {j.isoformat()}")
-    return dict(vols=sorted(L, key=lambda r: r["heure"].zfill(5)), source=L[0]["source"], releve=L[0]["releve"])
-def pharmacies(j):
-    L = [r for r in table("pharmacies.csv") if r["du"] and r["du"] <= j.isoformat() <= r["au"]]
-    L = [r for r in L if r["nom"] and r["tel"] and r["source"] and r["verifie"]]
-    if not L: raise Absente("aucune garde vérifiée pour cette date")
-    if min(r["verifie"] for r in L) < (j - timedelta(days=7)).isoformat(): raise Absente("liste de garde vérifiée il y a plus de 7 jours")
-    v = date.fromisoformat(min(r["verifie"] for r in L))
-    return dict(liste=sorted(L, key=lambda r: (r["garde"] != "nuit", r["zone"])), source=L[0]["source"], verifie=v.strftime("%d/%m/%Y"))
 def fiche(rubrique, j):
     """Rotation : une fiche par jour, sans repetition avant la fin de la liste."""
     p = ICI / "donnees" / "fiches.json"; L = [f for f in json.loads(p.read_text("utf-8")).get(rubrique, []) if f.get("actif", True)]

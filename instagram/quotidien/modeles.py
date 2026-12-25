@@ -50,24 +50,25 @@ def meteo(d, jour):
         + bloc("Prévisions : MET Norway, CC BY 4.0", f"left:64px;top:1770px;color:{L};font-size:26px"), fond)
 
 def vols(d, jour, sens):
-    """sens = arrivees ou departs. Un tableau par sens, 9 vols par image."""
-    arr = sens == "arrivees"; fond = N
-    lig = "".join(f'<div style="display:grid;grid-template-columns:200px 1fr 170px;align-items:center;height:106px;border-top:3px solid {L}33"><b class=b style="font-size:54px;color:{G}">{e(v["heure"])}</b><span><b class=b style="font-size:42px;display:block;line-height:1.1">{e(v["ville"])}</b><span style="font-size:28px">{e(v.get("compagnie"))}</span></span><span style="text-align:right;font-size:32px">{e(v["vol"])}{"<br><b style=color:"+P+">"+e(v["statut"])+"</b>" if v.get("statut") else ""}</span></div>' for v in d["vols"][:9])
-    plus = len(d["vols"]) - 9
+    """sens = arrivees ou departs. Tous les vols : une image par tranche de 11."""
+    arr = sens == "arrivees"; n = len(d["vols"]); nb = -(-n // 11); pas = -(-n // nb)
+    return [_vols(d, jour, arr, d["vols"][i * pas:(i + 1) * pas], i + 1, nb) for i in range(nb)]
+def _vols(d, jour, arr, vols, page_n, nb):
+    lig = "".join(f'<div style="display:grid;grid-template-columns:180px 1fr 230px;align-items:center;height:{min(106, 970 // max(9, len(vols)))}px;border-top:3px solid {L}33"><b class=b style="font-size:50px;color:{G}">{e(v["heure"])}</b><span><b class=b style="font-size:{38 if len(v["ville"]) < 18 else 30}px;display:block;line-height:1">{e(v["ville"])}</b><span style="font-size:26px;line-height:1;display:block;margin-top:4px">{e(v.get("compagnie"))}</span></span><span style="text-align:right;font-size:30px;line-height:1.15">{e(v["vol"])}{"<br><b style=color:"+P+">"+e(v["statut"])+"</b>" if v.get("statut") else ""}</span></div>' for v in vols)
     avion = f'<svg class=a viewBox="0 0 100 100" style="right:70px;top:250px;width:170px;transform:rotate({135 if arr else 45}deg)"><path d="M50 4c5 0 7 8 7 18v14l37 24v9L57 58v20l11 9v7l-18-5-18 5v-7l11-9V58L6 69v-9l37-24V22C43 12 45 4 50 4z" fill="{G}"/></svg>'
     return page(bloc("Ils arrivent<br>à Djerba" if arr else "Ils quittent<br>l’île", f"left:64px;top:240px;color:{L};font-size:96px", "t") + avion
-        + bloc(e(date_fr(jour)) + (" · arrivées" if arr else " · départs"), f"left:64px;top:446px;color:{L};font-size:40px")
+        + bloc(e(date_fr(jour)) + (" · arrivées" if arr else " · départs") + (f" · {page_n}/{nb}" if nb > 1 else ""), f"left:64px;top:446px;color:{L};font-size:40px")
         + bloc(lig, f"left:64px;right:64px;top:530px;color:{L}")
-        + bloc((f"Et {plus} autre{'s' if plus > 1 else ''} vol{'s' if plus > 1 else ''} aujourd’hui. " if plus > 0 else "") + "Horaires susceptibles de changer : vérifie avec ta compagnie.", f"left:64px;top:1530px;width:700px;color:{L};font-size:32px")
-        + bloc(f'Source : {e(d["source"])}, relevé à {e(d["releve"])}', f"left:64px;top:1680px;width:700px;color:{L};font-size:26px") + logo("right:64px;top:1510px", 170, L), fond)
+        + bloc("Un horaire peut changer : vérifie avec ta compagnie avant de partir.", f"left:64px;top:1540px;width:700px;color:{L};font-size:34px")
+        + bloc(f'Source : {e(d["source"])}, relevé à {e(d["releve"])}', f"left:64px;top:1650px;width:760px;color:{L};font-size:26px") + logo("right:64px;top:1510px", 170, L), N)
 
 def pharmacies(d, jour):
     """d["liste"] : nom, zone, adresse, tel, garde (jour|nuit). 5 au plus par image."""
     lig = "".join(f'<div style="background:{L};border-radius:28px;padding:26px 34px 28px;margin-bottom:20px;display:grid;grid-template-columns:1fr auto;gap:4px 20px"><b class=b style="font-size:42px;line-height:1.12">{e(p["nom"])}</b><b class=b style="font-size:30px;background:{N if p["garde"]=="nuit" else G};color:{L if p["garde"]=="nuit" else N};border-radius:30px;padding:6px 24px 8px;align-self:start;justify-self:end">{"Nuit" if p["garde"]=="nuit" else "Jour"}</b><span style="font-size:32px">{e(p["zone"])}, {e(p["adresse"])}</span><b class=b style="font-size:38px;color:{W};white-space:nowrap">{e(p["tel"])}</b></div>' for p in d["liste"][:5])
     croix = f'<svg class=a viewBox="0 0 100 100" style="right:64px;top:250px;width:170px"><path d="M36 6h28v30h30v28H64v30H36V64H6V36h30z" fill="{L}"/></svg>'
-    return page(bloc("Pharmacies<br>de garde", f"left:64px;top:240px;color:{L};font-size:100px", "t") + croix + bloc(e(date_fr(jour)), f"left:64px;top:456px;color:{L};font-size:42px")
+    return page(bloc("Pharmacies<br>de " + ("nuit" if all(p["garde"] == "nuit" for p in d["liste"]) else "garde"), f"left:64px;top:240px;color:{L};font-size:100px", "t") + croix + bloc(e(date_fr(jour)), f"left:64px;top:456px;color:{L};font-size:42px")
         + bloc(lig, "left:64px;right:64px;top:540px") + bloc("Appelle avant de te déplacer.<br>Urgence médicale : 190 (SAMU)", f"left:64px;top:1510px;width:720px;color:{L};font-size:42px", "b")
-        + bloc(f'Source : {e(d["source"])}, vérifié le {e(d["verifie"])}', f"left:64px;top:1670px;width:720px;color:{L};font-size:26px") + logo("right:64px;top:1500px", 160, L), W)
+        + bloc(f'Source : {e(d["source"])}, relevé le {e(d["verifie"])}', f"left:64px;top:1650px;width:720px;color:{L};font-size:26px") + logo("right:64px;top:1500px", 160, L), W)
 
 # --- zooms du jour ---------------------------------------------------------------------------------------------
 def titre(f, y, grand, coul, h=250, larg=952):
@@ -99,3 +100,12 @@ def spot(f, jour):
         + bloc("Le spot du jour", f"left:64px;top:250px;color:{L};font-size:92px", "t") + bloc(e(date_fr(jour)), f"left:64px;top:354px;color:{L};font-size:40px")
         + bloc(bloc(e(f["nom"]), f"left:44px;top:40px;width:600px;font-size:{taille(f['nom'],66,13,46)}px", "t") + bloc(e(f["pourquoi"]), "left:44px;top:190px;width:590px;font-size:36px")
         + (ile(230, "right:40px;top:52px", N, x)) + bloc(e(f["lieu"]), "right:40px;top:276px;width:230px;text-align:center;font-size:32px", "b"), f"left:64px;top:1290px;width:952px;height:390px;background:{L};border-radius:36px"), N)
+
+def adresse(f, jour):
+    """Fiche sans photo : une vraie adresse sur la carte. Rien n'est promis sur la qualite ni les horaires."""
+    T = {"restaurant": ("Une table<br>à Djerba", G, N, W, "Tu y as déjà mangé ? Raconte-nous tout."), "hotel": ("Un hôtel<br>à Djerba", W, L, L, "Tu y as déjà dormi ? On veut ton avis."), "activite": ("Une visite<br>à Djerba", P, N, N, "Tu y es déjà passé ? C’était comment ?")}[f["rubrique"]]
+    fond, enc, carte, q = T[1:]; pt = P if f["rubrique"] == "restaurant" else G if f["rubrique"] == "hotel" else L
+    return page(bloc(T[0], f"left:64px;top:240px;color:{enc};font-size:96px", "t") + logo("right:64px;top:240px", 160, None if enc == N else L)
+        + ile(820, "left:130px;top:470px", carte if fond != W else L, [point(*f["gps"], 40, pt)])
+        + bloc(f'<div class=t style="font-size:{taille(f["nom"], 84, 16, 50)}px;line-height:1">{e(f["nom"])}</div><div class=b style="font-size:44px;margin-top:22px">Côté {e(f["lieu"])} · {e(f["tel"])}</div><div style="font-size:38px;margin-top:20px">{e(q)}</div>', f"left:64px;right:64px;top:1240px;color:{enc}")
+        + bloc("Appelle avant d’y aller : horaires et saison peuvent changer.<br>" + e(f["credit"]), f"left:64px;right:64px;top:1600px;color:{enc};font-size:26px"), fond)

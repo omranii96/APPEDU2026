@@ -1,0 +1,140 @@
+{
+ "pharmacies": {
+  "releve": "2026-12-25T21:59+01:00",
+  "sources": [
+   "https://www.pharmaciedegarde.tn/medenine/",
+   "https://djerba.com.tn/fr/services/health/pharmacies"
+  ],
+  "niveau": "deux sites concordants",
+  "confirmees": [
+   {
+    "garde": "nuit",
+    "nom": "Pharmacie Ben Babis Sami",
+    "zone": "Ajim",
+    "adresse": "Avenue Habib Bourguiba - Khallala Djerba MEDENINE",
+    "tel": "75760115"
+   },
+   {
+    "garde": "nuit",
+    "nom": "Pharmacie Talmoudi ep Slim Sana",
+    "zone": "Houmt Souk",
+    "adresse": "Avenue Habib Bourguiba Jerba Houmet Souk Houmt Souk MEDENINE",
+    "tel": "75650707"
+   },
+   {
+    "garde": "nuit",
+    "nom": "Pharmacie de Nuit Kniss Walid",
+    "zone": "Midoun",
+    "adresse": "Avenue La Liberte Midoun Djerba",
+    "tel": "75732027"
+   },
+   {
+    "garde": "nuit",
+    "nom": "Pharmacie Harrabi Faouzi",
+    "zone": "Midoun",
+    "adresse": "7.AV Saleh Ben Youssef",
+    "tel": "75731376"
+   }
+  ],
+  "non_confirmees": [],
+  "seulement_second_site": [
+   "ahmed maalej"
+  ]
+ },
+ "vols-arrivees": {
+  "releve": "2026-12-25T21:57+01:00",
+  "source": "https://www.oaca.nat.tn/vols/api/flight/filter",
+  "niveau": "officiel",
+  "nombre": 11,
+  "brut": [
+   {
+    "commentaire": "Atterri 01:50",
+    "aeroport": "DJERBA",
+    "direction": "MARSEILLE",
+    "heure": "02:30",
+    "compagnie": "TUNISAIR ",
+    "numVol": "TU695"
+   },
+   {
+    "commentaire": "Atterri 08:23",
+    "aeroport": "DJERBA",
+    "direction": "TUNIS CARTHAGE",
+    "heure": "08:00",
+    "compagnie": "TUNISAIR EXPRESS",
+    "numVol": "UG002"
+   },
+   {
+    "commentaire": "Atterri 08:50",
+    "aeroport": "DJERBA",
+    "direction": "PARIS ORLY",
+    "heure": "09:00",
+    "compagnie": "TRANSAVIA FRANCE",
+    "numVol": "TO6306"
+   },
+   {
+    "commentaire": "Atterri 10:12",
+    "aeroport": "DJERBA",
+    "direction": "PARIS ORLY",
+    "heure": "10:15",
+    "compagnie": "TRANSAVIA FRANCE",
+    "numVol": "TO6474"
+   },
+   {
+    "commentaire": "Atterri 10:37",
+    "aeroport": "DJERBA",
+    "direction": "PARIS ORLY",
+    "heure": "10:55",
+    "compagnie": "TRANSAVIA FRANCE",
+    "numVol": "TO8392"
+   },
+   {
+    "commentaire": "Atterri 16:39",
+    "aeroport": "DJERBA",
+    "direction": "PARIS ORLY / MONASTIR",
+    "heure": "15:45",
+    "compagnie": "TUNISAIR ",
+    "numVol": "TU635"
+   },
+   {
+    "commentaire": "Atterri 16:33",
+    "aeroport": "DJERBA",
+    "direction": "TUNIS CARTHAGE",
+    "heure": "16:00",
+    "compagnie": "TUNISAIR EXPRESS",
+    "numVol": "UG008"
+   },
+   {
+    "commentaire": "Atterri 19:19",
+    "aeroport": "DJERBA",
+    "direction": "PARIS ORLY",
+    "heure": "17:30",
+    "compagnie": "TRANSAVIA FRANCE",
+    "numVol": "TO8602"
+   },
+   {
+    "commentaire": "Atterri 20:20",
+    "aeroport": "DJERBA",
+    "direction": "TUNIS CARTHAGE",
+    "heure": "19:30",
+    "compagnie": "TUNISAIR EXPRESS",
+    "numVol": "UG010"
+   },
+   {
+    "commentaire": "Atterri 21:44",
+    "aeroport": "DJERBA",
+    "direction": "PARIS CDG",
+    "heure": "21:50",
+    "compagnie": "NOUVEL AIR",
+    "numVol": "BJ509"
+   },
+   {
+    "commentaire": "Estimé 23:58",
+    "aeroport": "DJERBA",
+    "direction": "FRANKFURT",
+    "heure": "23:15",
+    "compagnie": "TUNISAIR ",
+    "numVol": "TU649"
+   }
+  ]
+ }
+}

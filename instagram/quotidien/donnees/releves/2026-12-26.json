@@ -1,0 +1,346 @@
+{
+ "vols-arrivees": {
+  "releve": "2026-12-25T21:59+01:00",
+  "source": "https://www.oaca.nat.tn/vols/api/flight/filter",
+  "niveau": "officiel",
+  "nombre": 20,
+  "brut": [
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "LYON ",
+    "heure": "08:40",
+    "compagnie": "TRANSAVIA FRANCE",
+    "numVol": "TO8556"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "PARIS ORLY",
+    "heure": "08:55",
+    "compagnie": "TRANSAVIA FRANCE",
+    "numVol": "TO6306"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "BRUXELLES",
+    "heure": "09:05",
+    "compagnie": "TUI FLY",
+    "numVol": "TB2705"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "PARIS ORLY",
+    "heure": "10:05",
+    "compagnie": "TRANSAVIA FRANCE",
+    "numVol": "TO6410"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "TUNIS CARTHAGE",
+    "heure": "10:45",
+    "compagnie": "TUNISAIR EXPRESS",
+    "numVol": "UG002"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "FRANKFURT",
+    "heure": "14:15",
+    "compagnie": "NOUVEL AIR",
+    "numVol": "BJ2609"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "BRUXELLES",
+    "heure": "15:10",
+    "compagnie": "NOUVEL AIR",
+    "numVol": "BJ385"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "DUESSELDORF",
+    "heure": "15:20",
+    "compagnie": "NOUVEL AIR",
+    "numVol": "BJ2641"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "TUNIS CARTHAGE",
+    "heure": "16:00",
+    "compagnie": "TUNISAIR EXPRESS",
+    "numVol": "UG008"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "NANTES",
+    "heure": "16:40",
+    "compagnie": "TRANSAVIA FRANCE",
+    "numVol": "TO8472"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "PARIS ORLY",
+    "heure": "17:20",
+    "compagnie": "TRANSAVIA FRANCE",
+    "numVol": "TO6474"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "PARIS ORLY",
+    "heure": "18:05",
+    "compagnie": "TRANSAVIA FRANCE",
+    "numVol": "TO8392"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "LUXEMBOURG",
+    "heure": "18:30",
+    "compagnie": "LUXAIR",
+    "numVol": "LG933"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "PARIS ORLY",
+    "heure": "19:05",
+    "compagnie": "TRANSAVIA FRANCE",
+    "numVol": "TO8602"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "MANCHESTER",
+    "heure": "19:25",
+    "compagnie": "EASYJET AIRLINES",
+    "numVol": "U22295"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "TUNIS CARTHAGE",
+    "heure": "19:30",
+    "compagnie": "TUNISAIR EXPRESS",
+    "numVol": "UG010"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "LYON ",
+    "heure": "22:00",
+    "compagnie": "NOUVEL AIR",
+    "numVol": "BJ575"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "PARIS ORLY",
+    "heure": "22:05",
+    "compagnie": "TUNISAIR ",
+    "numVol": "TU635"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "PARIS CDG",
+    "heure": "22:20",
+    "compagnie": "NOUVEL AIR",
+    "numVol": "BJ509"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "NANTES",
+    "heure": "22:30",
+    "compagnie": "NOUVEL AIR",
+    "numVol": "BJ737"
+   }
+  ]
+ },
+ "vols-departs": {
+  "releve": "2026-12-25T21:59+01:00",
+  "source": "https://www.oaca.nat.tn/vols/api/flight/filter",
+  "niveau": "officiel",
+  "nombre": 21,
+  "brut": [
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "FRANKFURT",
+    "heure": "07:25",
+    "compagnie": "NOUVEL AIR",
+    "numVol": "BJ2608"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "BRUXELLES",
+    "heure": "08:00",
+    "compagnie": "NOUVEL AIR",
+    "numVol": "BJ384"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "DUESSELDORF",
+    "heure": "08:15",
+    "compagnie": "NOUVEL AIR",
+    "numVol": "BJ2640"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "LYON ",
+    "heure": "09:25",
+    "compagnie": "TRANSAVIA FRANCE",
+    "numVol": "TO8557"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "PARIS ORLY",
+    "heure": "09:40",
+    "compagnie": "TRANSAVIA FRANCE",
+    "numVol": "TO6307"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "BRUXELLES",
+    "heure": "10:00",
+    "compagnie": "TUI FLY",
+    "numVol": "TB2706"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "PARIS ORLY",
+    "heure": "10:50",
+    "compagnie": "TRANSAVIA FRANCE",
+    "numVol": "TO6411"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "TUNIS CARTHAGE",
+    "heure": "11:30",
+    "compagnie": "TUNISAIR EXPRESS",
+    "numVol": "UG003"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "PARIS ORLY",
+    "heure": "15:30",
+    "compagnie": "TUNISAIR ",
+    "numVol": "TU634"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "PARIS CDG",
+    "heure": "15:30",
+    "compagnie": "NOUVEL AIR",
+    "numVol": "BJ508"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "NANTES",
+    "heure": "16:00",
+    "compagnie": "NOUVEL AIR",
+    "numVol": "BJ736"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "MEDINE",
+    "heure": "16:20",
+    "compagnie": "NOUVEL AIR",
+    "numVol": "BJ4512"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "LYON ",
+    "heure": "16:30",
+    "compagnie": "NOUVEL AIR",
+    "numVol": "BJ574"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "TUNIS CARTHAGE",
+    "heure": "16:45",
+    "compagnie": "TUNISAIR EXPRESS",
+    "numVol": "UG009"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "NANTES",
+    "heure": "17:25",
+    "compagnie": "TRANSAVIA FRANCE",
+    "numVol": "TO8473"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "PARIS ORLY",
+    "heure": "18:05",
+    "compagnie": "TRANSAVIA FRANCE",
+    "numVol": "TO6475"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "PARIS ORLY",
+    "heure": "18:50",
+    "compagnie": "TRANSAVIA FRANCE",
+    "numVol": "TO8393"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "LUXEMBOURG",
+    "heure": "19:25",
+    "compagnie": "LUXAIR",
+    "numVol": "LG934"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "PARIS ORLY",
+    "heure": "19:50",
+    "compagnie": "TRANSAVIA FRANCE",
+    "numVol": "TO8603"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "MANCHESTER",
+    "heure": "20:15",
+    "compagnie": "EASYJET AIRLINES",
+    "numVol": "U22296"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "TUNIS CARTHAGE",
+    "heure": "20:15",
+    "compagnie": "TUNISAIR EXPRESS",
+    "numVol": "UG011"
+   }
+  ]
+ }
+}

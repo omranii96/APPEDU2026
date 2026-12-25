@@ -2,28 +2,56 @@ import json, unittest
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
-import accroches as A, modeles as M, sources as Q
+import accroches as A, collecte as C, modeles as M, sources as Q
 J = date(2026, 12, 26)
 def brut(code="clearsky_day", vent=5):
     t0 = datetime(2026, 12, 26, tzinfo=timezone.utc) - timedelta(hours=1)
     return json.dumps({"properties": {"timeseries": [{"time": (t0 + timedelta(hours=i)).isoformat().replace("+00:00", "Z"), "data": {"instant": {"details": {"air_temperature": 10 + i / 4, "wind_speed": vent, "wind_from_direction": 315}}, "next_1_hours": {"summary": {"symbol_code": code}, "details": {"precipitation_amount": 0}}}} for i in range(26)]}})
-def garde(**k): return {**dict(du="2026-12-20", au="2026-12-31", garde="nuit", nom="P", zone="Midoun", adresse="a", tel="1", source="CNOPT", verifie="2026-12-24"), **k}
+ESS = Path(__file__).parent / "essais"; NUIT = (ESS / "nuit.html").read_text("utf-8"); GARDE = (ESS / "garde.html").read_text("utf-8"); V = date(2026, 12, 25)
+def le(j, h=21, m=0): return patch.object(C, "maintenant", return_value=datetime(j.year, j.month, j.day, h, m, tzinfo=Q.TUNIS))
+def vol(n="TO1234", h="08:40", **k): return {**dict(commentaire="", aeroport="DJERBA", direction="LYON ", heure=h, compagnie="NOUVEL AIR", numVol=n), **k}
+def lieu(nom, tel="+21675111222", pt=(10.98, 33.85), conf=.95, maj="2026-12-07", cat="hotel", st=None): return dict(names=dict(primary=nom), basic_category=cat, confidence=conf, websites=None, phones=[tel], operating_status=st, sources=[dict(dataset="meta", update_time=maj)], bbox=dict(xmin=pt[0], ymin=pt[1]))
 class T(unittest.TestCase):
     def test_meteo(self):
         d = Q.meteo(J, brut()); self.assertEqual(d["ciel"], "soleil"); self.assertEqual(d["moments"][2]["ciel"], "lune"); self.assertIn("20 km/h, nord-ouest", d["infos"][0][1])
         self.assertIn("orage", Q.meteo(J, brut("rainandthunder"))["ciel"]); self.assertIn("abritée", Q.meteo(J, brut(vent=12))["conseil"])
     def test_meteo_incomplete(self):
         with self.assertRaises(Q.Absente): Q.meteo(J + timedelta(days=5), brut())
-    def test_pharmacies(self):
-        for lignes, ok in (([garde()], 1), ([garde(verifie="2026-12-10")], 0), ([garde(au="2026-12-25")], 0), ([garde(tel="")], 0), ([garde(source="")], 0), ([], 0)):
-            with patch.object(Q, "table", return_value=lignes):
-                if ok: self.assertEqual(len(Q.pharmacies(J)["liste"]), 1)
-                else:
-                    with self.assertRaises(Q.Absente): Q.pharmacies(J)
-    def test_vols_du_jour_seulement(self):
-        v = dict(date="2026-12-25", sens="arrivees", heure="9:00", ville="Lyon", vol="X", source="s", releve="r")
-        with patch.object(Q, "table", return_value=[v]):
-            with self.assertRaises(Q.Absente): Q.vols(J, "arrivees")
+    def test_pharmacies_deux_sources(self):
+        with le(V): d = C.pharmacies(V, NUIT, GARDE)
+        self.assertEqual([p["tel"] for p in d["liste"]], ["75 760 115", "75 650 707", "75 732 027", "75 731 376"])
+        with le(V): d = C.pharmacies(V, NUIT, GARDE.replace("75 650 707", "75 650 708"))
+        self.assertNotIn("75 650 707", [p["tel"] for p in d["liste"]])
+        with le(V): d = C.pharmacies(V, NUIT, GARDE.replace("FAOUZI HARRABI", "FAOUZI AUTRE"))
+        self.assertNotIn("75 731 376", [p["tel"] for p in d["liste"]])
+    def test_pharmacies_perimees(self):
+        for quand, j in ((le(J), J), (le(J, 23), V)):
+            with quand, self.assertRaises(Q.Absente): C.pharmacies(j, NUIT, GARDE)
+        for a, b in ((NUIT, "<html>"), ("<html>", GARDE), (NUIT.replace('id="nuit-', 'id="x-'), GARDE)):
+            with le(V), self.assertRaises(Q.Absente): C.pharmacies(V, a, b)
+    def test_gardes_du_week_end(self):
+        self.assertEqual([len(C.lire_garde(GARDE, x)[1]) for x in (V, J, date(2026, 12, 27), date(2026, 12, 28), date(2027, 1, 26))], [0, 4, 4, 0, 0])
+        p = NUIT.replace("Vendredi 25 décembre", "Samedi 26 décembre").replace("le 25 décembre", "le 26 décembre").replace('id="nuit-2086">Pharmacie Talmoudi ep Slim Sana', 'id="garde-9">Pharmacie Aroua Ahlem').replace("<b>75 650 707", "<b>75 654 233")
+        with le(J): d = C.pharmacies(J, p, GARDE)
+        self.assertEqual([x["nom"] for x in d["liste"] if x["garde"] == "jour"], ["Pharmacie Aroua Ahlem"])
+    def essai_vols(self, L, demain=None, j=J):
+        with le(V), patch.object(C, "appel", side_effect=[L, demain if demain is not None else [vol("ZZ9")]]), patch.object(C, "preuve"): return C.vols(j, "arrivees")
+    def test_vols(self):
+        L = [vol("TO3", "22:00"), vol("TO1", commentaire="Estimé 09:30"), vol("TO2", "09:00", commentaire="Estimé 09:05", direction="PARIS ORLY / MONASTIR"), vol("TO1", commentaire="Estimé 09:30"), vol("TO4", "23:50", commentaire="Estimé 00:40"), vol("TO5", "23:55", commentaire="Annulé")]
+        d = self.essai_vols(L); self.assertEqual([(v["vol"], v["statut"]) for v in d["vols"]], [("TO1", "Prévu 09:30"), ("TO2", ""), ("TO3", ""), ("TO4", "Prévu 00:40"), ("TO5", "Annulé")]); self.assertEqual(d["vols"][1]["ville"], "Paris Orly / Monastir")
+    def test_vols_douteux(self):
+        L = [vol(f"TO{i}") for i in range(4)]
+        for x, demain, j in ((L[:2], None, J), (L, L, J), (L + [vol("TO9", "25:00")], None, J), (L + [vol(aeroport="TUNIS")], None, J), (L, None, J + timedelta(days=9))):
+            with self.assertRaises(Q.Absente): self.essai_vols(x, demain, j)
+    def test_vols_tous_affiches(self):
+        for n in (3, 11, 12, 21, 34):
+            h = M.vols(dict(vols=[dict(heure="08:00", ville="Lyon", compagnie="c", vol=f"AB{i}Z", statut="") for i in range(n)], source="s", releve="r"), J, "departs"); self.assertEqual(len(h), -(-n // 11)); self.assertTrue(all(f"AB{i}Z" in "".join(h) for i in range(n)))
+    def test_adresses(self):
+        p = '<h5 class="text-capitalize text-bold">HOTEL PALMIER DJERBA &nbsp; <span></h5>'
+        L = [lieu("Hôtel Palmier"), lieu("Hôtel Inconnu", "+21675111333"), lieu("Hôtel Double", "+21675111444"), lieu("Hôtel Double", "+21675111444", (11.03, 33.77)), lieu("Vieux", "+21675111555", maj="2026-08-01"), lieu("Zarzis", "+21675111666", (11.06, 33.66)), lieu("Fermé", "+21675111777", st="permanently_closed"), lieu("Flou", "+21675111888", conf=.5), lieu("Étranger", "+33612345678")]
+        with le(V): d = C.adresses(L, p, "t")
+        self.assertEqual([(x["nom"], x["confirme"]) for x in d["hotel"]], [("Hôtel Inconnu", False), ("Hôtel Palmier", True)])
+        self.assertFalse(C.meme("Magic Djerba Mare", "MAGIC ILIADE")); self.assertFalse(C.meme("Djerba Beach", "DJERBA PLAZA")); self.assertFalse(C.meme("Miramar Djerba", "MIRAMAR LE PETIT PALAIS"))
     def test_spots_sans_repetition(self): self.assertEqual(len({Q.fiche("spot", J + timedelta(days=i))["nom"] for i in range(12)}), 12)
     def test_accroches_30_jours(self):
         H, vus = [], []
