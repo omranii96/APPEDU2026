@@ -50,6 +50,8 @@ def main():
     a.dossier.mkdir(parents=True, exist_ok=True)
     with a.registre.open(encoding="utf-8-sig", newline="") as f:
         lignes = [l for l in csv.DictReader(f, delimiter=";") if not a.theme or l["theme"] == a.theme]
+    # Les vignettes d'abord : le serveur des originaux impose souvent dix minutes d'attente.
+    lignes.sort(key=lambda l: l["type"] != "photo" or int(l["largeur"]) <= 1920)
     pris = rates = ecarts = 0
     for l in lignes:
         ext = ".jpg" if l["type"] == "photo" else Path(urllib.parse.unquote(l["url_fichier"])).suffix
