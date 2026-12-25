@@ -4,10 +4,19 @@
 
 1. le carrousel du jour, 1080×1350, 10 images au plus : couverture photo, météo et vols de demain, pharmacies de cette nuit, avec `legende.txt` ;
 2. les adresses et le spot de demain ;
-3. un carrousel photo plein cadre par lieu, thème ou envie, en alternance.
+3. une publication du jour, prise parmi celles marquées `"statut": "valide"` dans `donnees/publications.json` (aucune tant que rien n'est validé).
 
-`python3 jour.py --sujet ajim bleu calme` crée des carrousels précis. Sujets, phrases et photos : `donnees/carrousels.json`.
-Photos : `photos-libres/`, licences libres, auteurs dans `CREDITS.csv` ; le crédit est repris dans chaque légende.
+## Publications
+
+On part de quelque chose à dire à un ami, jamais d'une photo à décrire. L'ordre : objectif, idée, faits vérifiés, texte, photo.
+
+- `python3 jour.py --publications toutes` (ou `ajim devine…`) les crée dans `sortie/publications/`, légendes comprises ;
+- `python3 redaction.py` les contrôle : objectif, phrases refusées et leurs cousines, clichés, texte qui décrit, excès de questions, accroches et formats répétés, chiffres sans source, photo déjà utilisée ou presque identique, crédit. Une publication qui échoue n'est pas créée ;
+- les notes sur 10 sont une auto-évaluation : naturel et chaleur sous 8 bloquent la publication. Elles ne prédisent rien ;
+- `donnees/titres.json` : réserve de titres, dont ceux qui exigent une preuve avant usage.
+
+Photos : `photos-libres/`, auteurs et licences dans `CREDITS.csv`, repris dans chaque légende. Une photo ne sert qu'à une publication du lot. Les images tirées de photos CC BY-SA restent sous cette licence.
+Audit des anciens textes : `../AUDIT-TEXTES.md`.
 
 Règle : une source officielle, ou deux sources concordantes, sinon la rubrique est sautée. Chaque relevé garde sa preuve dans `donnees/releves/`.
 

@@ -2,7 +2,7 @@ import json, unittest
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
-import accroches as A, carrousel as K, collecte as C, modeles as M, sources as Q
+import copy, publications as B, redaction as RD, accroches as A, carrousel as K, collecte as C, modeles as M, sources as Q
 J = date(2026, 12, 26)
 def brut(code="clearsky_day", vent=5):
     t0 = datetime(2026, 12, 26, tzinfo=timezone.utc) - timedelta(hours=1)
@@ -56,11 +56,15 @@ class T(unittest.TestCase):
         sans = {k: x for k, x in D.items() if k != "pharmacies"}; self.assertNotIn("harmacie", "".join(K.composer(sans, V, J)) + K.legende(sans, V, J)); self.assertLess(len(K.legende(D, V, J)), 2200)
         self.assertIn("pas confirmée à midi", "".join(K.pharmacies(ph, J))); self.assertNotIn("pas confirmée", "".join(K.pharmacies(ph, V)))
         self.assertTrue(all("height:1350px" in h for h in K.composer(D, V, J)))
-    def test_carrousels_photo(self):
-        L = json.loads((Path(__file__).parent / "donnees" / "carrousels.json").read_text("utf-8")); self.assertEqual({x["genre"] for x in L}, {"lieu", "theme", "interet"})
-        for c in L:
-            self.assertTrue(2 <= len(c["photos"]) <= 10, c["id"]); self.assertEqual(len({p["photo"] for p in c["photos"]}), len(c["photos"])); self.assertTrue(all(p["credit"] and "SA" not in p["credit"].split("(")[-1] for p in c["photos"]))
-            self.assertTrue(all((Path(__file__).parent / "photos-libres" / p["photo"]).exists() for p in c["photos"]), c["id"]); self.assertLess(len(K.legende_photos(c)), 2200)
+    def test_publications(self):
+        T = B.lire(); X = B.credits(); self.assertEqual({k: v for k, v in RD.controler(T, B.PH, X).items() if v}, {}); self.assertGreaterEqual(len({p["format"] for p in T}), 12)
+        for p in T: self.assertTrue(1 <= len(p["slides"]) <= 10); self.assertEqual(len(B.images(p)), len(p["slides"])); self.assertLess(len(B.legende(p)), 2200, p["id"])
+    def test_redaction_refuse(self):
+        p = copy.deepcopy(next(x for x in B.lire() if x["id"] == "ajim")); X = B.credits()
+        def pb(**k): q = copy.deepcopy(p); [q["slides"][1].update({a: b}) if a in ("t", "p") else q.update({a: b}) for a, b in k.items()]; return " ".join(RD.controler([q], B.PH, X)["ajim"])
+        self.assertEqual(pb(), "")
+        for t in ("Une barque, et toute la mer pour elle.", "Bois, pierre, chaux. C’est tout.", "Un joyau à découvrir, tu vas voir."): self.assertTrue(pb(t=t), t)
+        self.assertIn("aucun objectif", pb(objectif="")); self.assertIn("7/10", pb(notes={**p["notes"], "naturel": 7})); self.assertIn("déjà utilisée", pb(p=p["slides"][0]["p"])); self.assertIn("sans crédit", pb(p="x.jpg")); self.assertIn("sans source", pb(t="Tu verras 300 barques ici."))
     def test_adresses(self):
         p = '<h5 class="text-capitalize text-bold">HOTEL PALMIER DJERBA &nbsp; <span></h5>'
         L = [lieu("Hôtel Palmier"), lieu("Hôtel Inconnu", "+21675111333"), lieu("Hôtel Double", "+21675111444"), lieu("Hôtel Double", "+21675111444", (11.03, 33.77)), lieu("Vieux", "+21675111555", maj="2026-08-01"), lieu("Zarzis", "+21675111666", (11.06, 33.66)), lieu("Fermé", "+21675111777", st="permanently_closed"), lieu("Flou", "+21675111888", conf=.5), lieu("Étranger", "+33612345678")]

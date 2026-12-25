@@ -1,0 +1,1136 @@
+[
+ {
+  "id": "ajim",
+  "concept": "Balade",
+  "objectif": "découvrir",
+  "pour": "Ceux qui ne connaissent que la zone touristique",
+  "langue": "fr",
+  "format": "plein",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "plein",
+    "p": "c046.jpg",
+    "t": "Viens, on fait un tour à Ajim !",
+    "c": "60% 50%",
+    "ou": "haut",
+    "coul": "or"
+   },
+   {
+    "m": "plein",
+    "p": "c047.jpg",
+    "t": "On commence par le port. Impossible de passer à côté !",
+    "c": "60% 50%"
+   },
+   {
+    "m": "nu",
+    "p": "c040.jpg",
+    "c": "20% 50%"
+   },
+   {
+    "m": "plein",
+    "p": "c036.jpg",
+    "t": "Avoue, une petite balade en barque te ferait du bien.",
+    "c": "50% 50%",
+    "ou": "haut",
+    "coul": "corail"
+   },
+   {
+    "m": "plein",
+    "p": "c041.jpg",
+    "t": "Les habitués d’Ajim, c’est quoi votre coin préféré ? ❤️",
+    "c": "25% 50%"
+   }
+  ],
+  "legende": "On t’emmène à Ajim, du côté des pêcheurs. Prends ton temps, personne n’est pressé là-bas.\n\nEt si tu y as grandi, dis-nous où on aurait dû s’arrêter.",
+  "faits": [],
+  "notes": {
+   "naturel": 9,
+   "chaleur": 9,
+   "originalite": 7,
+   "utilite": 7,
+   "pertinence": 9,
+   "engagement": 8,
+   "authenticite": 8
+  }
+ },
+ {
+  "id": "lexique",
+  "concept": "Expressions tunisiennes",
+  "objectif": "séjour",
+  "pour": "Premiers séjours, et enfants de la diaspora",
+  "langue": "fr",
+  "format": "mot",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "mot",
+    "p": "c007.jpg",
+    "t": "5 mots, et tu fais déjà partie de la famille.",
+    "c": "50% 0%",
+    "coul": "or"
+   },
+   {
+    "m": "mot",
+    "p": "c170.jpg",
+    "t": "Aslema",
+    "s": "Bonjour ! À dire en arrivant, même à celui que tu ne connais pas.",
+    "coul": "vague",
+    "c": "50% 40%"
+   },
+   {
+    "m": "mot",
+    "p": "c080.jpg",
+    "t": "Labes ?",
+    "s": "Ça va ? Et la réponse, c’est… labes. Pratique, non ?",
+    "coul": "corail",
+    "c": "70% 50%"
+   },
+   {
+    "m": "mot",
+    "p": "c264.jpg",
+    "t": "Barcha",
+    "s": "Beaucoup. Comme les poteries que tu avais promis de ne pas acheter.",
+    "coul": "or",
+    "ou": "haut",
+    "fonce": true,
+    "c": "50% 60%"
+   },
+   {
+    "m": "mot",
+    "p": "c059.jpg",
+    "t": "Aychek",
+    "s": "Merci ! Essaie au café, tu verras le sourire en face.",
+    "coul": "vague",
+    "c": "40% 50%"
+   },
+   {
+    "m": "mot",
+    "p": "c000.jpg",
+    "t": "Bislema",
+    "s": "Au revoir. Celui-là, on n’aime pas trop le dire.",
+    "coul": "encre",
+    "c": "50% 40%"
+   }
+  ],
+  "legende": "Avec aslema et aychek, tu as déjà gagné la journée. Garde le post pour l’avion, tu réviseras.\n\nLes Tunisiens, on ajoute lequel en sixième ? Un mot qu’on peut répéter devant maman, merci 😄",
+  "faits": [
+   {
+    "fait": "Aslema bonjour, labes ça va, barcha beaucoup, aychek merci, bislema au revoir",
+    "source": "https://lepetitjournal.com/vivre-a-tunis/pratique-le-petit-dico-tounsi-53789 ; https://www.evaneos.fr/tunisie/voyage/vocabulaire-de-survie/"
+   }
+  ],
+  "notes": {
+   "naturel": 9,
+   "chaleur": 9,
+   "originalite": 8,
+   "utilite": 9,
+   "pertinence": 9,
+   "engagement": 9,
+   "authenticite": 9
+  }
+ },
+ {
+  "id": "premiere-fois",
+  "concept": "Guide pratique",
+  "objectif": "séjour",
+  "pour": "Primo-visiteurs",
+  "langue": "fr",
+  "format": "liste",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "liste",
+    "p": "v18.jpg",
+    "t": "Première fois à Djerba ? Garde ce post !",
+    "coul": "or"
+   },
+   {
+    "m": "liste",
+    "p": "v06.jpg",
+    "t": "En taxi, demande le compteur.",
+    "s": "En version locale : « hott el compteur ! » Effet garanti."
+   },
+   {
+    "m": "liste",
+    "p": "v24.jpg",
+    "t": "Pour les marchés, lève-toi tôt.",
+    "s": "Houmt Souk, c’est lundi et jeudi. Midoun, vendredi. À midi, tu arrives pour voir ranger."
+   },
+   {
+    "m": "liste",
+    "p": "c183.jpg",
+    "t": "Une mosquée te plaît ? Demande avant d’entrer.",
+    "s": "Et couvre épaules et genoux, c’est la base.",
+    "c": "50% 40%"
+   },
+   {
+    "m": "liste",
+    "p": "v30.jpg",
+    "t": "Ne remplis pas toutes tes journées.",
+    "s": "Le meilleur moment, c’est celui que tu n’avais pas prévu."
+   }
+  ],
+  "legende": "Le petit mémo qu’on envoie à nos amis avant leur premier séjour. Enregistre-le, et transfère-le à celui qui part avec toi et qui n’a rien préparé. Il y en a toujours un.\n\nLes habitués, on a oublié quoi ?",
+  "faits": [
+   {
+    "fait": "Compteur en taxi ; marchés : Houmt Souk lundi et jeudi, Midoun vendredi, surtout avant midi",
+    "source": "https://generationvoyage.fr/djerba-local/"
+   },
+   {
+    "fait": "« Hott el compteur »",
+    "source": "https://www.lepetitjournal.com/vivre-a-tunis/pratique-le-petit-dico-tounsi-53789"
+   }
+  ],
+  "notes": {
+   "naturel": 9,
+   "chaleur": 9,
+   "originalite": 7,
+   "utilite": 10,
+   "pertinence": 9,
+   "engagement": 9,
+   "authenticite": 8
+  }
+ },
+ {
+  "id": "semaine",
+  "concept": "Humour",
+  "objectif": "sourire",
+  "pour": "Ceux qui sont encore au bureau",
+  "langue": "fr",
+  "format": "bulles",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "bulles",
+    "p": "c022.jpg",
+    "t": "On avait dit une semaine, pas toute la vie !",
+    "qui": "Le patron",
+    "bulles": [
+     [
+      "eux",
+      "Tu rentres bien lundi ?"
+     ],
+     [
+      "toi",
+      "Oui oui"
+     ],
+     [
+      "eux",
+      "C’est quoi ce bruit ?"
+     ],
+     [
+      "toi",
+      "La clim."
+     ]
+    ],
+    "c": "60% 60%"
+   },
+   {
+    "m": "bulles",
+    "p": "v25.jpg",
+    "qui": "Maman",
+    "bulles": [
+     [
+      "eux",
+      "Tu te reposes au moins ?"
+     ],
+     [
+      "toi",
+      "Oui maman, tranquille, je ne bouge pas."
+     ]
+    ]
+   },
+   {
+    "m": "bulles",
+    "p": "c085.jpg",
+    "qui": "Ton pote à l’aéroport",
+    "bulles": [
+     [
+      "eux",
+      "L’embarquement ferme dans 20 min !!"
+     ],
+     [
+      "toi",
+      "Je suis retenu."
+     ],
+     [
+      "eux",
+      "Par qui ??"
+     ],
+     [
+      "toi",
+      "Longue histoire."
+     ]
+    ],
+    "c": "12% 50%",
+    "ou": "haut"
+   }
+  ],
+  "legende": "Toute ressemblance avec ton dernier séjour serait purement fortuite.\n\nEnvoie-le à celui qui a « raté » son vol retour. On ne dira rien à ton patron. 😂",
+  "faits": [],
+  "notes": {
+   "naturel": 10,
+   "chaleur": 9,
+   "originalite": 9,
+   "utilite": 6,
+   "pertinence": 8,
+   "engagement": 9,
+   "authenticite": 7
+  }
+ },
+ {
+  "id": "djerbahood",
+  "concept": "Histoire d’un village",
+  "objectif": "fierté",
+  "pour": "Curieux, amateurs d’art urbain",
+  "langue": "fr",
+  "format": "une",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "une",
+    "p": "v10.jpg",
+    "t": "Tout a commencé dans ce petit village…"
+   },
+   {
+    "m": "plein",
+    "p": "c004.jpg",
+    "t": "Été 2014. 150 artistes débarquent à Erriadh avec leurs bombes de peinture.",
+    "coul": "or"
+   },
+   {
+    "m": "plein",
+    "p": "v09.jpg",
+    "t": "Ils viennent de 30 pays. Celui qui a peint cette bête-là est belge, il s’appelle ROA.",
+    "ou": "haut"
+   },
+   {
+    "m": "nu",
+    "p": "c008.jpg",
+    "c": "70% 50%"
+   },
+   {
+    "m": "plein",
+    "p": "v29.jpg",
+    "t": "Pas de ticket, pas de file : le musée, c’est la rue. Ta fresque préférée, c’est laquelle ?",
+    "coul": "corail"
+   }
+  ],
+  "legende": "Erriadh, c’est chez nous, et le monde entier est venu y peindre. 250 œuvres, au coin des maisons, là où les enfants jouent.\n\nMontre-nous la tienne, celle que tu as prise en photo dix fois.",
+  "faits": [
+   {
+    "fait": "150 artistes, 30 nationalités, 250 œuvres, été 2014",
+    "source": "https://artsandculture.google.com/story/ggXhAOrKrA8A8A"
+   },
+   {
+    "fait": "Fresque de l’artiste belge ROA à Erriadh",
+    "source": "légende du fichier déposé par la Galerie Itinerrance, Wikimedia Commons"
+   }
+  ],
+  "notes": {
+   "naturel": 9,
+   "chaleur": 9,
+   "originalite": 8,
+   "utilite": 8,
+   "pertinence": 9,
+   "engagement": 8,
+   "authenticite": 9
+  }
+ },
+ {
+  "id": "grands-parents",
+  "concept": "Nostalgie",
+  "objectif": "souvenir",
+  "pour": "Djerbiens, familles, diaspora",
+  "langue": "fr",
+  "format": "polaroid",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "polaroid",
+    "p": "c061.jpg",
+    "t": "Djerba, à l’époque de nos grands-parents…",
+    "c": "55% 50%"
+   },
+   {
+    "m": "polaroid",
+    "p": "v35.jpg",
+    "t": "Le groupe WhatsApp de l’époque : on se retrouvait au puits.",
+    "coul": "or"
+   },
+   {
+    "m": "polaroid",
+    "p": "c087.jpg",
+    "t": "Le parking du port, version 1960.",
+    "c": "65% 50%",
+    "coul": "vague"
+   },
+   {
+    "m": "polaroid",
+    "p": "c063.jpg",
+    "t": "Montre celle-ci à tes parents. Ils te diront peut-être où c’est.",
+    "c": "30% 50%",
+    "coul": "or"
+   },
+   {
+    "m": "polaroid",
+    "p": "c135.jpg",
+    "t": "Qu’est-ce qui te manque le plus du Djerba d’avant ?",
+    "coul": "encre"
+   }
+  ],
+  "legende": "Ces photos ont été prises en 1960 par un voyageur, Hannes Grobe. Demande autour de toi : il y a sûrement quelqu’un qui a une histoire à raconter dessus.\n\nEt si tu as de vieilles photos de famille prises sur l’île, on adorerait les voir.",
+  "faits": [
+   {
+    "fait": "Photos de 1960",
+    "source": "titres des fichiers de H. Grobe, Wikimedia Commons"
+   }
+  ],
+  "notes": {
+   "naturel": 9,
+   "chaleur": 10,
+   "originalite": 8,
+   "utilite": 7,
+   "pertinence": 9,
+   "engagement": 10,
+   "authenticite": 9
+  }
+ },
+ {
+  "id": "zarba",
+  "concept": "Insolite vérifié",
+  "objectif": "apprendre",
+  "pour": "Curieux et familles de pêcheurs",
+  "langue": "fr",
+  "format": "plein",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "plein",
+    "p": "v03.jpg",
+    "t": "Tu as déjà vu ça au bord de l’eau ? Ce n’est pas abandonné, c’est au travail !",
+    "coul": "or",
+    "ou": "haut"
+   },
+   {
+    "m": "plein",
+    "p": "v21.jpg",
+    "t": "Ça s’appelle une zarba. Le poisson entre… et il ne trouve plus la sortie."
+   },
+   {
+    "m": "plein",
+    "p": "v04.jpg",
+    "t": "Il y a un pêcheur dans ta famille ? Raconte-nous !",
+    "coul": "corail",
+    "ou": "haut"
+   }
+  ],
+  "legende": "La zarba, c’est un piège à poissons fixe, et des pêcheurs de Djerba s’en servent encore. Le poisson reste vivant dedans jusqu’à ce qu’on vienne le chercher : difficile de faire plus frais.\n\nSur la dernière photo, c’est un pêcheur de crevettes. Autre technique, mêmes pieds mouillés.",
+  "faits": [
+   {
+    "fait": "Pêcherie fixe (zarba, zriba), poisson gardé vivant",
+    "source": "https://fr.vikidia.org/wiki/Pêche_artisanale_à_Djerba ; https://cepf.net/node/31414"
+   }
+  ],
+  "notes": {
+   "naturel": 9,
+   "chaleur": 8,
+   "originalite": 9,
+   "utilite": 9,
+   "pertinence": 9,
+   "engagement": 8,
+   "authenticite": 10
+  }
+ },
+ {
+  "id": "vrai-faux",
+  "concept": "Mythes et réalités",
+  "objectif": "apprendre",
+  "pour": "Tout le monde, surtout ceux qui croient connaître",
+  "langue": "fr",
+  "format": "vraifaux",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "vraifaux",
+    "p": "c001.jpg",
+    "t": "Tu connais Djerba ? On va voir ça. Vrai ou faux !",
+    "coul": "or"
+   },
+   {
+    "m": "vraifaux",
+    "p": "c071.jpg",
+    "t": "C’est tout petit, on fait le tour en une heure",
+    "s": "514 km² ! C’est la plus grande île d’Afrique du Nord.",
+    "v": "FAUX",
+    "c": "70% 50%"
+   },
+   {
+    "m": "vraifaux",
+    "p": "v20.jpg",
+    "t": "L’hiver, il n’y a personne",
+    "s": "Les flamants roses, eux, ils viennent justement à ce moment-là.",
+    "v": "FAUX"
+   },
+   {
+    "m": "vraifaux",
+    "p": "v01.jpg",
+    "t": "Sans avion, on ne peut pas venir",
+    "s": "Tu as le bac d’Ajim, ou la route, au sud-est.",
+    "v": "FAUX"
+   },
+   {
+    "m": "vraifaux",
+    "p": "v13.jpg",
+    "t": "Ulysse est passé par ici",
+    "s": "La légende dit que ses marins, une fois ici, ne voulaient plus rentrer. Ça te rappelle quelqu’un ?",
+    "v": "VA SAVOIR"
+   }
+  ],
+  "legende": "Alors, combien de bonnes réponses ? On ne vérifie pas, on te croit sur parole.\n\nEnvoie-le à celui qui dit toujours « Djerba, je connais par cœur ».",
+  "faits": [
+   {
+    "fait": "514 km², plus grande île d’Afrique du Nord ; légende des Lotophages",
+    "source": "https://en.wikipedia.org/wiki/Djerba"
+   },
+   {
+    "fait": "Flamants en hiver",
+    "source": "https://djerba.holiday/en/activite/excursion-flamingo-island-djerba"
+   },
+   {
+    "fait": "Bac Ajim–Jorf et chaussée d’El Kantara",
+    "source": "https://en.wikivoyage.org/wiki/Djerba"
+   }
+  ],
+  "notes": {
+   "naturel": 9,
+   "chaleur": 9,
+   "originalite": 8,
+   "utilite": 8,
+   "pertinence": 9,
+   "engagement": 9,
+   "authenticite": 8
+  }
+ },
+ {
+  "id": "journee",
+  "concept": "Itinéraire",
+  "objectif": "enregistrer",
+  "pour": "Séjour court, première visite",
+  "langue": "fr",
+  "format": "carnet",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "carnet",
+    "p": "v11.jpg",
+    "t": "Une journée à Djerba avec nous, ça te dit ?",
+    "coul": "corail"
+   },
+   {
+    "m": "carnet",
+    "p": "v28.jpg",
+    "t": "On file à la criée aux poissons. Ne te gratte pas le nez : tu risques d’acheter un mulet.",
+    "h": "9 h",
+    "lieu": "Houmt Souk"
+   },
+   {
+    "m": "carnet",
+    "p": "c160.jpg",
+    "t": "On se perd exprès dans le village. Recharge ton téléphone avant, tu vas tout photographier.",
+    "h": "11 h",
+    "lieu": "Erriadh, puis les ruelles autour",
+    "coul": "vague"
+   },
+   {
+    "m": "carnet",
+    "p": "v23.jpg",
+    "t": "On pousse la porte d’un potier. « Juste pour regarder », bien sûr.",
+    "h": "15 h",
+    "lieu": "Guellala",
+    "coul": "corail"
+   },
+   {
+    "m": "carnet",
+    "p": "v17.jpg",
+    "t": "On s’assoit et on arrête de parler deux minutes. Bon, une minute.",
+    "h": "Le soir",
+    "lieu": "Côté Sidi Yati",
+    "coul": "or"
+   }
+  ],
+  "legende": "Le programme est souple : si on t’offre un thé, tout se décale, et c’est très bien comme ça.\n\nLe matin, la criée se termine vers 10 h, donc on ne traîne pas au lit. Garde ce post pour ton prochain séjour, et dis-nous ce que tu changerais.",
+  "faits": [
+   {
+    "fait": "Criée de Houmt Souk : enchères, terminée vers 10 h",
+    "source": "https://generationvoyage.fr/djerba-local/ ; https://www.waymarking.com/waymarks/WM17EEC_Houmt_Souk_Fishing_Port_Houmt_Souk_Tunisia"
+   }
+  ],
+  "notes": {
+   "naturel": 10,
+   "chaleur": 9,
+   "originalite": 8,
+   "utilite": 9,
+   "pertinence": 9,
+   "engagement": 8,
+   "authenticite": 9
+  }
+ },
+ {
+  "id": "hiver-tn",
+  "concept": "Débat",
+  "objectif": "converser",
+  "pour": "Public tunisien",
+  "langue": "tn",
+  "format": "arabe",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "arabe",
+    "p": "v19.jpg",
+    "t": "البحر في الشتاء: تدخل ولا تتفرّج؟ 🥶",
+    "s": "الماء 18 درجة… وديما فمّا واحد يقول «راهو دافي»!",
+    "ou": "haut"
+   }
+  ],
+  "legende": "نحبّو نفضّوها اليوم 😄\n\nالبحر في ديسمبر: تعوم، تبلّ ساقيك، ولا تقعد في القهوة وتتفرّج؟\n\nاعمل تاڨ لصاحبك اللي ديما يقول «هيّا، الماء دافي».",
+  "faits": [
+   {
+    "fait": "Mer à 18 °C en décembre (moyenne)",
+    "source": "https://www.cabaigne.net/afrique/tunisie/djerba/quand-se-baigner.html"
+   }
+  ],
+  "notes": {
+   "naturel": 8,
+   "chaleur": 9,
+   "originalite": 8,
+   "utilite": 6,
+   "pertinence": 8,
+   "engagement": 9,
+   "authenticite": 8
+  }
+ },
+ {
+  "id": "potiers",
+  "concept": "Portrait de métier",
+  "objectif": "artisan",
+  "pour": "Amoureux d’artisanat, familles",
+  "langue": "fr",
+  "format": "polaroid",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "polaroid",
+    "p": "c069.jpg",
+    "t": "Bienvenue chez nos potiers !",
+    "c": "40% 50%",
+    "coul": "corail"
+   },
+   {
+    "m": "polaroid",
+    "p": "c009.jpg",
+    "t": "Ça paraît facile quand on les regarde faire, hein ? 😅",
+    "c": "55% 60%",
+    "coul": "encre"
+   },
+   {
+    "m": "polaroid",
+    "p": "c079.jpg",
+    "t": "Bonne chance pour repartir les mains vides !",
+    "c": "60% 50%",
+    "coul": "or"
+   }
+  ],
+  "legende": "À Guellala, on fait de la poterie de père en fils. Pousse la porte d’un atelier, demande à voir tourner une pièce, et achète directement à celui qui l’a faite.\n\nQui a un petit souvenir de Guellala à la maison ? Même ébréché, on veut le voir.\n\n(La dernière photo date de 1983. Comme quoi, rien n’a changé.)",
+  "faits": [
+   {
+    "fait": "Guellala, village de potiers",
+    "source": "https://www.routard.com/guide_voyage_lieu/4234-guellala.htm"
+   }
+  ],
+  "notes": {
+   "naturel": 9,
+   "chaleur": 10,
+   "originalite": 7,
+   "utilite": 8,
+   "pertinence": 9,
+   "engagement": 9,
+   "authenticite": 9
+  }
+ },
+ {
+  "id": "star-wars",
+  "concept": "Movie trivia",
+  "objectif": "partager",
+  "pour": "English-speaking travellers, film fans",
+  "langue": "en",
+  "format": "plein",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "plein",
+    "p": "v00.jpg",
+    "t": "See this old house? It’s in Star Wars. No, really.",
+    "coul": "or",
+    "ou": "haut"
+   },
+   {
+    "m": "plein",
+    "p": "v05.jpg",
+    "t": "In 1976 a film crew turned Ajim, our little fishing town, into Mos Eisley."
+   },
+   {
+    "m": "plein",
+    "p": "c024.jpg",
+    "t": "Obi-Wan’s place is just up the road. Don’t bother knocking, he moved out.",
+    "coul": "corail",
+    "ou": "haut"
+   }
+  ],
+  "legende": "Locals walk past the cantina to buy bread. You’ll walk past it six times taking photos. Both are fine.\n\nTag the friend who would do the whole trip in a brown robe.",
+  "faits": [
+   {
+    "fait": "Mos Eisley and cantina exterior in Ajim, Obi-Wan’s house north of town, 1976",
+    "source": "https://earthobservatory.nasa.gov/images/146772/a-falcon-over-ajim ; https://en.wikipedia.org/wiki/Ajim"
+   }
+  ],
+  "notes": {
+   "naturel": 9,
+   "chaleur": 9,
+   "originalite": 9,
+   "utilite": 8,
+   "pertinence": 9,
+   "engagement": 9,
+   "authenticite": 8
+  }
+ },
+ {
+  "id": "gratuit",
+  "concept": "Bons plans",
+  "objectif": "bon-plan",
+  "pour": "Petits budgets, familles",
+  "langue": "fr",
+  "format": "ticket",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "ticket",
+    "p": "v07.jpg",
+    "t": "Que faire à Djerba avec 0 dinar ?",
+    "coul": "corail"
+   },
+   {
+    "m": "ticket",
+    "p": "c066.jpg",
+    "t": "Djerba, journée complète",
+    "s": "Le thé, par contre, c’est toi qui l’offres.",
+    "lignes": [
+     "Une baignade à la lagune",
+     "Les fresques d’Erriadh",
+     "La criée de Houmt Souk (tu regardes !)",
+     "Le port d’Ajim",
+     "Un coucher de soleil",
+     "Un « aslema » du voisin"
+    ],
+    "c": "35% 50%"
+   },
+   {
+    "m": "ticket",
+    "p": "c136.jpg",
+    "t": "Et toi, ton plan gratuit préféré sur l’île, c’est quoi ?",
+    "c": "80% 50%",
+    "ou": "haut"
+   }
+  ],
+  "legende": "Pas besoin de vider ton portefeuille pour profiter de l’île. Garde l’addition, elle est toujours bonne.\n\nLes bonnes adresses, c’est fait pour être partagé : balance la tienne.",
+  "faits": [],
+  "notes": {
+   "naturel": 9,
+   "chaleur": 9,
+   "originalite": 9,
+   "utilite": 9,
+   "pertinence": 9,
+   "engagement": 9,
+   "authenticite": 8
+  }
+ },
+ {
+  "id": "sous-terre",
+  "concept": "Curiosité",
+  "objectif": "apprendre",
+  "pour": "Djerbiens qui passent devant sans savoir",
+  "langue": "fr",
+  "format": "lampe",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "lampe",
+    "p": "c235.jpg",
+    "t": "Tu savais qu’il y avait ça sous nos pieds à Midoun ?",
+    "spot": [
+     50,
+     34,
+     40
+    ]
+   },
+   {
+    "m": "lampe",
+    "p": "c229.jpg",
+    "t": "Une huilerie, sous la terre ! C’est là qu’on pressait les olives.",
+    "spot": [
+     52,
+     36,
+     44
+    ],
+    "c": "50% 40%"
+   },
+   {
+    "m": "lampe",
+    "p": "c251.jpg",
+    "t": "La famille Fessili l’a donnée à la commune. On leur dit merci !",
+    "spot": [
+     50,
+     34,
+     50
+    ]
+   },
+   {
+    "m": "lampe",
+    "p": "c239.jpg",
+    "t": "Qui est déjà descendu voir ?",
+    "spot": [
+     50,
+     42,
+     40
+    ]
+   }
+  ],
+  "legende": "Tu passes peut-être devant depuis des années. La prochaine fois, descends les marches.\n\nRenseigne-toi avant d’y aller pour les horaires. Et si ton grand-père a connu une huilerie comme celle-là en marche, on veut l’histoire.",
+  "faits": [
+   {
+    "fait": "Huilerie souterraine Fessili à Midoun, don de la famille à la municipalité",
+    "source": "https://www.webmanagercenter.com/2024/03/04/521548/"
+   }
+  ],
+  "notes": {
+   "naturel": 9,
+   "chaleur": 8,
+   "originalite": 9,
+   "utilite": 8,
+   "pertinence": 9,
+   "engagement": 8,
+   "authenticite": 10
+  }
+ },
+ {
+  "id": "duels",
+  "concept": "Comparaison",
+  "objectif": "converser",
+  "pour": "Couples et groupes d’amis qui n’arrivent pas à se décider",
+  "langue": "fr",
+  "format": "duel",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "duel",
+    "p": [
+     "c056.jpg",
+     "c161.jpg"
+    ],
+    "t": "Deux ambiances, une seule île. Tu choisis quoi ?",
+    "lignes": [
+     "Le port",
+     "Le village"
+    ],
+    "c": [
+     "40% 50%",
+     "50% 70%"
+    ]
+   },
+   {
+    "m": "duel",
+    "p": [
+     "c150.jpg",
+     "v15.jpg"
+    ],
+    "lignes": [
+     "Tout seul face à la mer",
+     "Musée avec la famille"
+    ],
+    "c": [
+     "40% 60%",
+     "50% 50%"
+    ]
+   },
+   {
+    "m": "duel",
+    "p": [
+     "c178.jpg",
+     "c075.jpg"
+    ],
+    "lignes": [
+     "En plein soleil",
+     "À l’ombre, à papoter"
+    ],
+    "c": [
+     "50% 30%",
+     "50% 50%"
+    ]
+   }
+  ],
+  "legende": "A ou B, trois fois. Pas le droit de répondre « les deux » (on sait que tu allais le faire).\n\nCompare avec la personne qui part avec toi. Si vous avez trois réponses différentes, bon courage pour l’organisation.",
+  "faits": [],
+  "notes": {
+   "naturel": 9,
+   "chaleur": 9,
+   "originalite": 8,
+   "utilite": 6,
+   "pertinence": 8,
+   "engagement": 10,
+   "authenticite": 8
+  }
+ },
+ {
+  "id": "devine",
+  "concept": "Quiz",
+  "objectif": "participer",
+  "pour": "Djerbiens et habitués",
+  "langue": "fr",
+  "format": "quiz",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "quiz",
+    "p": "c200.jpg",
+    "t": "C’est quoi, ça ? Un indice : lève la tête.",
+    "choix": [
+     "Un plafond de la Ghriba",
+     "Une assiette peinte",
+     "Une roue de charrette"
+    ],
+    "z": "190%",
+    "c": "50% 48%"
+   },
+   {
+    "m": "quiz",
+    "p": "c054.jpg",
+    "t": "Et ça ? Celle-là, on s’est fait avoir.",
+    "choix": [
+     "Une fontaine",
+     "Une boîte aux lettres",
+     "Un tableau"
+    ],
+    "z": "cover",
+    "c": "50% 50%"
+   },
+   {
+    "m": "quiz",
+    "p": "c120.jpg",
+    "t": "Il est où, ce phare ?",
+    "choix": [
+     "Ajim",
+     "Houmt Souk",
+     "Taguermess"
+    ]
+   },
+   {
+    "m": "quiz",
+    "p": "c018.jpg",
+    "t": "Combien sur 3 ? Sois honnête, on ne le répétera pas.",
+    "coul": "or"
+   }
+  ],
+  "legende": "Réponses en commentaire ce soir, pour laisser une chance à tout le monde. Les Djerbiens, attendez un peu avant de tout dévoiler, s’il vous plaît 🙏\n\nLa rue de la dernière photo, elle est où ? Question bonus.",
+  "faits": [
+   {
+    "fait": "Réponses : A, B, C",
+    "source": "pages Wikimedia Commons des photos El Ghriba-04, Mailbox at Djerba, Il faro di Djerba"
+   }
+  ],
+  "notes": {
+   "naturel": 9,
+   "chaleur": 9,
+   "originalite": 8,
+   "utilite": 7,
+   "pertinence": 8,
+   "engagement": 10,
+   "authenticite": 9
+  }
+ },
+ {
+  "id": "avion",
+  "concept": "Émotion",
+  "objectif": "revenir",
+  "pour": "Diaspora",
+  "langue": "fr",
+  "format": "hublot",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "hublot",
+    "p": "c003.jpg",
+    "t": "Ce moment où tu aperçois enfin Djerba…",
+    "z": "150%",
+    "c": "62% 40%"
+   },
+   {
+    "m": "plein",
+    "p": "v14.jpg",
+    "t": "L’avion roule encore, et la moitié de la cabine est déjà debout.",
+    "ou": "haut",
+    "coul": "or"
+   },
+   {
+    "m": "plein",
+    "p": "c119.jpg",
+    "t": "Tu sors, et là, l’odeur. Tu sais exactement de laquelle on parle.",
+    "c": "50% 60%"
+   }
+  ],
+  "legende": "Il y a ceux qui collent leur front au hublot, et ceux qui font semblant de rien. Tu es dans quelle équipe ?\n\nEnvoie-le à la personne qui viendra te chercher à l’aéroport.\n\n(Notre hublot triche un peu : la photo a été prise depuis la Station spatiale internationale.)",
+  "faits": [
+   {
+    "fait": "Photo prise depuis l’ISS",
+    "source": "page du fichier ISS002-749-82, Wikimedia Commons"
+   }
+  ],
+  "notes": {
+   "naturel": 10,
+   "chaleur": 10,
+   "originalite": 9,
+   "utilite": 6,
+   "pertinence": 9,
+   "engagement": 9,
+   "authenticite": 9
+  }
+ },
+ {
+  "id": "flamants",
+  "concept": "Photo seule",
+  "objectif": "rêver",
+  "pour": "Tous",
+  "langue": "fr",
+  "format": "nu",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "nu",
+    "p": "v02.jpg"
+   }
+  ],
+  "legende": "Eux, ils n’ont pas posé de congés.\n\nLes flamants roses passent l’hiver chez nous. Bon, et toi, tu viens quand ?",
+  "faits": [
+   {
+    "fait": "Flamants en hiver",
+    "source": "https://djerba.holiday/en/activite/excursion-flamingo-island-djerba"
+   }
+  ],
+  "notes": {
+   "naturel": 10,
+   "chaleur": 9,
+   "originalite": 8,
+   "utilite": 6,
+   "pertinence": 8,
+   "engagement": 8,
+   "authenticite": 8
+  }
+ },
+ {
+  "id": "defi",
+  "concept": "Challenge photo",
+  "objectif": "participer",
+  "pour": "Communauté",
+  "langue": "fr",
+  "format": "viseur",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "viseur",
+    "p": "c172.jpg",
+    "t": "On veut voir Djerba à travers tes yeux !",
+    "c": "50% 60%",
+    "ou": "haut"
+   },
+   {
+    "m": "viseur",
+    "p": "c145.jpg",
+    "t": "Défi 1 : l’endroit où tu vas quand tu veux la paix.",
+    "coul": "or",
+    "c": "40% 50%"
+   },
+   {
+    "m": "viseur",
+    "p": "c255.jpg",
+    "t": "Défi 2 : l’objet que ta grand-mère refuse de jeter.",
+    "coul": "chaux",
+    "ou": "haut",
+    "c": "50% 70%"
+   },
+   {
+    "m": "viseur",
+    "p": "v27.jpg",
+    "t": "Défi 3 : une scène que seuls les gens d’ici comprennent.",
+    "coul": "or"
+   }
+  ],
+  "legende": "Pas besoin d’un appareil de pro, ton téléphone suffit. Choisis un défi, prends ta photo et mentionne @visitedjerba.\n\nUne photo floue avec une bonne histoire, on prend aussi. Et on te demandera toujours ton accord avant de la partager.",
+  "faits": [],
+  "notes": {
+   "naturel": 9,
+   "chaleur": 9,
+   "originalite": 9,
+   "utilite": 7,
+   "pertinence": 9,
+   "engagement": 9,
+   "authenticite": 9
+  }
+ },
+ {
+  "id": "pluie",
+  "concept": "Djerba sous la pluie",
+  "objectif": "séjour",
+  "pour": "Vacanciers d’octobre à mars",
+  "langue": "fr",
+  "format": "liste",
+  "statut": "a_valider",
+  "slides": [
+   {
+    "m": "liste",
+    "p": "v16.jpg",
+    "t": "On fait quoi quand il pleut à Djerba ?",
+    "coul": "vague"
+   },
+   {
+    "m": "liste",
+    "p": "c118.jpg",
+    "t": "Tu vas voir une huilerie sous la terre.",
+    "s": "Il peut tomber ce qu’il veut là-haut.",
+    "coul": "or"
+   },
+   {
+    "m": "liste",
+    "p": "c193.jpg",
+    "t": "Tu lèves la tête à la Ghriba.",
+    "s": "Couvre-toi les épaules et prends ton temps, tout est dans les détails.",
+    "coul": "chaux"
+   }
+  ],
+  "legende": "Ça arrive, surtout d’octobre à mars. Et franchement, ça ne dure pas toujours longtemps.\n\nAjoute le musée de Guellala : c’est couvert, et on y passe une bonne heure. Vérifie les horaires avant de bouger.\n\nToi, ta journée de pluie parfaite, c’est thé et beignets, ou sieste assumée ?",
+  "faits": [
+   {
+    "fait": "Pluie d’octobre à mars ; musée de Guellala et Ghriba couverts",
+    "source": "https://generationvoyage.fr/pluie-djerba/"
+   }
+  ],
+  "notes": {
+   "naturel": 9,
+   "chaleur": 9,
+   "originalite": 8,
+   "utilite": 9,
+   "pertinence": 9,
+   "engagement": 8,
+   "authenticite": 8
+  }
+ }
+]

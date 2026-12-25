@@ -1,0 +1,58 @@
+{
+ "découverte": [
+  "Viens, on t’emmène !",
+  "Tu connais vraiment Djerba ?",
+  "Attends, t’as pas encore tout vu !",
+  "Djerba, loin des hôtels.",
+  "Une petite balade avec nous ?",
+  "Tu savais que ça existait chez nous ?",
+  "La prochaine fois, ne passe pas à côté.",
+  "Un petit coin de Djerba qu’on adore ❤️",
+  "As-tu déjà remarqué les mosquées de Djerba ?",
+  "Ce bleu-là, on ne s’en lasse jamais !"
+ ],
+ "nostalgie": [
+  "Ça sent les vacances chez les grands-parents…",
+  "Si tu as grandi ici, tu vas comprendre.",
+  "Djerba te manque ? Viens voir ça.",
+  "Les anciens, on a besoin de vous !",
+  "On retourne en enfance ?",
+  "Ça te rappelle quelqu’un ?",
+  "Il y a des choses qui ne changent pas.",
+  "Qui se souvient du Djerba d’avant ?",
+  "Qui a encore une de ces jarres chez lui ?"
+ ],
+ "humour": [
+  "Bon, tu réserves quand ?",
+  "Montre ça à ton collègue qui est encore au bureau.",
+  "Le problème avec Djerba ? Il faut repartir.",
+  "Attention, envie de vacances imminente.",
+  "Ton billet d’avion ne va pas se réserver tout seul.",
+  "On ne dira rien à ton patron. 😂",
+  "Tu viens ou on doit venir te chercher ?"
+ ],
+ "utile": [
+  "Garde cette adresse pour ton prochain séjour.",
+  "On te prépare ta journée à Djerba.",
+  "Pas besoin de vider ton portefeuille pour profiter de l’île.",
+  "Les bonnes adresses, c’est fait pour être partagé.",
+  "Tu viens avec tes enfants ? On a des idées !",
+  "Tu n’as qu’un week-end ? Voilà ce qu’on te conseille.",
+  "Ne repars pas sans avoir goûté ça !"
+ ],
+ "communauté": [
+  "Les Djerbiens, on compte sur vous !",
+  "On veut vos meilleures adresses.",
+  "Tu nous fais découvrir ton village ?",
+  "C’est quoi, ton Djerba à toi ?",
+  "On a oublié un endroit ? Dis-nous !",
+  "Qui nous invite à manger ? 😋",
+  "Si tu devais faire découvrir l’île à quelqu’un, tu commencerais où ?"
+ ],
+ "interdit_sans_preuve": [
+  "Les Djerbiens nous ont donné leurs meilleures adresses. (seulement après un vrai appel)",
+  "Aujourd’hui, on te présente quelqu’un de chez nous. (seulement avec la personne et son accord)",
+  "Que faire à Djerba avec 50 dinars ? (seulement avec des prix relevés)",
+  "On te montre notre petit coin préféré. (seulement si c’est vrai)"
+ ]
+}

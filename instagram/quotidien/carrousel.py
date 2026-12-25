@@ -5,18 +5,7 @@ import sources as Q
 def page(corps, fond): return M.page(corps, fond).replace("height:1920px", "height:1350px")
 def pied(texte, coul): return bloc(texte, f"left:64px;top:1262px;width:800px;color:{coul};font-size:26px;line-height:1.25") + logo("right:64px;top:1196px", 112, None if coul == N else L)
 OMBRE = "linear-gradient(180deg,#051F2F66 0,#051F2F00 20%,#051F2F00 46%,#051F2FE0 100%)"
-LEGER = "linear-gradient(180deg,#051F2F00 60%,#051F2FB8 84%,#051F2FE0 100%)"
 def plein(chemin, cadrage, corps, haut=None): return page(M.photo(chemin, "inset:0", cadrage) + f'<div class=a style="inset:0;background:{haut or OMBRE}"></div>' + corps, N)
-def photos(c, chemins):
-    """Carrousel par lieu, theme ou envie : la photo occupe toute l'image, le texte tient en une phrase."""
-    R = []; n = len(c["photos"])
-    for i, (p, f) in enumerate(zip(c["photos"], chemins)):
-        t = f'<div class=t style="font-size:{124 if max(map(len, c["titre"].split("<br>"))) < 12 else 104}px">{c["titre"]}</div><div class=b style="font-size:42px;margin-top:26px">{e(c["sous"])}</div>' if i == 0 else f'<div class=b style="font-size:50px;line-height:1.16;text-wrap:balance;max-width:800px">{e(p["texte"])}</div>' + (f'<div style="font-size:42px;line-height:1.2;margin-top:20px;max-width:800px;text-wrap:balance;color:{G};font-weight:650">{e(c["question"])}</div>' if i == n - 1 else "")
-        R.append(plein(f, p["cadrage"], bloc(t, f"left:64px;right:64px;bottom:64px;color:{L}") + logo("right:56px;top:52px" if i == 0 else "right:64px;bottom:64px", 128 if i == 0 else 92, L), None if i == 0 else LEGER))
-    return R
-def legende_photos(c):
-    cr = list(dict.fromkeys(p["credit"] for p in c["photos"])); t = c["titre"].replace("<br>", " ")
-    return "\n\n".join([f"{t}{'' if t[-1] in '?.' else '.'} {c['sous']}", "\n".join(p["texte"] for p in c["photos"] if p["texte"]), c["question"], "Photos : " + ", ".join(cr) + ", via Wikimedia Commons, recadrées."])
 def couverture(D, demain, fond=None):
     f = []
     if "arrivees" in D: f.append((len(D["arrivees"]["vols"]), "vols à l’arrivée"))
@@ -30,7 +19,7 @@ def meteo(d, jour):
     fond = W if d["ciel"] in ("soleil", "eclaircies") else N
     mom = "".join(f'<div style="flex:1;text-align:center"><div class=sm>{e(m["nom"])}</div><div style="height:126px;position:relative">{ciel(m["ciel"], 108, "left:calc(50% - 54px);top:10px")}</div><div class=b style="font-size:56px">{m["temp"]}°</div></div>' for m in d["moments"])
     infos = "".join(f'<div style="display:flex;justify-content:space-between;padding:15px 0;{"border-top:3px solid " + N + "33" if i else ""}"><span>{e(a)}</span><b class=b>{e(b)}</b></div>' for i, (a, b) in enumerate(d["infos"]))
-    return page(bloc("Le temps<br>demain", f"left:64px;top:72px;color:{L};font-size:92px", "t") + bloc(e(date_fr(jour)), f"left:64px;top:268px;color:{L};font-size:40px")
+    return page(bloc("On met quoi<br>demain ?", f"left:64px;top:72px;color:{L};font-size:92px", "t") + bloc(e(date_fr(jour)), f"left:64px;top:268px;color:{L};font-size:40px")
         + bloc(f'{d["max"]}°', f"left:52px;top:336px;color:{L};font-size:270px", "c") + ciel(d["ciel"], 330, "right:64px;top:300px") + bloc(e(M.MOTS[d["ciel"]]), f"left:64px;top:578px;width:900px;color:{L};font-size:54px", "b")
         + bloc(mom, f"left:64px;right:64px;top:660px;display:flex;color:{L}") + bloc(infos, f"left:64px;right:64px;top:912px;background:{L};padding:8px 36px;border-radius:28px;font-size:36px")
         + pied(f'<b class=b style="font-size:28px">{e(d["conseil"])}</b><br>Prévisions : MET Norway, CC BY 4.0', L).replace("top:1262px", "top:1206px"), fond)
@@ -40,7 +29,7 @@ def vols(d, jour, sens):
         V = d["vols"][i * pas:(i + 1) * pas]; h = min(94, 830 // max(8, len(V)))
         lig = "".join(f'<div style="display:grid;grid-template-columns:172px 1fr 250px;align-items:center;height:{h}px;border-top:3px solid {L}33"><b class=b style="font-size:46px;line-height:1;color:{G}">{e(v["heure"])}</b><span><b class=b style="font-size:{36 if len(v["ville"]) < 20 else 28}px;display:block;line-height:1">{e(v["ville"])}</b><span style="font-size:25px;line-height:1;display:block;margin-top:3px">{e(v["compagnie"])}</span></span><span style="text-align:right;font-size:28px;line-height:1.08">{e(v["vol"])}{"<br><b style=color:"+P+">"+e(v["statut"])+"</b>" if v.get("statut") else ""}</span></div>' for v in V)
         avion = f'<svg class=a viewBox="0 0 100 100" style="right:64px;top:84px;width:160px;transform:rotate({135 if arr else 45}deg)"><path d="M50 4c5 0 7 8 7 18v14l37 24v9L57 58v20l11 9v7l-18-5-18 5v-7l11-9V58L6 69v-9l37-24V22C43 12 45 4 50 4z" fill="{G}"/></svg>'
-        R.append(page(bloc("Ils arrivent<br>à Djerba" if arr else "Ils quittent<br>l<span style=margin-right:.09em>’</span>île", f"left:64px;top:72px;color:{L};font-size:92px", "t") + avion
+        R.append(page(bloc("Ils arrivent<br>chez nous !" if arr else "Ils repartent…<br>déjà ?", f"left:64px;top:72px;color:{L};font-size:92px", "t") + avion
             + bloc(e(date_fr(jour)) + (" · arrivées" if arr else " · départs") + (f" · {i+1}/{nb}" if nb > 1 else ""), f"left:64px;top:268px;color:{L};font-size:38px") + bloc(lig, f"left:64px;right:64px;top:338px;color:{L}")
             + pied(f'Un horaire peut changer : vérifie avec ta compagnie.<br>Source : {e(d["source"])}, relevé à {e(d["releve"])}', L), N))
     return R

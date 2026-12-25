@@ -1,13 +1,13 @@
 """Prepare les 8 rubriques d'une journee. Ne publie rien.
 python3 jour.py                     aujourd'hui (heure de Djerba)
 python3 jour.py --midi              le rendez-vous quotidien : le carrousel (meteo et vols de demain, pharmacies de cette nuit), puis les adresses de demain
-python3 jour.py --sujet ajim bleu   carrousels photo par lieu, theme ou envie (donnees/carrousels.json)
+python3 jour.py --publications toutes   le lot de donnees/publications.json (ou des identifiants : ajim quiz...)
 python3 jour.py --date 2026-12-26   une date      |  --demo : exemples fictifs, tamponnes EXEMPLE
 Sortie : sortie/AAAA-MM-JJ/*.jpg + legendes.json ; code 1 s'il manque une rubrique."""
 import argparse, json, subprocess, sys, tempfile, urllib.parse
 from datetime import date, datetime, timedelta
 from pathlib import Path
-import accroches as A, carrousel as K, collecte as C, modeles as M, sources as Q
+import accroches as A, carrousel as K, publications as B, redaction as RD, collecte as C, modeles as M, sources as Q
 ICI = Path(__file__).parent; PHOTOS = ICI / "photos"
 def photo(f):
     """Photo locale (photos/<nom>) ou, si la fiche donne « commons », telechargee une fois depuis Wikimedia Commons."""
@@ -85,21 +85,36 @@ def rendre(pages, out):
     with tempfile.TemporaryDirectory() as t:
         for i, h in enumerate(pages): Path(t, f"{i+1:02}.html").write_text(h, "utf-8")
         subprocess.run(["node", str(ICI / "rendu.js"), t, str(out), "1350"], check=True)
-def sujet(quoi):
-    """Un carrousel photo : un identifiant (ajim, bleu, calme...), ou la date pour celui du jour."""
-    T = json.loads((ICI / "donnees" / "carrousels.json").read_text("utf-8"))
-    if isinstance(quoi, date):  # lieu, theme, envie, en alternance ; une boucle complete avant de revenir
-        G = [[x for x in T if x["genre"] == g] for g in ("lieu", "theme", "interet")]; O = [g[i] for i in range(max(map(len, G))) for g in G if i < len(g)]; c = O[quoi.toordinal() % len(O)]
-    else: c = next((x for x in T if x["id"] == quoi), None) or sys.exit("Sujets : " + ", ".join(x["id"] for x in T))
-    out = ICI / "sortie" / "carrousels" / c["id"]
-    try: F = [photo(p) for p in c["photos"]]
-    except Q.Absente as x: print(f"  sauté : carrousel {c['id']} — {x}"); return 1
-    rendre(K.photos(c, F), out); (out / "legende.txt").write_text(K.legende_photos(c), "utf-8"); print(f"Carrousel « {c['id']} » : {len(F)} images dans {out}"); return 0
+def publier(ids=None, jour=None, dest=None):
+    """Rend des publications. ids : celles demandees (validees ou non). jour : la publication validee du jour, sans repeter avant d'avoir tout passe."""
+    T = B.lire()
+    if ids and ids != ["toutes"]:
+        if inconnus := set(ids) - {p["id"] for p in T}: sys.exit(f"Inconnues : {', '.join(inconnus)}. Possibles : " + ", ".join(p["id"] for p in T))
+    R = RD.controler(T, B.PH, B.credits())
+    if jour:
+        V = [p for p in T if p["statut"] == "valide" and not R[p["id"]]]
+        if not V: print("Publication du jour : aucune publication validée pour l’instant, rien n’est préparé."); return 0
+        ids = [V[jour.toordinal() % len(V)]["id"]]
+    P = [p for p in T if ids == ["toutes"] or p["id"] in ids]; ko = 0
+    for p in P:
+        if R[p["id"]]: ko += 1; print(f"  refusée au contrôle : {p['id']} — " + " ; ".join(dict.fromkeys(R[p["id"]])))
+    P = [p for p in P if not R[p["id"]]]; base = Path(dest) if dest else ICI / "sortie" / "publications"
+    with tempfile.TemporaryDirectory() as t:
+        for p in P:
+            for i, h in enumerate(B.images(p)): Path(t, f"{p['id']}@{i+1:02}.html").write_text(h, "utf-8")
+        o = Path(t, "o"); o.mkdir()
+        if P: subprocess.run(["node", str(ICI / "rendu.js"), t, str(o), "1350"], check=True)
+        for p in P:
+            d = base / p["id"]; d.mkdir(parents=True, exist_ok=True)
+            for f in d.glob("*.*"): f.unlink()
+            for f in sorted(o.glob(p["id"] + "@*.jpg")): (d / f.name.split("@")[1]).write_bytes(f.read_bytes())
+            (d / "legende.txt").write_text(B.legende(p), "utf-8")
+    print(f"{len(P)} publication(s) dans {base}, {ko} refusée(s)"); return 1 if ko else 0
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("--date"); a.add_argument("--demo", action="store_true"); a.add_argument("--midi", action="store_true"); a.add_argument("--sujet", nargs="+"); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("--date"); a.add_argument("--demo", action="store_true"); a.add_argument("--midi", action="store_true"); a.add_argument("--publications", nargs="+", metavar="ID", help="identifiants, ou : toutes"); a = a.parse_args()
     auj = datetime.now(Q.TUNIS).date()
-    if a.sujet: return max(map(sujet, a.sujet))
-    if a.midi: m = {**carrousel(auj), **preparer(auj + timedelta(days=1), seules=list(A.SUJETS)[4:])}; sujet(auj)
+    if a.publications: return publier(a.publications)
+    if a.midi: m = {**carrousel(auj), **preparer(auj + timedelta(days=1), seules=list(A.SUJETS)[4:])}; publier(jour=auj)
     else: m = preparer(date.fromisoformat(a.date) if a.date else auj, a.demo)
     return 1 if m else 0
 if __name__ == "__main__": sys.exit(main())
