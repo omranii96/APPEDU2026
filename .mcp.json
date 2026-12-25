@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "blender": {
+      "command": "uvx",
+      "args": ["mcp-for-blender==2.7.0"],
+      "env": { "DISABLE_TELEMETRY": "true" }
+    },
+    "blender-rust": {
+      "command": "npx",
+      "args": ["-y", "@el4cteo/rust-blender-mcp@0.7.0"]
+    }
+  }
+}

@@ -24,6 +24,7 @@ skills peuvent exister pour un cas précis.
 16. Méthode, prompts, qualité, code
 17. Finance et marchés
 18. Automatisation d'applications
+19. 3D et Blender
 
 ---
 
@@ -191,3 +192,20 @@ screeners, backtests. Ce ne sont pas des conseils financiers ; le rappeler à l'
 Le dépôt `ComposioHQ/awesome-claude-skills` contient ~830 skills `<app>-automation` (Jira, Slack,
 Notion, ServiceNow, HubSpot…). Ils ne fonctionnent qu'avec le service Composio connecté : vérifier
 avant de les choisir.
+
+## 19. 3D et Blender
+Tous en biblio. Vérifier d'abord que Blender est là (`blender --version`, ou outils MCP `blender` / `blender-rust`) :
+sans lui, ces skills ne produisent que des scripts.
+
+| Demande | Principal | Appui |
+|---|---|---|
+| Objet 3D depuis un texte ou une photo, optimiser ou convertir un GLB | `kiln` (elithril) | `blender-asset-qa` (EL4CTEO) |
+| Modèle de jeu depuis des images de référence | `blender-image-to-3d` (majidmanzarpour) | `blender-game-optimization` (EL4CTEO) |
+| Tâche technique précise (UV, bake, rig, nodes, rendu, export) | `blender-core` puis le skill `blender-*` désigné (EL4CTEO) | — |
+| Style, ambiance, monde (low poly, anime, horreur…) | `blender-director` (arjun988) | skill de style désigné (arjun988) |
+| Vidéo produit (plateau tournant, zoom, grue) | `turntable`, `slow-zoom`, `crane-shot` (kevinbadi) | `blender-lighting-lookdev`, `blender-camera-framing` (EL4CTEO) |
+| Plan photoréaliste, caméra calée sur une vidéo | `cinematic-blender-shots` (Prithvi-Web) | `blender-rendering` (EL4CTEO) |
+| Court film réaliste avec histoire et son | `blender-film`, `blender-car-film`, `blender-forest` (mromidev) | `sound-layer` (actif-projet) |
+| Produit 3D interactif sur un site | `blender-threejs-export` (kevinbadi) | `kiln` (allègement du GLB) |
+
+`meshy-3d`, `image-to-3d` et `multi-image-to-3d` envoient les images à Meshy (clé payante) : demander avant.

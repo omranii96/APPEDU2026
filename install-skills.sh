@@ -13,7 +13,7 @@
 #                                                       et Claude ne charge pas ce dossier seul.
 #
 # Catégories : fournis socle compte methode design diagrammes projet itsm data formation
-#              motion video voix images finance automatisation
+#              motion video voix images finance automatisation blender
 # Tout installer représente plus de 2 800 skills : Claude lit la description de chaque skill
 # installé dans ~/.claude/skills, donc n'y mettre que l'essentiel et ranger le reste dans la
 # bibliothèque, où le skill skill-router va chercher les meilleurs à chaque demande.
@@ -155,9 +155,20 @@ REPOS=(
   "finance:tradermonty/claude-trading-skills|skills"
   # --- Automatisation d'applications via Composio (Jira, Slack, Notion, ServiceNow…)  [catégorie : automatisation] ---
   "automatisation:ComposioHQ/awesome-claude-skills"
+  # --- 3D / Blender  [catégorie : blender] --- (kiln et cinematic-city : voir plus bas ; serveurs MCP : .mcp.json)
+  "blender:EL4CTEO/blender-skills|skills"
+  "blender:arjun988/blender-skills|.claude/skills"
+  "blender:majidmanzarpour/blender-game-skills|skills"
+  "blender:mromidev/claude-blender-skills|skills"
+  "blender:kevinbadi/blender-skills"   # image-to-3d et multi-image-to-3d : clé Meshy (payant) ; aucune licence publiée
+)
+# Dépôts Blender dont le skill a besoin de fichiers situés hors de son dossier : installation dédiée plus bas.
+SPECIAL_REPOS=(
+  "blender:elithril/blender-kiln"
+  "blender:Prithvi-Web/cinematic-city-blender"
 )
 
-if [ "$LIST_ONLY" = 1 ]; then printf '%s\n' "${REPOS[@]}" | cut -d'|' -f1 | sed -E 's|^([a-z]+):|\1\thttps://github.com/|'; exit 0; fi
+if [ "$LIST_ONLY" = 1 ]; then printf '%s\n' "${REPOS[@]}" "${SPECIAL_REPOS[@]}" | cut -d'|' -f1 | sed -E 's|^([a-z]+):|\1\thttps://github.com/|'; exit 0; fi
 
 mkdir -p "$TARGET"
 installed=0; skipped=0; failed=()
@@ -198,6 +209,31 @@ for entry in "${REPOS[@]}"; do
              -not -path '*/.rovodev/*' -not -path '*/.windsurf/*' -not -path '*/.continue/*' \
            | awk '{ print length, $0 }' | sort -n | cut -d' ' -f2-)
 done
+
+# Cas particuliers Blender
+if [ "$WANTED" = "  " ] || [[ "$WANTED" == *" blender "* ]]; then
+  # arjun988 : les skills citent ../references/*.md, un dossier commun placé à côté d'eux.
+  src="$WORK/arjun988__blender-skills/.claude/skills/references"
+  base="$TARGET"; [ "$NAMESPACE" = 1 ] && base="$TARGET/arjun988__blender-skills"
+  [ -d "$src" ] && [ ! -e "$base/references" ] && cp -r "$src" "$base/references"
+
+  for entry in "${SPECIAL_REPOS[@]}"; do
+    repo="${entry#*:}"; dir="$WORK/${repo//\//__}"
+    base="$TARGET"; [ "$NAMESPACE" = 1 ] && base="$TARGET/${repo//\//__}"
+    case "$repo" in
+      elithril/*)    name="kiln" ;;
+      Prithvi-Web/*) name="cinematic-blender-shots" ;;
+    esac
+    if [ -e "$base/$name" ]; then skipped=$((skipped+1)); continue; fi
+    if ! git clone -q --depth 1 "https://github.com/$repo.git" "$dir" 2>/dev/null; then failed+=("$repo"); continue; fi
+    mkdir -p "$base"
+    if [ "$name" = kiln ]; then
+      cp -r "$dir/plugin" "$base/$name"
+    else   # son install.sh réunit le skill, les chapitres, les exemples et la bibliothèque de scripts
+      CLAUDE_SKILLS_DIR="$base" bash "$dir/install.sh" >/dev/null
+    fi && installed=$((installed+1)) || failed+=("$repo")
+  done
+fi
 
 # Dépôts sans SKILL.md (un prompt ou un projet d'exemple) : on crée un petit skill qui renvoie au fichier utile.
 # Format : "catégorie|dépôt|nom-du-skill|fichier-principal|description"

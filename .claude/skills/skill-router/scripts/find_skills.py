@@ -38,6 +38,8 @@ SYN = {
     "interface": "ui interface frontend", "ergonomie": "ux usability", "accessibilite": "accessibility a11y wcag",
     "charte": "brand guidelines design system", "marque": "brand", "couleur": "color palette", "typographie": "typography font",
     "image": "image illustration generate", "illustration": "illustration image", "logo": "logo brand identity",
+    "3d": "3d blender mesh model", "modelisation": "modeling mesh blender", "rendu": "render rendering",
+    "eclairage": "lighting hdri", "texture": "texture pbr material", "objet": "object asset prop",
     "voix": "voice tts speech narration", "voix off": "voiceover narration tts", "transcription": "transcription transcribe whisper speech-to-text",
     "audio": "audio sound music", "podcast": "podcast audio",
     "redaction": "writing copywriting", "rediger": "write writing draft", "courriel": "email", "mail": "email",

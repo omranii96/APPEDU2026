@@ -1,12 +1,12 @@
 # Catalogue de skills Claude — direction de projets, design, ITSM/ESM, UX, motion, vidéo, voix, formation
 
-Mis à jour le 02/12/2026. **Chaque lien GitHub a été vérifié** (le dépôt existe). Les descriptions viennent
+Mis à jour le 25/12/2026. **Chaque lien GitHub a été vérifié** (le dépôt existe). Les descriptions viennent
 des dépôts eux-mêmes ou de leur page de présentation ; je n'ai pas testé chaque skill en situation réelle.
 
 **Pour tout installer ailleurs :** utilise le script [`install-skills.sh`](install-skills.sh) (voir la fin du document).
 
 **Choix automatique du meilleur skill :** le skill [`skill-router`](.claude/skills/skill-router/SKILL.md) cherche,
-à chaque demande, les meilleurs skills parmi ~2 900 (actifs, plugins et bibliothèque `~/.claude/skill-library`),
+à chaque demande, les meilleurs skills parmi ~3 080 (actifs, plugins et bibliothèque `~/.claude/skill-library`),
 les annonce, les charge et les applique. Un hook (`.claude/hooks/skill-router-reminder.sh`) et `CLAUDE.md`
 imposent son usage à chaque message dans ce projet.
 
@@ -244,7 +244,24 @@ Claude Docs, Asana.
 |---|---|---|
 | https://github.com/ComposioHQ/awesome-claude-skills | 863 skills, dont 831 `<app>-automation` (Jira, Slack, Notion, ServiceNow, HubSpot, Google Workspace…) + quelques skills de documents et d'outils | 🔑 Les skills `*-automation` passent par le service Composio (compte et connexion requis) |
 
-## 17. Grandes listes pour découvrir d'autres skills
+## 17. 3D et Blender
+
+| Dépôt | Ce qu'il apporte | Notes |
+|---|---|---|
+| https://github.com/EL4CTEO/blender-skills | 28 skills et 45 outils sans interface : modélisation, matériaux, rig, animation, rendu, export vérifié | 🖥️ Blender 5.2 ou 5.3 |
+| https://github.com/arjun988/blender-skills | 95 skills de direction artistique : styles (low poly, anime, horreur…), mondes, ambiances, export moteurs de jeu | 🖥️ `meshy-3d` 🔑 |
+| https://github.com/elithril/blender-kiln | Skill `kiln` : du texte ou de la photo au modèle 3D propre (GLB, FBX, USDZ, STL), optimisation, animation | 🖥️ serveur MCP `blender` |
+| https://github.com/majidmanzarpour/blender-game-skills | `blender-image-to-3d` : images de référence → modèle prêt pour le jeu, étapes contrôlées | 🖥️ |
+| https://github.com/mromidev/claude-blender-skills | 3 films réalistes : drone de nuit, forêt, voiture sous la neige | 🖥️ carte graphique conseillée ; sons ElevenLabs 🔑 |
+| https://github.com/Prithvi-Web/cinematic-city-blender | `cinematic-blender-shots` : plans photoréalistes, caméra calée sur une vidéo, rendu 4K/8K | 🖥️ très long à calculer |
+| https://github.com/kevinbadi/blender-skills | 16 skills de présentation produit : plateau tournant, zoom, studio, export Three.js | ⚠️ aucune licence publiée ; chemins de l'auteur à adapter ; photo → 3D via Meshy 🔑 |
+| https://github.com/ahujasid/mcp-for-blender | Serveur MCP `blender` (dans `.mcp.json`) : Claude pilote Blender ouvert | ⚠️ statistiques d'usage désactivées ici (`DISABLE_TELEMETRY`) |
+| https://github.com/EL4CTEO/rust-blender-mcp | Serveur MCP `blender-rust` (dans `.mcp.json`) : 21 outils, plus rapide, annulation automatique en cas d'échec | 🖥️ Blender 4.2 ou plus |
+
+Les deux serveurs MCP sont des connecteurs, pas des skills : ils n'agissent que si Blender tourne sur la même
+machine que Claude Code, avec leur extension installée.
+
+## 18. Grandes listes pour découvrir d'autres skills
 
 - https://github.com/VoltAgent/awesome-agent-skills — plus de 1 000 skills, dont ceux des équipes officielles
 - https://github.com/travisvn/awesome-claude-skills — officiels et communauté séparés (liste, pas de skills à installer)
@@ -265,16 +282,16 @@ Claude Docs, Asana.
 
 ```bash
 git clone -b claude/beautiful-goodall-uqbyi8 https://github.com/omranii96/APPEDU2026.git && cd APPEDU2026
-./install-skills.sh --list                                   # voir les 101 dépôts par catégorie
+./install-skills.sh --list                                   # voir les 108 dépôts par catégorie
 ./install-skills.sh ~/.claude/skills methode                 # l'essentiel, chargé en permanence
 bash .claude/skills/skill-router/scripts/setup.sh            # bibliothèque complète + index pour skill-router
 ```
 
-Catégories : `fournis socle compte methode design diagrammes projet itsm data formation motion video voix images finance automatisation`.
+Catégories : `fournis socle compte methode design diagrammes projet itsm data formation motion video voix images finance automatisation blender`.
 
 **Organisation recommandée :**
 - `~/.claude/skills` : seulement l'essentiel (catégorie `methode`, plus les skills que tu utilises tous les jours) ;
-- `~/.claude/skill-library` : tout le reste (≈ 2 750 skills), rangé par dépôt et **non chargé** par Claude ;
+- `~/.claude/skill-library` : tout le reste (≈ 2 930 skills), rangé par dépôt et **non chargé** par Claude ;
   `skill-router` y cherche les meilleurs à chaque demande et ne lit que ceux-là.
 
 ⚠️ Ne mets pas tout dans `~/.claude/skills` : Claude lit la description de chaque skill installé là, et au-delà
