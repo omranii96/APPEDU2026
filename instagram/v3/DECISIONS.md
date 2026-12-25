@@ -49,3 +49,12 @@ Fonds : chaux, encre, vague, or, corail. Dans la grille, jamais deux fois le mê
 
 ## Les images du compte
 Le propriétaire a déclaré le 25 décembre 2026 que les photos et vidéos du compte lui appartiennent toutes. Exceptions, toujours bloquées : toute publication dont la légende crédite quelqu'un d'autre, porte la signature d'un tiers, ou est une capture d'écran (`pilote/compte.py`). Une déclaration d'auteur ne prouve pas un lieu : sans lieu écrit, l'image attend une confirmation.
+
+## 25 décembre 2026 : des cadres, mais pas partout
+« C'est top mais ça ne doit pas être systématique. » La photo pleine redevient la norme. Les cadres restent pour environ une publication sur six.
+
+## Les médias de Depart Travel Services
+Même propriétaire, donc réutilisables ici, à trois conditions : le lieu est écrit « Djerba » dans la légende d'origine ; ni logo, ni texte, ni appel à réserver de Depart à l'image ; pas de visage reconnaissable au premier plan. Écartés : Hessi Jerbi (Zarzis), les dunes et Ksar Ghilane, les vidéos marquées seulement « Tunisie », les images de dauphins qui bondissent (origine inconnue). Aucun chiffre d'audience de Depart n'est lisible d'ici : le choix est visuel, pas statistique.
+
+## 2027 : quatre publications par semaine
+Le calendrier d'idées prévoyait une publication par jour, dont beaucoup à tourner (interviews, familles, artisans). L'édition 2027 ne garde que ce que de vraies images montrent : 208 publications, en plus du carrousel de midi. Les idées à tourner restent dans `calendrier/feed.csv`.

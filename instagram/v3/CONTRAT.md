@@ -13,7 +13,7 @@ Référence : `pack/01_PROMPT_MAITRE_VISIT_DJERBA.md`, puis 05 (pilote), 06 (sou
 
 - **Peu de texte.** Photo ou Story : 0 à 5 mots. Carrousel : 15 mots au plus par image, souvent aucun. Reel : 7 mots par écran. Légende : 150 signes. La photo raconte 90 % de l'histoire.
 
-- **Identité.** Toute image et toute vidéo sort d'un cadre de `gabarits/cadres.py` : couleurs de la charte, logo d'origine, typo large. Jamais de photo nue.
+- **Identité.** Photo ou vidéo pleine par défaut, avec la petite languette du logo et la typo large (modèle `nu`). Un cadre de `gabarits/cadres.py` de temps en temps : une publication sur cinq au plus, jamais deux de suite.
 
 ## Dossiers
-`pack/` pack reçu, non modifié · `moteur/` base, contrôles, tests, écran de validation · `calendrier/` idées 2027-2028 · `donnees/` faits sourcés et registre des médias · `gabarits/` dix familles · `montage/` vidéos · `pilote/` les 30 contenus.
+`annee/` l'édition 2027 produite · `pack/` pack reçu, non modifié · `moteur/` base, contrôles, tests, écran de validation · `calendrier/` idées 2027-2028 · `donnees/` faits sourcés et registre des médias · `gabarits/` dix familles · `montage/` vidéos · `pilote/` les 30 contenus.

@@ -74,9 +74,11 @@ def feed():
             d += D.timedelta(1)
     return R, err, C, P
 
-CADRES = dict(vague='Vague', arche='Arche', couleur='Couleur', tirage='Tirage', timbre='Timbre', pellicule='Pellicule', reel='Reel')
+CADRES = dict(vague='Vague', arche='Arche', couleur='Couleur', tirage='Tirage', timbre='Timbre', pellicule='Pellicule', reel='Reel'); PLEIN = 'Photo pleine'
 def cadrer(R):
-    """Donne a chaque post un cadre de la charte (gabarits/cadres.py) et un fond. Le sujet decide ; ensuite, jamais deux fois le meme cadre avec le meme fond de suite."""
+    """Un post sur six porte un cadre de la charte (gabarits/cadres.py). Tous les autres sont en photo ou video pleine, avec le petit logo."""
+    tous = R; R = tous[2::6]
+    for r in tous: r['cadre'], r['fond'] = PLEIN, 'aucun'
     SUJET = [('pellicule', r"archive|autrefois|ancienne? photo|photos? anciennes?|19[0-8]\d|grand-mère|grand-père"), ('arche', r"\bportes?\b|\barches?\b|mosquée|menzel|houch|voûte|coupole|minaret"),
              ('couleur', r"couleur|\bbleus?\b|\brose\b|\bocre\b|\bblancs?\b|turquoise"), ('timbre', r"saison|printemps|automne|carte postale|village"), ('tirage', r"\bamis\b|bande|souvenir|voyage|famille|retour")]
     TOUR = ['vague', 'tirage', 'vague', 'timbre', 'vague', 'arche']; COUL = ['chaux', 'vague', 'or', 'encre', 'corail']; t = c = 0; avant = None; suite = 0
@@ -121,7 +123,7 @@ def controler(R, err, C, P):
     q = sum('?' in r['legende'] for r in R); test('moins de 20 % de légendes en question', [q] if q>145 else [], q)
     # --- identité
     F = [r for r in R if r['format']!='Reel']; test('chaque post a son cadre et son fond', [r['date'] for r in R if not r.get('cadre') or not r.get('fond')], dict(Counter(r['cadre'] for r in F)))
-    test('jamais le même cadre deux fois de suite dans la grille', [F[i]['date'] for i in range(1,len(F)) if F[i]['cadre']==F[i-1]['cadre']])
+    test('cadres occasionnels : un post sur cinq au plus, jamais deux de suite', [R[i]['date'] for i in range(1,len(R)) if PLEIN not in (R[i]['cadre'],R[i-1]['cadre'])] or [n for n in [sum(r['cadre']!=PLEIN for r in R)] if n*5 > len(R)])
     # --- rotation
     test('jamais plus de 2 fois la même famille de suite', [R[i]['date'] for i in range(2,728) if R[i]['famille']==R[i-1]['famille']==R[i-2]['famille']])
     test('jamais 3 fois le même public de suite', [R[i]['date'] for i in range(2,len(R)) if R[i]['public']==R[i-1]['public']==R[i-2]['public']])
@@ -205,7 +207,7 @@ def classeur(R, S, nbs):
     from openpyxl.utils import get_column_letter as L
     wb = Workbook(); ws = wb.active; ws.title = 'Lisez-moi'
     tx = [('Visit Djerba : calendrier 2027 et 2028',1),('',0),
-      ('La photo raconte, dans un cadre Visit Djerba. Le texte se fait tout petit.',1),
+      ('La photo raconte, en grand. Un cadre de temps en temps. Le texte se fait tout petit.',1),
       ('Mots sur l’image : vide le plus souvent. Quand la case est vide, on n’écrit rien.',0),
       ('Carrousel : les mots de la première slide, puis « / » s’il y en a sur une autre. Toutes les autres slides restent sans texte.',0),
       ('Légende : prête à relire, une ou deux phrases courtes. Si la scène filmée est différente, on change la légende.',0),

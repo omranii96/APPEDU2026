@@ -15,7 +15,7 @@ def textes(M, d):
     for m in M:
         for i, (s, t, *_ ) in enumerate(m["textes"]):
             J.append([str(d / f"{m['id']}-{i}.png"), K.html_reel(K.etiquette_reel(t, s))])
-        J.append([str(d / f"{m['id']}-logo.png"), K.html_reel(K.calque_reel(m.get("fond", "encre")))])
+        J.append([str(d / f"{m['id']}-logo.png"), K.html_reel(K.calque_reel(m.get("fond", "encre")) if m.get("cadre", True) else K.calque_nu())])
     for f, h in J: Path(f.replace(".png", ".html")).write_text(h, "utf-8")
     (d / "t.json").write_text(json.dumps(J)); (d / "t.js").write_text("const{chromium}=require('playwright'),J=require('./t.json');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});for(const[f,h]of J){await p.goto('file://'+f.replace('.png','.html'));await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:f,omitBackground:true})}await b.close()})()")
     sh("node", str(d / "t.js"))
@@ -31,12 +31,14 @@ def monter(m, R, D, d):
         F.append(f"[{i}:v]" + ",".join(L) + f"[p{i}]")
     F.append("".join(f"[p{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[c0]"); duree = sum(p[2] - p[1] for p in m["plans"])
     for i, (s, t, a, b) in enumerate(m["textes"]):
-        k = 0.01 if s == "num" else 0.35; E += ["-loop", "1", "-t", f"{duree}", "-i", str(d / f"{m['id']}-{i}.png")]
+        k = 0.01 if s == "num" else 0.35; E += ["-framerate", "2", "-loop", "1", "-t", f"{duree}", "-i", str(d / f"{m['id']}-{i}.png")]
         F.append(f"[{n+i}:v]format=rgba,fps=30" + ("" if s == "num" else f",fade=in:st={a}:d={k}:alpha=1,fade=out:st={b-k}:d={k}:alpha=1") + f"[t{i}]")
         F.append(f"[c{i}][t{i}]overlay=enable='between(t,{a},{b-.02})':shortest=0:eof_action=pass[c{i+1}]")
-    k = len(m["textes"]); E += ["-loop", "1", "-t", f"{duree}", "-i", str(d / f"{m['id']}-logo.png")]; F.append(f"[{n+k}:v]format=rgba,fps=30[lg]"); F.append(f"[c{k}][lg]overlay=shortest=0:eof_action=pass[sig]")   # signature, du debut a la fin
+    k = len(m["textes"]); E += ["-framerate", "2", "-loop", "1", "-t", f"{duree}", "-i", str(d / f"{m['id']}-logo.png")]; F.append(f"[{n+k}:v]format=rgba,fps=30[lg]"); F.append(f"[c{k}][lg]overlay=shortest=0:eof_action=pass[sig]")   # signature, du debut a la fin
     F.append(f"[sig]setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709[v]"); s = D / f"{m['id']}.mp4"; piste = f"{n+k+1}:a"
-    if m.get("son"):
+    if m.get("ambiance"):   # vraie prise de son libre, sous l'image ; jamais de musique non autorisee
+        E += ["-stream_loop", "-1", "-ss", str(m.get("depart", 0)), "-i", m["ambiance"]]; F.append(f"[{n+k+1}:a]atrim=0:{duree:.3f},asetpts=PTS-STARTPTS,highpass=f=60,loudnorm=I=-22:TP=-2:LRA=11,aresample=48000,afade=in:d=0.4,afade=out:st={max(0, duree-0.8):.2f}:d=0.8[a]"); piste = "[a]"
+    elif m.get("son"):
         F.append("".join(f"[{i}:a]" for i in range(n)) + f"concat=n={n}:v=0:a=1,highpass=f=70,loudnorm=I=-20:TP=-2:LRA=11,aresample=48000,afade=in:d=0.4,afade=out:st={duree-0.8:.2f}:d=0.8[a]"); piste = "[a]"
     sh("ffmpeg", "-y", "-v", "error", *E, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-filter_complex", ";".join(F), "-map", "[v]", "-map", piste, "-t", f"{duree:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(s))
     print(m["id"], f"{duree:.1f} s", s.stat().st_size // 1000, "ko", flush=True)
