@@ -1,0 +1,217 @@
+[
+ {
+  "id": "star-wars",
+  "concept": "Movie trivia",
+  "objectif": "partager",
+  "pour": "English-speaking travellers, film fans",
+  "langue": "en",
+  "format": "plein",
+  "statut": "attend_photo",
+  "slides": [
+   {
+    "m": "plein",
+    "p": "v00.jpg",
+    "t": "See this old house? It’s in Star Wars. No, really.",
+    "coul": "or",
+    "ou": "haut",
+    "photo_voulue": [
+     "File:Ajim-Mos Eisley Cantina-rapidtravelchai.jpg"
+    ]
+   },
+   {
+    "m": "plein",
+    "p": "v05.jpg",
+    "t": "In 1976 a film crew turned Ajim, our little fishing town, into Mos Eisley.",
+    "photo_voulue": [
+     "File:Couché de Soleil à Ajim.jpg"
+    ]
+   },
+   {
+    "m": "plein",
+    "p": "c024.jpg",
+    "t": "Obi-Wan’s place is just up the road. Don’t bother knocking, he moved out.",
+    "coul": "corail",
+    "ou": "haut",
+    "photo_voulue": []
+   }
+  ],
+  "legende": "Locals walk past the cantina to buy bread. You’ll walk past it six times taking photos. Both are fine.\n\nTag the friend who would do the whole trip in a brown robe.",
+  "faits": [
+   {
+    "fait": "Mos Eisley and cantina exterior in Ajim, Obi-Wan’s house north of town, 1976",
+    "source": "https://earthobservatory.nasa.gov/images/146772/a-falcon-over-ajim ; https://en.wikipedia.org/wiki/Ajim"
+   }
+  ],
+  "notes": {
+   "naturel": 9,
+   "chaleur": 9,
+   "originalite": 9,
+   "utilite": 8,
+   "pertinence": 9,
+   "engagement": 9,
+   "authenticite": 8
+  }
+ },
+ {
+  "id": "zarba",
+  "concept": "Insolite vérifié",
+  "objectif": "apprendre",
+  "pour": "Curieux et familles de pêcheurs",
+  "langue": "fr",
+  "format": "plein",
+  "statut": "attend_photo",
+  "slides": [
+   {
+    "m": "plein",
+    "p": "v03.jpg",
+    "t": "Tu as déjà vu ça au bord de l’eau ? Ce n’est pas abandonné, c’est au travail !",
+    "coul": "or",
+    "ou": "haut",
+    "photo_voulue": [
+     "File:Zarba, artisanal fishing technique in Djerba (Tunisia)-1.jpg"
+    ]
+   },
+   {
+    "m": "plein",
+    "p": "v21.jpg",
+    "t": "Ça s’appelle une zarba. Le poisson entre… et il ne trouve plus la sortie.",
+    "photo_voulue": [
+     "File:Zarba, artisanal fishing technique in Djerba (Tunisia)-2.jpg"
+    ]
+   },
+   {
+    "m": "plein",
+    "p": "v04.jpg",
+    "t": "Il y a un pêcheur dans ta famille ? Raconte-nous !",
+    "coul": "corail",
+    "ou": "haut",
+    "photo_voulue": [
+     "File:Pêcheur de Crevette Djerba-2-phileole.jpg"
+    ]
+   }
+  ],
+  "legende": "La zarba, c’est un piège à poissons fixe, et des pêcheurs de Djerba s’en servent encore. Le poisson reste vivant dedans jusqu’à ce qu’on vienne le chercher : difficile de faire plus frais.\n\nSur la dernière photo, c’est un pêcheur de crevettes. Autre technique, mêmes pieds mouillés.",
+  "faits": [
+   {
+    "fait": "Pêcherie fixe (zarba, zriba), poisson gardé vivant",
+    "source": "https://fr.vikidia.org/wiki/Pêche_artisanale_à_Djerba ; https://cepf.net/node/31414"
+   }
+  ],
+  "notes": {
+   "naturel": 9,
+   "chaleur": 8,
+   "originalite": 9,
+   "utilite": 9,
+   "pertinence": 9,
+   "engagement": 8,
+   "authenticite": 10
+  }
+ },
+ {
+  "id": "flamants",
+  "concept": "Photo seule",
+  "objectif": "rêver",
+  "pour": "Tous",
+  "langue": "fr",
+  "format": "nu",
+  "statut": "attend_photo",
+  "slides": [
+   {
+    "m": "nu",
+    "p": "v02.jpg",
+    "photo_voulue": [
+     "File:Un groupe de flamants roses en plein décollage - Djerba tunisie.jpg"
+    ]
+   }
+  ],
+  "legende": "Eux, ils n’ont pas posé de congés.\n\nLes flamants roses passent l’hiver chez nous. Bon, et toi, tu viens quand ?",
+  "faits": [
+   {
+    "fait": "Flamants en hiver",
+    "source": "https://djerba.holiday/en/activite/excursion-flamingo-island-djerba"
+   }
+  ],
+  "notes": {
+   "naturel": 10,
+   "chaleur": 9,
+   "originalite": 8,
+   "utilite": 6,
+   "pertinence": 8,
+   "engagement": 8,
+   "authenticite": 8
+  }
+ },
+ {
+  "id": "duels",
+  "concept": "Comparaison",
+  "objectif": "converser",
+  "pour": "Couples et groupes d’amis qui n’arrivent pas à se décider",
+  "langue": "fr",
+  "format": "duel",
+  "statut": "attend_photo",
+  "slides": [
+   {
+    "m": "duel",
+    "p": [
+     "c056.jpg",
+     "c161.jpg"
+    ],
+    "t": "Deux ambiances, une seule île. Tu choisis quoi ?",
+    "lignes": [
+     "Le port",
+     "Le village"
+    ],
+    "c": [
+     "40% 50%",
+     "50% 70%"
+    ],
+    "photo_voulue": []
+   },
+   {
+    "m": "duel",
+    "p": [
+     "c150.jpg",
+     "v15.jpg"
+    ],
+    "lignes": [
+     "Tout seul face à la mer",
+     "Musée avec la famille"
+    ],
+    "c": [
+     "40% 60%",
+     "50% 50%"
+    ],
+    "photo_voulue": [
+     "File:Musée Guellala.jpg"
+    ]
+   },
+   {
+    "m": "duel",
+    "p": [
+     "c178.jpg",
+     "c075.jpg"
+    ],
+    "lignes": [
+     "En plein soleil",
+     "À l’ombre, à papoter"
+    ],
+    "c": [
+     "50% 30%",
+     "50% 50%"
+    ],
+    "photo_voulue": []
+   }
+  ],
+  "legende": "A ou B, trois fois. Pas le droit de répondre « les deux » (on sait que tu allais le faire).\n\nCompare avec la personne qui part avec toi. Si vous avez trois réponses différentes, bon courage pour l’organisation.",
+  "faits": [],
+  "notes": {
+   "naturel": 9,
+   "chaleur": 9,
+   "originalite": 8,
+   "utilite": 6,
+   "pertinence": 8,
+   "engagement": 10,
+   "authenticite": 8
+  }
+ }
+]

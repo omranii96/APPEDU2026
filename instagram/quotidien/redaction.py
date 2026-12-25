@@ -15,12 +15,12 @@ MOTIFS = [(r"\bcomme (des|une?|la|le) (voisine|plante|ciel|poème|promesse|cares
     (r"\b(écrin|joyau|havre de paix|carte postale|paradisiaque|incontournable|authentique|dépaysement|perle de|hors du temps|magie|enchant|sublime|niché)", "cliché touristique"),
     (r"\b(murmure|danse avec|caresse|silence|éternel|s’endort|respire)", "poésie de brochure"),
     (r"\b(vous (pouvez|allez|serez|trouverez)|nous vous|venez découvrir|n’hésitez pas|votre séjour)", "ton institutionnel")]
-VERBE = re.compile(r"\b(c’est|t’|j’|on|tu|il|elle|ils|elles|ça|qui|viens|garde|demande|montre|regarde|dis|raconte|envoie|avoue|attends|prends|bienvenue|bonne chance|besoin|direction|poste|défi)\b|\?", re.I)
+VERBE = re.compile(r"\b(c’est|t’|j’|on|tu|il|elle|ils|elles|ça|qui|viens|garde|demande|montre|regarde|dis|raconte|envoie|avoue|attends|prends|bienvenue|bonne chance|besoin|direction|poste|défi|chez nous)\b|\?|…$", re.I)
 def norme(s): return re.sub(r"[^\wàâçéèêëîïôûùüœ ]", "", s.lower()).strip()
 def textes(p): return [x for s in p["slides"] for x in [s.get("t"), s.get("s"), *s.get("lignes", []), *[b[1] for b in s.get("bulles", [])]] if x]
 def photos(p): return [f for s in p["slides"] for f in (s["p"] if isinstance(s["p"], list) else [s["p"]])]
 def empreinte(f):
-    a = list(Image.open(f).convert("L").resize((17, 16), Image.LANCZOS).getdata()); return sum((a[r * 17 + c] > a[r * 17 + c + 1]) << (r * 16 + c) for r in range(16) for c in range(16))
+    a = list(Image.open(f).convert("L").resize((17, 16), Image.LANCZOS).tobytes()); return sum((a[r * 17 + c] > a[r * 17 + c + 1]) << (r * 16 + c) for r in range(16) for c in range(16))
 def controler(P, dossier, credits):
     """Rend {id: [problemes]} pour tout le lot."""
     R = {p["id"]: [] for p in P}; vues, accroches, H = {}, [], {}
@@ -39,7 +39,7 @@ def controler(P, dossier, credits):
                     if re.search(m, t, re.I): E(f"{nom} : « {t} »")
         if p["langue"] == "fr":
             for s in p["slides"]:
-                if s.get("t") and s["m"] not in ("mot", "vraifaux", "quiz") and not VERBE.search(s["t"] + " " + (s.get("s") or "")): E(f"décrit au lieu de parler : « {s['t']} »")
+                if s.get("t") and s["m"] not in ("mot", "vraifaux", "quiz") and not VERBE.search((s["t"] + " " + (s.get("s") or "")).strip()): E(f"décrit au lieu de parler : « {s['t']} »")
             if not re.search(r"\b(tu|toi|ton|ta|tes|t’|viens|on)\b", " ".join(T + [p["legende"]]), re.I): E("ne s’adresse à personne")
         q = sum("?" in (s.get("t") or "") + (s.get("s") or "") for s in p["slides"] if s["m"] != "quiz")
         if len(p["slides"]) > 3 and q > len(p["slides"]) / 2: E(f"trop de questions ({q} images sur {len(p['slides'])})")

@@ -40,7 +40,7 @@ def vraifaux(s, i, n):
     if "v" not in s: return plein(s, i, n)
     f = {"VRAI": W, "FAUX": P, "VA SAVOIR": G}[s["v"]]
     return page(ph(s["p"], c=s.get("c", "50% 50%")) + bl(et("« " + s["t"] + " »", C_, N, 62), "left:58px;width:880px;top:64px")
-        + bl(f'<div class=t style="font-size:{104 if len(s["v"]) < 6 else 78}px;border:9px solid {f};color:{f};background:{C_};border-radius:20px;padding:8px 34px 16px;display:inline-block;transform:rotate(-5deg);margin-bottom:26px">{s["v"]}</div>' + so(s["s"], N, L), "left:58px;width:850px;bottom:64px") + sig())
+        + bl(f'<div class=t style="font-size:{104 if len(s["v"]) < 6 else 78}px;border:9px solid {f};color:{f};background:{C_};border-radius:20px;padding:8px 34px 16px;display:inline-block;transform:rotate(-5deg);margin-bottom:26px">{s["v"]}</div>' + et(s["s"], N, L, 46), "left:58px;width:850px;bottom:64px") + sig())
 def quiz(s, i, n):
     if "choix" not in s: return plein(s, i, n)
     ch = "".join(f'<div class=b style="background:{C_};color:{N};border-radius:60px;padding:17px 34px 19px 20px;font-size:41px;line-height:1.1;display:flex;align-items:center;gap:22px;margin-top:16px;width:fit-content"><b style="background:{G};border-radius:50%;width:62px;height:62px;display:grid;place-items:center;flex:none">{"ABC"[j]}</b>{e(x)}</div>' for j, x in enumerate(s["choix"]))
@@ -71,7 +71,7 @@ def lampe(s, i, n):
     x, y, r = s.get("spot", [50, 40, 46]); return page(ph(s["p"], c=s.get("c", "50% 50%")) + f'<div class=a style="inset:0;background:radial-gradient(circle at {x}% {y}%,#0000 {r - 14}%,#051F2FD0 {r + 8}%,#051F2FF5 {r + 34}%)"></div>' + bl(f'<div class=main style="color:{G if i == 0 else L};font-size:{104 if i == 0 else 76}px">{e(s["t"])}</div>', f"left:62px;width:840px;{pl(s)}") + sig(s.get("ou") == "haut"))
 def une(s, i, n):
     if i: return plein(s, i, n)
-    return page(ph(s["p"], c=s.get("c", "50% 50%")) + bl("ERRIADH", f"left:0;right:0;top:26px;text-align:center;font-size:330px;color:{G};line-height:.8", "c") + bl(et(s["t"], *c_(s), 74), "left:58px;width:880px;bottom:64px") + sig(w=100))
+    return page(ph(s["p"], c=s.get("c", "50% 50%")) + bl("ERRIADH", f"left:54px;bottom:282px;text-shadow:0 3px 30px #051F2FAA;font-size:300px;color:{G};line-height:.8", "c") + bl(et(s["t"], *c_(s), 74), "left:58px;width:880px;bottom:64px") + sig(w=100))
 def arabe(s, i, n): return page(ph(s["p"], c=s.get("c", "50% 50%")) + bl(et(s["t"], *c_(s, "or"), 80, "ar") + f'<div class="so ar" style="font-size:42px;line-height:1.7;margin-top:26px"><span style="background:{N};color:{L}">{e(s["s"])}</span></div>', f"right:58px;left:120px;{pl(s)};direction:rtl") + sig(s.get("ou") == "haut", "left", 100))
 FORMES = {f.__name__: f for f in (plein, nu, polaroid, carnet, liste, vraifaux, quiz, mot, bulles, duel, hublot, ticket, viseur, lampe, une, arabe)}
 def images(p): return [FORMES[s["m"]](s, i, len(p["slides"])) for i, s in enumerate(p["slides"])]
