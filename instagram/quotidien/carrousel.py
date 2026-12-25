@@ -8,7 +8,7 @@ OMBRE = "linear-gradient(180deg,#051F2F66 0,#051F2F00 20%,#051F2F00 46%,#051F2FE
 def plein(chemin, cadrage, corps, haut=None): return page(M.photo(chemin, "inset:0", cadrage) + f'<div class=a style="inset:0;background:{haut or OMBRE}"></div>' + corps, N)
 def couverture(D, demain, fond=None):   # la photo d'abord : un mot, la date, la temperature
     t = f'<div class=c style="font-size:150px;margin-top:22px">{D["meteo"]["max"]}°</div>' if "meteo" in D else ""
-    corps = bloc(f'<div class=t style="font-size:132px">Demain</div><div class=b style="font-size:44px;margin-top:14px">{e(date_fr(demain))}</div>{t}', f"left:64px;right:64px;bottom:72px;color:{L}")
+    corps = bloc(f'<div class=t style="font-size:132px">Demain</div><div class=b style="font-size:44px;margin-top:14px">{e(date_fr(demain))}</div>{t}', f"left:64px;right:64px;bottom:72px;color:{L}") + logo("right:52px;top:52px", 150, L)
     return plein(fond["chemin"], fond["cadrage"], corps) if fond else page(ile(860, "left:110px;top:-60px", W) + corps, N)
 def meteo(d, jour):
     fond = W if d["ciel"] in ("soleil", "eclaircies") else N

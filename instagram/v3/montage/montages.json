@@ -1,445 +1,438 @@
 [
- {
-  "id": "R01",
-  "titre": "Ça y est",
-  "plans": [
-   [
-    "042",
-    0,
-    2.8,
-    {
-     "haut": 0.26,
-     "bas": 1
-    }
-   ],
-   [
-    "091",
-    0.3,
-    3.6
-   ]
-  ],
-  "textes": [
-   [
-    "phrase",
-    "Ça y est.",
-    0.3,
-    2.4
-   ]
-  ]
- },
- {
-  "id": "R02",
-  "titre": "Juste le bruit de la mer",
-  "son": true,
-  "plans": [
-   [
-    "031",
-    4,
-    12.1,
-    {
-     "haut": 0.185
-    }
-   ]
-  ],
-  "textes": []
- },
- {
-  "id": "R03",
-  "titre": "Dès que tu vois ça",
-  "plans": [
-   [
-    "060",
-    5.65,
-    7.55,
-    {
-     "haut": 0.275,
-     "bas": 1
-    }
-   ],
-   [
-    "060",
-    7.65,
-    9.05,
-    {
-     "haut": 0.275,
-     "bas": 1
-    }
-   ]
-  ],
-  "textes": [
-   [
-    "phrase",
-    "Dès que tu vois ça,<br>c’est bon.",
-    0.15,
-    1.95
-   ]
-  ]
- },
- {
-  "id": "R04",
-  "titre": "Ton premier matin ici",
-  "plans": [
-   [
-    "077",
-    3.6,
-    6.4
-   ],
-   [
-    "077",
-    11.8,
-    16.4
-   ]
-  ],
-  "textes": [
-   [
-    "ciel",
-    "Ton premier matin ici.",
-    0.3,
-    3.4
-   ]
-  ]
- },
- {
-  "id": "R05",
-  "titre": "À cheval, dans l’eau",
-  "plans": [
-   [
-    "058",
-    3.4,
-    5.9,
-    {
-     "haut": 0.235
-    }
-   ],
-   [
-    "058",
-    8.8,
-    10.6,
-    {
-     "haut": 0.235
-    }
-   ]
-  ],
-  "textes": [
-   [
-    "lieu",
-    "Sidi Jmour",
-    0.3,
-    2.4
-   ]
-  ]
- },
- {
-  "id": "R06",
-  "titre": "Il manque juste toi",
-  "plans": [
-   [
-    "018",
-    10.6,
-    12.4
-   ],
-   [
-    "018",
-    5.5,
-    6.4
-   ],
-   [
-    "018",
-    14.2,
-    17.8
-   ]
-  ],
-  "textes": [
-   [
-    "ciel",
-    "Il manque juste toi.",
-    0.3,
-    3.6
-   ]
-  ]
- },
- {
-  "id": "R07",
-  "titre": "Sept couchers de soleil",
-  "plans": [
-   [
-    "088",
-    4.2,
-    6.2,
-    {
-     "sat": 0.8
-    }
-   ],
-   [
-    "079",
-    13.6,
-    15.6
-   ],
-   [
-    "076",
-    8.2,
-    10.2
-   ],
-   [
-    "059",
-    10,
-    12,
-    {
-     "haut": 0.245,
-     "bas": 1,
-     "sat": 0.85
-    }
-   ],
-   [
-    "066",
-    3.2,
-    5.2,
-    {
-     "haut": 0.15,
-     "bas": 0.86,
-     "sat": 0.75
-    }
-   ],
-   [
-    "064",
-    2,
-    4
-   ],
-   [
-    "054",
-    10.6,
-    13,
-    {
-     "haut": 0.27,
-     "bas": 0.905
-    }
-   ]
-  ],
-  "textes": [
-   [
-    "ciel",
-    "Lequel ?",
-    0.1,
-    2
-   ],
-   [
-    "num",
-    "1",
-    0,
-    2
-   ],
-   [
-    "num",
-    "2",
-    2,
-    4
-   ],
-   [
-    "num",
-    "3",
-    4,
-    6
-   ],
-   [
-    "num",
-    "4",
-    6,
-    8
-   ],
-   [
-    "num",
-    "5",
-    8,
-    10
-   ],
-   [
-    "num",
-    "6",
-    10,
-    12
-   ],
-   [
-    "num",
-    "7",
-    12,
-    14.4
-   ]
-  ]
- },
- {
-  "id": "R08",
-  "titre": "Rien n’a bougé",
-  "plans": [
-   [
-    "055",
-    8.6,
-    10.8,
-    {
-     "haut": 0.3
-    }
-   ],
-   [
-    "055",
-    18.4,
-    20.4,
-    {
-     "haut": 0.3
-    }
-   ],
-   [
-    "055",
-    33,
-    35.6,
-    {
-     "haut": 0.3
-    }
-   ]
-  ],
-  "textes": [
-   [
-    "ciel",
-    "Tu vérifies que<br>rien n’a bougé.",
-    0.3,
-    4
-   ]
-  ]
- },
- {
-  "id": "R09",
-  "titre": "Pas les Maldives",
-  "plans": [
-   [
-    "080",
-    5,
-    7.4
-   ],
-   [
-    "080",
-    13.1,
-    14.75
-   ],
-   [
-    "080",
-    3.4,
-    4.4
-   ]
-  ],
-  "textes": [
-   [
-    "ciel",
-    "Ici, c’est Djerba.<br>Pas les Maldives.",
-    0.3,
-    3.8
-   ]
-  ]
- },
- {
-  "id": "R10",
-  "titre": "Le port, quand ça se calme",
-  "plans": [
-   [
-    "052",
-    0,
-    1.9,
-    {
-     "haut": 0.24,
-     "bas": 1,
-     "lum": 0.09
-    }
-   ],
-   [
-    "052",
-    2.9,
-    5,
-    {
-     "haut": 0.24,
-     "bas": 1,
-     "lum": 0.09
-    }
-   ],
-   [
-    "052",
-    11.4,
-    15.6,
-    {
-     "haut": 0.24,
-     "bas": 1,
-     "lum": 0.05
-    }
-   ]
-  ],
-  "textes": [
-   [
-    "lieu",
-    "Port de Houmt Souk",
-    0.4,
-    3.6
-   ]
-  ]
- },
- {
-  "id": "R11",
-  "titre": "Tu voulais juste poser ta serviette",
-  "plans": [
-   [
-    "082",
-    0.2,
-    7.3
-   ]
-  ],
-  "textes": [
-   [
-    "ciel",
-    "Tu voulais juste<br>poser ta serviette.",
-    0.2,
-    2.9
-   ],
-   [
-    "ciel",
-    "Eux aussi.",
-    3.5,
-    6.2
-   ]
-  ]
- },
- {
-  "id": "R12",
-  "titre": "Garde ta serviette",
-  "plans": [
-   [
-    "061",
-    11,
-    13.4,
-    {
-     "haut": 0.25,
-     "lum": -0.12
-    }
-   ],
-   [
-    "061",
-    18.2,
-    20,
-    {
-     "haut": 0.25,
-     "lum": -0.1
-    }
-   ],
-   [
-    "061",
-    27.2,
-    29.9,
-    {
-     "haut": 0.25
-    }
-   ]
-  ],
-  "textes": [
-   [
-    "ciel",
-    "Baignade<br>déconseillée.",
-    0.3,
-    3.6
-   ]
-  ]
- }
+  {
+    "id": "R01",
+    "titre": "Ça y est",
+    "plans": [
+      [
+        "042",
+        0,
+        2.8,
+        {
+          "haut": 0.26,
+          "bas": 1
+        }
+      ],
+      [
+        "091",
+        0.3,
+        3.6
+      ]
+    ],
+    "textes": [
+      [
+        "phrase",
+        "Ça y est.",
+        0.3,
+        2.4
+      ]
+    ]
+  },
+  {
+    "id": "R02",
+    "titre": "Juste le bruit de la mer",
+    "son": true,
+    "plans": [
+      [
+        "031",
+        4,
+        12.1,
+        {
+          "haut": 0.185
+        }
+      ]
+    ],
+    "textes": []
+  },
+  {
+    "id": "R03",
+    "titre": "Dès que tu vois ça",
+    "plans": [
+      [
+        "060",
+        5.65,
+        7.55,
+        {
+          "haut": 0.275,
+          "bas": 1
+        }
+      ],
+      [
+        "060",
+        7.65,
+        9.05,
+        {
+          "haut": 0.275,
+          "bas": 1
+        }
+      ]
+    ],
+    "textes": [
+      [
+        "phrase",
+        "Dès que tu vois ça,<br>c’est bon.",
+        0.15,
+        1.95
+      ]
+    ],
+    "logo": "encre"
+  },
+  {
+    "id": "R04",
+    "titre": "Ton premier matin ici",
+    "plans": [
+      [
+        "077",
+        3.6,
+        6.4
+      ],
+      [
+        "077",
+        11.8,
+        16.4
+      ]
+    ],
+    "textes": [
+      [
+        "ciel",
+        "Ton premier matin ici.",
+        0.3,
+        3.4
+      ]
+    ]
+  },
+  {
+    "id": "R05",
+    "titre": "À cheval, dans l’eau",
+    "plans": [
+      [
+        "058",
+        3.4,
+        5.9,
+        {
+          "haut": 0.235
+        }
+      ],
+      [
+        "058",
+        8.8,
+        10.6,
+        {
+          "haut": 0.235
+        }
+      ]
+    ],
+    "textes": [
+      [
+        "lieu",
+        "Sidi Jmour",
+        0.3,
+        2.4
+      ]
+    ]
+  },
+  {
+    "id": "R06",
+    "titre": "Il manque juste toi",
+    "plans": [
+      [
+        "018",
+        10.6,
+        12.4
+      ],
+      [
+        "018",
+        5.5,
+        6.4
+      ],
+      [
+        "018",
+        14.2,
+        17.8
+      ]
+    ],
+    "textes": [
+      [
+        "ciel",
+        "Il manque juste toi.",
+        0.3,
+        3.6
+      ]
+    ]
+  },
+  {
+    "id": "R07",
+    "titre": "Sept couchers de soleil",
+    "plans": [
+      [
+        "088",
+        4.2,
+        6.2,
+        {
+          "sat": 0.8
+        }
+      ],
+      [
+        "079",
+        13.6,
+        15.6
+      ],
+      [
+        "076",
+        8.2,
+        10.2
+      ],
+      [
+        "059",
+        10,
+        12,
+        {
+          "haut": 0.245,
+          "bas": 1,
+          "sat": 0.85
+        }
+      ],
+      [
+        "066",
+        3.2,
+        5.2,
+        {
+          "haut": 0.15,
+          "bas": 0.86,
+          "sat": 0.75
+        }
+      ],
+      [
+        "064",
+        2,
+        4
+      ],
+      [
+        "054",
+        10.6,
+        13,
+        {
+          "haut": 0.27,
+          "bas": 0.905
+        }
+      ]
+    ],
+    "textes": [
+      [
+        "ciel",
+        "Lequel ?",
+        0.1,
+        2
+      ],
+      [
+        "num",
+        "1",
+        0,
+        2
+      ],
+      [
+        "num",
+        "2",
+        2,
+        4
+      ],
+      [
+        "num",
+        "3",
+        4,
+        6
+      ],
+      [
+        "num",
+        "4",
+        6,
+        8
+      ],
+      [
+        "num",
+        "5",
+        8,
+        10
+      ],
+      [
+        "num",
+        "6",
+        10,
+        12
+      ],
+      [
+        "num",
+        "7",
+        12,
+        14.4
+      ]
+    ]
+  },
+  {
+    "id": "R08",
+    "titre": "Rien n’a bougé",
+    "plans": [
+      [
+        "055",
+        7.7,
+        11.0,
+        {
+          "haut": 0.3
+        }
+      ],
+      [
+        "055",
+        17.9,
+        21.0,
+        {
+          "haut": 0.3
+        }
+      ]
+    ],
+    "textes": [
+      [
+        "ciel",
+        "Tu vérifies que<br>rien n’a bougé.",
+        0.3,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "R09",
+    "titre": "Pas les Maldives",
+    "plans": [
+      [
+        "080",
+        5,
+        7.4
+      ],
+      [
+        "080",
+        13.1,
+        14.75
+      ],
+      [
+        "080",
+        3.4,
+        4.4
+      ]
+    ],
+    "textes": [
+      [
+        "ciel",
+        "Ici, c’est Djerba.<br>Pas les Maldives.",
+        0.3,
+        3.8
+      ]
+    ]
+  },
+  {
+    "id": "R10",
+    "titre": "Le port, quand ça se calme",
+    "plans": [
+      [
+        "052",
+        0,
+        1.9,
+        {
+          "haut": 0.24,
+          "bas": 1,
+          "lum": 0.09
+        }
+      ],
+      [
+        "052",
+        2.9,
+        5,
+        {
+          "haut": 0.24,
+          "bas": 1,
+          "lum": 0.09
+        }
+      ],
+      [
+        "052",
+        11.4,
+        15.6,
+        {
+          "haut": 0.24,
+          "bas": 1,
+          "lum": 0.05
+        }
+      ]
+    ],
+    "textes": [
+      [
+        "lieu",
+        "Port de Houmt Souk",
+        0.4,
+        3.6
+      ]
+    ]
+  },
+  {
+    "id": "R11",
+    "titre": "Tu voulais juste poser ta serviette",
+    "plans": [
+      [
+        "082",
+        0.2,
+        7.3
+      ]
+    ],
+    "textes": [
+      [
+        "ciel",
+        "Tu voulais juste<br>poser ta serviette.",
+        0.2,
+        2.9
+      ],
+      [
+        "ciel",
+        "Eux aussi.",
+        3.5,
+        6.2
+      ]
+    ]
+  },
+  {
+    "id": "R12",
+    "titre": "Garde ta serviette",
+    "plans": [
+      [
+        "061",
+        11,
+        13.4,
+        {
+          "haut": 0.25,
+          "lum": -0.12
+        }
+      ],
+      [
+        "061",
+        18.2,
+        20,
+        {
+          "haut": 0.25,
+          "lum": -0.1
+        }
+      ],
+      [
+        "061",
+        27.2,
+        29.9,
+        {
+          "haut": 0.25
+        }
+      ]
+    ],
+    "textes": [
+      [
+        "ciel",
+        "Baignade<br>déconseillée.",
+        0.3,
+        3.6
+      ]
+    ]
+  }
 ]

@@ -11,6 +11,13 @@
   "fichiers": [
    "rendus/R01.mp4"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "V-042",
    "V-091"
@@ -40,6 +47,13 @@
   "fichiers": [
    "rendus/R02.mp4"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "V-031"
   ],
@@ -52,12 +66,7 @@
   "alt": "Une vague claire arrive sur le sable, la mer turquoise derrière.",
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "GEO_UNKNOWN",
-    "motif": "Lieu à confirmer : V-031."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "R03",
@@ -71,6 +80,13 @@
   "fichiers": [
    "rendus/R03.mp4"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "V-060"
   ],
@@ -99,6 +115,13 @@
   "fichiers": [
    "rendus/R04.mp4"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "V-077"
   ],
@@ -127,6 +150,13 @@
   "fichiers": [
    "rendus/R05.mp4"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "V-058"
   ],
@@ -155,6 +185,13 @@
   "fichiers": [
    "rendus/R06.mp4"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "V-018"
   ],
@@ -183,6 +220,13 @@
   "fichiers": [
    "rendus/R07.mp4"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "V-088",
    "V-079",
@@ -210,12 +254,7 @@
   "alt": "Sept couchers de soleil sur la mer, l'un après l'autre, numérotés de 1 à 7.",
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "GEO_UNKNOWN",
-    "motif": "Lieu à confirmer : V-088, V-066."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "R08",
@@ -229,6 +268,13 @@
   "fichiers": [
    "rendus/R08.mp4"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "V-055"
   ],
@@ -257,6 +303,13 @@
   "fichiers": [
    "rendus/R09.mp4"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "V-080"
   ],
@@ -285,6 +338,13 @@
   "fichiers": [
    "rendus/R10.mp4"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "V-052"
   ],
@@ -313,6 +373,13 @@
   "fichiers": [
    "rendus/R11.mp4"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "V-082"
   ],
@@ -342,6 +409,13 @@
   "fichiers": [
    "rendus/R12.mp4"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "V-061"
   ],
@@ -370,6 +444,13 @@
   "fichiers": [
    "rendus/P01.jpg"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "P-095"
   ],
@@ -381,12 +462,7 @@
   "sources": [
    "https://www.instagram.com/p/CP5QPHVttSc/"
   ],
-  "blocages": [
-   {
-    "code": "GEO_UNKNOWN",
-    "motif": "Lieu à confirmer : P-095."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "P02",
@@ -400,6 +476,13 @@
   "fichiers": [
    "rendus/P02.jpg"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "VDM-P011"
   ],
@@ -425,6 +508,13 @@
   "fichiers": [
    "rendus/P03.jpg"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "P-109"
   ],
@@ -436,12 +526,7 @@
   "sources": [
    "https://www.instagram.com/p/CJD9jRJBjMh/"
   ],
-  "blocages": [
-   {
-    "code": "GEO_UNKNOWN",
-    "motif": "Lieu à confirmer : P-109."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "P04",
@@ -455,6 +540,13 @@
   "fichiers": [
    "rendus/P04.jpg"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "P-111"
   ],
@@ -466,12 +558,7 @@
   "sources": [
    "https://www.instagram.com/p/CIvTYG0h80E/"
   ],
-  "blocages": [
-   {
-    "code": "GEO_UNKNOWN",
-    "motif": "Lieu à confirmer : P-111."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "P05",
@@ -485,6 +572,13 @@
   "fichiers": [
    "rendus/P05.jpg"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "VDM-P010"
   ],
@@ -510,6 +604,13 @@
   "fichiers": [
    "rendus/P06.jpg"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "VDM-P005"
   ],
@@ -539,6 +640,13 @@
    "rendus/C01-4.jpg",
    "rendus/C01-5.jpg"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "P-155",
    "P-233",
@@ -558,12 +666,7 @@
   ],
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "GEO_UNKNOWN",
-    "motif": "Lieu à confirmer : P-233, P-086."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "C03",
@@ -582,6 +685,13 @@
    "rendus/C03-5.jpg",
    "rendus/C03-6.jpg"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "P-197",
    "P-145",
@@ -603,12 +713,7 @@
   ],
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "GEO_UNKNOWN",
-    "motif": "Lieu à confirmer : P-197, P-199, P-196, P-243."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "C05",
@@ -627,6 +732,13 @@
    "rendus/C05-5.jpg",
    "rendus/C05-6.jpg"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "P-146",
    "c059",
@@ -648,12 +760,7 @@
   ],
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "GEO_UNKNOWN",
-    "motif": "Lieu à confirmer : P-107, P-007, P-173."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "C06",
@@ -672,6 +779,13 @@
    "rendus/C06-5.jpg",
    "rendus/C06-6.jpg"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "P-088",
    "P-092",
@@ -693,12 +807,7 @@
   ],
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "GEO_UNKNOWN",
-    "motif": "Lieu à confirmer : P-203."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "C07",
@@ -713,6 +822,13 @@
    "rendus/C07-1.jpg",
    "rendus/C07-2.jpg"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "VDM-P004",
    "ILLU-eclipse"
@@ -749,6 +865,13 @@
    "rendus/C08-3.jpg",
    "rendus/C08-4.jpg"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "P-222",
    "P-094",
@@ -766,12 +889,7 @@
   ],
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "GEO_UNKNOWN",
-    "motif": "Lieu à confirmer : P-094."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "Q01",
@@ -786,6 +904,13 @@
    "rendus/Q01-1.jpg",
    "rendus/Q01-2.jpg"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "c061",
    "c063"
@@ -799,12 +924,7 @@
   ],
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "RIGHTS_UNKNOWN",
-    "motif": "Des personnes de 1960 sont visibles, sans nom. Vous décidez si on publie."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "Q02",
@@ -818,6 +938,13 @@
   "fichiers": [
    "rendus/Q02-1.jpg"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "P-098",
    "c009"
@@ -831,12 +958,7 @@
   "alt": "Des couffins au marché en haut, un potier à son tour en bas.",
   "claims": [],
   "sources": [],
-  "blocages": [
-   {
-    "code": "GEO_UNKNOWN",
-    "motif": "Lieu à confirmer : P-098."
-   }
-  ]
+  "blocages": []
  },
  {
   "id": "Q03",
@@ -848,6 +970,7 @@
   "langue": "fr",
   "legende": "",
   "fichiers": [],
+  "logo": null,
   "assets": [],
   "cout": 0,
   "script": "Fiche de tournage T5.",
@@ -872,6 +995,7 @@
   "langue": "fr",
   "legende": "Attention au jaune.",
   "fichiers": [],
+  "logo": null,
   "assets": [],
   "cout": 0,
   "script": "Fiche de tournage T1.",
@@ -898,6 +1022,13 @@
   "fichiers": [
    "rendus/G02-1.jpg"
   ],
+  "logo": {
+   "fichier": "../charte/logo/logo-visitdjerba-blanc.png",
+   "boite": [
+    150,
+    191.25
+   ]
+  },
   "assets": [
    "P-134"
   ],
@@ -921,6 +1052,7 @@
   "langue": "fr",
   "legende": "Le matin au marché, à midi dans l'assiette.",
   "fichiers": [],
+  "logo": null,
   "assets": [],
   "cout": 0,
   "script": "Fiche de tournage T4.",

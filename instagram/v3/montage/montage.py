@@ -5,7 +5,7 @@ Le son d'origine n'est repris ("son": true) que s'il est naturel, verifie au spe
 import argparse, base64, json, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-ICI = Path(__file__).resolve().parent; W, H = 1080, 1920
+ICI = Path(__file__).resolve().parent; sys.path.insert(0, str(ICI.parent / "gabarits")); import signature as SG; W, H = 1080, 1920
 POLICE = ICI.parents[1] / "charte/fonts/fontsource-variable-archivo-6.0.0/package/files/archivo-latin-wdth-normal.woff2"
 STYLES = {"ciel": "left:90px;right:170px;top:400px;font-weight:700;font-size:74px;line-height:1.08;letter-spacing:-.02em",
           "phrase": "left:90px;right:170px;top:1130px;font-weight:700;font-size:74px;line-height:1.08;letter-spacing:-.02em",
@@ -19,7 +19,8 @@ def textes(M, d):
     f = base64.b64encode(POLICE.read_bytes()).decode(); J = []
     for m in M:
         for i, (s, t, *_ ) in enumerate(m["textes"]):
-            J.append([str(d / f"{m['id']}-{i}.png"), f'<style>@font-face{{font-family:A;src:url(data:font/woff2;base64,{f});font-weight:100 900;font-stretch:62% 125%}}*{{margin:0}}body{{width:{W}px;height:{H}px;background:transparent}}p{{position:absolute;font-family:A;color:#fff;text-shadow:0 1px 4px #0009,0 2px 34px #000b;{STYLES[s]}}}</style><p>{t}</p>'])
+            J.append([str(d / f"{m['id']}-{i}.png"), f'<style>@font-face{{font-family:A;src:url(data:font/woff2;base64,{f});font-weight:100 900;font-stretch:62% 125%}}*{{margin:0}}body{{width:{W}px;height:{H}px;background:transparent}}p{{position:absolute;font-family:A;color:#fff;text-shadow:0 1px 4px #0009,0 2px 34px #000b;{STYLES[s]}}}</style><p>{SG.ponctuer(t)}</p>'])
+        J.append([str(d / f"{m['id']}-logo.png"), SG.html(m.get("logo", "blanc"), 250, h=H)])
     (d / "t.json").write_text(json.dumps(J)); (d / "t.js").write_text("const{chromium}=require('playwright'),J=require('./t.json');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});for(const[f,h]of J){await p.setContent(h);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:f,omitBackground:true})}await b.close()})()")
     sh("node", str(d / "t.js"))
 def monter(m, R, D, d):
@@ -37,7 +38,8 @@ def monter(m, R, D, d):
         k = 0.01 if s == "num" else 0.35; E += ["-loop", "1", "-t", f"{duree}", "-i", str(d / f"{m['id']}-{i}.png")]
         F.append(f"[{n+i}:v]format=rgba,fps=30" + ("" if s == "num" else f",fade=in:st={a}:d={k}:alpha=1,fade=out:st={b-k}:d={k}:alpha=1") + f"[t{i}]")
         F.append(f"[c{i}][t{i}]overlay=enable='between(t,{a},{b-.02})':shortest=0:eof_action=pass[c{i+1}]")
-    F.append(f"[c{len(m['textes'])}]setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709[v]"); s = D / f"{m['id']}.mp4"; piste = f"{n+len(m['textes'])}:a"
+    k = len(m["textes"]); E += ["-loop", "1", "-t", f"{duree}", "-i", str(d / f"{m['id']}-logo.png")]; F.append(f"[{n+k}:v]format=rgba,fps=30[lg]"); F.append(f"[c{k}][lg]overlay=shortest=0:eof_action=pass[sig]")   # signature, du debut a la fin
+    F.append(f"[sig]setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709[v]"); s = D / f"{m['id']}.mp4"; piste = f"{n+k+1}:a"
     if m.get("son"):
         F.append("".join(f"[{i}:a]" for i in range(n)) + f"concat=n={n}:v=0:a=1,highpass=f=70,loudnorm=I=-20:TP=-2:LRA=11,aresample=48000,afade=in:d=0.4,afade=out:st={duree-0.8:.2f}:d=0.8[a]"); piste = "[a]"
     sh("ffmpeg", "-y", "-v", "error", *E, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-filter_complex", ";".join(F), "-map", "[v]", "-map", piste, "-t", f"{duree:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(s))

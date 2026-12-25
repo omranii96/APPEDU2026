@@ -31,5 +31,9 @@ Dans le pilote, les carrousels UNESCO, budget, sans voiture et la recette étaie
 ## Ce que ces chiffres ne disent pas
 Seuls les « j'aime » et les commentaires sont lisibles aujourd'hui. Instagram refuse la portée, la durée de visionnage, les partages et les enregistrements tant que l'application n'a pas la permission `instagram_manage_insights`. Les écarts entre années sont des constats, pas des preuves de cause.
 
+## L'identité, en petit
+
+Le logo d'origine, 150 px, en haut à droite, sur chaque image et du début à la fin de chaque Reel : blanc, ou encre si le fond est clair. Police Archivo. Le dernier signe de ponctuation est doré. Rien d'autre : ni cadre, ni bandeau, ni filtre de couleur. Le code est dans `gabarits/signature.py` et vaut pour toute la production.
+
 ## Les images du compte
 Le propriétaire a déclaré le 25 décembre 2026 que les photos et vidéos du compte lui appartiennent toutes. Exceptions, toujours bloquées : toute publication dont la légende crédite quelqu'un d'autre, porte la signature d'un tiers, ou est une capture d'écran (`pilote/compte.py`). Une déclaration d'auteur ne prouve pas un lieu : sans lieu écrit, l'image attend une confirmation.
