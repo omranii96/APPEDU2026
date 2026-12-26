@@ -1,0 +1,89 @@
+# Stories jeux, votes, questions, photos et videos (idees VDxxx : banque « 109 idees » du proprietaire, 26/12/2026). 9 = 9 h 10, 13 = 13 h 10, 16 = 16 h 10, 20 = 20 h 10.
+# duo photoA photoB | question | A | B      quiz photo | question | A | B      sol photo | reponse | une phrase
+# q photo | question | une phrase           ph photo | (mots)                  vid numero:debut:duree:cadrage | mots
+# « a / b » : le titre a deux voix de la charte, a en El Messiri, b en capitales jaunes ; la virgule finale de a devient la plume.
+# photo = numero de la mediatheque ou wNNN (registre.csv), puis @x,y (cadrage en %). Un fait ecrit ici doit etre dans v3/donnees/faits-*.json ou evident sur la photo.
+2026-12-27 9 duo w052 463@72,50 | Lever ou coucher de soleil ? | Lever | Coucher
+2026-12-27 13 q 374 | Cette eau, / là, tout de suite | Un seul mot pour la décrire ?
+2026-12-27 16 vid 64:0.3:10:50 | À cheval, / jusqu’au soir
+2026-12-27 20 duo 371@50,60 481 | Tu pars où demain ? | Mer | Désert
+2026-12-28 9 quiz w149@80,50 | Quel côté / de l’île ? | Aghir | Sidi Jmour
+2026-12-28 13 duo 837 882 | Djerba et toi ? | Bientôt la première fois | Je connais déjà
+2026-12-28 16 vid 18:0.3:10:50 | Et si on prenait / la piste ?
+2026-12-28 20 sol w149@80,50 | Aghir | Sidi Jmour, c’est de l’autre côté, sur la côte ouest.
+2026-12-29 9 q w116 | Regarde / ce geste | Tu lui mets combien sur 10 ?
+2026-12-29 13 q 1339 | Le fil / de l’île | Tu as un tissage de Djerba chez toi ? Montre-le-nous.
+2026-12-29 16 ph 347 | Cap / sur le large
+2026-12-29 20 q 966@55,50 | La prochaine fois, / on filme quoi ? | Un lieu, une activité, un métier : dis-nous.
+2026-12-30 9 quiz 67@60,50 | Cette porte, / elle est où ? | Erriadh | Midoun
+2026-12-30 13 q 198@68,50 | Un prénom / pour elle ? | Cette barque attend ton idée.
+2026-12-30 16 ph 573@40,50 | De l’eau, / dans le Sahara
+2026-12-30 20 sol 67@60,50 | Erriadh | Le village de Djerbahood. Les fresques sont dans la rue, la balade est libre.
+2026-12-31 9 q 810@72,50 | Ton plus beau / souvenir 2026 ? | Une phrase suffit.
+2026-12-31 13 q 361 | Ton coin préféré / de l’île ? | Un lieu public, on ira le voir.
+2026-12-31 16 vid 83:12.5:6.2:50 | On ne dit rien, / on regarde
+2026-12-31 20 q 956@15,50 | Tu passes en 2027 / avec qui ? | Envoie-lui cette story.
+2027-01-01 9 q 370 | Bonjour, / 2027 | Tu nous souhaites quoi ?
+2027-01-01 13 q w199@75,50 | Tu prépares / ton séjour ? | Pose-nous ta question, on te répond.
+2027-01-01 16 ph 373 |
+2027-01-01 20 q 460@45,50 | Ton meilleur / souvenir ici ? | Une phrase suffit.
+2027-01-02 9 duo 1318 1367 | Tu prends quoi ? | Couscous | Brik
+2027-01-02 13 quiz 5 | Et ça, / c’est quoi ? | Harissa | Ketchup
+2027-01-02 16 ph 394 | Cherche / la caravane
+2027-01-02 20 sol 5 | Harissa | Des piments rouges, de l’ail, des épices et de l’huile d’olive.
+2027-01-03 9 duo 481 408 | Dunes ou oasis ? | Dunes | Oasis
+2027-01-03 13 q 424@60,50 | Tu pars / au désert | Une seule chose dans ton sac ?
+2027-01-03 16 vid 13:22.8:3.6:50 | Et au bout, / la cascade
+2027-01-03 20 q 113@30,50 | Ce silence, / tu l’entends ? | Tu tiendrais combien de temps sans téléphone ?
+2027-01-04 9 duo 1291 1006 | On se retrouve où ? | Erriadh | Midoun
+2027-01-04 13 quiz 1233 | Un menzel, / c’est quoi ? | Un domaine familial | Un bateau
+2027-01-04 16 vid 8:0.2:6.2:50 | On pose les valises, / ici ?
+2027-01-04 20 sol 1233 | Un domaine familial | À Djerba, plusieurs menzels forment une houma, un quartier.
+2027-01-05 9 duo 366 1454@40,50 | Ta matinée ? | Souk | Mer
+2027-01-05 13 duo 475@60,50 825@45,50 | Et l’après-midi ? | Poterie | Fresques
+2027-01-05 16 vid 104:9:9:50 | La piste / des palmiers
+2027-01-05 20 q 420@25,50 | Ta journée idéale, / à Djerba ? | En trois mots.
+2027-01-06 9 quiz1 452@55,50 | Ce pain, / tu le trempes ? | Dans l’huile | Dans la harissa
+2027-01-06 13 q 304 | Sur l’île, / on mange où ? | Le plat et le quartier.
+2027-01-06 16 vid 146:2.4:6:50 | Tout en haut, / un village
+2027-01-06 20 quiz1 91 | Et ton assiette, / alors ? | Piquante | Douce
+2027-01-07 9 duo 1329@30,50 328@60,50 | Tu te lèves pour quoi ? | Plage | Quad
+2027-01-07 13 duo 273@30,50 1224 | Tu montes sur quoi ? | Quad | Cheval
+2027-01-07 16 ph 1250 | Rien, / à perte de vue
+2027-01-07 20 quiz1 418@50,0 | Allez, / à l’eau ? | Oui, tout de suite | Plus tard
+2027-01-08 9 quiz 58@40,50 | Tiens, / qui est là ? | Des flamants | Des hérons
+2027-01-08 13 q w033 | À Djerba, / quel animal ? | Celui que tu as croisé, en une phrase.
+2027-01-08 16 ph 200 |
+2027-01-08 20 sol 58@40,50 | Des flamants roses | On les regarde de loin, sans les déranger.
+2027-01-09 9 quiz w085 | Alors, / quel sport ? | Kitesurf | Planche à voile
+2027-01-09 13 duo 965@25,50 422 | Tu prends la mer comment ? | En bateau | En paddle
+2027-01-09 16 vid 29:7:8:60 | Allez, / qui monte ?
+2027-01-09 20 sol w085 | Kitesurf | L’aile est dans le ciel. Une planche à voile, elle, a un mât.
+2027-01-10 9 quiz 357 | Cette maison, / elle est où ? | Matmata | Tozeur
+2027-01-10 13 duo 458@70,50 531@65,50 | Le désert, plutôt comment ? | En 4x4 | À dos de dromadaire
+2027-01-10 16 ph 102@75,50 | Une pause, / sur le Chott
+2027-01-10 20 sol 357 | Matmata | Des maisons creusées dans la terre, autour d’une cour.
+2027-01-11 9 quiz w363 | Djerba à l’UNESCO, / depuis quand ? | 2013 | 2023
+2027-01-11 13 q 369 | Dis, / tu viens quand ? | Juste le mois.
+2027-01-11 16 vid 101:0.8:5:50 | Un fort, / au bout de rien
+2027-01-11 20 sol w363 | 2023 | Sept zones de l’île et 24 monuments, dont la mosquée Fadhloun.
+2027-01-12 9 duo w046 w157@55,50 | Tu dors où ? | Maison d’hôtes | Hôtel
+2027-01-12 13 quiz w262@50,60 | Ici, / on faisait quoi ? | De l’huile | Du pain
+2027-01-12 16 vid 19:1:10:50 | La seule route / du jour
+2027-01-12 20 sol w262@50,60 | De l’huile d’olive | Dans l’ancienne huilerie El Fsili, à Midoun.
+2027-01-13 9 quiz 540@55,50 | Cette arène, / elle est où ? | El Jem | Carthage
+2027-01-13 13 duo 842@30,50 857@70,50 | Quel bleu ? | Sidi Bou Saïd | Djerba
+2027-01-13 16 vid 23:14:9:50 | Des jardins, / là-haut
+2027-01-13 20 sol 540@55,50 | El Jem | Un amphithéâtre romain, au milieu de la ville.
+2027-01-14 9 quiz 904@60,50 | Le marché de Midoun, / quel jour ? | Vendredi | Dimanche
+2027-01-14 13 duo 1005@55,50 501 | Tu ramènes quoi ? | Une poterie | Un tapis
+2027-01-14 16 vid 150:0.8:9:50 | El Jem, / vu du ciel
+2027-01-14 20 sol 904@60,50 | Vendredi matin | C’est demain. Et à Houmt Souk, c’est lundi et jeudi.
+2027-01-15 9 quiz w030 | Le bac d’Ajim, / il va où ? | Jorf | Zarzis
+2027-01-15 13 q w125@35,50 | Il t’a gardé / la place | Tu viens avec qui ?
+2027-01-15 16 ph 957@45,50 |
+2027-01-15 20 sol w030 | Jorf | Si le vent est trop fort, il s’arrête. On passe alors par la chaussée d’El Kantara.
+2027-01-16 9 quiz w134 | Cette photo, / quelle année ? | 1959 | 1999
+2027-01-16 13 duo 963@17,50 348 | Tu embarques sur lequel ? | Bateau pirate | Catamaran
+2027-01-16 16 vid 20:1:9:50 | Trouve / la voiture
+2027-01-16 20 sol w134 | 1959 | La récolte des dattes, à Djerba.

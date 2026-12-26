@@ -2,6 +2,7 @@
   python3 publier.py midi  [--apply]                  le carrousel du jour (meteo, vols, pharmacies), cree AUJOURD'HUI par quotidien/jour.py --midi
   python3 publier.py story [--apply]                  les stories meteo du jour, creees AUJOURD'HUI par quotidien/stories.py
   python3 publier.py pharmacies [--apply]             la story des pharmacies de cette nuit, a 18 h, creee par quotidien/stories.py pharmacies
+  python3 publier.py jeux [--apply]                   la story jeu, question, photo ou video du creneau (9 h 10, 13 h 10, 16 h 10, 20 h 10), voir quotidien/jeux.py
   python3 publier.py annee [--apply]                  la publication de v3/annee/calendrier-2027.csv arrivee a l'heure
 Aucun jeton ici : le proxy de l'environnement l'ajoute vers graph.facebook.com.
 Meta lit les fichiers par une adresse publique : ils passent dans diffusion/ (depot public) au moment de la publication, puis en sont retires.
@@ -39,15 +40,28 @@ def stories(now, noms=("meteo", "meteo-demain", "meteo-semaine")):
     if not F: raise Stop("les stories d'aujourd'hui n'existent pas : lance d'abord quotidien/stories.py")
     if any(now - datetime.fromtimestamp(f.stat().st_mtime, TUNIS) > AGE_MIDI for f in F): raise Stop("stories trop anciennes : relance quotidien/stories.py")
     return [dict(id=f"story-{now.date()}-{f.stem}", format="Story", legende="", fichiers=[f], alt="") for f in F]
-def rapatrier(noms):
+def rapatrier(noms, dossier="2027", sommes="v3/annee/2027.sha256"):
     """Ne prend dans le depot prive que les fichiers du jour, et refuse un fichier abime."""
-    d = Path(tempfile.mkdtemp()); S = dict(reversed(l.split()) for l in (ICI / "v3/annee/2027.sha256").read_text().splitlines())
+    d = Path(tempfile.mkdtemp()); S = dict(reversed(l.split()) for l in (ICI / sommes).read_text().splitlines())
     for n in noms:
-        r = subprocess.run(["gh", "api", f"repos/omranii96/visitdjerba-medias/contents/2027/{n}", "-H", "Accept: application/vnd.github.raw"], capture_output=True)
+        r = subprocess.run(["gh", "api", f"repos/omranii96/visitdjerba-medias/contents/{dossier}/{n}", "-H", "Accept: application/vnd.github.raw"], capture_output=True)
         if r.returncode: raise Stop(f"{n} : illisible dans visitdjerba-medias ({r.stderr.decode(errors='replace')[:160]})")
         if hashlib.sha256(r.stdout).hexdigest() != S.get(n): raise Stop(f"{n} : fichier abime ou modifie, on ne publie pas")
         (d / n).write_bytes(r.stdout)
     return d
+def jeux(now, stock=None):
+    """La story jeu, question, photo ou video du creneau (quotidien/jeux.txt), prete dans le depot prive. Passe deux heures, elle saute : une reponse sans sa question n'a pas de sens."""
+    L = []; S = [l.split()[1] for l in (ICI / "quotidien/jeux.sha256").read_text().splitlines()]
+    for n in S:
+        t = datetime.strptime(Path(n).stem, "%Y-%m-%d-%H%M").replace(tzinfo=TUNIS)
+        if not t - AVANCE <= now < t + timedelta(hours=2): continue
+        if reponse_seule(Path(n).stem): print("SAUTÉE ", n, ": la question du matin n'est pas partie"); continue
+        d = Path(stock) if stock else rapatrier([n], "stories", "quotidien/jeux.sha256"); L.append(dict(id=f"jeu-{Path(n).stem}", format="Story", legende="", fichiers=[d / n], alt=""))
+    if not L and S and now.date() > datetime.strptime(max(S)[:10], "%Y-%m-%d").date() - timedelta(days=4): print("STOCK BIENTÔT VIDE : dernière story jeu le", max(S)[:10])
+    return L
+def reponse_seule(i):
+    T = {f"{d}-{int(h):02d}10": t for d, h, t, *_ in (l.split() for l in (ICI / "quotidien/jeux.txt").read_text("utf-8").splitlines() if l[:2] == "20")}
+    return T.get(i) == "sol" and not any(k[:10] == i[:10] and v == "quiz" and f"jeu-{k}" in journal() for k, v in T.items())
 def annee(now, stock=None, retires=()):
     L = []; av = ICI / "v3/annee/avances.csv"   # avances.csv : publications avancees, leur date d'origine reste vide
     A = {x["id"]: x for x in csv.DictReader(av.read_text("utf-8").splitlines(), delimiter=";")} if av.exists() else {}
@@ -62,7 +76,7 @@ def annee(now, stock=None, retires=()):
 def conteneur(p, U):
     m = f"{ACCOUNT}/media"
     if p["format"] == "Reel": return call(m, post=True, media_type="REELS", video_url=U[0], caption=p["legende"], share_to_feed="true", thumb_offset="1200")["id"]
-    if p["format"] == "Story": return call(m, post=True, media_type="STORIES", image_url=U[0])["id"]
+    if p["format"] == "Story": return call(m, post=True, media_type="STORIES", **{"video_url" if U[0].endswith(".mp4") else "image_url": U[0]})["id"]
     if len(U) == 1: return call(m, post=True, image_url=U[0], caption=p["legende"], alt_text=p["alt"])["id"]
     K = [call(m, post=True, image_url=u, is_carousel_item="true", alt_text=p["alt"])["id"] for u in U]
     for k in K: wait_ready(k)
@@ -95,11 +109,11 @@ def lancer(L, now, apply):
         except (Stop, RuntimeError, OSError, subprocess.CalledProcessError) as e: print("ÉCHEC ", p["id"], ":", e); code = 1
     return code
 if __name__ == "__main__":
-    A = argparse.ArgumentParser(); A.add_argument("quoi", choices=["midi", "story", "pharmacies", "annee"]); A.add_argument("--stock", help="dossier local, a la place du depot prive"); A.add_argument("--apply", action="store_true"); A.add_argument("--now", help="simulation seulement"); a = A.parse_args()
+    A = argparse.ArgumentParser(); A.add_argument("quoi", choices=["midi", "story", "pharmacies", "jeux", "annee"]); A.add_argument("--stock", help="dossier local, a la place du depot prive"); A.add_argument("--apply", action="store_true"); A.add_argument("--now", help="simulation seulement"); a = A.parse_args()
     if a.now and a.apply: A.error("--now est réservé à la simulation")
     now = datetime.fromisoformat(a.now).replace(tzinfo=TUNIS) if a.now else datetime.now(TUNIS); ret = ICI / "v3/annee/retirees.txt"
     if a.apply:
         try: suivi(now)
         except Exception as e: print("Suivi des abonnés non noté :", e)
-    try: sys.exit(lancer(midi(now) if a.quoi == "midi" else stories(now) if a.quoi == "story" else stories(now, ("pharmacies",)) if a.quoi == "pharmacies" else annee(now, a.stock, ret.read_text().split() if ret.exists() else ()), now, a.apply))
+    try: sys.exit(lancer(midi(now) if a.quoi == "midi" else stories(now) if a.quoi == "story" else stories(now, ("pharmacies",)) if a.quoi == "pharmacies" else jeux(now, a.stock) if a.quoi == "jeux" else annee(now, a.stock, ret.read_text().split() if ret.exists() else ()), now, a.apply))
     except Stop as e: print("ARRÊT :", e); sys.exit(1)

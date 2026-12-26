@@ -344,7 +344,7 @@
   ]
  },
  "pharmacies": {
-  "releve": "2026-12-26T13:49+01:00",
+  "releve": "2026-12-26T19:42+01:00",
   "sources": [
    "https://www.pharmaciedegarde.tn/medenine/",
    "https://djerba.com.tn/fr/services/health/pharmacies"
@@ -353,17 +353,10 @@
   "confirmees": [
    {
     "garde": "nuit",
-    "nom": "Pharmacie de Nuit Kniss Walid",
-    "zone": "Midoun",
-    "adresse": "Avenue La Liberte Midoun Djerba",
-    "tel": "75732027"
-   },
-   {
-    "garde": "nuit",
-    "nom": "Pharmacie Harrabi Faouzi",
-    "zone": "Midoun",
-    "adresse": "7.AV Saleh Ben Youssef",
-    "tel": "75731376"
+    "nom": "Pharmacie Ben Babis Sami",
+    "zone": "Ajim",
+    "adresse": "Avenue Habib Bourguiba - Khallala Djerba MEDENINE",
+    "tel": "75760115"
    },
    {
     "garde": "nuit",
@@ -374,10 +367,17 @@
    },
    {
     "garde": "nuit",
-    "nom": "Pharmacie Ben Babis Sami",
-    "zone": "Ajim",
-    "adresse": "Avenue Habib Bourguiba - Khallala Djerba MEDENINE",
-    "tel": "75760115"
+    "nom": "Pharmacie Harrabi Faouzi",
+    "zone": "Midoun",
+    "adresse": "7.AV Saleh Ben Youssef",
+    "tel": "75731376"
+   },
+   {
+    "garde": "nuit",
+    "nom": "Pharmacie de Nuit Kniss Walid",
+    "zone": "Midoun",
+    "adresse": "Avenue La Liberte Midoun Djerba",
+    "tel": "75732027"
    }
   ],
   "non_confirmees": [],

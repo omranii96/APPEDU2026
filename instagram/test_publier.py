@@ -38,4 +38,16 @@ class T_(unittest.TestCase):
     def test_simulation(s):
         p = dict(id="x", format="Photo", legende="A", fichiers=[], alt="")
         with mock.patch.object(P, "call", return_value={"data": []}), mock.patch.object(P, "journal", return_value={}), mock.patch.object(P, "publier") as q: P.lancer([p], T("2027-01-05T11:50"), False); q.assert_not_called()
+class Jeux(unittest.TestCase):
+    def ids(s, now, J={}):
+        with mock.patch.object(P, "journal", return_value=J): return [p["id"] for p in P.jeux(T(now), "/tmp")]
+    def test_creneaux(s):
+        s.assertEqual(s.ids("2026-12-27T09:12"), ["jeu-2026-12-27-0910"]); s.assertEqual(s.ids("2026-12-27T13:10"), ["jeu-2026-12-27-1310"]); s.assertEqual(s.ids("2026-12-27T12:00"), []); s.assertEqual(s.ids("2026-12-27T03:00"), [])
+    def test_reponse_sans_question(s): s.assertEqual(s.ids("2026-12-28T20:10"), []); s.assertEqual(s.ids("2026-12-28T20:10", {"jeu-2026-12-28-0910": {}}), ["jeu-2026-12-28-2010"])
+    def test_video(s):
+        with mock.patch.object(P, "call", return_value={"id": "1"}) as c: P.conteneur(dict(format="Story"), ["https://x/a.mp4"]); s.assertEqual(c.call_args.kwargs, dict(post=True, media_type="STORIES", video_url="https://x/a.mp4"))
+    def test_stock_complet(s):
+        """Chaque ligne de jeux.txt a son fichier, et chaque jour ses quatre stories."""
+        import sys; sys.path.insert(0, str(P.ICI / "quotidien")); L = [l.split() for l in (P.ICI / "quotidien/jeux.txt").read_text("utf-8").splitlines() if l[:2] == "20"]
+        a = sorted(f"{d}-{int(h):02d}10" + (".mp4" if t == "vid" else ".jpg") for d, h, t, *_ in L); b = sorted(l.split()[1] for l in (P.ICI / "quotidien/jeux.sha256").read_text().splitlines()); s.assertEqual(a, b); s.assertEqual(len(a), 4 * len({x[:10] for x in a}))
 if __name__ == "__main__": unittest.main()
