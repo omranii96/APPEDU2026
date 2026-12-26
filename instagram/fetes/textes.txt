@@ -3,6 +3,7 @@
 ; place = bas : titre en bas, quand un visage est en haut. logo = gauche : quand le coin droit est charge.
 ; photo : chemin dans packs/photos @cadrage story @cadrage publication. titre : « a / b », les deux voix de la charte. {annee} et {hegire} se remplissent seuls.
 ; questions : titres exacts pris dans le bloc @+ de v3/annee/seo.txt. Rien les jours de fete nationale ou religieuse.
+; francais d'abord : clientele francophone. arabe : petit accent, fetes tunisiennes seulement. Aucun prenom, ou des prenoms courants en France.
 ; formats : story, post. heure : proposition, hors des creneaux deja pris (9 h 10, 13 h 10, 16 h 10, 20 h 10 et midi).
 
 [j2]
@@ -38,9 +39,8 @@ heure = 00:05
 photo = djerba/couchers-de-soleil/couchers-de-soleil-05@45,50
 soleil = 45.5,34.5
 titre = Bonne année,
-arabe = كل عام وأنت بخير
 phrase = Et à très vite sur l’île.
-legende = Bonne année {annee} ! كل عام وأنت بخير
+legende = Bonne année {annee} !
  On te souhaite la santé, du temps avec les tiens et, si tu peux, quelques jours ici.
  Identifie la personne avec qui tu veux venir cette année.
 questions = Quand partir à Djerba ? | Combien de jours pour visiter Djerba ?
@@ -213,11 +213,11 @@ formats = story post
 heure = 08:10
 photo = djerba/mosquees/mosquees-28@50,60@50,70
 logo = gauche
-titre = Aïdkom / mabrouk
+titre = Bonne fête / de l’Aïd
 arabe = عيدكم مبروك
 phrase = Une pensée pour ceux qui le fêtent loin de la famille.
-legende = Aïdkom mabrouk ! عيدكم مبروك
- Une pensée pour ceux qui le fêtent loin de la famille cette année.
+legende = Bonne fête de l’Aïd à toi et à ta famille. عيدكم مبروك
+ Une pensée pour ceux qui le passent loin des leurs cette année.
  Tu le passes où, toi ?
 tags = #aidmabrouk #aideladha #eidmubarak
 alt = Une mosquée blanche entre deux palmiers, à Djerba.
@@ -319,9 +319,9 @@ heure = 11:10
 photo = djerba/mosquees/mosquees-32@30,50@35,50
 titre = Mouled / mabrouk
 arabe = مولد مبارك
-phrase = Alors, qui a fait l’assida ?
+phrase = Qui prépare l’assida chez toi ?
 legende = Mouled mabrouk à toi et à ta famille. مولد مبارك
- Alors, qui a fait l’assida cette année ? Montre-nous la déco.
+ En Tunisie, on prépare l’assida, une crème décorée, pour le Mouled. Qui la fait chez toi ?
 tags = #mouled #assida #assidazgougou
 alt = Une mosquée blanche éclairée la nuit, à Midoun, à Djerba.
 

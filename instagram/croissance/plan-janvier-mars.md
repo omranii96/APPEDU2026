@@ -46,7 +46,7 @@ Limite : je n'ai lu que des résumés de recherche, les pages d'origine étant b
 
 **Février, on trie.** À la mi-février, quand chaque famille de stories a eu 5 essais, on garde les deux familles de stories et les deux sujets qui marchent le mieux. Ramadan attendu le 8 février : on attend l'annonce officielle, et on ne montre pas de repas en journée. On prépare les sujets famille et séjour.
 
-**Mars, on répète.** Aïd attendu le 9 ou le 10 mars, avec la carte à envoyer. Puis l'éclipse du 2 août et les séjours de printemps. Le 31 mars, bilan écrit.
+**Mars, on répète.** La carte postale à envoyer, puis l'éclipse du 2 août et les séjours de printemps. Le 31 mars, bilan écrit.
 
 ## Quoi arrêter
 - Une famille de stories après 5 essais sans « j'aime » ni réponse.
