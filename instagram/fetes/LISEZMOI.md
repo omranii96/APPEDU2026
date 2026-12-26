@@ -16,4 +16,4 @@ Le 14 janvier n'est plus férié en Tunisie : le décret 2021-223 l'a remplacé 
 
 ## Versions festives et animées (propositions)
 
-`festif/preparer.py` découpe les décors, `festif/festif.py` rend une scène (`fort`, `mer` ou `rue`) en image, ou en vidéo de 7 s sans son avec `--anime`. Il faut `scipy` et `ffmpeg`.
+`festif/preparer.py` découpe les décors, `festif/festif.py` rend les six visuels du Nouvel An en image, et les stories en vidéo de 7 s sans son avec `--anime`. Il faut `scipy` et `ffmpeg`.
