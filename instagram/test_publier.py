@@ -54,10 +54,17 @@ class Guides(unittest.TestCase):
     def faire(s, now, **x):
         import json
         with tempfile.TemporaryDirectory() as t:
-            d = Path(t); (d / "images").mkdir(); [(d / "images" / n).write_bytes(b"x") for n in ("A-post-1.jpg", "A-post-2.jpg", "A-1.jpg")]
-            g = dict(mot="A", legende="Commente A et on t'envoie", alt="a", post=["A-post-1.jpg", "A-post-2.jpg"], pages=["A-1.jpg"], reponse="ok", date="2026-12-29", heure="19:00"); (d / "guides.json").write_text(json.dumps([{**g, **x}])); return [p["id"] for p in P.guides(T(now), d)]
+            d = Path(t); (d / "images").mkdir(); (d / "pdf").mkdir(); (d / "pdf/A.pdf").write_bytes(b"%PDF-1.4"); (d / "pdf/F.pdf").write_bytes(b"faux"); [(d / "images" / n).write_bytes(b"x") for n in ("A-post-1.jpg", "A-post-2.jpg", "A-1.jpg")]
+            g = dict(mot="A", legende="Commente A et on t'envoie", alt="a", post=["A-post-1.jpg", "A-post-2.jpg"], pages=[], pdf="A.pdf", reponse="ok", date="2026-12-29", heure="19:00"); (d / "guides.json").write_text(json.dumps([{**g, **x}])); return [p["id"] for p in P.guides(T(now), d)]
     def test_heure(s): s.assertEqual(s.faire("2026-12-29T18:50"), ["guide-A"]); s.assertEqual(s.faire("2026-12-29T12:00"), []); s.assertEqual(s.faire("2026-12-30T00:10"), [])
     def test_incomplet(s):
-        for x in (dict(pages=["B-1.jpg"]), dict(pages=[]), dict(reponse=""), dict(reponse="é" * 441), dict(legende="Regarde")):
+        for x in (dict(post=["B-1.jpg"]), dict(pdf=""), dict(pdf="B.pdf"), dict(pdf="F.pdf"), dict(reponse=""), dict(reponse="é" * 351), dict(legende="Regarde")):
             with s.assertRaises(P.Stop): s.faire("2026-12-29T18:50", **x)
+class Fetes(unittest.TestCase):
+    def ids(s, now):
+        with tempfile.TemporaryDirectory() as t:
+            [(Path(t) / l.split()[1]).write_text("x") for l in (P.ICI / "fetes/fetes.sha256").read_text().splitlines()]; return [p["id"] for p in P.fetes(T(now), t)]
+    def test_nouvel_an(s):
+        for t, L in {"2026-12-30T11:10": ["2026-12-30-j2-story"], "2026-12-30T18:30": ["2026-12-30-resolution-story"], "2026-12-31T18:30": ["2026-12-31-reveillon-story"], "2027-01-01T00:05": ["2027-01-01-voeux-story"], "2027-01-01T10:50": ["2027-01-01-voeux-post", "2027-01-01-ensemble-story"], "2026-12-28T09:10": []}.items(): s.assertEqual(sorted(s.ids(t)), sorted("fete-" + x for x in L), t)
+    def test_pas_de_fete_lunaire(s): s.assertNotIn("lune-", (P.ICI / "fetes/publication.csv").read_text("utf-8")); s.assertEqual(s.ids("2027-02-08T09:10"), [])
 if __name__ == "__main__": unittest.main()
