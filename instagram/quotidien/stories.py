@@ -5,28 +5,26 @@ import subprocess, sys, tempfile
 from datetime import datetime, timedelta
 from pathlib import Path
 import collecte as C, modeles as M, sources as Q
-from modeles import G, L, N, W, bloc, ciel, date_fr, e, logo, page
+from modeles import bloc, date_fr, e
+import style as Y
 ICI = Path(__file__).resolve().parent
-PHOTO = (ICI / "photos-libres/c041.jpg", "21% 0/auto 117%"); PHOTO2 = (ICI / "photos-libres/c145.jpg", "44% 0/auto 118%")   # port d'Ajim et marabout de Sidi Ali a Aghir, CC0 : aucun credit a afficher
+PHOTO = (ICI / "photos-libres/c041.jpg", "50% 62%"); PHOTO2 = (ICI / "photos-libres/c145.jpg", "50% 60%")   # port d'Ajim et marabout de Sidi Ali a Aghir, CC0 : aucun credit a afficher
+CREDIT = "MET Norway, CC BY 4.0"   # credit impose par la licence, une story n'a pas de legende
+def credit(c): return bloc(CREDIT, f"left:20px;bottom:12px;color:{c};font-size:14px")
 def meteo(d, jour, titre="Aujourd’hui", photo=None):
-    beau = d["ciel"] in ("soleil", "eclaircies")   # une photo de ciel bleu un jour de pluie mentirait : fond uni
-    fond = f'<div class=a style="inset:0;background:url(file://{(photo or PHOTO)[0]}) {(photo or PHOTO)[1]}"></div><div class=a style="inset:0;background:linear-gradient(180deg,{W}CC 0,{W}88 44%,{W}00 60%,{N}00 72%,{N}AA 100%)"></div>' if beau else ""
     I = dict(d["infos"]); cases = [(m["nom"], f'{m["temp"]}°') for m in d["moments"]] + [("Vent", I["Vent"].split(",")[0]), ("Coucher", I["Coucher du soleil"])]
-    ligne = "".join(f'<div style="flex:1 1 auto"><div style="font-size:33px">{e(a)}</div><div class=b style="font-size:50px;margin-top:6px;white-space:nowrap">{e(b)}</div></div>' for a, b in cases)
-    return page(fond + bloc(titre, f"left:72px;top:262px;color:{L};font-size:100px", "t") + bloc(e(date_fr(jour)), f"left:76px;top:372px;color:{L};font-size:42px")
-        + bloc(f'{d["max"]}°', f"left:62px;top:470px;color:{L};font-size:330px", "c") + ciel(d["ciel"], 270, "right:76px;top:466px") + bloc(e(M.MOTS[d["ciel"]]), f"left:72px;top:768px;color:{L};font-size:58px", "b")
-        + bloc(ligne, f"left:72px;right:72px;top:868px;display:flex;gap:30px;color:{L};border-top:3px solid {L}88;padding-top:22px") + logo("right:72px;top:246px", 140, L)
-        + bloc("MET Norway, CC BY 4.0", f"left:20px;bottom:12px;color:{L};font-size:14px;opacity:.75"), N)   # credit impose par la licence, une story n'a pas de legende
+    ligne = "".join(f'<div style="flex:1 1 auto"><div style="font-size:33px">{e(a)}</div><div style="font-size:48px;font-weight:700;margin-top:4px;white-space:nowrap">{e(b)}</div></div>' for a, b in cases)
+    return Y.page(Y.dehors(d["ciel"], photo or PHOTO, 850, False) + bloc(e(titre), "left:72px;top:905px;font-size:116px", "g") + bloc(e(date_fr(jour)), "left:76px;top:1028px;font-size:44px")
+        + bloc(f'{d["max"]}°', "left:62px;top:1110px;font-size:270px;letter-spacing:-.05em", "k") + bloc(e(M.MOTS[d["ciel"]]), "left:72px;top:1370px;font-size:56px;font-weight:700")
+        + bloc(ligne, f"left:72px;right:72px;top:1466px;display:flex;gap:26px;border-top:2px solid {Y.N}40;padding-top:20px") + Y.logo("right:72px;top:920px", 220, False) + credit(Y.N), Y.I)
 def semaine(S, jour):
-    lig = "".join(f'<div style="display:grid;grid-template-columns:330px 120px 1fr auto;align-items:center;height:148px;border-top:3px solid {L}44"><div><b class=b style="font-size:46px;line-height:1.1;display:block">{"Aujourd’hui" if i == 0 else e(M.JOURS[d.weekday()].capitalize())}</b><span style="font-size:30px;opacity:.85">{e(date_fr(d).split(" ", 1)[1])}</span></div><div style="position:relative;height:100px">{ciel(c, 100, "left:0;top:0")}</div><span style="font-size:34px;padding-left:14px">{e(M.MOTS[c])}</span><b class=b style="font-size:68px">{t}°</b></div>' for i, (d, c, t) in enumerate(S))
-    return page(bloc("La semaine<br>à Djerba", f"left:72px;top:250px;color:{L};font-size:92px", "t") + logo("right:72px;top:246px", 140, L) + bloc(lig, f"left:72px;right:72px;top:490px;color:{L}")
-        + bloc("MET Norway, CC BY 4.0", f"left:20px;bottom:12px;color:{L};font-size:14px;opacity:.75"), W)
+    lig = "".join(f'<div style="display:grid;grid-template-columns:330px 120px 1fr auto;align-items:center;height:142px;border-top:2px solid {Y.N}30"><div><b style="font-weight:700;font-size:46px;line-height:1.1;display:block">{"Aujourd’hui" if i == 0 else e(M.JOURS[d.weekday()].capitalize())}</b><span style="font-size:32px">{e(date_fr(d).split(" ", 1)[1])}</span></div><div style="position:relative;height:100px">{Y.ciel(c, 100, "left:0;top:0", "#8FA9BA")}</div><span style="font-size:36px;padding-left:14px">{e(M.MOTS[c])}</span><b class=k style="font-size:74px">{t}°</b></div>' for i, (d, c, t) in enumerate(S))
+    return Y.page(Y.titre("Toute la semaine,", "à Djerba", 262, 72, Y.N, Y.N, 88, 140, "#D9503F") + Y.logo("right:72px;top:262px", 150, False) + bloc(lig, "left:72px;right:72px;top:545px") + credit(Y.N), Y.I)
 def pharmacies(d, jour):
     S = [p for p in d["liste"] if p["garde"] == "nuit"][:5]
-    croix = f'<svg class=a viewBox="0 0 100 100" style="right:72px;top:272px;width:170px"><path d="M36 6h28v30h30v28H64v30H36V64H6V36h30z" fill="{L}"/></svg>'
-    carte = lambda p: f'<div style="background:{L};border-radius:30px;padding:22px 36px 24px;margin-bottom:18px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:20px"><b class=b style="font-size:46px;line-height:1.1">{e(p["zone"])}</b><b class=b style="font-size:50px;line-height:1.1;color:{W};white-space:nowrap">{e(p["tel"])}</b></div><div style="font-size:33px;line-height:1.25;margin-top:6px">{e(p["nom"])}<br>{e(p["adresse"])}</div></div>'
-    return page(bloc("Pharmacies<br>cette nuit", f"left:72px;top:262px;color:{L};font-size:92px", "t") + croix + bloc(f"{e(date_fr(jour))}, de 19 h 30 à 8 h 30", f"left:76px;top:462px;color:{L};font-size:42px")
-        + bloc("".join(map(carte, S)), "left:72px;right:72px;top:560px") + bloc("Appelle avant de te déplacer.<br>Urgence médicale : 190 (SAMU)", f"left:72px;top:1506px;width:760px;color:{L};font-size:38px", "b") + logo("right:72px;top:1490px", 130, L), W)
+    rang = lambda p: Y.ligne(f'<b style="font-weight:700;font-size:50px;line-height:1.1;display:block">{e(p["zone"])}</b><span style="font-size:{35 if len(p["adresse"]) < 38 and len(p["nom"]) < 38 else 29}px;line-height:1.22;display:block;margin-top:4px">{e(p["nom"])}<br>{e(p["adresse"])}</span>', e(p["tel"]), 190, 58)
+    return Y.page(Y.titre("", "Pharmacies<br>de cette nuit", 262, 72, s2=116) + bloc(f"{e(date_fr(jour))}, de 19 h 30 à 8 h 30", f"left:74px;top:496px;color:{Y.I};font-size:42px")
+        + bloc("".join(map(rang, S)), f"left:72px;right:72px;top:580px;color:{Y.I}") + bloc("Appelle avant de te déplacer.<br>Urgence médicale : 190 (SAMU)", f"left:72px;top:1540px;color:{Y.I};font-size:38px;font-weight:600") + (Y.logo("right:72px;top:1536px", 98) if len(S) > 4 else Y.logo("right:72px;top:1460px", 130)), Y.N)
 def main():
     j = datetime.now(Q.TUNIS).date(); out = ICI / "sortie" / f"{j}-stories"; out.mkdir(parents=True, exist_ok=True); code = 0
     for f in out.glob("*.jpg"): f.unlink()

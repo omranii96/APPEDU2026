@@ -2,53 +2,42 @@
 import re
 from datetime import timedelta
 import modeles as M
-from modeles import G, L, N, P, W, bloc, ciel, date_fr, e, ile, logo
+from modeles import bloc, date_fr, e
+import style as Y
 import sources as Q
-def cadres():
-    import sys; from pathlib import Path
-    d = str(Path(__file__).resolve().parents[1] / "v3/gabarits")
-    if d not in sys.path: sys.path.append(d)
-    import cadres as X; return X
-def page(corps, fond): return M.page(corps, fond).replace("height:1920px", "height:1350px")
-def pied(texte, coul): return bloc(texte, f"left:64px;top:1262px;width:800px;color:{coul};font-size:26px;line-height:1.25") + logo("right:64px;top:1196px", 112, None if coul == N else L)
-OMBRE = "linear-gradient(180deg,#051F2F66 0,#051F2F00 20%,#051F2F00 46%,#051F2FE0 100%)"
-def plein(chemin, cadrage, corps, haut=None): return page(M.photo(chemin, "inset:0", cadrage) + f'<div class=a style="inset:0;background:{haut or OMBRE}"></div>' + corps, N)
-def couverture(D, jour, fond=None):   # le cadre « vague » de la charte : la photo, un mot, la date, la temperature dans le soleil
-    X = cadres(); f = X.N; photo = X.cadre_vague(fond["chemin"], fond["cadrage"], f) if fond else ile(860, "left:110px;top:60px", W)
-    t = X.bloc(f"left:48px;top:1010px;width:250px;height:250px;border-radius:50%;background:{X.G};color:{X.N};display:grid;place-items:center;font-size:104px;letter-spacing:-.05em", f'{D["meteo"]["max"]}°', "t") if "meteo" in D else ""
-    g = 326 if t else 56
-    return X.page(photo + t + X.bloc(f"left:{g}px;top:{1164 if any(k.endswith("2") for k in D) else 1172}px;width:{850 - g}px;font-size:{51 if any(k.endswith("2") for k in D) else 72}px;line-height:1.02", "Aujourd’hui<br>et demain" if any(k.endswith("2") for k in D) else "Aujourd’hui", "t") + X.bloc(f"left:{g + 4}px;top:1274px;font-size:36px;font-weight:600", e(date_fr(jour))) + X.logo("right:48px;top:1154px", f, 134), f)
-def meteo(J2):
+JOUR = (str(M.ICI) + "/photos-libres/c041.jpg", "50% 62%")   # port d'Ajim, CC0 : aucun credit a afficher
+def page(corps, fond): return Y.page(corps, fond, 1350)
+def deux(D): return any(k.endswith("2") for k in D)
+def couverture(D, jour, fond=None):
+    q = date_fr(jour).capitalize() + (" et " + date_fr(jour + timedelta(days=1)) if deux(D) else "")
+    return page(Y.photo(*((fond["chemin"], fond["cadrage"]) if fond else JOUR)) + Y.voile() + Y.titre("Aujourd’hui,", "à Djerba", 120, 72, s1=112, s2=158) + bloc(e(q), f"left:76px;top:408px;color:{Y.I};font-size:42px;font-weight:600") + Y.logo("right:56px;bottom:52px", 150), Y.N)
+def meteo(J2, ph=JOUR):
     """J2 : [(« Aujourd’hui », jour, donnees), (« Demain », jour, donnees)], un seul bloc s'il manque un jour."""
-    def moitie(nom, jour, d, y):
-        mom = "".join(f'<div style="flex:1"><div style="font-size:30px">{e(m["nom"])}</div><div class=b style="font-size:50px;margin-top:4px">{m["temp"]}°</div></div>' for m in d["moments"]) + f'<div style="flex:1"><div style="font-size:30px">Vent</div><div class=b style="font-size:50px;margin-top:4px;white-space:nowrap">{e(dict(d["infos"])["Vent"].split(",")[0])}</div></div>'
-        return bloc(e(nom), f"left:64px;top:{y}px;color:{L};font-size:76px", "t") + bloc(e(date_fr(jour)), f"left:66px;top:{y + 84}px;color:{L};font-size:36px") + bloc(f'{d["max"]}°', f"left:56px;top:{y + 160}px;color:{L};font-size:190px", "c") + bloc(e(M.MOTS[d["ciel"]]), f"left:330px;top:{y + 218}px;color:{L};font-size:46px", "b") + ciel(d["ciel"], 210, f"right:64px;top:{y + 60}px") + bloc(mom, f"left:64px;right:64px;top:{y + 350}px;display:flex;gap:20px;color:{L}")
-    fond = lambda d: W if d["ciel"] in ("soleil", "eclaircies") else N
-    f2 = f'<div class=a style="left:0;right:0;top:600px;bottom:0;background:{N if fond(J2[0][2]) == W else W}"></div>' if len(J2) > 1 else ""
-    return page(f2 + "".join(moitie(*x, 72 + 600 * i) for i, x in enumerate(J2)) + pied("", L), fond(J2[0][2]))
+    def moitie(nom, jour, d):
+        cases = [(m["nom"], f'{m["temp"]}°') for m in d["moments"]] + [("Vent", dict(d["infos"])["Vent"].split(",")[0])]
+        lig = "".join(f'<div style="display:flex;justify-content:space-between;border-top:2px solid {Y.N}30;padding:7px 0;font-size:34px"><span>{e(a)}</span><b style="font-weight:700">{e(b)}</b></div>' for a, b in cases)
+        return f'<div style="flex:1;min-width:0"><div class=g style="font-size:66px">{e(nom)}</div><div style="font-size:34px;margin-top:6px">{e(date_fr(jour))}</div><div style="display:flex;align-items:center;gap:22px;margin:20px 0 12px"><span class=k style="font-size:170px;letter-spacing:-.05em">{d["max"]}°</span></div><div style="font-size:40px;font-weight:700;margin-bottom:18px;white-space:nowrap">{e(M.MOTS[d["ciel"]])}</div>{lig}</div>'
+    return page(Y.dehors(J2[0][2]["ciel"], ph, 560) + bloc("", f"left:0;right:0;bottom:0;height:64px;background:{Y.N}") + bloc("".join(moitie(*x) for x in J2), "left:64px;right:64px;top:606px;display:flex;gap:64px") + Y.logo("right:56px;top:48px", 140), Y.I)
 def a_venir(V, t):
     """Garde les vols pas encore passes a l'heure t (HH:MM), en tenant compte d'un retard annonce."""
     def h(v):
         m = re.search(r"Prévu (\d\d:\d\d)", v.get("statut") or ""); return m[1] if m else v["heure"]
     return [v for v in V if h(v) >= t or h(v) < v["heure"] and "Prévu" in v["statut"] or v.get("statut") == "Retardé"]
 def vols(d, jour, sens, quand="Demain"):
-    n = len(d["vols"]); nb = -(-n // 16); pas = -(-n // nb); arr = sens == "arrivees"; R = []
+    n = len(d["vols"]); nb = -(-n // 16); pas = -(-n // nb); arr = sens == "arrivees"; c = Y.J if arr else Y.R; R = []
     for i in range(nb):
-        V = d["vols"][i * pas:(i + 1) * pas]; h = min(76, 840 // max(8, len(V)))
-        lig = "".join(f'<div style="display:grid;grid-template-columns:150px 1fr auto;align-items:center;height:{h}px;border-top:2px solid {L}33;white-space:nowrap"><b class=b style="font-size:38px;color:{G}">{e(v["heure"])}</b><span style="overflow:hidden;text-overflow:ellipsis"><b class=b style="font-size:{34 if len(v["ville"]) < 20 else 27}px">{e(v["ville"])}</b><span style="font-size:24px;margin-left:16px;opacity:.85">{e(v["compagnie"])}</span></span><span style="text-align:right;font-size:26px">{"<b style=color:"+P+">"+e(v["statut"])+"</b> &nbsp;" if v.get("statut") else ""}{e(v["vol"])}</span></div>' for v in V)
-        avion = f'<svg class=a viewBox="0 0 100 100" style="right:64px;top:84px;width:160px;transform:rotate({135 if arr else 45}deg)"><path d="M50 4c5 0 7 8 7 18v14l37 24v9L57 58v20l11 9v7l-18-5-18 5v-7l11-9V58L6 69v-9l37-24V22C43 12 45 4 50 4z" fill="{G}"/></svg>'
-        R.append(page(bloc("Ils arrivent<br>chez nous !" if arr else "Ils repartent…<br>déjà ?", f"left:64px;top:72px;color:{L};font-size:92px", "t") + avion
-            + bloc(f"<b class=b>{e(quand)}</b>, " + e(date_fr(jour)) + (" · arrivées" if arr else " · départs") + (" à venir" if quand != "Demain" else "") + (f" · {i+1}/{nb}" if nb > 1 else ""), f"left:64px;top:268px;color:{L};font-size:38px") + bloc(lig, f"left:64px;right:64px;top:338px;color:{L}")
-            + pied(f'Un horaire peut changer : vérifie avec ta compagnie.', L), N))
+        V = d["vols"][i * pas:(i + 1) * pas]; h = min(76, 820 // max(8, len(V)))
+        lig = "".join(f'<div style="display:grid;grid-template-columns:150px 1fr auto;align-items:center;height:{h}px;border-top:2px solid {Y.I}38;white-space:nowrap"><b style="font-weight:700;font-size:40px;color:{c}">{e(v["heure"])}</b><span style="overflow:hidden;text-overflow:ellipsis"><b style="font-weight:700;font-size:{36 if len(v["ville"]) < 20 else 28}px">{e(v["ville"])}</b><span style="font-size:26px;margin-left:16px">{e(v["compagnie"])}</span></span><span style="text-align:right;font-size:28px">{"<b style=font-weight:700;color:"+Y.J+">"+e(v["statut"])+"</b> &nbsp;" if v.get("statut") else ""}{e(v["vol"])}</span></div>' for v in V)
+        R.append(page(Y.titre("Chez nous," if arr else "Déjà,", "ils arrivent" if arr else "ils repartent", 56, c=c, v=Y.R if arr else Y.J, s1=78, s2=118)
+            + bloc(f'<b style="font-weight:700">{e(quand)}</b>, ' + e(date_fr(jour)) + (" · arrivées" if arr else " · départs") + (" à venir" if quand != "Demain" else "") + (f" · {i+1}/{nb}" if nb > 1 else ""), f"left:64px;top:266px;color:{Y.I};font-size:38px") + bloc(lig, f"left:64px;right:64px;top:338px;color:{Y.I}")
+            + bloc("Un horaire peut changer : vérifie avec ta compagnie.", f"left:64px;bottom:64px;width:820px;color:{Y.I};font-size:32px;line-height:1.25") + Y.logo("right:56px;bottom:40px", 98), Y.N))
     return R
 def pharmacies(d, jour):
     S = d["liste"]; T = [S[i:i+5] for i in range(0, len(S), 5)]; nuit = all(p["garde"] == "nuit" for p in S)
-    croix = f'<svg class=a viewBox="0 0 100 100" style="right:64px;top:84px;width:160px"><path d="M36 6h28v30h30v28H64v30H36V64H6V36h30z" fill="{L}"/></svg>'
-    def carte(p): return f'<div style="background:{L};border-radius:26px;padding:20px 32px 22px;margin-bottom:16px;display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:center"><b class=b style="font-size:{38 if len(p["nom"]) < 32 else 31}px;line-height:1.12">{e(p["nom"])}</b><b class=b style="font-size:27px;background:{N if p["garde"]=="nuit" else G};color:{L if p["garde"]=="nuit" else N};border-radius:30px;padding:4px 22px 6px;justify-self:end">{"Nuit" if p["garde"]=="nuit" else "Jour"}</b><span style="font-size:30px;line-height:1.2">{e(p["zone"])}, {e(p["adresse"])}</span><b class=b style="font-size:37px;color:{W};white-space:nowrap">{e(p["tel"])}</b></div>'
+    def rang(p): return Y.ligne(f'<b style="font-weight:700;font-size:44px;line-height:1.15;display:block">{e(p["zone"])}{"" if nuit else " · nuit" if p["garde"] == "nuit" else " · jour"}</b><span style="font-size:{31 if len(p["adresse"]) < 40 and len(p["nom"]) < 40 else 26}px;line-height:1.22;display:block">{e(p["nom"])}<br>{e(p["adresse"])}</span>', e(p["tel"]), 156, 50)
     # Ce qui n'est pas confirme n'apparait pas, et on ne l'ecrit pas (demande du proprietaire, 26/12/2026).
-    return [page(bloc("Pharmacies<br>" + ("cette nuit" if nuit else "de garde"), f"left:64px;top:72px;color:{L};font-size:92px", "t") + croix + bloc(e(date_fr(jour)), f"left:64px;top:268px;color:{L};font-size:38px")
-        + bloc("".join(map(carte, t)), "left:64px;right:64px;top:344px") + bloc('Appelle avant de te déplacer.<br>Urgence médicale : 190 (SAMU)', f"left:64px;top:1206px;width:800px;color:{L};font-size:33px", "b")
-        + pied('', L), W) for t in T]
+    return [page(Y.titre("", "Pharmacies<br>" + ("de cette nuit" if nuit else "de garde"), 66, s2=118) + bloc(e(date_fr(jour)), f"left:66px;top:304px;color:{Y.I};font-size:40px")
+        + bloc("".join(map(rang, t)), f"left:64px;right:64px;top:382px;color:{Y.I}") + bloc("Appelle avant de te déplacer.<br>Urgence médicale : 190 (SAMU)", f"left:64px;bottom:58px;color:{Y.I};font-size:34px;font-weight:600") + Y.logo("right:56px;bottom:40px", 98), Y.N) for t in T]
 def composer(D, auj, fond=None):
     """D : rubriques obtenues ; le suffixe 2 designe demain. Une rubrique absente disparait partout, couverture et legende comprises."""
     if len(D) < 2: raise Q.Absente("moins de deux rubriques vérifiées : pas de carrousel")

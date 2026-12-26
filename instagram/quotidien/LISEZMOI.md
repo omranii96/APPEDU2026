@@ -35,3 +35,6 @@ Tests : `python3 test_jour.py`.
 Sources écartées après essai : med.tn (bloque les robots), ApothiCare (tableau refusé aux robots, accès à demander à apothicare@cnopt.tn), tunisiaairports.com (reproduction interdite sans accord écrit), Open-Meteo gratuit (usage commercial interdit), serveurs publics OpenStreetMap (connexion refusée depuis cet environnement).
 Overture Maps : © Overture Maps Foundation, licences CDLA-Permissive 2.0 et Apache 2.0 selon le lieu ; données filtrées et mises en forme.
 `certificats/` : certificat public intermédiaire que le serveur de l'OACA oublie d'envoyer ; il est lui-même vérifié contre l'autorité racine.
+
+## Style du carrousel et des stories
+`style.py` : polices, couleurs, logo, plume-virgule et voiles du style validé le 26/12/2026. Les autres rubriques gardent `modeles.py`.
