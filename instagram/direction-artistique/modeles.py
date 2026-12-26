@@ -39,11 +39,12 @@ def itineraire(a, k, arrets):
     return page(photo(SAT, "0 0", f"left:{dx}px;top:{dy}px;width:{1000*q:.0f}px;height:{1000*q:.0f}px") + b("", f"left:0;right:0;bottom:0;height:560px;background:linear-gradient({N}00,{N} 58%)") + route + cartes
         + voix(a, k, "left:64px;bottom:62px", 88, 104, I, J) + Y.logo("right:64px;bottom:62px", 128), N, 1350), 1350
 
-def prenoms(a, k, noms, fin, f, pos):
-    """Une liste en deux ecritures : chaque prenom en francais et en arabe, sur la meme ligne."""
-    h = 86; L = "".join(f'<div style="display:flex;justify-content:space-between;align-items:center;height:{h}px;border-top:3px solid {N}2E"><span class=k style="font-size:62px">{e(x)}</span><span class=ar style="font-size:62px;line-height:{h}px;margin-top:-9px">{y}</span></div>' for x, y in noms); y = 296; bas = y + h * len(noms)
-    return page(voix(a, k, "left:64px;top:60px", 88, 118, N, N, CORAIL) + Y.logo("right:64px;top:76px", 134, False) + b(L, f"left:64px;right:64px;top:{y}px;color:{N}") + photo(f, pos, f"left:0;right:0;top:{bas+8}px;bottom:0") + b("", f"left:0;right:0;top:{bas+8}px;height:190px;background:linear-gradient({N}B0,{N}00)")
-        + b(e(fin), f"left:64px;top:{bas+36}px;color:{I};font-size:48px", "s"), I, 1350), 1350
+def prenoms(a, k, noms, question, reponse, f, pos):
+    """Les prenoms empiles a gauche, la photo debout a droite. Prenoms francais seulement (consigne du proprietaire)."""
+    y, h, large = 292, 122, 470; bas = y + h * len(noms); z = min(92, int(large / (.70 * max(map(len, noms)))))
+    L = "".join(f'<div style="display:flex;align-items:center;height:{h}px;border-top:3px solid {N}2E"><span class=k style="font-size:{z}px">{e(x)}</span></div>' for x in noms)
+    return page(voix(a, k, "left:64px;top:60px", 88, 118, N, N, CORAIL) + Y.logo("right:64px;top:76px", 134, False) + b(L, f"left:64px;width:{large}px;top:{y}px;color:{N}") + photo(f, pos, f"left:{64+large+44}px;right:0;top:{y}px;height:{bas-y}px")
+        + b("", f"left:0;right:0;top:{bas}px;bottom:0;background:{N}") + b(f'<span class=g style="font-size:62px;color:{I}">{e(question)}</span><span class=k style="font-size:72px;color:{J}">{e(reponse)}</span>', f"left:64px;right:64px;top:{bas}px;bottom:0;display:flex;align-items:center;justify-content:space-between"), I, 1350), 1350
 
 def envoie(a, k, f, pos):
     """Le dos d'une carte postale : le message a gauche, le timbre et l'adresse a remplir a droite."""
@@ -59,11 +60,11 @@ def semaine(a, k, jours, conseil, f, pos):
         L += (f'<div style="height:{h}px;background:{J};color:{N};margin:8px 0;padding:0 64px;display:flex;align-items:center;justify-content:space-between"><span class=k style="font-size:84px">{e(j)}</span><span class=g style="font-size:66px;white-space:nowrap">{e(lieu)}</span></div>' if lieu else f'<div style="height:{h}px;padding:0 64px;display:flex;align-items:center;color:{I}B8"><span class=s style="font-size:44px">{e(j.capitalize())}</span></div>'); y += h + (16 if lieu else 0)
     return page(voix(a, k, "left:64px;top:262px", 88, 118, I, J) + Y.logo("right:64px;top:278px", 134) + b(L, "left:0;right:0;top:520px") + photo(f, pos, f"left:0;right:0;top:{y+124}px;bottom:0") + b("", f"left:0;right:0;top:{y+123}px;height:130px;background:linear-gradient({N},{N}00)") + b(e(conseil), f"left:64px;top:{y+44}px;color:{I};font-size:46px", "s"), N, 1920), 1920
 
-def fete(arabe, a, k, f, pos, voile=.34, bas=False, cadre="inset:0"):
-    """L'arabe d'abord et en tres grand, a droite ; le francais lui repond en bas a gauche."""
-    v = f"{round(voile*255):02X}"; z = min(250, int(950 / max(map(len, arabe)) / .46))
-    return page(photo(f, pos, cadre) + b("", f"left:0;right:0;top:0;height:900px;background:linear-gradient({N}{v},{N}{v} 55%,{N}00)") + b("", f"left:0;right:0;bottom:0;height:520px;background:linear-gradient({N}00,{N}E6 70%)")
-        + b("<br>".join(arabe), f"right:64px;top:10px;color:{I};font-size:{z}px;line-height:1.02;text-align:right;white-space:nowrap", "ar") + voix(a, k, "left:64px;bottom:62px", 128 if len(a) < 6 else 88, 128, I, J, large=790 if bas else 1000) + Y.logo("right:64px;bottom:62px" if bas else "left:64px;top:72px", 130), N, 1350), 1350
+def fete(a, k, arabe, f, pos, voile=.34, cadre="inset:0"):
+    """Le francais en tres grand, en haut ; l'arabe en petit accent, en bas (consigne du proprietaire)."""
+    v = f"{round(voile*255):02X}"
+    return page(photo(f, pos, cadre) + b("", f"left:0;right:0;top:0;height:900px;background:linear-gradient({N}{v},{N}{v} 45%,{N}00)") + b("", f"left:0;right:0;bottom:0;height:420px;background:linear-gradient({N}00,{N}D9 80%)")
+        + voix(a, k, "left:64px;top:64px", 132, 200, I, J, large=880) + b(arabe, f"left:64px;bottom:70px;color:{I};font-size:76px;line-height:1.3;white-space:nowrap", "ar") + Y.logo("right:64px;bottom:62px", 130), N, 1350), 1350
 
 D = "djerba/"
 EXEMPLES = {
@@ -71,11 +72,11 @@ EXEMPLES = {
     "2-itineraire": lambda: itineraire("Un jour,", ["QUATRE ARRÊTS"], [
         ("HOUMT SOUK", "Le matin, le souk", D + "houmt-souk/houmt-souk-08.jpg", "50% 75%", 506, 96), ("ERRIADH", "Midi, les fresques", D + "djerbahood/djerbahood-03.jpg", "50% 50%", 506, 316),
         ("GUELLALA", "Puis les potiers", D + "poterie-de-guellala/poterie-de-guellala-14.jpg", "50% 50%", 506, 690), ("AJIM", "Le soir, le port", D + "bac-d-ajim/bac-d-ajim-02.jpg", "62% 30%", 64, 880)]),
-    "3-prenoms": lambda: prenoms("Cet été,", ["ON ATTEND"], [("YASMINE", "ياسمين"), ("SAMI", "سامي"), ("MARIEM", "مريم"), ("YOUSSEF", "يوسف"), ("INÈS", "إيناس"), ("SKANDER", "إسكندر"), ("NOUR", "نور")], "Ton prénom manque ? Écris-le.", D + "lagune-et-ras-rmel/lagune-et-ras-rmel-02.jpg", "50% 41%"),
+    "3-prenoms": lambda: prenoms("Cet été,", ["ON ATTEND"], ["CAMILLE", "THOMAS", "JULIE", "NICOLAS", "LÉA", "HUGO", "MANON"], "Ton prénom manque ?", "Écris-le", D + "lagune-et-ras-rmel/lagune-et-ras-rmel-02.jpg", "62% 50%"),
     "4-envoie-la-a": lambda: envoie("Envoie-la à celui", ["QUI TRAÎNE", "DERRIÈRE"], D + "dromadaires/dromadaires-01.jpg", "50% 100%"),
     "5-info-pratique": lambda: semaine("Les marchés", ["DE LA SEMAINE"], [("LUNDI", "Houmt Souk"), ("MARDI", ""), ("MERCREDI", ""), ("JEUDI", "Houmt Souk"), ("VENDREDI", "Midoun"), ("SAMEDI", ""), ("DIMANCHE", "")], "Viens le matin.", D + "houmt-souk/houmt-souk-07.jpg", "50% 70%"),
-    "6-fete-aid": lambda: fete(["عيد", "مبارك"], "Aïd", ["MABROUK"], D + "mosquees/mosquees-40.jpg", "46% 50%"),
-    "6-fete-20-mars": lambda: fete(["عيد", "الاستقلال"], "20 mars,", ["L’INDÉPENDANCE"], D + "borj-el-kebir/borj-el-kebir-03.jpg", "0 0", .24, True, "left:-570px;top:-100px;width:2340px;height:1755px"),
+    "6-fete-aid": lambda: fete("Aïd", ["MABROUK"], "عيد مبارك", D + "mosquees/mosquees-40.jpg", "46% 50%"),
+    "6-fete-20-mars": lambda: fete("L’Indépendance", ["20 MARS"], "عيد الاستقلال", D + "borj-el-kebir/borj-el-kebir-03.jpg", "0 0", .24, "left:-570px;top:-100px;width:2340px;height:1755px"),
 }
 if __name__ == "__main__":
     if len(sys.argv) < 3: sys.exit(__doc__)
