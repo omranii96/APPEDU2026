@@ -10,7 +10,7 @@ import charte as C
 from lire import fiches
 P, O = "packs/photos/djerba/", "sources-2027/photos/p/"
 X = {
-    "0106C-2": (P + "houmt-souk/houmt-souk-08", .5, .60, 1, {}),
+    "0106C-2": (P + "houmt-souk/houmt-souk-08", .56, 0, .87, {}),
     "0125P-1": (O + "WM-014", .47, .5, 1, dict(ombre=1)),
     "0208P-1": (P + "mosquees/mosquees-33", .70, .31, .57, dict(ombre=1)),
     "0215P-1": (P + "oliviers-et-flore/oliviers-et-flore-04", .48, .5, 1, dict(ombre=1)),

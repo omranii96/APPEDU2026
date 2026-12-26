@@ -1,6 +1,6 @@
 # Une semaine = lundi, mercredi, vendredi, dimanche.   type | images ou plans | mots a l'image | legende | cadre (facultatif)
 # P photo, C carrousel (image=mots; ...), R Reel (plan[:secondes]). "=C01" reprend une fiche validee du pilote.
-# 26 images refaites a part (recadrage, couleurs, logo) : ../../direction-artistique/corrections.py, a relancer apres produire.py images
+# 35 images refaites a part (recadrage, couleurs, logo) : ../../direction-artistique/corrections.py, a relancer apres produire.py images
 W1
 P | WM-150 | | On t'a gardé de la place.
 C | =C01 | | 
@@ -48,7 +48,7 @@ R | 189 190:2.4 193 196 198 | | Une maison djerbienne, une marche à la fois.
 R | 48:2.8 49:2.6 51:3.6 | L'île, d'un peu plus haut. | Cherche le voilier.
 W10
 P | 242 | | Pousse les coussins, il y a de la place.
-C | D046=Tout le monde à table.; D043; D045 | Aïd mabrouk. | Aïd mabrouk ! Et non, tu ne rentres pas sans une boîte à emporter. | vague or
+C | D046=Tout le monde à table.; D043; table-djerbienne-05 | Aïd mabrouk. | Aïd mabrouk ! Et non, tu ne rentres pas sans une boîte à emporter. | vague or
 R | 101:4 102:4 | | Celui qui voulait « juste marcher cinq minutes ».
 P | WM-105 | | Elle est trop belle pour les olives. Tu mettras des olives quand même.
 W11
@@ -68,7 +68,7 @@ R | 67:3 68:3 69:3.4 | Port de Houmt Souk | Les filets sont rangés. Enfin, pres
 R | 78:3 77:3 79:3 | | Encore dix minutes. Il y a dix minutes aussi, c'était dix minutes.
 W14
 P | 228 | | Tu passes dessous et tu ralentis. On fait tous ça.
-C | D286=Lequel pour ta mère ?; 122; 260; 100 | | Elle va dire qu'il ne fallait pas. Prends-le quand même. | vague corail
+C | D286=Lequel pour ta mère ?; houmt-souk-04; houmt-souk-09; 100 | | Elle va dire qu'il ne fallait pas. Prends-le quand même. | vague corail
 R | 110:3 119:3.4 | | Personne ne parle. C'est bon signe.
 P | 107 | | Bleu, blanc, et une roue qui a beaucoup voyagé.
 W15
@@ -120,7 +120,7 @@ W24
 P | 030 | | Garde-moi celle avec vue. Ah, elles ont toutes vue.
 C | D101=On embarque ?; D108; D106; D109; D103 | | Le tour en mer, avec la pause plouf au milieu.
 R | 306 308 305 | | Trouve le chapeau rose. | reel vague
-P | 007 | | On n'a rien ajouté.
+P | lagune-et-ras-rmel-03 | | On n'a rien ajouté.
 W25
 P | 257 | | Vu de là-haut, il reste un peu de place.
 C | 176=Lequel de ces bleus ?; WM-098; 168; 181; WM-152 | | Prends ton temps, ils sont tous à Djerba.
@@ -130,7 +130,7 @@ W26
 P | 127 | | Il y en a un seul. Bonne chance à la famille.
 C | WM-321=L'atelier d'abord.; WMP-003; 066; WM-354 | | Guellala. Le plus dur, c'est le retour avec un vase sur les genoux. | timbre or
 R | 214:4 47 42 | | On coupe le moteur. Voilà.
-P | 074 | | Il y a la queue, même sur la plage.
+P | dromadaires-16 | | Il y a la queue, même sur la plage.
 W27
 P | 184 | | Tu marches jusqu'au bout. Il n'y a pas de bout.
 C | 027=Heure du retour ?; 093; WM-010 | | « Une dernière baignade. » C'était il y a une heure.
@@ -168,7 +168,7 @@ R | 38:2.6 43 45:3 | | Le chemin vaut la baignade.
 R | 295:4 296:4 | | Vert ou bleu ? On débat encore.
 W34
 P | WM-125 | | Celui de gauche ne loue pas de transat. Il dort.
-C | dromadaires-13=Un pas, puis l'autre.; D177; dromadaires-10; D175 | | En file, sans dépasser. | vague vague
+C | dromadaires-13=Un pas, puis l'autre.; dromadaires-14; dromadaires-10; D175 | | En file, sans dépasser. | vague vague
 R | 171:3.4 172:2.4 174:3 | | Quelqu'un a dit « chut ».
 P | 160 | | Déjeuner sous la dentelle.
 W35
@@ -188,9 +188,9 @@ R | 118:3 119:3 120:4 | | Le barbecue du voisin sent très bon.
 R | 269:3.8 | | Le premier qui rit prend la poussière.
 W38
 P | 182 | | Ceux-là, ils ne vieillissent pas.
-C | WM-183=Tout doucement.; WM-037; WM-036; WM-020; 110 | | Sept heures du matin. Quelqu'un est déjà dehors.
+C | WM-183=Tout doucement.; WM-037; WM-036; WM-020; barques-et-peche-20 | | Sept heures du matin. Quelqu'un est déjà dehors.
 R | 6:3.4 7:3.4 | | Zéro vague. Zéro mail. | reel vague
-P | 234 | | Il ne pose pas. Il rentre.
+P | cheval-et-caleche-14 | | Ils ne posent pas. Ils rentrent.
 W39
 P | WM-159 | | Chez le voisin. On lui a demandé, promis.
 C | WM-391=Septembre fleurit aussi.; WM-272; 190 | | La grande tige blanche pousse sans une goutte d'eau. Toi, tu réclames un parasol.
