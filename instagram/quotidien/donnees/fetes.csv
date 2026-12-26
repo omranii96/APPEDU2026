@@ -1,0 +1,408 @@
+date;pays;type;nom;regle;statut;sources;note
+2026-12-27;FR;prénom;Jean;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2026-12-28;FR;prénom;Gaspard;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2026-12-29;FR;prénom;David;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2026-12-30;FR;prénom;Roger;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2026-12-31;FR;prénom;Sylvestre;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-01;TN;férié;Jour de l'an;date fixe;confirmé;Décret présidentiel n° 2021-223 du 7 décembre 2021 (JORT n° 113), lu dans tuniscope.com et lepetitjournal.com/tunis;
+2027-01-01;FR;férié;Jour de l'an;date fixe;confirmé;"Code du travail, art. L3133-1 ; joursferies.fr";
+2027-01-01;FR;prénom;Marie, mère de Dieu;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-01-02;FR;prénom;Basile;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (page du jour)";d’autres calendriers disent Basile de Césarée et Grégoire de Nazianze
+2027-01-03;FR;prénom;Geneviève;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-04;FR;prénom;Angèle;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (page du jour)";d’autres calendriers disent Odilon
+2027-01-05;FR;prénom;Édouard;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-06;FR;prénom;Gaspard, Melchior, Balthazar;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (page du jour)";d’autres calendriers disent Mélaine
+2027-01-07;FR;prénom;Raymond;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-08;FR;prénom;Lucien;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-09;FR;prénom;Alix;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-10;FR;prénom;Guillaume;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-11;FR;prénom;Paulin;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-12;FR;prénom;Tatiana;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-13;FR;prénom;Yvette;date fixe;confirmé;"geneanet.org ; provence7.com ; fr.wikipedia.org";nominis donne Hilaire
+2027-01-14;FR;prénom;Nina;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-15;FR;prénom;Rémi;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-16;FR;prénom;Marcel;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-17;FR;prénom;Roseline;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-18;FR;prénom;Prisca;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-19;FR;prénom;Marius;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-20;FR;prénom;Sébastien;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-21;FR;prénom;Agnès;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-22;FR;prénom;Vincent;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-23;FR;prénom;Barnard;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-01-24;FR;prénom;François;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-25;FR;prénom;Ananie;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-26;FR;prénom;Paule;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-27;FR;prénom;Angèle;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-28;FR;prénom;Thomas;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-29;FR;prénom;Gildas;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-30;FR;prénom;Martine;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-01-31;FR;prénom;Marcelle;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-01;FR;prénom;Ella;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-02;FR;prénom;Théophane;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-02-03;FR;prénom;Blaise;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-04;FR;prénom;Véronique;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-05;FR;prénom;Agathe;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-06;FR;prénom;Gaston;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-07;FR;prénom;Eugénie;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-08;TN;religieuse;Début du Ramadan (vers le 8 février);calendrier lunaire;selon la lune;"lapresse.tn, 07/09/2026 ; businessnews.com.tn, 06/10/2026";ne jamais annoncer la date comme certaine : « selon la lune »
+2027-02-08;FR;prénom;Jacqueline;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-09;FR;prénom;Apolline;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-10;FR;prénom;Arnaud;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-11;FR;prénom;Héloïse;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-12;FR;prénom;Félix;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-02-13;FR;prénom;Béatrice;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-02-14;FR;prénom;Valentin;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-15;FR;prénom;Claude;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-16;FR;prénom;Julienne;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-17;FR;prénom;Alexis;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-18;FR;prénom;Bernadette;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-19;FR;prénom;Gabin;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-20;FR;prénom;Aimée;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-21;FR;prénom;Pierre-Damien;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-22;FR;prénom;Isabelle;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-23;FR;prénom;Lazare;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-02-24;FR;prénom;Modeste;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-25;FR;prénom;Roméo;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-02-26;FR;prénom;Nestor;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-02-27;FR;prénom;Honorine;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-02-28;FR;prénom;Romain;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-01;FR;prénom;Aubin;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-02;FR;prénom;Charles;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-03;FR;prénom;Guénolé;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-04;FR;prénom;Casimir;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-05;FR;prénom;Olive;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-06;FR;prénom;Colette;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-07;FR;fête;Fête des grands-mères;1er dimanche de mars;confirmé;"calendrierdirect.fr ; joursferies.fr";
+2027-03-07;FR;prénom;Félicité;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-08;FR;prénom;Jean;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-03-09;TN;férié;Aïd el-Fitr (9 ou 10 mars, trois jours);calendrier lunaire;selon la lune;"Décret présidentiel n° 2021-223 du 7 décembre 2021 (JORT n° 113), lu dans tuniscope.com et lepetitjournal.com/tunis ; dates : tuniscope.com ; lepetitjournal.com/tunis (dates prévues)";"ne jamais annoncer la date comme certaine : « selon la lune » ; les sources ne donnent pas le même jour"
+2027-03-09;FR;prénom;Françoise;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-10;FR;prénom;Vivien;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-11;FR;prénom;Rosine;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-12;FR;prénom;Justine;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-13;FR;prénom;Rodrigue;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-14;FR;prénom;Mathilde;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-15;FR;prénom;Louise;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-16;TN;journée nationale;Journée nationale de l'artisanat et de l'habit traditionnel;date fixe;confirmé;"La Presse, 21/03/2026 ; Tekiano";
+2027-03-16;FR;prénom;Bénédicte;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-17;FR;prénom;Patrice;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-18;FR;prénom;Cyrille;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-19;FR;prénom;Joseph;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-20;TN;férié;Fête de l'Indépendance;date fixe;confirmé;Décret présidentiel n° 2021-223 du 7 décembre 2021 (JORT n° 113), lu dans tuniscope.com et lepetitjournal.com/tunis;
+2027-03-20;FR;prénom;Herbert;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-21;FR;prénom;Clémence;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-22;FR;prénom;Léa;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-23;FR;prénom;Victorien;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-24;FR;prénom;Catherine;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-25;FR;prénom;Humbert;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-26;FR;prénom;Larissa;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-27;FR;prénom;Habib;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-03-28;FR;fête;Pâques;Pâques le 28 mars 2027;confirmé;"calendrierdirect.fr ; joursferies.fr";
+2027-03-28;FR;prénom;Gontran;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-29;FR;férié;Lundi de Pâques;Pâques le 28 mars 2027;confirmé;"Code du travail, art. L3133-1 ; joursferies.fr";
+2027-03-29;FR;prénom;Gwladys;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-30;FR;prénom;Amédée;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-03-31;FR;prénom;Benjamin;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-01;FR;prénom;Hugues;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-02;FR;prénom;Sandrine, Alexandrine;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-03;FR;prénom;Richard;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-04;FR;prénom;Isidore;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-05;FR;prénom;Irène;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-06;FR;prénom;Marcellin;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-04-07;FR;prénom;Jean-Baptiste;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-04-08;FR;prénom;Julie;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-09;TN;férié;Fête des Martyrs;date fixe;confirmé;Décret présidentiel n° 2021-223 du 7 décembre 2021 (JORT n° 113), lu dans tuniscope.com et lepetitjournal.com/tunis;sobre : jamais dans un jeu
+2027-04-09;FR;prénom;Gauthier;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-04-10;FR;prénom;Fulbert;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-11;FR;prénom;Stanislas;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-12;FR;prénom;Jules;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-13;FR;prénom;Ida;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-14;FR;prénom;Maxime;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-15;FR;prénom;Paterne;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-16;FR;prénom;Benoît-Joseph;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-17;FR;prénom;Anicet;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-18;autre;journée mondiale;Journée internationale des monuments et des sites;date fixe;confirmé;"webdo.tn, 01/04/2026 ; arrêté du 27 mars 2026";musées et sites d'État gratuits ce jour-là en Tunisie, selon l'arrêté : revérifier avant de le dire
+2027-04-18;FR;prénom;Parfait;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-19;FR;prénom;Emma;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-20;FR;prénom;Odette;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-21;FR;prénom;Anselme;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-22;FR;prénom;Alexandre;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-23;FR;prénom;Georges;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-24;FR;prénom;Fidèle;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-25;FR;prénom;Marc;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-26;FR;prénom;Alida;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-27;FR;prénom;Zita;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-28;FR;prénom;Valérie;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-29;FR;prénom;Catherine;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-04-30;FR;prénom;Robert;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-01;TN;férié;Fête du travail;date fixe;confirmé;Décret présidentiel n° 2021-223 du 7 décembre 2021 (JORT n° 113), lu dans tuniscope.com et lepetitjournal.com/tunis;
+2027-05-01;FR;férié;Fête du travail;date fixe;confirmé;"Code du travail, art. L3133-1 ; joursferies.fr";
+2027-05-01;FR;prénom;Jérémie;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-02;FR;prénom;Boris;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-03;FR;prénom;Philippe, Jacques;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-04;FR;prénom;Sylvain;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-05;FR;prénom;Judith;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-06;FR;férié;Ascension;Pâques le 28 mars 2027;confirmé;"Code du travail, art. L3133-1 ; joursferies.fr";
+2027-05-06;FR;prénom;Prudence;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-07;FR;prénom;Gisèle;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-08;FR;férié;Victoire de 1945;date fixe;confirmé;"Code du travail, art. L3133-1 ; joursferies.fr";sobre : jamais dans un jeu
+2027-05-08;FR;prénom;Désiré;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-09;FR;prénom;Pacôme;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-10;FR;prénom;Solange;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-11;FR;prénom;Estelle;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-12;FR;prénom;Achille;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-13;FR;prénom;Rolande;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-05-14;FR;prénom;Matthias;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-15;FR;prénom;Denise;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-16;TN;férié;Aïd el-Idha (16 ou 17 mai, deux jours);calendrier lunaire;selon la lune;"Décret présidentiel n° 2021-223 du 7 décembre 2021 (JORT n° 113), lu dans tuniscope.com et lepetitjournal.com/tunis ; dates : tuniscope.com ; lepetitjournal.com/tunis (dates prévues)";"ne jamais annoncer la date comme certaine : « selon la lune » ; les sources ne donnent pas le même jour"
+2027-05-16;FR;prénom;Honoré;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-17;FR;férié;Lundi de Pentecôte;Pâques le 28 mars 2027;confirmé;"Code du travail, art. L3133-1 ; joursferies.fr";
+2027-05-17;FR;prénom;Pascal;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-18;autre;journée mondiale;Journée internationale des musées;date fixe;confirmé;"webdo.tn, 01/04/2026 ; arrêté du 27 mars 2026";même remarque
+2027-05-18;FR;prénom;Éric;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-19;FR;prénom;Yves;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-20;FR;prénom;Bernardin;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-21;FR;prénom;Constantin;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-22;FR;journée nationale;Nuit des musées;date fixe;à vérifier;date attendue;le ministère doit confirmer : ne pas utiliser avant
+2027-05-22;FR;prénom;Émile;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-23;FR;prénom;Didier (de Vienne ou de Langres);date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-05-24;FR;prénom;Donatien;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-25;FR;prénom;Sophie;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-26;FR;prénom;Bérenger;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-27;FR;prénom;Augustin;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-28;FR;prénom;Germain;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-29;FR;prénom;Aymard;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-05-30;FR;fête;Fête des mères;dernier dimanche de mai;confirmé;"calendrierdirect.fr ; joursferies.fr";
+2027-05-30;FR;prénom;Ferdinand;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-05-31;FR;prénom;Perrine, Visitation de la Vierge Marie;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-06-01;FR;prénom;Justin;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-02;FR;prénom;Blandine;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-03;FR;prénom;Kévin;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-04;FR;prénom;Clotilde;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-05;FR;prénom;Igor;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-06;TN;férié;Ras el-Am el-Hijri (vers le 6 juin);calendrier lunaire;selon la lune;"Décret présidentiel n° 2021-223 du 7 décembre 2021 (JORT n° 113), lu dans tuniscope.com et lepetitjournal.com/tunis ; dates : officeholidays.com";ne jamais annoncer la date comme certaine : « selon la lune »
+2027-06-06;FR;prénom;Norbert;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-07;FR;prénom;Gilbert;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-08;FR;prénom;Médard;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-09;FR;prénom;Diane;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-06-10;FR;prénom;Landry;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-11;FR;prénom;Barnabé;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-12;FR;prénom;Guy;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-13;FR;prénom;Antoine;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-14;FR;prénom;Élisée;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-15;FR;prénom;Germaine;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-16;FR;prénom;Jean-François;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-17;FR;prénom;Hervé;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-18;FR;prénom;Léonce;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-19;FR;prénom;Romuald;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-20;FR;fête;Fête des pères;3e dimanche de juin;confirmé;"calendrierdirect.fr ; joursferies.fr";
+2027-06-20;FR;prénom;Silvère;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-21;FR;journée nationale;Fête de la musique;date fixe;confirmé;culture.gouv.fr (officiel);
+2027-06-21;FR;prénom;Rodolphe;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-22;FR;prénom;Alban;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-23;FR;prénom;Audrey;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-24;FR;prénom;Jean-Baptiste;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-06-25;FR;prénom;Prosper;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-26;FR;prénom;Anthelme;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-27;FR;prénom;Fernand;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-28;FR;prénom;Irénée;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-06-29;FR;prénom;Pierre/Paul;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-06-30;FR;prénom;Martial;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-01;FR;prénom;Thierry;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-02;FR;prénom;Martinien;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-03;FR;prénom;Thomas;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-04;FR;prénom;Florent;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-07-05;FR;prénom;Antoine;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-07-06;FR;prénom;Mariette;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-07;FR;prénom;Raoul;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-08;FR;prénom;Thibaut;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-09;FR;prénom;Amandine;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-10;FR;prénom;Ulrich;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-11;FR;prénom;Benoît;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-12;FR;prénom;Olivier;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-13;FR;prénom;Henri/Joël;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-07-14;FR;férié;Fête nationale;date fixe;confirmé;"Code du travail, art. L3133-1 ; joursferies.fr";
+2027-07-14;FR;prénom;Camille;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-15;FR;prénom;Donald;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-16;FR;prénom;Carmen;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-17;FR;prénom;Charlotte;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-18;FR;prénom;Frédéric;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-19;FR;prénom;Arsène;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-20;FR;prénom;Marina;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-07-21;FR;prénom;Victor;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-22;FR;prénom;Marie-Madeleine;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-23;FR;prénom;Brigitte;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-24;FR;prénom;Christine;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-25;TN;férié;Fête de la République;date fixe;confirmé;Décret présidentiel n° 2021-223 du 7 décembre 2021 (JORT n° 113), lu dans tuniscope.com et lepetitjournal.com/tunis;
+2027-07-25;FR;prénom;Jacques;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-26;FR;prénom;Anne/Joachim;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-07-27;FR;prénom;Nathalie;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-28;FR;prénom;Samson;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-29;FR;prénom;Marthe;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-30;FR;prénom;Juliette;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-07-31;FR;prénom;Ignace;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-01;FR;prénom;Alphonse;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-02;FR;prénom;Julien;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-03;FR;prénom;Lydie;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-04;FR;prénom;Jean-Marie;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-05;FR;prénom;Abel;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-06;FR;prénom;Octavien;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-07;FR;prénom;Gaétan;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-08;FR;prénom;Dominique;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-09;FR;prénom;Amour;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-08-10;FR;prénom;Laurent;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-11;FR;prénom;Claire;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-12;FR;prénom;Jeanne;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-13;TN;férié;Fête de la Femme;date fixe;confirmé;Décret présidentiel n° 2021-223 du 7 décembre 2021 (JORT n° 113), lu dans tuniscope.com et lepetitjournal.com/tunis;
+2027-08-13;FR;prénom;Hippolyte;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-14;TN;férié;Mouled (14 ou 15 août);calendrier lunaire;selon la lune;"Décret présidentiel n° 2021-223 du 7 décembre 2021 (JORT n° 113), lu dans tuniscope.com et lepetitjournal.com/tunis ; dates : publicholidays.africa";ne jamais annoncer la date comme certaine : « selon la lune »
+2027-08-14;FR;prénom;Évrard;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-08-15;FR;férié;Assomption;date fixe;confirmé;"Code du travail, art. L3133-1 ; joursferies.fr";
+2027-08-15;FR;prénom;Marie, Assomption;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-16;FR;prénom;Armel;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-17;FR;prénom;Hyacinthe;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-08-18;FR;prénom;Hélène;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-19;FR;prénom;Jean-Eudes;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-20;FR;prénom;Bernard;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-21;FR;prénom;Christophe;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-22;FR;prénom;Fabrice;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-23;FR;prénom;Rose;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-24;FR;prénom;Barthélémy;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-25;FR;prénom;Louis;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-26;FR;prénom;Natacha et Adrien;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-08-27;FR;prénom;Monique;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-28;FR;prénom;Augustin;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-29;FR;prénom;Sabine;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-30;FR;prénom;Fiacre;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-08-31;FR;prénom;Aristide;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-01;FR;prénom;Gilles;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-02;FR;prénom;Ingrid;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-03;FR;prénom;Grégoire;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-04;FR;prénom;Rosalie;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-05;FR;prénom;Raïssa;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-06;FR;prénom;Bertrand;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-07;FR;prénom;Reine, Régine, Réjane;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-08;FR;prénom;Adrien;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-09;FR;prénom;Alain;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-10;FR;prénom;Inès;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-11;FR;prénom;Adelphe;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-12;FR;prénom;Apollinaire;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-13;FR;prénom;Aimé (de Remiremont) ou (de Sion);date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-09-14;FR;prénom;Cyprien, Fête de la Croix;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-09-15;FR;prénom;Roland;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-16;FR;prénom;Édith;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-17;FR;prénom;Renaud;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-18;FR;journée nationale;Journées européennes du patrimoine;date fixe;confirmé;journeesdupatrimoine.culture.gouv.fr (officiel);
+2027-09-18;FR;prénom;Nadège;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-09-19;FR;journée nationale;Journées européennes du patrimoine;date fixe;confirmé;journeesdupatrimoine.culture.gouv.fr (officiel);
+2027-09-19;FR;prénom;Émilie;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-20;FR;prénom;Davy;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-09-21;FR;prénom;Matthieu;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-22;FR;prénom;Maurice;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-23;FR;prénom;Constant;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-24;FR;prénom;Thècle;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-09-25;FR;prénom;Hermann;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-09-26;FR;prénom;Côme et Damien;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-09-27;FR;prénom;Vincent;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-28;FR;prénom;Venceslas;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-29;FR;prénom;Michel;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-09-30;FR;prénom;Jérôme;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-01;FR;prénom;Thérèse;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-02;FR;prénom;Léger;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-03;FR;fête;Fête des grands-pères;1er dimanche d'octobre;confirmé;"calendrierdirect.fr ; joursferies.fr";
+2027-10-03;FR;prénom;Gérard;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-04;FR;prénom;François;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-05;FR;prénom;Fleur;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-06;FR;prénom;Bruno;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-07;FR;prénom;Serge;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-08;FR;prénom;Pélagie;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-09;FR;prénom;Denis;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-10;FR;prénom;Ghislain;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-10-11;FR;prénom;Firmin;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-12;FR;prénom;Wilfried;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-13;FR;prénom;Géraud;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-14;FR;prénom;Juste;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-10-15;TN;férié;Fête de l'Évacuation;date fixe;confirmé;Décret présidentiel n° 2021-223 du 7 décembre 2021 (JORT n° 113), lu dans tuniscope.com et lepetitjournal.com/tunis;
+2027-10-15;FR;prénom;Aurélie, Thérèse;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-16;FR;prénom;Edwige;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-17;FR;prénom;Baudouin;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-18;FR;prénom;Luc;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-19;FR;prénom;René;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-20;FR;prénom;Adeline;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-21;FR;prénom;Céline;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-22;FR;prénom;Élodie;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-23;FR;prénom;Jean;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-10-24;FR;prénom;Florentin;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-25;FR;prénom;Crépin;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-26;FR;prénom;Dimitri;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-27;FR;prénom;Emeline;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-28;FR;prénom;Simon et Jude;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-10-29;FR;prénom;Narcisse;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-30;FR;prénom;Bienvenue;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-10-31;FR;prénom;Quentin;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-01;FR;férié;Toussaint;date fixe;confirmé;"Code du travail, art. L3133-1 ; joursferies.fr";
+2027-11-01;FR;prénom;Toussaint;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-02;FR;prénom;Océane, Défunts;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-11-03;FR;prénom;Hubert;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-04;FR;prénom;Charles;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-05;FR;prénom;Sylvie;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-06;FR;prénom;Bertille;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-11-07;FR;prénom;Carine;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-08;FR;prénom;Geoffroy;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-09;FR;prénom;Théodore;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-10;FR;prénom;Léon, Noé;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-11;FR;férié;Armistice de 1918;date fixe;confirmé;"Code du travail, art. L3133-1 ; joursferies.fr";sobre : jamais dans un jeu
+2027-11-11;FR;prénom;Martin;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-12;FR;prénom;Christian;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-13;FR;prénom;Brice;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-14;TN;journée nationale;Fête nationale de l'arbre;2e dimanche de novembre;confirmé;"La Presse, 08/11/2026 ; Espace Manager";
+2027-11-14;FR;prénom;Sidoine;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-15;FR;prénom;Albert;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-16;FR;prénom;Marguerite;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-17;FR;prénom;Élisabeth;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-18;FR;prénom;Aude (de Trémazan ou de Paris);date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-11-19;FR;prénom;Tanguy;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-20;FR;prénom;Edmond;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-21;FR;prénom;Rufus;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-22;FR;prénom;Cécile;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-23;FR;prénom;Clément;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-24;FR;prénom;Flora;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-25;FR;prénom;Catherine;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-26;FR;prénom;Delphine;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-27;FR;prénom;Séverin, Marie;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-11-28;FR;prénom;Jacques;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-11-29;FR;prénom;Saturnin;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-11-30;FR;prénom;André;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-01;FR;prénom;Florence;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-02;FR;prénom;Viviane;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-03;FR;prénom;Xavier;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-04;FR;prénom;Barbara;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-05;FR;prénom;Gérald;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-06;FR;prénom;Nicolas;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-07;FR;prénom;Ambroise;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-08;FR;prénom;Elfried;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-12-09;FR;prénom;Pierre;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-12-10;FR;prénom;Romaric;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-12-11;FR;prénom;Daniel;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-12;FR;prénom;Corentin;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-13;FR;prénom;Lucie;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-14;FR;prénom;Odile;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-15;FR;prénom;Ninon;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-16;FR;prénom;Alice;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-17;TN;férié;Fête de la Révolution;date fixe;confirmé;Décret présidentiel n° 2021-223 du 7 décembre 2021 (JORT n° 113), lu dans tuniscope.com et lepetitjournal.com/tunis;le 14 janvier n'est plus férié depuis 2021
+2027-12-17;FR;prénom;Gaël;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-18;FR;prénom;Gatien;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-19;FR;prénom;Urbain;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-20;FR;prénom;Théophile, Ignace;date fixe;à vérifier;fr.wikipedia.org (calendrier des saints en France);nominis ne donne pas ce prénom ce jour-là : ne pas utiliser
+2027-12-21;FR;prénom;Pierre;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-22;FR;prénom;Françoise-Xavière;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-23;FR;prénom;Armand;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-24;FR;prénom;Adèle;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-25;FR;férié;Noël;date fixe;confirmé;"Code du travail, art. L3133-1 ; joursferies.fr";
+2027-12-25;FR;prénom;Emmanuel;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-26;FR;prénom;Étienne;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-27;FR;prénom;Jean;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-28;FR;prénom;Gaspard;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-29;FR;prénom;David;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-30;FR;prénom;Roger;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
+2027-12-31;FR;prénom;Sylvestre;date fixe;confirmé;"nominis.cef.fr ; fr.wikipedia.org (calendrier des saints en France)";
