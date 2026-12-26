@@ -1650,7 +1650,7 @@
   "sha256": "",
   "note_qualite": "",
   "statut": "rejete",
-  "motif": "déjà dans Médiathèque 01"
+  "motif": "déjà dans Médiathèque 01 ; retenu ensuite pour 2027 (direction artistique)"
  },
  {
   "id": "WM-064",
@@ -1802,7 +1802,7 @@
   "sha256": "",
   "note_qualite": "",
   "statut": "rejete",
-  "motif": "écarté à l'œil"
+  "motif": "écarté à l'œil ; retenu ensuite pour 2027 (direction artistique)"
  },
  {
   "id": "REJ-040",
@@ -6818,7 +6818,7 @@
   "sha256": "",
   "note_qualite": "",
   "statut": "a_telecharger",
-  "motif": "pas encore regardé"
+  "motif": "pas encore regardé ; retenu ensuite pour 2027 (direction artistique)"
  },
  {
   "id": "REJ-147",
@@ -10770,7 +10770,7 @@
   "sha256": "",
   "note_qualite": "",
   "statut": "a_telecharger",
-  "motif": "pas encore regardé"
+  "motif": "pas encore regardé ; retenu ensuite pour 2027 (direction artistique)"
  },
  {
   "id": "WM-368",
@@ -10827,7 +10827,7 @@
   "sha256": "",
   "note_qualite": "",
   "statut": "a_telecharger",
-  "motif": "pas encore regardé"
+  "motif": "pas encore regardé ; retenu ensuite pour 2027 (direction artistique)"
  },
  {
   "id": "WM-371",
@@ -12290,7 +12290,7 @@
   "sha256": "",
   "note_qualite": "",
   "statut": "a_telecharger",
-  "motif": "pas encore regardé"
+  "motif": "pas encore regardé ; retenu ensuite pour 2027 (direction artistique)"
  },
  {
   "id": "REJ-261",
@@ -12347,7 +12347,7 @@
   "sha256": "",
   "note_qualite": "",
   "statut": "a_telecharger",
-  "motif": "pas encore regardé"
+  "motif": "pas encore regardé ; retenu ensuite pour 2027 (direction artistique)"
  },
  {
   "id": "REJ-262",
@@ -14020,5 +14020,62 @@
   "note_qualite": "",
   "statut": "rejete",
   "motif": "trop petit"
+ },
+ {
+  "id": "WM-901",
+  "url_directe": "",
+  "page_origine": "https://commons.wikimedia.org/wiki/File:Djerba_Tunis.jpg",
+  "chemin_local": "",
+  "auteur": "Manel makdoly",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "attribution": "Manel makdoly, CC BY-SA 4.0, via Wikimedia Commons",
+  "largeur": 3840,
+  "hauteur": 2357,
+  "duree": "",
+  "lieu": "Djerba, Tunisie",
+  "theme": "plages",
+  "sha256": "",
+  "note_qualite": "",
+  "statut": "utilise_2027",
+  "motif": "fichier dans le pack du dépôt privé"
+ },
+ {
+  "id": "WM-902",
+  "url_directe": "",
+  "page_origine": "https://commons.wikimedia.org/wiki/File:Sunset_in_Djerbahood.jpg",
+  "chemin_local": "",
+  "auteur": "Rahma026",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "attribution": "Rahma026, CC BY-SA 4.0, via Wikimedia Commons",
+  "largeur": 2400,
+  "hauteur": 1800,
+  "duree": "",
+  "lieu": "Djerba, Tunisie",
+  "theme": "villages",
+  "sha256": "",
+  "note_qualite": "",
+  "statut": "utilise_2027",
+  "motif": "fichier dans le pack du dépôt privé"
+ },
+ {
+  "id": "WM-903",
+  "url_directe": "",
+  "page_origine": "https://commons.wikimedia.org/wiki/File:Island_of_Djerba_Part1_066.jpg",
+  "chemin_local": "",
+  "auteur": "Yamen",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "attribution": "Yamen, CC BY-SA 4.0, via Wikimedia Commons",
+  "largeur": 2400,
+  "hauteur": 1800,
+  "duree": "",
+  "lieu": "Djerba, Tunisie",
+  "theme": "souk",
+  "sha256": "",
+  "note_qualite": "",
+  "statut": "utilise_2027",
+  "motif": "fichier dans le pack du dépôt privé"
  }
 ]

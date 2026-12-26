@@ -1,6 +1,6 @@
 # Contrôle des guides
 
-Fait le 26 décembre 2026. État : **les 19 guides sont contrôlés** (textes des PDF, messages et légendes). Les corrections sont à la fin, dans « Guides contrôlés ». Rien n'a été modifié dans `instagram/guides/`.
+Fait le 26 décembre 2026. État : **les 19 guides sont contrôlés** (textes des PDF, messages et légendes). Le dernier état est dans « Relecture des PDF corrigés ». Rien n'a été modifié dans `instagram/guides/`.
 
 ## Limites de ce travail
 
@@ -88,6 +88,22 @@ Désert : guide et véhicule adaptés. La Belgique signale une autorisation du g
 - « El Jem, plus grand amphithéâtre après Rome » : les deux sites se contredisent (deuxième pour l'un, septième pour l'autre). Écrire « l'un des plus grands du monde romain ».
 - « Star Wars tourné à Ksar Ouled Soltane » : affirmé par une page d'agence, non confirmé. Ne pas l'écrire. Ajim, Ksar Hadada, l'hôtel Sidi Driss et Mos Espa figurent sur plusieurs pages des sites.
 - Une page d'agence appelle « Bienvenue à Tunis » le premier jour d'un circuit qui commence à Djerba. À corriger sur le site.
+
+## Relecture des PDF corrigés
+
+Faite le 26 décembre 2026 sur le commit `911e8b7` : textes des 19 PDF, messages, légendes, et images de publication de dix guides (SEMAINE, FAMILLE, SUD, ECLIPSE, TUNISIE, AMIS, BUDGET, WEEKEND, SPORT, RETOUR).
+
+- **Bons à envoyer : 18 guides.** SEMAINE, FAMILLE, SUD, WEEKEND, BUDGET, COUPLE, TUNISIE, PREMIER, TAXI, PLUIE, PHOTO, FILM, AMIS, SOLO, CALME, SPORT, RETOUR, VALISE.
+- **Encore une correction : ECLIPSE.**
+
+| Où | Texte actuel | Texte juste | Pourquoi | Gravité |
+|---|---|---|---|---|
+| ECLIPSE, PDF p. 3 et `ECLIPSE-post-2.jpg` | « 10 h 09 : Le Soleil est entièrement caché. Tu peux enlever tes lunettes, seulement maintenant. » | « Vers 10 h 09 : Quand le Soleil est entièrement caché, et pas avant, tu peux enlever tes lunettes. » | On ne doit pas enlever ses lunettes à l'heure de la montre. L'instant change selon l'endroit | **Haute** |
+| Même page, même image | Le lieu n'est plus écrit | Ajouter : « Heures de Houmt Souk, à Djerba. Ailleurs, l'éclipse peut rester partielle : garde tes lunettes. » | Une personne ailleurs en Tunisie pourrait suivre ces heures | **Haute** |
+
+La première phrase venait de notre propre proposition : elle n'était pas assez prudente.
+
+La suite de ce fichier décrit la première version des guides (`870cd35`). Elle est gardée comme historique.
 
 ## Guides contrôlés
 
@@ -200,7 +216,7 @@ Date, heures, durée et norme des lunettes sont justes.
 |---|---|---|---|---|
 | 4 | « Prends la photo après. Pendant ces quatre minutes, regarde. » | « Regarde pendant que le Soleil est entièrement caché. Dès qu'il revient, remets tes lunettes. Pas de photo du Soleil, ni de jumelles, sans filtre adapté. » | Après, le Soleil est de nouveau dangereux. Notices de lunettes et presse, lues en extraits | **Haute** |
 | 3 | « 8 h 56 : La Lune commence à passer devant le Soleil, à Houmt Souk. » | Ajouter : « Lunettes sur les yeux. » | Règle déjà écrite page 7 | **Haute** |
-| 3 | « 10 h 09 : Il fait nuit. Le Soleil est entièrement caché. » | « 10 h 09 : Le Soleil est entièrement caché. Tu peux enlever tes lunettes, seulement maintenant. » | Même règle | **Haute** |
+| 3 | « 10 h 09 : Il fait nuit. Le Soleil est entièrement caché. » | « Vers 10 h 09 : Quand le Soleil est entièrement caché, et pas avant, tu peux enlever tes lunettes. » | Même règle | **Haute** |
 | 3 | « 10 h 14 : Le jour revient. » | « Vers 10 h 14 : Remets tes lunettes dès le premier rayon, sans attendre l'heure. » | La fin varie selon l'endroit | **Haute** |
 | 7 | Rien sur les enfants | Ajouter : « Avec des enfants : un adulte garde les yeux sur eux et vérifie leurs lunettes. » | info.gouv.fr et notices, lus en extraits | **Haute** |
 | 7 | « Achète tes lunettes avant de partir. » | « Achète tes lunettes avant de partir. Marquage CE, et pas de rayure. » | Marquage : notices. Rayure : relecture | Moyenne |
