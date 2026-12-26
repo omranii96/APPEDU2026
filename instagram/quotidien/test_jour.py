@@ -24,6 +24,13 @@ class T(unittest.TestCase):
         self.assertNotIn("75 650 707", [p["tel"] for p in d["liste"]])
         with le(V): d = C.pharmacies(V, NUIT, GARDE.replace("FAOUZI HARRABI", "FAOUZI AUTRE"))
         self.assertNotIn("75 731 376", [p["tel"] for p in d["liste"]])
+    def test_pharmacies_a_midi(self):
+        """A midi, la nuit se lit sur la page de chaque localite, avec les memes controles."""
+        import re; tete = re.sub(r'<section class="groupe" id="g-djerba-.*?</section>', "", NUIT, flags=re.S)
+        def page(u, nb=1, tel="75 650 707"): return tete + (f'<details class="replie" id="nuit"><span class="nb">{nb}</span><li class="ph" id="nuit-1"><h3>Pharmacie Talmoudi ep Slim Sana</h3><p>Avenue</p> <b>00 216 {tel}</b></li></details>' if "houmt" in u else "")
+        with le(V): self.assertEqual([p["tel"] for p in C.pharmacies(V, tete, GARDE, page)["liste"]], ["75 650 707"])
+        for faux in (lambda u: page(u, 2), lambda u: page(u, 1, "75 650 708")):
+            with le(V), self.assertRaises(Q.Absente): C.pharmacies(V, tete, GARDE, faux)
     def test_pharmacies_perimees(self):
         for quand, j in ((le(J), J), (le(J, 23), V)):
             with quand, self.assertRaises(Q.Absente): C.pharmacies(j, NUIT, GARDE)
