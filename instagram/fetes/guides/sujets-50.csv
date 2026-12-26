@@ -1,0 +1,51 @@
+numero,sujet,accroche,mot,statut,priorite,note
+1,"Une semaine à Djerba, le programme complet","7 jours à Djerba, quoi faire chaque jour",SEMAINE,"Existe, fait le 26/12",1,
+2,Première fois à Djerba,Première fois à Djerba ? Commence par ça,PREMIER,Existe,,
+3,48 h à Djerba,Tu n’as que 48 h à Djerba ? Suis cet ordre,WEEKEND,Existe,,
+4,3 jours à Djerba,3 jours à Djerba sans perdre de temps,TROISJOURS,À faire,,JOURNEE et PATRIMOINE donnent déjà la matière.
+5,10 jours en Tunisie,"10 jours, de Tunis à Djerba",TUNISIE,Existe,,
+6,Le guide ultime de Djerba,Tout Djerba dans un seul PDF,COMPLET,À faire,,"À faire en dernier, avec les guides validés. On évite « ultime », que personne ne peut prouver."
+7,Djerba sans voiture,Pas de voiture ? Ça se fait très bien,TAXI,Existe,,
+8,Où dormir à Djerba,"Hôtel, maison ou centre-ville, où dormir ?",DORMIR,À faire,,Par zone et par type de logement. Prix à relever.
+9,Comment se déplacer,"Taxi, bus ou voiture, lequel coûte le moins ?",TAXI,À regrouper,,Même guide que « sans voiture ».
+10,À savoir avant de partir,"Passeport, argent, taxi, lis ça avant de partir",PRATIQUE,"Existe, fait le 26/12",,
+11,Djerba à petits prix,"Djerba dès 13 € par jour, hors vol et sorties",BUDGET,"Existe, fait le 26/12",1,
+12,Djerba avec 100 dinars,"100 dinars, une journée entière à Djerba",BUDGET,À regrouper,,Une page du guide BUDGET : la journée revient à 61 dinars.
+13,Djerba version luxe,"Une journée de luxe à Djerba, combien ça coûte ?",LUXE,À faire,,Prix à demander aux hôtels et aux spas.
+14,Les activités gratuites,"0 dinar, et la journée est remplie",GRATUIT,À faire,,Matière prête dans BUDGET et ACTIVITES.
+15,Où manger sans se ruiner,On mange pour combien à Djerba ?,GOURMAND,"Existe, fait le 26/12",,
+16,Djerba en famille,"« On fait quoi demain ? » La réponse, selon leur âge",FAMILLE,"Existe, fait le 26/12",1,
+17,Avec des enfants de moins de 5 ans,Djerba avec un petit de moins de 5 ans,BEBE,À faire,,"Sieste, ombre, poussette, siège auto."
+18,Djerba avec des ados,Ils ont 15 ans et ils s’ennuient ? Lis ça,ADO,À faire,,Âges minimum à confirmer auprès des clubs.
+19,Djerba en couple,4 jours à deux à Djerba,COUPLE,Existe,,
+20,Djerba en solo,Seul à Djerba ? Voilà comment t’organiser,SOLO,Existe,,
+21,Djerba entre amis,"5 jours entre amis, le plan est prêt",AMIS,Existe,,
+22,Djerba pour les seniors,Djerba sans se fatiguer,CALME,Existe,,
+23,Toutes les activités,"20 activités à Djerba, laquelle en premier ?",ACTIVITES,"Existe, fait le 26/12",1,
+24,Le tour de l’île en une journée,"Le tour de l’île en un jour, étape par étape",TOUR,À faire,,Temps de route à recalculer étape par étape.
+25,Les plages de Djerba,Quelle plage pour toi ?,MER,"Existe, fait le 26/12",,
+26,Voir les flamants roses,"Les flamants sont là, voilà où les voir",FLAMANTS,À faire,,À sortir vite : la bonne période finit en mars.
+27,Les activités nautiques,"Kitesurf, paddle ou bateau ?",MER,"Existe, fait le 26/12",,
+28,"Cheval, quad ou bateau","Cheval, quad ou bateau, tu choisis quoi ?",ACTIVITES,À regrouper,,Bonne question à poser en story avec un vote.
+29,Quand il pleut,"Il pleut à Djerba, on fait quoi ?",PLUIE,Existe,,
+30,Les spots photo,"10 photos à faire à Djerba, et à quelle heure",PHOTO,Existe,,
+31,Djerbahood à pied,"Djerbahood à pied, par où commencer ?",FRESQUES,À faire,,Le parcours doit être vérifié sur place : des fresques changent ou s’effacent.
+32,Le guide de Houmt Souk,Houmt Souk en une matinée,HOUMTSOUK,À faire,,Matière prête.
+33,Que faire à Midoun,"Midoun, vas-y un vendredi",MIDOUN,À faire,,Matière prête.
+34,Que visiter à Guellala,"Guellala, le village des potiers",ARTISAN,"Existe, fait le 26/12",,
+35,Une journée à Ajim,"Ajim, le port et le bar de Star Wars",AJIM,À faire,,À regrouper avec le guide FILM si la matière manque.
+36,Les lieux de Star Wars,Star Wars a été tourné ici,FILM,Existe,,
+37,Les restaurants à tester,Où manger ce soir à Djerba ?,TABLES,À faire,,"Appeler chaque lieu : ouvert, horaires, prix. Aucun classement « meilleur »."
+38,Où prendre ton petit-déjeuner,"Un petit-déjeuner à Djerba, où et combien ?",TABLES,À regrouper,,Même travail que les restaurants.
+39,Où manger du poisson frais,"Choisis ton poisson, on te le grille à côté",GOURMAND,"Existe, fait le 26/12",,
+40,Les plats à goûter,Tu as déjà goûté le rouz jerbi ?,GOURMAND,"Existe, fait le 26/12",,
+41,Où sortir le soir,"Le soir à Djerba, on va où ?",SOIR,À faire,,"Bars et boîtes : aucune liste vérifiée, il faut appeler."
+42,"Bars, rooftops et boîtes","Bars et boîtes de Djerba, ouverts ce mois-ci",SOIR,À regrouper,,Avec le guide SOIR. L’offre change selon la saison.
+43,Les sorties de ce week-end,"Ce week-end à Djerba, jour par jour",SORTIES,"Existe, fait le 26/12",1,À refaire chaque semaine. Celui-ci vaut du 1er au 3 janvier.
+44,Avec les enfants aujourd’hui,Les enfants s’ennuient ? Va là aujourd’hui,FAMILLE,À regrouper,,"En story, avec l’ouverture vérifiée le matin même."
+45,Des idées en amoureux,5 idées à deux à Djerba,COUPLE,À regrouper,,"Publication simple, puis renvoi vers COUPLE."
+46,Djerba en hiver,"Djerba en hiver, ça vaut le coup ?",HIVER,"Existe, fait le 26/12",,
+47,Djerba pendant le Ramadan,"Djerba pendant le Ramadan, ce qui change",RAMADAN,À faire,,"Avant la fin janvier. Attendu vers le 8 février, à confirmer."
+48,Le Nouvel An à Djerba,"Le 31 à Djerba, on va où ?",AGENDA,"Existe, fait le 26/12",,À sortir avant le 30 décembre.
+49,Toutes les excursions,Combien d’heures de route pour le désert ?,SUD,Existe,,
+50,Djerba et le Sahara en 4 jours,"4 jours, l’île et le Sahara",SAHARA,À faire,,Carte de sécurité officielle à relire avant.
