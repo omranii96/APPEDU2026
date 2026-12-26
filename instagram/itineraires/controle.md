@@ -20,11 +20,12 @@ Lu en extraits. À relire sur les sites officiels avant chaque publication.
 | Ben Guerdane | France et Royaume-Uni : formellement déconseillé | Ne pas proposer |
 | Moins de 75 km de la frontière libyenne, dont Remada, mais sans Zarzis | Royaume-Uni : déconseillé sauf raison essentielle | **Tataouine est à environ 75 km selon notre calcul approché, et Ksar Ouled Soltane plus près.** À vérifier sur la carte britannique |
 | Ouest de l'axe Jendouba, Le Kef, Kasserine, Fériana, Tameghza | Belgique : formellement déconseillé | **Midès est à l'ouest de Tamerza (Tameghza).** Ne pas l'écrire comme étape. Tamerza est sur la ligne : seulement avec la mention de la carte officielle. Haïdra : même prudence que Midès |
+| Au sud d'une ligne frontière algérienne, Tozeur, Douz, Tataouine, Zarzis | Suisse (DFAE) : voyages touristiques et non urgents déconseillés. Les villes de Tozeur, Douz, Tataouine et Zarzis restent possibles avec précautions | **Ksar Ghilane est au sud de cette ligne, d'environ 25 km (calcul approché).** Chenini est aussi un peu au sud, d'environ 10 km. Matmata est nettement au nord |
 | Jendouba et Le Kef, à moins de 5 km de l'Algérie | France : à éviter sauf raison impérative | Rester à Tabarka, Bulla Regia, Le Kef et sur les grands axes |
 | Monts Chaambi, Selloum, Mghila, Orbata, Semmama | France : fortement déconseillé | Aucune marche dans ces montagnes |
 | Entre Kasserine, Sbeitla, Sidi Bouzid et Gafsa | France : prudence, rester sur les grands axes | Sbeitla : de jour, par la route principale |
 
-Ksar Ghilane n'est nommé dans aucun extrait officiel. Elle semble au nord de la ligne française, mais **ce n'est pas confirmé**. Écrire : « regardez la carte officielle de votre pays avant de partir ».
+Ksar Ghilane n'est nommé dans aucun extrait officiel. Elle semble au nord de la ligne française, mais **ce n'est pas confirmé** : le site de France Diplomatie est bloqué d'ici (nouvel essai le 26 décembre 2026). Elle est au sud de la ligne suisse. Écrire : « regardez la carte officielle de votre pays avant de partir ».
 
 Les agences vendent bien Midès, Tataouine et Ksar Ghilane. Cela ne remplace pas l'avis officiel, qui peut jouer sur l'assurance du voyageur.
 
@@ -170,7 +171,10 @@ Le découpage en trois jours tient. La mention de l'avis officiel est présente,
 | 3 | « Environ 2 h jusqu'à Tataouine. » | « Environ 2 h 15 jusqu'à Tataouine, puis 30 min jusqu'à Chenini. » | `routes.csv` | Basse |
 | 3 | « Fais le plein avant de quitter la ville » | « Fais le plein à Tataouine avant Ksar Ghilane » | Relecture | Basse |
 
-**Doute** : aucun extrait officiel ne nomme Ksar Ghilane. À regarder sur la carte de France Diplomatie avant publication.
+**Point ouvert, gravité haute** : Ksar Ghilane est au sud de la ligne où la Suisse déconseille le tourisme (voir Sécurité). La carte française n'a pas pu être lue. Deux choix :
+
+- **Le plus prudent** : remplacer Ksar Ghilane par Douz. Jour 2 : Tataouine, Matmata, Douz, environ 3 h 50 de route. Jour 3 : retour à Djerba, environ 4 h. Source : `routes.csv`.
+- **Garder Ksar Ghilane** : seulement après lecture de la carte française, avec un chauffeur, et en écrivant page 4 : « La Suisse déconseille le tourisme dans cette zone. Regarde la carte officielle de ton pays : ton assurance peut en dépendre. »
 
 ### 4. WEEKEND : à corriger
 
