@@ -1,0 +1,34 @@
+id;date;pays;nom;certitude;sources
+j2;2026-12-30;TN+FR;Compte à rebours, J-2;fixe;calendrier
+resolution;2026-12-30;TN+FR;Bonne résolution;fixe;calendrier
+reveillon;2026-12-31;TN+FR;Réveillon;fixe;calendrier
+voeux;2027-01-01;TN+FR;Jour de l'An, férié;fixe;lepetitjournal.com, businessnews.com.tn, weblex.fr
+ensemble;2027-01-01;TN+FR;Jour de l'An, à envoyer;fixe;calendrier
+sansdate;;TN+FR;Bonne année, sans date;libre;
+valentin;2027-02-14;TN+FR;Saint-Valentin;fixe;calendrier
+ramadan;2027-02-08;TN;Premier jour du Ramadan;lunaire;tuniscope.com (Cité des Sciences), lapresse.tn. Annonce du Mufti à attendre
+femmes;2027-03-08;TN+FR;Journée internationale des droits des femmes;fixe;calendrier
+fitr;2027-03-10;TN;Aïd el-Fitr, férié (9 ou 10 mars);lunaire;tuniscope.com, lepetitjournal.com. Annonce du Mufti à attendre
+habit;2027-03-16;TN;Journée nationale de l'artisanat et de l'habit traditionnel;fixe;lapresse.tn, tuniscope.com
+independance;2027-03-20;TN;Fête de l'Indépendance, férié;fixe;lepetitjournal.com, businessnews.com.tn
+paques;2027-03-29;FR;Lundi de Pâques, férié;fixe;weblex.fr, calendrier-365.fr
+martyrs;2027-04-09;TN;Journée des Martyrs, férié;fixe;lepetitjournal.com, businessnews.com.tn
+travail;2027-05-01;TN+FR;Fête du Travail, férié;fixe;lepetitjournal.com, weblex.fr
+ascension;2027-05-06;FR;Ascension, férié;fixe;weblex.fr, calendrier-365.fr
+mai8;2027-05-08;FR;Victoire de 1945, férié;fixe;weblex.fr, calendrier-365.fr
+pentecote;2027-05-17;FR;Lundi de Pentecôte, férié;fixe;weblex.fr, calendrier-365.fr
+adha;2027-05-17;TN;Aïd el-Idha, férié (16 ou 17 mai);lunaire;tuniscope.com, lepetitjournal.com. Annonce du Mufti à attendre
+meres;2027-05-30;TN+FR;Fête des mères (même dimanche dans les deux pays);fixe;icalendrier.fr, laposte.fr ; Tunisie, dernier dimanche de mai : lapresse.tn, tuniscope.com
+hegire;2027-06-06;TN;Nouvel an de l'Hégire, férié;lunaire;tuniscope.com, lepetitjournal.com. Annonce du Mufti à attendre
+peres;2027-06-20;FR;Fête des pères;fixe;icalendrier.fr, calendriergratuit.fr
+musique;2027-06-21;FR;Fête de la musique;fixe;icalendrier.fr
+juillet14;2027-07-14;FR;Fête nationale, férié;fixe;weblex.fr, calendrier-365.fr
+republique;2027-07-25;TN;Fête de la République, férié;fixe;businessnews.com.tn, officeholidays.com
+femme;2027-08-13;TN;Fête de la femme, férié;fixe;businessnews.com.tn, officeholidays.com
+mouled;2027-08-14;TN;Mouled, férié (14 ou 15 août);lunaire;tuniscope.com, lepetitjournal.com ; officeholidays.com dit le 15. Annonce du Mufti à attendre
+aout15;2027-08-15;FR;Assomption, férié;fixe;weblex.fr, calendrier-365.fr
+evacuation;2027-10-15;TN;Fête de l'Évacuation, férié;fixe;businessnews.com.tn, tuniscope.com
+toussaint;2027-11-01;FR;Toussaint, férié;fixe;weblex.fr, calendrier-365.fr
+nov11;2027-11-11;FR;Armistice de 1918, férié;fixe;weblex.fr, calendrier-365.fr
+revolution;2027-12-17;TN;Fête de la Révolution, férié (remplace le 14 janvier depuis 2021);fixe;leconomistemaghrebin.com, tuniscope.com
+noel;2027-12-25;FR;Noël, férié;fixe;weblex.fr, calendrier-365.fr
