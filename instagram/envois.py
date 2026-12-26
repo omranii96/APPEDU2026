@@ -1,0 +1,206 @@
+"""Envoie le guide demande : « Commente SEMAINE » sous une publication, ou SEMAINE en message prive ou en reponse a une story.
+  python3 envois.py [--apply]                         commentaires puis messages (sans --apply : simulation) ; --now AAAA-MM-JJTHH:MM en simulation seulement (heure UTC)
+  python3 envois.py guide ID_MESSAGE MOT [--apply]    envoie un guide a la main, a quelqu'un qui l'a demande dans une phrase
+Guides : guides/guides.json (mot, reponse, pdf, lien) et guides/pdf/. Ce depot est public : aucun nom, message ou identifiant n'y est ecrit, et rien de tel n'est affiche.
+Regles d'Instagram : une seule reponse privee par commentaire, dans les 7 jours, en texte (le lien du PDF y est) ; le PDF en piece jointe part quand la personne a ecrit, dans les 24 h.
+Memoire : notre reponse publique sous le commentaire. Un commentaire qui en a une n'est plus jamais traite."""
+import argparse, fcntl, json, re, sys, time, unicodedata, urllib.error, urllib.request, zlib
+from collections import namedtuple
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import messages as M
+from publish import ACCOUNT, call
+ICI = Path(__file__).resolve().parent; GUIDES = ICI / "guides/guides.json"
+DEPOT = "https://raw.githubusercontent.com/omranii96/APPEDU2026/"; PDFS = DEPOT + "claude/optimistic-goodall-tpvlyd/instagram/guides/pdf/"
+LIENS = ("https://drive.google.com/", "https://docs.google.com/", DEPOT); TAILLE = 25_000_000   # 25 Mo : maximum d'Instagram pour un PDF
+TENTES = Path.home() / ".visitdjerba-envois-tentes"; VERROU = Path.home() / ".visitdjerba-envois-verrou"   # hors du depot
+PLAFOND = 40; PAUSE = 1.0; AGE_PUB = timedelta(days=30); AGE_COM = timedelta(days=6, hours=20)
+TON_PDF = "Ton PDF : "
+MERCI = ("C'est envoyé, regarde tes messages 📩", "C'est parti, regarde tes messages 🌴", "Voilà, c'est dans tes messages ☀️")
+DOUTE = "Regarde tes messages. Si tu n'as rien reçu, envoie-nous {mot} en message privé."
+REFUS = "On n'arrive pas à t'écrire. Envoie-nous {mot} en message privé et tu le reçois."
+POLI = set("bonjour bonsoir salut hello coucou slt bjr bsr svp stp s il te vous plait merci beaucoup oui ok moi je veux voudrais j aimerais le la les l votre ton guide programme pdf envoie envoyez envoyer mot please visit djerba visitedjerba".split())
+OUI = set("oui ouii ouiii ouiiii yes ouais ok okay volontiers daccord".split()); AVEC_OUI = POLI | OUI | set("d accord avec plaisir bien sur en pdf".split()) - {"guide"}
+class Arret(Exception): "Limite ou acces : on arrete ce passage, tout reste a faire au suivant."
+class Refuse(Exception): "Instagram a dit non : rien n'est parti."
+class Incertain(Exception): "Pas de reponse claire : c'est peut-etre parti, on ne relance pas."
+Bilan = namedtuple("Bilan", "envoyes reste")
+def mots(t): return re.findall(r"[a-z0-9]+", unicodedata.normalize("NFD", (t or "").lower().replace("œ", "oe")).encode("ascii", "ignore").decode())
+def proche(a, b):
+    """Une seule faute : lettre en trop, en moins, changee, ou deux lettres inversees. Mots courts : exacts seulement."""
+    if a == b: return True
+    if min(len(a), len(b)) < 5 or abs(len(a) - len(b)) > 1: return False
+    i = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b))); x, y = a[i:], b[i:]
+    return x[1:] == y[1:] or x[1:] == y or x == y[1:] or x[2:] == y[2:] and x[:2] == y[:2][::-1]
+def avec(texte, lien): return f"{texte}\n\n{TON_PDF}{lien}"
+def guides(f=None):
+    L = json.loads(Path(f or GUIDES).read_text("utf-8")); G = {}
+    for g in L:
+        k = "".join(mots(g["mot"])); t = g["reponse"]
+        if not k or k in G or mots(g["mot"]) != [k]: raise ValueError(f"mot invalide ou en double : {g['mot']}")
+        if x := M.refus(t): raise ValueError(f"{g['mot']} : {x}")
+        if len(t.encode()) > 700: raise ValueError(f"{g['mot']} : texte trop long, 700 octets au plus")
+        if not re.fullmatch(r"[\w-]+\.pdf", g.get("pdf") or "", re.A): raise ValueError(f"{g['mot']} : nom de PDF absent ou invalide")
+        l = g.get("lien") or ""
+        if l and (not l.startswith(LIENS) or not telechargement(l) or re.search(r"\s", l)): raise ValueError(f"{g['mot']} : lien non permis")
+        if any(len(avec(t, x).encode()) > 1000 for x in (l, adresse(g))): raise ValueError(f"{g['mot']} : texte et lien trop longs pour Instagram")
+        G[k] = {**g, "cle": k}
+    return G
+def cherche(L, G):
+    """Le guide nomme dans une liste de mots : le mot exact d'abord, puis une faute legere (jamais si le mot est celui d'un autre guide)."""
+    return next((G[m] for m in L if m in G), None) or next((g for m in L for k, g in G.items() if proche(m, k)), None)
+def annonce(legende, G):
+    L = mots(legende)
+    for i, m in enumerate(L):
+        if m in ("commente", "commentez"):
+            s = L[i + 1:i + 4]; s = s[2:] if s[:2] == ["le", "mot"] else s[:1]
+            if s and s[0] in G: return G[s[0]]
+def demande_commentaire(texte, g, G):
+    L = mots(texte)
+    if any(proche(m, g["cle"]) and (m == g["cle"] or m not in G) for m in L): return g
+    return seul(texte, G)   # « FAMILLE » ecrit sous la publication SEMAINE
+def seul(texte, G):
+    """Le mot du guide, avec au plus des mots de politesse : « SEMAINE svp ». Une vraie phrase (« on a passe une semaine ») revient None : a une personne d'y repondre."""
+    L = mots(texte); reste = [m for m in L if m not in POLI or m in G]
+    if len(L) > 9 or len(set(reste)) != 1: return None
+    return cherche(reste, G)
+def dit_oui(texte): L = mots(texte); return bool(L) and len(L) <= 6 and any(m in OUI for m in L) and all(m in AVEC_OUI for m in L)
+def nous(o): return (o.get("from") or {}).get("id") == ACCOUNT or "visitedjerba" in (o.get("username"), (o.get("from") or {}).get("username"))
+def ordre(chemin, **k):
+    """Un envoi, jamais relance. Trie les erreurs : limite ou acces, refus net, ou doute."""
+    try: return call(chemin, post=True, **k)
+    except RuntimeError as x:
+        s = str(x); st = re.match(r"Meta (\d+)", s); c = re.search(r'"code"\s*:\s*(\d+)', s); c = int(c[1]) if c else 0
+        if c in (4, 17, 32, 190, 341, 368, 613) or 80000 <= c < 80100 or st and st[1] == "429": raise Arret(f"code {c}") from None
+        if not st or int(st[1]) >= 500 or c in (1, 2): raise Incertain(f"code {c}") from None
+        raise Refuse(f"code {c}") from None
+    except Exception as x: raise Incertain(type(x).__name__) from None
+def tentes(): return set(TENTES.read_text().split()) if TENTES.exists() else set()
+def note(i):
+    with TENTES.open("a") as f: f.write(i + "\n")
+_VU = {}
+def telechargement(lien):
+    """L'adresse qui rend le PDF lui-meme : une page de partage Google repond meme quand le fichier est prive."""
+    if m := re.match(r"https://docs\.google\.com/document/d/([\w-]+)", lien): return f"https://docs.google.com/document/d/{m[1]}/export?format=pdf"
+    if m := re.match(r"https://drive\.google\.com(?=/).*?(?:/file/d/|[?&]id=)([\w-]+)", lien): return f"https://drive.google.com/uc?export=download&id={m[1]}"
+    return lien if lien.startswith(DEPOT) else None
+def lisible(url):
+    """True : un vrai PDF, de 25 Mo au plus, lisible sans connexion. False : prive, absent ou abime. None : site injoignable d'ici, on ne sait pas. Seul un oui est retenu."""
+    if _VU.get(url): return True
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url), timeout=30) as f: d = f.read(TAILLE + 1)
+    except urllib.error.HTTPError: return False
+    except Exception: return None
+    _VU[url] = d[:5] == b"%PDF-" and 1000 < len(d) <= TAILLE; return _VU[url]
+def adresse(g): return PDFS + g["pdf"]
+def lien_pdf(g):
+    """Le lien du guide s'il s'ouvre pour tout le monde, sinon l'adresse du PDF dans notre depot, sinon rien. Google injoignable d'ici : « lien_verifie » de guides.json fait foi."""
+    if l := g.get("lien"):
+        v = lisible(telechargement(l))
+        if v or v is None and g.get("lien_verifie"): return l
+    return adresse(g) if lisible(adresse(g)) else ""
+def message(dest, **m): return ordre(f"{ACCOUNT}/messages", recipient=json.dumps(dest), message=json.dumps(m, ensure_ascii=False))
+def donner_pdf(qui, g):
+    """Le PDF en piece jointe, toujours depuis le depot (un lien Drive /view n'est pas un fichier) ; s'il manque ou si Instagram le refuse nettement, son lien, une seule fois."""
+    if lisible(adresse(g)):
+        try: return message({"id": qui}, attachment=dict(type="file", payload=dict(url=adresse(g))))
+        except Refuse as x: print("Pièce jointe refusée, on envoie le lien :", g["mot"], x)
+    return message({"id": qui}, text=TON_PDF + lien_pdf(g))
+def pages(chemin, garder, maxi, **k):
+    """Lit les pages suivantes tant que garder(page) est vrai."""
+    R = []
+    for _ in range(maxi):
+        r = call(chemin, **k); D = r.get("data", []); R += D; a = r.get("paging", {}).get("cursors", {}).get("after")
+        if not D or not a or not r["paging"].get("next") or not garder(D): break
+        k["after"] = a
+    return R
+def commentaires(G, apply, now, vus=None):
+    """vus : {publication: nombre de commentaires} de la veille, pour ne relire que ce qui a bouge."""
+    n = reste = 0; deja = tentes(); vus = {} if vus is None else vus
+    P = pages(f"{ACCOUNT}/media", lambda D: now - M.quand(D[-1]["timestamp"]) < AGE_PUB, 4, fields="id,caption,timestamp,comments_count", limit=50)
+    for p in P:
+        g = annonce(p.get("caption"), G)
+        if not g or now - M.quand(p["timestamp"]) > AGE_PUB or not p.get("comments_count") or vus.get(p["id"]) == p["comments_count"]: continue
+        C = pages(f"{p['id']}/comments", lambda D: any(now - M.quand(c["timestamp"]) < AGE_COM for c in D), 20, fields="id,text,timestamp,from,username,replies.limit(50){id,username,from}", limit=50)
+        qui = lambda c: (c.get("from") or {}).get("id") or c.get("username"); faits = {qui(c) for c in C if c["id"] in deja or any(nous(r) for r in c.get("replies", {}).get("data", []))} - {None}; attente = 0
+        for c in sorted(C, key=lambda c: c["timestamp"]):
+            if nous(c) or any(nous(r) for r in c.get("replies", {}).get("data", [])) or qui(c) in faits or c["id"] in deja or now - M.quand(c["timestamp"]) > AGE_COM: continue
+            if not (d := demande_commentaire(c.get("text"), g, G)): continue
+            if n >= PLAFOND: attente += 1; continue
+            if not (l := lien_pdf(d)): print("PDF PAS EN LIGNE, commentaire gardé pour plus tard :", d["mot"]); attente += 1; continue
+            n += 1; faits.add(qui(c)); faits.discard(None)
+            if not apply: print("SIMULATION : commentaire →", d["mot"]); continue
+            texte = avec(d["reponse"], l); public = MERCI[zlib.crc32(c["id"].encode()) % len(MERCI)]
+            try: message({"comment_id": c["id"]}, text=texte); print("ENVOYÉ : commentaire →", d["mot"])
+            except Refuse as x: public = REFUS.format(mot=d["mot"]); print("REFUSÉ par Instagram :", d["mot"], x)
+            except Incertain as x: public = DOUTE.format(mot=d["mot"]); print("INCERTAIN, pas relancé :", d["mot"], x)
+            note(c["id"])   # apres Arret, rien n'est note : le commentaire sera repris
+            try: ordre(f"{c['id']}/replies", message=public)
+            except (Refuse, Incertain) as x: print("Réponse publique non posée :", x)
+            time.sleep(PAUSE)
+        if attente: reste += attente
+        elif apply: vus[p["id"]] = p["comments_count"]
+    if reste: print("À reprendre au prochain passage :", reste, "commentaire(s)")
+    return Bilan(n, reste)
+def analyse(C, G):
+    """(guide, texte a envoyer ?) si la fin de la conversation ne demande qu'un guide, sinon None."""
+    i = next((i for i in range(len(C) - 1, -1, -1) if nous(C[i])), -1); eux = C[i + 1:]
+    if not eux or any(not (m.get("message") or "").strip() for m in eux): return None   # vocal, photo, reaction : a une personne
+    t = " ".join(m["message"] for m in eux)
+    debut = lambda m, g: nous(m) and " ".join(mots(m.get("message"))).startswith(" ".join(mots(g["reponse"]))[:80])
+    if dit_oui(t) and not seul(t, G): return next(((g, False) for g in G.values() if i >= 0 and debut(C[i], g)), None)
+    if not (g := seul(t, G)): return None
+    j = next((j for j in range(len(C) - 1, -1, -1) if debut(C[j], g)), None)
+    if j is None: return g, True
+    return None if any(nous(m) and (m.get("attachments") or (m.get("message") or "").startswith(TON_PDF)) for m in C[j:]) else (g, False)   # deja recu en entier : a une personne
+def livrer(C, g, avec_texte, apply):
+    if not lien_pdf(g): print("PDF PAS EN LIGNE :", g["mot"], ": message laissé à une personne"); return False
+    if not apply: print("SIMULATION : message →", g["mot"], "texte et PDF" if avec_texte else "PDF"); return True
+    qui = C[-1]["from"]["id"]; note(C[-1]["id"])
+    try:
+        if avec_texte: message({"id": qui}, text=g["reponse"]); time.sleep(PAUSE)
+        donner_pdf(qui, g); print("ENVOYÉ : message →", g["mot"]); return True
+    except (Refuse, Incertain, Arret) as x:
+        print("ENVOI INCOMPLET, pas relancé :", g["mot"], type(x).__name__, x)
+        if isinstance(x, Arret): raise
+        return False
+def messages(G, apply, now=None):
+    n = 0; deja = tentes()
+    for C in M.lire():
+        if C[-1]["id"] in deja or not (r := analyse(C, G)): continue
+        if n >= PLAFOND: break
+        n += livrer(C, *r, apply)
+    return n
+def verrou():
+    f = VERROU.open("w")
+    try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); return f
+    except OSError: f.close(); return None
+def passage(apply, now=None, vus=None, quoi=("commentaires", "messages")):
+    """Un passage complet. Deux programmes ne peuvent pas envoyer en meme temps."""
+    if not GUIDES.exists(): return 0
+    now = now or datetime.now(timezone.utc); G = guides()
+    if not (v := verrou()): print("Un autre passage est en cours."); return 0
+    try:
+        if "commentaires" in quoi: commentaires(G, apply, now, vus)
+        if "messages" in quoi: messages(G, apply)
+        return 0
+    except Arret as x: print("ARRÊT : Instagram demande d'attendre ou refuse l'accès :", x); return 1
+    finally: v.close()
+def main(a):
+    if a and a[0] == "guide":
+        if len(a) < 3: print(__doc__); return 2
+        g = guides().get("".join(mots(a[2])))
+        if not g: print("ARRÊT : guide inconnu :", a[2]); return 1
+        if not (v := verrou()): print("ARRÊT : un autre passage est en cours"); return 1
+        try:
+            C = next((C for C in M.lire() if C[-1]["id"] == a[1]), None)
+            if not C: print("ARRÊT : ce message n'est plus le dernier, a déjà une réponse, ou n'est pas nouveau"); return 1
+            if a[1] in tentes(): print("ARRÊT : un envoi a déjà été tenté pour ce message"); return 1
+            return 0 if livrer(C, g, True, "--apply" in a[3:]) else 1
+        except Arret as x: print("ARRÊT :", x); return 1
+        finally: v.close()
+    p = argparse.ArgumentParser(); p.add_argument("--apply", action="store_true"); p.add_argument("--now"); o = p.parse_args(a)
+    if o.now and o.apply: p.error("--now est réservé à la simulation")
+    if not GUIDES.exists(): print("Pas encore de guides/guides.json."); return 0
+    return passage(o.apply, datetime.fromisoformat(o.now).replace(tzinfo=timezone.utc) if o.now else None)
+if __name__ == "__main__": sys.exit(main(sys.argv[1:]))
