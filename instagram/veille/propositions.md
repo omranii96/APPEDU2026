@@ -74,6 +74,17 @@ Images prêtes dans `reveillon/images/`, à refaire avec `python3 reveillon/stor
 | `5-el-fondouk.jpg` | El Fondouk | la cour sous les étoiles | 30 décembre |
 | `6-dar-el-bhar.jpg` | Dar El Bhar | la mer sous la lune | 30 décembre |
 
+**Vérification des numéros, 26 décembre 2026.** Heures, artistes et numéros viennent tous d'une seule page par lieu, sur sortiradjerba.com. Aucune page officielle d'un lieu n'a été lue. « Tous ont confirmé » (propriétaire) ne précise pas si les numéros, les heures et les artistes sont compris.
+
+| Lieu | Numéro affiché | Retrouvé ailleurs ? |
+|---|---|---|
+| Radisson Blu Palace | +216 99 24 25 19 | non : **à vérifier avant publication** (un annuaire donne le 75 757 600) |
+| Grand Casino | +216 75 757 537 | oui, plusieurs annuaires (le portable 29 210 542, non retrouvé, est retiré) |
+| Sidi Mansour | +216 75 745 555 | oui, Momondo et Trip.com |
+| Djerba Castille | +216 93 991 891 | non : **à vérifier avant publication** |
+| El Fondouk | +216 28 988 276 | oui, Hotels.com et Wanderlog ; d'autres fiches donnent d'autres numéros : à vérifier de préférence |
+| Dar El Bhar | +216 75 757 350 | oui, plusieurs fiches |
+
 # En attente, à ne pas publier encore
 
 | Sujet | Ce qui manque |
