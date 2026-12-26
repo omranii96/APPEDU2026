@@ -344,45 +344,20 @@
   ]
  },
  "pharmacies": {
-  "releve": "2026-12-26T00:52+01:00",
+  "releve": "2026-12-26T11:38+01:00",
   "sources": [
    "https://www.pharmaciedegarde.tn/medenine/",
    "https://djerba.com.tn/fr/services/health/pharmacies"
   ],
   "niveau": "deux sites concordants",
-  "confirmees": [
-   {
-    "garde": "nuit",
-    "nom": "Pharmacie Ben Babis Sami",
-    "zone": "Ajim",
-    "adresse": "Avenue Habib Bourguiba - Khallala Djerba MEDENINE",
-    "tel": "75760115"
-   },
-   {
-    "garde": "nuit",
-    "nom": "Pharmacie Talmoudi ep Slim Sana",
-    "zone": "Houmt Souk",
-    "adresse": "Avenue Habib Bourguiba Jerba Houmet Souk Houmt Souk MEDENINE",
-    "tel": "75650707"
-   },
-   {
-    "garde": "nuit",
-    "nom": "Pharmacie Harrabi Faouzi",
-    "zone": "Midoun",
-    "adresse": "7.AV Saleh Ben Youssef",
-    "tel": "75731376"
-   },
-   {
-    "garde": "nuit",
-    "nom": "Pharmacie de Nuit Kniss Walid",
-    "zone": "Midoun",
-    "adresse": "Avenue La Liberte Midoun Djerba",
-    "tel": "75732027"
-   }
-  ],
+  "confirmees": [],
   "non_confirmees": [],
   "seulement_second_site": [
-   "ahmed maalej"
+   "ahmed maalej",
+   "faouzi harrabi",
+   "sami ben babis",
+   "sana talmoudi ep slim",
+   "walid knis"
   ]
  }
 }
