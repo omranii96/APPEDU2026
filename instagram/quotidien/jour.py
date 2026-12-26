@@ -1,6 +1,6 @@
 """Prepare les 8 rubriques d'une journee. Ne publie rien.
 python3 jour.py                     aujourd'hui (heure de Djerba)
-python3 jour.py --midi              le rendez-vous quotidien : le carrousel (meteo et vols de demain, pharmacies de cette nuit), puis les adresses de demain
+python3 jour.py --midi              le rendez-vous quotidien : le carrousel (meteo et vols du jour, pharmacies de cette nuit), puis les adresses de demain
 python3 jour.py --publications toutes   le lot de donnees/publications.json (ou des identifiants : ajim quiz...)
 python3 jour.py --date 2026-12-26   une date      |  --demo : exemples fictifs, tamponnes EXEMPLE
 Sortie : sortie/AAAA-MM-JJ/*.jpg + legendes.json ; code 1 s'il manque une rubrique."""
@@ -62,20 +62,19 @@ def preparer(j, demo=False, seules=None, sauf=()):
     print(f"{j} : {len(leg)} rubriques, {len(pages)} images dans {out}"); [print("  sautée :", k, "—", v) for k, v in manque.items()]
     return manque
 def carrousel(auj):
-    dem = auj + timedelta(days=1); D, manque = {}, {}; out = ICI / "sortie" / f"{auj}-carrousel"; out.mkdir(parents=True, exist_ok=True)
+    D, manque = {}, {}; out = ICI / "sortie" / f"{auj}-carrousel"; out.mkdir(parents=True, exist_ok=True)
     for f in out.glob("*.*"): f.unlink()
-    for nom, f in (("meteo", lambda: Q.meteo(dem)), ("arrivees", lambda: C.vols(dem, "arrivees")), ("departs", lambda: C.vols(dem, "departs")), ("pharmacies", lambda: C.pharmacies(auj))):
+    for nom, f in (("meteo", lambda: Q.meteo(auj)), ("arrivees", lambda: C.vols(auj, "arrivees")), ("departs", lambda: C.vols(auj, "departs")), ("pharmacies", lambda: C.pharmacies(auj))):
         try: D[nom] = f()
         except Q.Absente as x: manque[nom] = str(x)
         except Exception as x: manque[nom] = f"source modifiée ou illisible, rubrique écartée par prudence ({type(x).__name__}: {x})"
     n = 0
     try:
-        try: s = Q.fiche("spot", dem); fond = dict(chemin=photo(s), cadrage=s["cadrage"], credit=s["credit"])
+        try: s = Q.fiche("spot", auj); fond = dict(chemin=photo(s), cadrage=s["cadrage"], credit=s["credit"])
         except Exception: fond = None  # sans photo, la couverture dessine l'ile
-        P = K.composer(D, auj, dem, fond); n = len(P); ph = (A.choisir(["vols"], auj, cle="carrousel") or [""])[0]
+        P = K.composer(D, auj, fond); n = len(P)
         rendre(P, out)
-        if ph: A.noter(auj, "carrousel", ph)
-        (out / "legende.txt").write_text(K.legende(D, auj, dem, ph, fond), "utf-8")
+        (out / "legende.txt").write_text(K.legende(D, auj, fond), "utf-8")
     except Q.Absente as x: manque["carrousel"] = str(x)
     print(f"Carrousel du {auj} : {n} images dans {out}"); [print("  sautée :", k, "—", v) for k, v in manque.items()]
     return manque

@@ -36,7 +36,7 @@ def meteo(j, brut=None):
         q = datetime.fromisoformat(t["time"].replace("Z", "+00:00")).astimezone(TUNIS)
         if q.date() == j: H[q.hour] = t["data"]
     jour = {h: v for h, v in H.items() if 7 <= h <= 21}
-    if not {9, 14, 19} <= set(jour): raise Absente("prévisions incomplètes pour cette date (lancer avant 9 h, ou la veille)")
+    if not {14, 19} <= set(jour): raise Absente("prévisions incomplètes pour cette date (lancer avant 14 h, ou la veille)")   # le matin deja passe n'est plus affiche
     def ici(h): return next(jour[h][k]["summary"]["symbol_code"] for k in ("next_1_hours", "next_6_hours", "next_12_hours") if k in jour[h])
     T = lambda h: round(jour[h]["instant"]["details"]["air_temperature"])
     mx = max(map(T, jour)); vent = max((v["instant"]["details"]["wind_speed"] * 3.6, v["instant"]["details"]["wind_from_direction"]) for v in jour.values())
@@ -45,7 +45,7 @@ def meteo(j, brut=None):
     conseil = ("Orages possibles : pas de sortie en mer sans avis du capitaine." if c == "orage" else "Prévois un plan à l’abri : musée, souk couvert ou thé." if c == "pluie"
         else "Ça souffle : choisis une plage abritée." if vent[0] >= 35 else "Chapeau, eau, et de l’ombre entre midi et 16 h." if mx >= 31
         else "Parfait pour marcher dans Djerbahood." if mx <= 22 else "Une journée à finir les pieds dans l’eau.")
-    return dict(ciel=c, max=mx, moments=[dict(nom=n, temp=T(h), ciel="lune" if h == 19 and genre(ici(h)) in ("soleil", "eclaircies") and int(soleil(j).split()[0]) < 19 else genre(ici(h))) for n, h in (("Matin", 9), ("Après-midi", 14), ("Soir", 19))],
+    return dict(ciel=c, max=mx, moments=[dict(nom=n, temp=T(h), ciel="lune" if h == 19 and genre(ici(h)) in ("soleil", "eclaircies") and int(soleil(j).split()[0]) < 19 else genre(ici(h))) for n, h in (("Matin", 9), ("Après-midi", 14), ("Soir", 19)) if h in jour],
         infos=[("Vent", f"{round(vent[0]/5)*5} km/h, {rose(vent[1])}"), ("Lever du soleil", soleil(j, True)), ("Coucher du soleil", soleil(j))], conseil=conseil)
 
 def fiche(rubrique, j):

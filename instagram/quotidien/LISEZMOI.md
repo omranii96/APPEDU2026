@@ -2,7 +2,7 @@
 
 `python3 jour.py --midi`, chaque jour pour 12 h, prépare dans `sortie/` (rien n'est publié) :
 
-1. le carrousel du jour, 1080×1350, 10 images au plus : couverture photo, météo et vols de demain, pharmacies de cette nuit, avec `legende.txt` ;
+1. le carrousel du jour, 1080×1350, 10 images au plus : couverture photo, météo et vols du jour, pharmacies de cette nuit, avec `legende.txt` ;
 2. les adresses et le spot de demain ;
 3. une publication du jour, prise parmi celles marquées `"statut": "valide"` dans `donnees/publications.json` (aucune tant que rien n'est validé).
 

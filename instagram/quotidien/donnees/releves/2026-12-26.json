@@ -1,12 +1,12 @@
 {
  "vols-arrivees": {
-  "releve": "2026-12-25T23:42+01:00",
+  "releve": "2026-12-26T13:06+01:00",
   "source": "https://www.oaca.nat.tn/vols/api/flight/filter",
   "niveau": "officiel",
   "nombre": 20,
   "brut": [
    {
-    "commentaire": "",
+    "commentaire": "Atterri 09:06",
     "aeroport": "DJERBA",
     "direction": "LYON ",
     "heure": "08:40",
@@ -14,7 +14,7 @@
     "numVol": "TO8556"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 08:33",
     "aeroport": "DJERBA",
     "direction": "PARIS ORLY",
     "heure": "08:55",
@@ -22,7 +22,7 @@
     "numVol": "TO6306"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 08:53",
     "aeroport": "DJERBA",
     "direction": "BRUXELLES",
     "heure": "09:05",
@@ -30,7 +30,7 @@
     "numVol": "TB2705"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 09:56",
     "aeroport": "DJERBA",
     "direction": "PARIS ORLY",
     "heure": "10:05",
@@ -38,7 +38,7 @@
     "numVol": "TO6410"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 11:43",
     "aeroport": "DJERBA",
     "direction": "TUNIS CARTHAGE",
     "heure": "10:45",
@@ -54,7 +54,7 @@
     "numVol": "BJ2609"
    },
    {
-    "commentaire": "",
+    "commentaire": "En avance 14:41",
     "aeroport": "DJERBA",
     "direction": "BRUXELLES",
     "heure": "15:10",
@@ -168,13 +168,13 @@
   ]
  },
  "vols-departs": {
-  "releve": "2026-12-25T23:42+01:00",
+  "releve": "2026-12-26T13:06+01:00",
   "source": "https://www.oaca.nat.tn/vols/api/flight/filter",
   "niveau": "officiel",
   "nombre": 21,
   "brut": [
    {
-    "commentaire": "",
+    "commentaire": "Décollé 07:28",
     "aeroport": "DJERBA",
     "direction": "FRANKFURT",
     "heure": "07:25",
@@ -182,7 +182,7 @@
     "numVol": "BJ2608"
    },
    {
-    "commentaire": "",
+    "commentaire": "Décollé 08:09",
     "aeroport": "DJERBA",
     "direction": "BRUXELLES",
     "heure": "08:00",
@@ -190,7 +190,7 @@
     "numVol": "BJ384"
    },
    {
-    "commentaire": "",
+    "commentaire": "Décollé 08:16",
     "aeroport": "DJERBA",
     "direction": "DUESSELDORF",
     "heure": "08:15",
@@ -198,7 +198,7 @@
     "numVol": "BJ2640"
    },
    {
-    "commentaire": "",
+    "commentaire": "Décollé 09:51",
     "aeroport": "DJERBA",
     "direction": "LYON ",
     "heure": "09:25",
@@ -206,7 +206,7 @@
     "numVol": "TO8557"
    },
    {
-    "commentaire": "",
+    "commentaire": "Décollé 10:00",
     "aeroport": "DJERBA",
     "direction": "PARIS ORLY",
     "heure": "09:40",
@@ -214,7 +214,7 @@
     "numVol": "TO6307"
    },
    {
-    "commentaire": "",
+    "commentaire": "Décollé 10:11",
     "aeroport": "DJERBA",
     "direction": "BRUXELLES",
     "heure": "10:00",
@@ -222,7 +222,7 @@
     "numVol": "TB2706"
    },
    {
-    "commentaire": "",
+    "commentaire": "Décollé 11:00",
     "aeroport": "DJERBA",
     "direction": "PARIS ORLY",
     "heure": "10:50",
@@ -230,7 +230,7 @@
     "numVol": "TO6411"
    },
    {
-    "commentaire": "",
+    "commentaire": "Décollé 12:44",
     "aeroport": "DJERBA",
     "direction": "TUNIS CARTHAGE",
     "heure": "11:30",
@@ -238,7 +238,7 @@
     "numVol": "UG003"
    },
    {
-    "commentaire": "",
+    "commentaire": "Enregistrement",
     "aeroport": "DJERBA",
     "direction": "PARIS ORLY",
     "heure": "15:30",
@@ -246,7 +246,7 @@
     "numVol": "TU634"
    },
    {
-    "commentaire": "",
+    "commentaire": "Enregistrement",
     "aeroport": "DJERBA",
     "direction": "PARIS CDG",
     "heure": "15:30",
@@ -254,7 +254,7 @@
     "numVol": "BJ508"
    },
    {
-    "commentaire": "",
+    "commentaire": "Enregistrement",
     "aeroport": "DJERBA",
     "direction": "NANTES",
     "heure": "16:00",
@@ -302,7 +302,7 @@
     "numVol": "TO6475"
    },
    {
-    "commentaire": "",
+    "commentaire": "Estimé 19:00",
     "aeroport": "DJERBA",
     "direction": "PARIS ORLY",
     "heure": "18:50",
@@ -344,7 +344,7 @@
   ]
  },
  "pharmacies": {
-  "releve": "2026-12-26T13:03+01:00",
+  "releve": "2026-12-26T13:06+01:00",
   "sources": [
    "https://www.pharmaciedegarde.tn/medenine/",
    "https://djerba.com.tn/fr/services/health/pharmacies"

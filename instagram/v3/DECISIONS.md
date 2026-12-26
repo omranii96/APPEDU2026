@@ -61,3 +61,6 @@ Le calendrier d'idées prévoyait une publication par jour, dont beaucoup à tou
 
 ## 26 décembre 2026 : publication lancée
 Le propriétaire a demandé la publication automatique de 2027 et, tous les jours, du carrousel météo, vols et pharmacies, « généré le jour même pour que ce soit sûr ». `publier.py` refuse un carrousel de plus de trois heures. Les fichiers finis de 2027 sont rangés dans un dépôt privé ; chacun ne devient public qu'au moment de sa publication. Pour retirer une publication : écrire son identifiant dans `annee/retirees.txt`.
+
+## 26 décembre 2026 : le carrousel de midi parle d'aujourd'hui
+Le propriétaire a fait supprimer le premier carrousel : la météo doit être celle du jour, pas du lendemain, et la légende doit dire ce que montrent les images, sans accroche hors sujet. Météo et vols sont donc ceux du jour, avec les pharmacies de la nuit.

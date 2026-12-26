@@ -57,12 +57,18 @@ class T(unittest.TestCase):
         v = lambda n: dict(vols=[dict(heure="08:00", ville="Lyon", compagnie="c", vol=f"AB{i}Z", statut="") for i in range(n)], source="s", releve="r")
         with le(V): ph = C.pharmacies(V, NUIT, GARDE)
         me = dict(ciel="pluie", max=17, moments=[], infos=[], conseil="c"); D = dict(meteo=me, arrivees=v(20), departs=v(21), pharmacies=ph)
-        self.assertEqual(len(K.composer(D, V, J)), 7); self.assertEqual(len(K.composer({**D, "arrivees": v(36), "departs": v(48)}, V, J)), 10)
+        self.assertEqual(len(K.composer(D, J)), 7); self.assertEqual(len(K.composer({**D, "arrivees": v(36), "departs": v(48)}, J)), 10)
         for x in ({**D, "arrivees": v(60), "departs": v(60)}, dict(meteo=me)):
-            with self.assertRaises(Q.Absente): K.composer(x, V, J)
-        sans = {k: x for k, x in D.items() if k != "pharmacies"}; self.assertNotIn("harmacie", "".join(K.composer(sans, V, J)) + K.legende(sans, V, J)); self.assertLess(len(K.legende(D, V, J)), 2200)
+            with self.assertRaises(Q.Absente): K.composer(x, J)
+        sans = {k: x for k, x in D.items() if k != "pharmacies"}; self.assertNotIn("harmacie", "".join(K.composer(sans, J)) + K.legende(sans, J)); self.assertLess(len(K.legende(D, J)), 2200)
         self.assertIn("pas confirmée à midi", "".join(K.pharmacies(ph, J))); self.assertNotIn("pas confirmée", "".join(K.pharmacies(ph, V)))
-        self.assertTrue(all("height:1350px" in h for h in K.composer(D, V, J)))
+        self.assertTrue(all("height:1350px" in h for h in K.composer(D, J)))
+        t = "".join(K.composer(D, J)) + K.legende(D, J); self.assertNotIn("emain", t); self.assertTrue(K.legende(D, J).startswith("Aujourd’hui à Djerba, samedi 26 décembre : la météo, les arrivées, les départs et les pharmacies de cette nuit."))
+    def test_meteo_lancee_a_midi(self):
+        d = json.loads(brut()); d["properties"]["timeseries"] = d["properties"]["timeseries"][12:]
+        self.assertEqual([m["nom"] for m in Q.meteo(J, json.dumps(d))["moments"]], ["Après-midi", "Soir"])
+        d["properties"]["timeseries"] = d["properties"]["timeseries"][5:]
+        with self.assertRaises(Q.Absente): Q.meteo(J, json.dumps(d))
     def test_publications(self):
         T = B.lire(); X = B.credits(); self.assertEqual({k: v for k, v in RD.controler(T, B.PH, X).items() if v}, {}); self.assertGreaterEqual(len({p["format"] for p in T}), 12)
         for p in T: self.assertTrue(1 <= len(p["slides"]) <= 10); self.assertEqual(len(B.images(p)), len(p["slides"])); self.assertLess(len(B.legende(p)), 2200, p["id"])
