@@ -34,7 +34,7 @@ def etape(M, g, x, i, n, conseil="", haut=0):
     ph, a, b, lig = x[:4]; conseil = conseil or (x[4] if len(x) > 4 else ""); f, p, c = M.photo(ph); t_ = sum(len(t) for _, t in lig); hp = haut or (290 if t_ > 270 else 330 if len(lig) > 3 or t_ > 215 else 430 if conseil else 480)
     corps = "".join(f'<div style="display:grid;grid-template-columns:{250 if max(len(l) for l, _ in lig) > 3 else 90}px 1fr;gap:26px;border-top:2px solid {N}2E;padding:.62em 0"><b style="font-weight:800;line-height:1.24;color:#B23A2B">{e(l)}</b><span style="font-weight:500;line-height:1.32">{e(t)}</span></div>' for l, t in lig)
     return page(Y.photo(f, p, f"left:0;right:0;top:0;height:{hp}px") + titre(a, b, f"left:64px;top:{hp+38}px", 176, 800, 88, N, N, "#D9503F") + Y.logo(f"right:56px;top:{hp+44}px", 112, False)
-        + fit(corps, f"left:64px;right:64px;top:{hp+226}px", (890 - hp) if conseil else 1040 - hp, 39, 35 if haut or not conseil else 34) + (fit(f'<b style="font-weight:800">Le conseil : </b>{e(conseil)}', f"left:64px;width:820px;bottom:44px;background:{J};color:{N};padding:22px 30px;font-weight:600;line-height:1.3;border-radius:6px", 150, 32, 26) if conseil else "") + Y.bloc(f"{i}/{n}", f"right:60px;bottom:28px;color:{N};font-size:28px;font-weight:700") + credit(c), I)
+        + fit(corps, f"left:64px;right:64px;top:{hp+226}px", (890 - hp) if conseil else 1040 - hp, 39, 35 if haut or not conseil else 34) + (fit(f'<b style="font-weight:800">{e((conseil if "|" in conseil else "Le conseil|" + conseil).split("|")[0])} : </b>{e(conseil.split("|")[-1])}', f"left:64px;width:820px;bottom:44px;background:{J};color:{N};padding:22px 30px;font-weight:600;line-height:1.3;border-radius:6px", 150, 32, 26) if conseil else "") + Y.bloc(f"{i}/{n}", f"right:60px;bottom:28px;color:{N};font-size:28px;font-weight:700") + credit(c), I)
 def pratique(M, g, n):
     corps = "".join(f'<div style="border-top:2px solid {I}38;padding:.72em 0;font-weight:600;line-height:1.32">{e(t)}</div>' for t in g["pratique"])
     return page(titre("À savoir,", "Avant de partir", "left:64px;top:84px", 220, 760, 104, I, J) + Y.logo("right:60px;top:92px", 130) + fit(corps, f"left:64px;right:64px;top:350px;color:{I}", 770, 45, 32) + Y.bloc("Une question ? Écris à @visitedjerba", f"left:64px;bottom:64px;color:{J};font-size:38px;font-weight:700") + Y.bloc(f"{n}/{n}", f"right:60px;bottom:66px;color:{I};font-size:28px;font-weight:700"), N)
@@ -74,7 +74,7 @@ def main(racine, mots=()):
             S.append(dict(mot=m, titre=g["titre"].replace(" /", ""), public=g["public"], reponse=rep, pdf=f"Visit-Djerba-{m}.pdf", lien="", pages=[], post=[f"{m}-post-{i}.jpg" for i in (1, 2, 3)], legende=g["legende"] + "\n\n" + g["tags"],
                 alt=f'{g["titre"].replace(" /", "")}. {g["sous"]}. Guide Visit Djerba à recevoir en commentant {m}.', sources=g["sources"], date=str(d), heure="19:00"))
             if mots and m not in mots: continue
-            P = {f"{m}-post-1": couverture(M, g, True), f"{m}-post-2": etape(M, g, g["pages"][0], 2, 3), f"{m}-post-3": appel(M, g)}
+            P = {f"{m}-post-1": couverture(M, g, True), f"{m}-post-2": etape(M, g, g["pages"][0], 2, 3, K[m][0] if "|" in K[m][0] else ""), f"{m}-post-3": appel(M, g)}
             n = pdf(M, g, ICI / "pdf" / f"Visit-Djerba-{m}.pdf", t); (Path(t) / f"{m}.html").unlink(); ko += [m] * (not 5 <= n <= 10)
             for k, h in P.items(): Path(t, k + ".html").write_text(h, "utf-8")
         if ko: raise SystemExit(f"a corriger : {ko}")

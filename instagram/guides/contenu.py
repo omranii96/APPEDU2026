@@ -70,10 +70,10 @@ Un week-end à Djerba, c’est suffisant ? Par quoi commencer ? Quel jour pour l
 Garde-la pour le jour où tu trouves un billet.""", "#WeekendDjerba #Djerba #DjerbaEn2Jours #Djerbahood #HoumtSouk", ["FA-018", "FA-019", "FA-021", "FA-023", "FA-024", "FA-025", "FA-026", "FA-027", "FA-029", "FA-030", "FA-032", "FA-035", "FB-028"])
 
 G("ECLIPSE", "L’éclipse, / le 2 août 2027", "Le guide pour la voir à Djerba", "Éclipse totale de 2027", "1111", [
- ("463", "L’heure,", "Lundi 2 août 2027", [("8 h 56", "La Lune commence à passer devant le Soleil. Lunettes sur les yeux dès que tu regardes."), ("10 h 09", "Le Soleil est entièrement caché. Tu peux enlever tes lunettes, seulement maintenant."), ("Vers 10 h 14", "Remets tes lunettes dès le premier rayon, sans attendre l’heure."), ("11 h 32", "C’est fini : tu peux ranger tes lunettes.")]),
+ ("463", "L’heure,", "Lundi 2 août 2027", [("8 h 56", "La Lune commence à passer devant le Soleil. Lunettes sur les yeux dès que tu regardes."), ("Vers 10 h 09", "Quand le Soleil est entièrement caché, et pas avant, tu peux enlever tes lunettes."), ("Vers 10 h 14", "Remets tes lunettes dès le premier rayon, sans attendre l’heure."), ("11 h 32", "C’est fini : tu peux ranger tes lunettes.")]),
  ("1454@40,50", "Ta matinée,", "Où te mettre", [("Le lieu", "Une plage ou un terrain dégagé vers l’est. À 10 h, le Soleil est de ce côté, déjà haut."), ("L’heure", "Installe-toi avant 8 h 30, avec de l’ombre et de l’eau. En août, il fait déjà chaud."), ("La route", "Dors sur l’île la veille. Le bac d’Ajim peut demander jusqu’à trois heures d’attente en haute saison.")])],
  ["Lunettes d’éclipse ISO 12312-2 pendant toutes les phases partielles. Des lunettes de soleil ne protègent pas.", "Tu les enlèves seulement quand le Soleil est entièrement caché, entre 4 min 33 et 4 min 51 selon l’endroit, et tu les remets dès le premier rayon.", "Avec des enfants : un adulte garde les yeux sur eux et vérifie leurs lunettes.", "Achète tes lunettes avant de partir. Marquage CE, et pas de rayure.", "Ce lundi-là : marché à Houmt Souk le matin, Djerba Explore fermé."],
- """À quelle heure est l’éclipse du 2 août 2027 à Djerba ? À 10 h 09, le Soleil sera entièrement caché.
+ """À quelle heure est l’éclipse du 2 août 2027 à Djerba ? À Houmt Souk, le Soleil sera entièrement caché vers 10 h 09. Ailleurs, l’éclipse peut rester partielle : garde tes lunettes.
 
 Commente ECLIPSE et on t’envoie le guide en message.
 
