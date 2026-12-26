@@ -231,7 +231,7 @@ C | =C08 | |
 R | 95:4 96:4 | | La route du retour, quand il fait encore bon.
 P | WM-108 | | Combien de marches ? Personne n'a jamais compté.
 W47
-P | 009 | | Le poisson a trouvé sa place au soleil.
+P | N826 | | Elle regarde passer tout le village.
 C | WMP-001=Fil après fil.; WMP-004; WMP-007; WM-099 | | Compte les fils. Bon courage.
 R | 166:4 168 | | On rentre. Enfin, on dit ça depuis une heure. | reel vague
 R | 97 83:3 | | Fais-la écouter à quelqu'un qui a froid.

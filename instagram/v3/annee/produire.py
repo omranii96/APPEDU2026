@@ -12,8 +12,7 @@ def reel(f, V, sons):
     P = json.loads((ICI / "plans.json").read_text()); L = []
     for i, s in f["plans"]:
         k, a, b, h, bb = P[i]; o = dict(haut=h, bas=bb) | ZOOM.get(i, {}); d = min(s or 99, b - a); L.append([video(k, V), a, round(a + d, 2), o])
-    d = sum(p[2] - p[1] for p in L); m = f["mots"]; w = m.split(" "); mil = (len(w) + 1) // 2
-    if len(m) > 13 and len(w) > 2: m = " ".join(w[:mil]) + "<br>" + " ".join(w[mil:]) if len(m) < 27 else "<br>".join(__import__("textwrap").wrap(m, 15, break_long_words=False))
+    d = sum(p[2] - p[1] for p in L); m = f["mots"]
     fin = round(min(d - .1, 3.2), 2); r = dict(id=f["id"], plans=L, cadre=f["cadre"], fond=f["fond"], textes=[["phrase" if f["cadre"] else "titre", m, .15, fin]] if m else [])
     a = sons.get(f["id"]) or (None if TERRE & {i for i, _ in f["plans"]} else sons.get("mer"))
     return r | (dict(ambiance=a, depart=int(f["id"][:4]) * 7 % 24) if a else {})
@@ -25,7 +24,7 @@ if __name__ == "__main__":
         for f in F:
             if "slides" not in f: continue
             f["slides"] = [s | dict(photo=pool.get(s["photo"], s["photo"])) | (dict(pos=POS[s["photo"]]) if s["photo"] in POS else {}) for s in f["slides"]]; L.append(f)
-        j = D / f"_{'-'.join(a.ids) or 'tout'}.json"; j.write_text(json.dumps(L, ensure_ascii=False)); subprocess.run([sys.executable, str(V3 / "gabarits/cadres.py"), str(j), "--photos", str(Path(pool["155"]).parent), "--dest", str(D)], check=True); j.unlink()
+        j = D / f"_{'-'.join(a.ids) or 'tout'}.json"; j.write_text(json.dumps(L, ensure_ascii=False)); subprocess.run([sys.executable, str(V3 / "gabarits/charte.py"), str(j), "--photos", str(Path(pool["155"]).parent), "--dest", str(D)], check=True); j.unlink()
     else:
         import montage as M; from concurrent.futures import ThreadPoolExecutor
         V = [Path(x) for x in a.videos.split(",")]; sons = json.loads(Path(a.son).read_text()) if a.son else {}
