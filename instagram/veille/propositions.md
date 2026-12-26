@@ -74,6 +74,8 @@ Images prêtes dans `reveillon/images/`, à refaire avec `python3 reveillon/stor
 | `5-el-fondouk.jpg` | El Fondouk | la cour sous les étoiles | 30 décembre |
 | `6-dar-el-bhar.jpg` | Dar El Bhar | la mer sous la lune | 30 décembre |
 
+**Validé par le propriétaire le 26 décembre 2026 : « Tout est validé »**, en réponse à la question sur les six images, les numéros du Radisson et du Castille, le programme et les heures de publication (15 h 10 et 22 h 10, les 28, 29 et 30 décembre, dans l'ordre du tableau). Le tableau ci-dessous garde l'état des recherches faites avant cet accord.
+
 **Vérification des numéros, 26 décembre 2026.** Heures, artistes et numéros viennent tous d'une seule page par lieu, sur sortiradjerba.com. Aucune page officielle d'un lieu n'a été lue. « Tous ont confirmé » (propriétaire) ne précise pas si les numéros, les heures et les artistes sont compris.
 
 | Lieu | Numéro affiché | Retrouvé ailleurs ? |
