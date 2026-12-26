@@ -66,3 +66,6 @@ Le propriétaire a demandé la publication automatique de 2027 et, tous les jour
 Le propriétaire a fait supprimer le premier carrousel : la météo doit être celle du jour, pas du lendemain, et la légende doit dire ce que montrent les images, sans accroche hors sujet. Météo et vols sont donc ceux du jour, avec les pharmacies de la nuit.
 
 Le même jour : ce qui n'est pas confirmé n'apparaît pas, et on n'écrit pas « pas confirmé ». Plus de sources, ni sur les images ni dans la légende. Restent en légende les deux crédits imposés par la licence CC BY : météo (MET Norway) et photo.
+
+## 26 décembre 2026 : tous les jours, aujourd'hui et demain
+Demande du propriétaire : stories et publication chaque jour, avec aujourd'hui et demain. À midi : le carrousel (météo des deux jours, pharmacies de cette nuit, vols à venir, vols de demain) et trois stories (météo du jour, météo de demain, pharmacies). Les pharmacies de demain ne sont pas annoncées : le site ne les donne que le jour même. Si le carrousel dépasse dix images, les vols du jour sautent. `suivi.csv` note le nombre d'abonnés chaque jour. Objectif du propriétaire : +20 000 abonnés d'ici mars 2027 (départ : 25 554). Jamais d'abonnés achetés ni de robots.

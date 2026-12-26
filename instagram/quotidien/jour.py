@@ -1,6 +1,6 @@
 """Prepare les 8 rubriques d'une journee. Ne publie rien.
 python3 jour.py                     aujourd'hui (heure de Djerba)
-python3 jour.py --midi              le rendez-vous quotidien : le carrousel (meteo et vols du jour, pharmacies de cette nuit), puis les adresses de demain
+python3 jour.py --midi              le rendez-vous quotidien : le carrousel (meteo et vols d'aujourd'hui et de demain, pharmacies de cette nuit), puis les adresses de demain
 python3 jour.py --publications toutes   le lot de donnees/publications.json (ou des identifiants : ajim quiz...)
 python3 jour.py --date 2026-12-26   une date      |  --demo : exemples fictifs, tamponnes EXEMPLE
 Sortie : sortie/AAAA-MM-JJ/*.jpg + legendes.json ; code 1 s'il manque une rubrique."""
@@ -64,7 +64,12 @@ def preparer(j, demo=False, seules=None, sauf=()):
 def carrousel(auj):
     D, manque = {}, {}; out = ICI / "sortie" / f"{auj}-carrousel"; out.mkdir(parents=True, exist_ok=True)
     for f in out.glob("*.*"): f.unlink()
-    for nom, f in (("meteo", lambda: Q.meteo(auj)), ("arrivees", lambda: C.vols(auj, "arrivees")), ("departs", lambda: C.vols(auj, "departs")), ("pharmacies", lambda: C.pharmacies(auj))):
+    dem = auj + timedelta(days=1)
+    def reste(s):
+        d = C.vols(auj, s); d["vols"] = K.a_venir(d["vols"], f"{C.maintenant():%H:%M}")
+        if not d["vols"]: raise Q.Absente("plus aucun vol aujourd’hui")
+        return d
+    for nom, f in (("meteo", lambda: Q.meteo(auj)), ("meteo2", lambda: Q.meteo(dem)), ("arrivees", lambda: reste("arrivees")), ("departs", lambda: reste("departs")), ("arrivees2", lambda: C.vols(dem, "arrivees")), ("departs2", lambda: C.vols(dem, "departs")), ("pharmacies", lambda: C.pharmacies(auj))):
         try: D[nom] = f()
         except Q.Absente as x: manque[nom] = str(x)
         except Exception as x: manque[nom] = f"source modifiée ou illisible, rubrique écartée par prudence ({type(x).__name__}: {x})"

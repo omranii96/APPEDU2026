@@ -56,14 +56,18 @@ class T(unittest.TestCase):
     def test_carrousel(self):
         v = lambda n: dict(vols=[dict(heure="08:00", ville="Lyon", compagnie="c", vol=f"AB{i}Z", statut="") for i in range(n)], source="s", releve="r")
         with le(V): ph = C.pharmacies(V, NUIT, GARDE)
-        me = dict(ciel="pluie", max=17, moments=[], infos=[], conseil="c"); D = dict(meteo=me, arrivees=v(20), departs=v(21), pharmacies=ph)
-        self.assertEqual(len(K.composer(D, J)), 7); self.assertEqual(len(K.composer({**D, "arrivees": v(36), "departs": v(48)}, J)), 10)
-        for x in ({**D, "arrivees": v(60), "departs": v(60)}, dict(meteo=me)):
+        me = dict(ciel="pluie", max=17, moments=[], infos=[("Vent", "20 km/h, nord")], conseil="c"); D = dict(meteo=me, arrivees=v(20), departs=v(21), pharmacies=ph)
+        self.assertEqual(len(K.composer(D, J)), 7); self.assertEqual(len(K.composer({**D, "meteo2": me, "arrivees2": v(30), "departs2": v(16)}, J)), 10)
+        for x in ({**D, "arrivees2": v(60), "departs2": v(60)}, dict(meteo=me)):
             with self.assertRaises(Q.Absente): K.composer(x, J)
         sans = {k: x for k, x in D.items() if k != "pharmacies"}; self.assertNotIn("harmacie", "".join(K.composer(sans, J)) + K.legende(sans, J)); self.assertLess(len(K.legende(D, J)), 2200)
         t = "".join(K.composer(D, J)) + K.legende(D, J); [self.assertNotIn(x, t) for x in ("confirmée", "Source", "OACA", "pharmaciedegarde")]
         self.assertTrue(all("height:1350px" in h for h in K.composer(D, J)))
-        t = "".join(K.composer(D, J)) + K.legende(D, J); self.assertNotIn("emain", t); self.assertTrue(K.legende(D, J).startswith("Aujourd’hui à Djerba, samedi 26 décembre : la météo, les arrivées, les départs et les pharmacies de cette nuit."))
+        t = "".join(K.composer(D, J)) + K.legende(D, J); self.assertNotIn("emain", t); self.assertTrue(K.legende(D, J).startswith("Djerba, aujourd’hui : la météo, les vols et les pharmacies de cette nuit."))
+        E = {**D, "meteo2": me, "arrivees2": v(40), "departs2": v(40)}; h = "".join(K.composer(E, J)); self.assertNotIn("arrivees", E); self.assertNotIn("à venir", h); self.assertIn("dimanche 27 décembre", h); self.assertIn("aujourd’hui et demain", K.legende(E, J))   # l'ete : trop d'images, on garde demain
+    def test_vols_a_venir(self):
+        V = [dict(heure=h, statut=s) for h, s in (("08:00", ""), ("11:00", "Prévu 12:30"), ("11:10", "Retardé"), ("11:39", ""), ("11:40", ""), ("23:50", "Prévu 00:40"))]
+        self.assertEqual([v["heure"] for v in K.a_venir(V, "11:40")], ["11:00", "11:10", "11:40", "23:50"])
     def test_meteo_lancee_a_midi(self):
         d = json.loads(brut()); d["properties"]["timeseries"] = d["properties"]["timeseries"][12:]
         self.assertEqual([m["nom"] for m in Q.meteo(J, json.dumps(d))["moments"]], ["Après-midi", "Soir"])

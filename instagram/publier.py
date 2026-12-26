@@ -31,9 +31,9 @@ def midi(now):
     if max(ages) > AGE_MIDI: raise Stop("carrousel trop ancien : relance quotidien/jour.py --midi")
     if not 3 <= len(F) <= 10: raise Stop(f"{len(F)} image(s) : trop de rubriques manquent, on ne publie pas")
     if not 10 <= now.hour < 17: raise Stop("hors de la plage 10 h - 17 h")
-    return [dict(id=f"midi-{now.date()}", format="Carrousel", legende=(d / "legende.txt").read_text("utf-8").strip(), fichiers=F, alt=f"Visit Djerba, infos du {now:%d/%m/%Y} : météo et vols du jour" + (", pharmacies de cette nuit" if "Pharmacies" in (d / "legende.txt").read_text("utf-8") else ""))]
+    return [dict(id=f"midi-{now.date()}", format="Carrousel", legende=(d / "legende.txt").read_text("utf-8").strip(), fichiers=F, alt=f"Visit Djerba, infos du {now:%d/%m/%Y} : météo et vols d'aujourd'hui et de demain" + (", pharmacies de cette nuit" if "Pharmacies" in (d / "legende.txt").read_text("utf-8") else ""))]
 def stories(now):
-    F = [f for n in ("meteo", "pharmacies") if (f := ICI / "quotidien/sortie" / f"{now.date()}-stories" / f"{n}.jpg").exists()]
+    F = [f for n in ("meteo", "meteo-demain", "pharmacies") if (f := ICI / "quotidien/sortie" / f"{now.date()}-stories" / f"{n}.jpg").exists()]
     if not F: raise Stop("les stories d'aujourd'hui n'existent pas : lance d'abord quotidien/stories.py")
     if any(now - datetime.fromtimestamp(f.stat().st_mtime, TUNIS) > AGE_MIDI for f in F): raise Stop("stories trop anciennes : relance quotidien/stories.py")
     return [dict(id=f"story-{now.date()}-{f.stem}", format="Story", legende="", fichiers=[f], alt="") for f in F]
@@ -77,6 +77,10 @@ def publier(p, now):
         except RuntimeError: pass
         return J[p["id"]].get("lien", mid)
     finally: shutil.rmtree(d, ignore_errors=True); pousser(f"Journal {p['id']}")
+def suivi(now):
+    """Une ligne par jour : le nombre d'abonnes, pour voir ce qui marche."""
+    f = ICI / "suivi.csv"; t = f.read_text("utf-8") if f.exists() else "date;abonnes;publications\n"
+    if f"{now.date()};" not in t: r = call(ACCOUNT, fields="followers_count,media_count"); f.write_text(t + f"{now.date()};{r['followers_count']};{r['media_count']}\n", "utf-8")
 def lancer(L, now, apply):
     J, code = journal(), 0
     if not L: print("Rien à publier maintenant."); return 0
@@ -91,5 +95,8 @@ if __name__ == "__main__":
     A = argparse.ArgumentParser(); A.add_argument("quoi", choices=["midi", "story", "annee"]); A.add_argument("--stock", help="dossier local, a la place du depot prive"); A.add_argument("--apply", action="store_true"); A.add_argument("--now", help="simulation seulement"); a = A.parse_args()
     if a.now and a.apply: A.error("--now est réservé à la simulation")
     now = datetime.fromisoformat(a.now).replace(tzinfo=TUNIS) if a.now else datetime.now(TUNIS); ret = ICI / "v3/annee/retirees.txt"
+    if a.apply:
+        try: suivi(now)
+        except Exception as e: print("Suivi des abonnés non noté :", e)
     try: sys.exit(lancer(midi(now) if a.quoi == "midi" else stories(now) if a.quoi == "story" else annee(now, a.stock, ret.read_text().split() if ret.exists() else ()), now, a.apply))
     except Stop as e: print("ARRÊT :", e); sys.exit(1)

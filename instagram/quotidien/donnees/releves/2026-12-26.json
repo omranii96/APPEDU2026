@@ -1,6 +1,6 @@
 {
  "vols-arrivees": {
-  "releve": "2026-12-26T13:08+01:00",
+  "releve": "2026-12-26T13:41+01:00",
   "source": "https://www.oaca.nat.tn/vols/api/flight/filter",
   "niveau": "officiel",
   "nombre": 20,
@@ -46,7 +46,7 @@
     "numVol": "UG002"
    },
    {
-    "commentaire": "",
+    "commentaire": "En avance 14:00",
     "aeroport": "DJERBA",
     "direction": "FRANKFURT",
     "heure": "14:15",
@@ -54,7 +54,7 @@
     "numVol": "BJ2609"
    },
    {
-    "commentaire": "En avance 14:41",
+    "commentaire": "En avance 14:51",
     "aeroport": "DJERBA",
     "direction": "BRUXELLES",
     "heure": "15:10",
@@ -168,7 +168,7 @@
   ]
  },
  "vols-departs": {
-  "releve": "2026-12-26T13:08+01:00",
+  "releve": "2026-12-26T13:41+01:00",
   "source": "https://www.oaca.nat.tn/vols/api/flight/filter",
   "niveau": "officiel",
   "nombre": 21,
@@ -270,7 +270,7 @@
     "numVol": "BJ4512"
    },
    {
-    "commentaire": "",
+    "commentaire": "Enregistrement",
     "aeroport": "DJERBA",
     "direction": "LYON ",
     "heure": "16:30",
@@ -344,7 +344,7 @@
   ]
  },
  "pharmacies": {
-  "releve": "2026-12-26T13:23+01:00",
+  "releve": "2026-12-26T13:41+01:00",
   "sources": [
    "https://www.pharmaciedegarde.tn/medenine/",
    "https://djerba.com.tn/fr/services/health/pharmacies"
