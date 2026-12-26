@@ -5,7 +5,7 @@
 ## Les règles
 1. **On prépare avant de publier.** Si le guide n'est pas fini, la publication attend.
 2. **On envoie exactement ce qui est promis**, sans demander de suivre le compte ni d'identifier quelqu'un.
-3. **L'essentiel tient dans le premier message.** Meta autorise un seul message après un commentaire, dans les 7 jours. La suite n'est possible que si la personne répond, dans les 24 heures. `publier.py` limite le texte à 880 octets, soit environ 800 signes, et les messages du compte ne contiennent pas de lien. Un message type : la liste utile, puis « Réponds OUI et on t'envoie les images à garder ».
+3. **L'essentiel tient dans le premier message.** Meta autorise un seul message après un commentaire, dans les 7 jours. La suite n'est possible que si la personne répond, dans les 24 heures. `envois.py` envoie donc un texte avec le lien du PDF, puis le PDF en pièce jointe si la personne écrit. Le guide doit exister en PDF avant la publication.
 4. **La publication est utile sans commenter.** Instagram recommande moins les contenus qui réclament des réactions sans rien apporter. Un carrousel qui donne déjà trois vraies infos limite ce risque, sans le supprimer.
 5. **Une par semaine**, deux au plus.
 
@@ -13,7 +13,7 @@
 
 | N° | Mot | Promesse exacte : « Commente … et on t'envoie … » | À préparer avant | Pour qui | État |
 |---|---|---|---|---|---|
-| 1 | FOND | 5 fonds d'écran de Djerba pour ton téléphone | 5 photos verticales du propriétaire, sans crédit d'un tiers, sans texte. Elles partent après la réponse « OUI » : l'écrire dans la légende | Tout le monde, surtout ceux qui sont loin | À vérifier : droits de chaque photo |
+| 1 | FOND | 5 fonds d'écran de Djerba pour ton téléphone | 5 photos verticales du propriétaire, sans crédit d'un tiers, sans texte. Un PDF ne suffit pas pour un fond d'écran : prévoir l'envoi des images elles-mêmes | Tout le monde, surtout ceux qui sont loin | À vérifier : droits de chaque photo |
 | 2 | MOIS | la température de l'air et de la mer à Djerba, mois par mois | Tableau de 12 lignes, « moyennes, pas une prévision ; mer mesurée au large » | Ceux qui choisissent leurs dates | Prêt |
 | 3 | VALISE | la liste à cocher pour une semaine à Djerba | Une liste été, une liste hiver | Première visite, familles | À vérifier : les deux listes sont à écrire |
 | 4 | SOUK | trois idées d'achats au souk, avec les jours de marché à garder | Houmt Souk lundi et jeudi, Midoun vendredi, le matin ; trois idées d'achats | Voyageurs, gens de passage | Prêt |
@@ -42,7 +42,7 @@
 | 27 | SOUVENIR | 7 idées de cadeaux à rapporter de Djerba et où les trouver | Poterie, couffin, tapis, épices… ; dire comment les emballer | Voyageurs en fin de séjour | À vérifier : deux idées à compléter |
 | 28 | OISEAUX | la fiche de 5 oiseaux à voir en hiver à Djerba | Flamant, héron cendré, spatule, aigrette garzette, cormoran : photo et signe pour les reconnaître | Familles, amoureux de la nature | À vérifier : signes de reconnaissance et crédits photo, avant la fin février |
 | 29 | RAMADAN | ce qui change à Djerba pendant le ramadan quand on visite | Repas, horaires, tenue, politesse ; relu par une personne de l'île | Voyageurs de février et mars | À vérifier : relecture et date |
-| 30 | AID | une carte de vœux de Djerba à envoyer à ta famille | Une image en français, une en arabe, relues ; elles partent après la réponse « OUI » : l'écrire dans la légende | Familles, Tunisiens à l'étranger | À vérifier : arabe et date |
+| 30 | AID | une carte de vœux de Djerba à envoyer à ta famille | Une image en français, une en arabe, relues ; prévoir l'envoi des images elles-mêmes, pas seulement d'un PDF | Familles, Tunisiens à l'étranger | À vérifier : arabe et date |
 
 ## Deux légendes prêtes
 
