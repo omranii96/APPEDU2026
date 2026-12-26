@@ -1,6 +1,6 @@
 """Messages prives de @visitedjerba. Ce depot est public : aucun message, nom ou identifiant n'y est jamais enregistre.
   python3 messages.py                                     les nouveaux messages qui attendent une reponse
-  python3 messages.py veiller [MINUTES]                   regarde toutes les 40 s et s'arrete des qu'un message pas encore vu arrive (115 min au plus)
+  python3 messages.py veiller [MINUTES]                   envoie les guides demandes (voir envois.py), et s'arrete des qu'un autre message pas encore vu arrive (115 min au plus)
   python3 messages.py repondre ID_MESSAGE "texte" [--apply]   repond a ce message precis (sans --apply : simulation)
 Garde-fous : seulement les messages recus depuis DEBUT et il y a moins de 24 h (regle d'Instagram), seulement si personne n'a repondu depuis, un seul envoi, jamais de lien."""
 import json, re, sys, time
@@ -21,7 +21,13 @@ def attente(C, now):
         R.append(M)
     return R
 def lire():
-    r = call(f"{ACCOUNT}/conversations", platform="instagram", fields=CHAMPS, limit=25); return attente(r["data"], datetime.now(timezone.utc))
+    """Jusqu'a 100 conversations actives depuis 24 h : les envois de guides ne doivent pas cacher un message plus ancien."""
+    now, C, suite = datetime.now(timezone.utc), [], {}
+    for _ in range(4):
+        r = call(f"{ACCOUNT}/conversations", platform="instagram", fields=CHAMPS, limit=25, **suite); D = r["data"]; C += D; a = r.get("paging", {}).get("cursors", {}).get("after")
+        if not D or not a or not r["paging"].get("next") or not D[-1].get("updated_time") or now - quand(D[-1]["updated_time"]) > timedelta(hours=24): break
+        suite = {"after": a}
+    return attente(C, now)
 def refus(texte):
     if not texte.strip(): return "texte vide"
     if len(texte.encode()) > 900: return "texte trop long"
@@ -34,16 +40,21 @@ def repondre(mid, texte, apply):
     call(f"{ACCOUNT}/messages", post=True, recipient=json.dumps({"id": M[-1]["from"]["id"]}), message=json.dumps({"text": texte})); print("ENVOYÉ :", texte); return 0
 def neufs(L, vus): return [M for M in L if M[-1]["id"] not in vus]
 def veiller(minutes=115, pause=40):
-    fin = time.monotonic() + minutes * 60; pannes = 0
+    import envois
+    fin = time.monotonic() + minutes * 60; pannes = tour = 0; vus = {}
     while time.monotonic() < fin:
         try:
-            pannes = 0 if (L := lire()) is not None else pannes
-            if neufs(L, VUS.read_text().split() if VUS.exists() else []):
-                time.sleep(15); montrer(lire()); return 0   # laisse finir une rafale de messages
+            if tour % 3 == 0 and envois.passage(True, vus=vus, quoi=("commentaires",)): print("VEILLE ARRÊTÉE : limite ou accès Instagram"); return 1   # les commentaires toutes les 2 min
+            deja = VUS.read_text().split() if VUS.exists() else []
+            if neufs(lire(), deja):
+                time.sleep(15)   # laisse finir une rafale de messages
+                if envois.passage(True, quoi=("messages",)): print("VEILLE ARRÊTÉE : limite ou accès Instagram"); return 1
+                if neufs(L := lire(), deja): montrer(L); return 0
+            pannes = 0
         except Exception as x:
             pannes += 1
             if pannes >= 10: print("VEILLE ARRÊTÉE : Instagram injoignable :", x); return 1
-        time.sleep(pause)
+        tour += 1; time.sleep(pause)
     print("Veille terminée, aucun nouveau message."); return 0
 def montrer(L):
     print(f"{len(L)} message(s) à traiter")
