@@ -22,7 +22,7 @@ Le pack a raison sur le fond : partir de l'idée, bloquer ce dont on ignore les 
 | Photo, Story | aucun texte, ou 5 mots |
 | Carrousel | une idée par image, 15 mots au plus, souvent aucun |
 | Reel | 7 mots par écran, seulement s'ils servent |
-| Légende | 150 signes, crédit photo en plus |
+| Légende | Accroche de 150 signes, puis description, questions recherchées, mots-clés, crédit photo et 5 hashtags |
 
 Le moteur refuse tout contenu qui dépasse (`moteur/controles.py`, `sobriete`). Pas de sous-titre, d'encadré ni de ton de presse. Seule exception : le carrousel de midi, parce que des horaires et des numéros de pharmacie doivent se lire.
 
@@ -89,3 +89,13 @@ Validé par le propriétaire le 26/12/2026 (« Appliquer ce style ») pour le ca
 
 ## 26 décembre 2026 : la charte à deux voix, partout
 Le propriétaire a validé le nouveau style (« Appliquer ce style ») puis demandé de l'appliquer partout. Titre en deux voix (El Messiri puis Archivo en capitales), petit logo inchangé aux vraies couleurs, plume seulement comme virgule, pas de flamant décoratif. Les 288 images et 78 Reels de 2027 ont été refaits avec `gabarits/charte.py`. Le logo prend sa version claire ou sombre selon le fond ; jamais de bande jaune ni rose, où le soleil et le flamant du logo disparaissent.
+
+## Légendes trouvables, 26 décembre 2026
+
+Demande du propriétaire : penser toujours au référencement, aux questions que les gens posent, aux mots recherchés et à des hashtags très pertinents ; légende complète, avec un maximum de mots-clés.
+
+- Mots et questions : relevés dans les suggestions Google et YouTube (France) sur une centaine de recherches, le 26/12/2026. Aucun volume n'est affirmé : ces suggestions n'en donnent pas.
+- `v3/annee/seo.txt` : une description par publication (elle sert aussi de texte alternatif), et par sujet les hashtags, les questions et leurs réponses. `seo.py` assemble, `controler.py` vérifie et écrit le calendrier.
+- Hashtags : 5 au plus par publication, limite appliquée par Instagram depuis décembre 2025. Toujours #djerba et #tunisie, puis trois du sujet. L'API de recherche de hashtags demande une validation de Meta : aucun chiffre disponible.
+- Réponses sans prix, sans promesse, et renvoi au site officiel pour la sécurité et les papiers.
+- Carrousel de chaque jour : la légende répond aux mêmes questions avec les seules données du jour.

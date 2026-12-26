@@ -1,0 +1,439 @@
+# Referencement des legendes 2027. Recherches relevees le 26/12/2026 dans les suggestions Google et YouTube (France).
+# @theme | 3 hashtags propres au sujet (s'ajoutent a #djerba #tunisie : Instagram en accepte 5) | mots recherches
+# ? question tapee par les gens | reponse sure, sans prix ni promesse
+# identifiant | theme | ce que montre la publication, avec le lieu et les mots recherches (sert aussi de texte alternatif)
+
+@plage | #tunisia #plage #vacances | plage de Djerba, eau turquoise, mer Méditerranée, vacances en Tunisie
+? Quelle est la plus belle plage de Djerba ? | Les noms qui reviennent le plus : Sidi Mahrez, la Séguia, Aghir, Ras Rmel et Sidi Yati. Et toi, tu dirais laquelle ?
+? Quand se baigner à Djerba ? | De juin à octobre pour la plupart des gens. La mer passe d'environ 24 °C en juin à 28 °C en août.
+? Djerba, c'est quelle mer ? | La Méditerranée, dans le golfe de Gabès, au sud-est de la Tunisie.
+? Quelle plage à Djerba avec des enfants ? | Cherche du sable et une eau qui descend doucement, comme sur la côte nord-est, entre Sidi Mahrez et la Séguia. Et garde toujours un œil sur eux.
+? Où est la plage de Sidi Mahrez ? | Au nord-est de l'île, entre Houmt Souk et Midoun. C'est la grande plage de sable de la zone touristique.
+? Que mettre dans la valise pour la plage ? | Chapeau, crème solaire, chaussures d'eau pour les coins à rochers, et un pull léger pour le soir.
+
+@coucher | #tunisia #sunset #coucherdesoleil | coucher de soleil à Djerba, golden hour, bord de mer, fin de journée
+? Où voir le coucher de soleil à Djerba ? | Côté ouest, le soleil descend dans la mer : Sidi Jmour est le nom le plus cité, et la côte d'Ajim marche très bien aussi.
+? À quelle heure est le coucher de soleil à Djerba ? | Ça change chaque semaine. Regarde l'heure du jour dans ta météo et arrive une demi-heure avant.
+? Où est Sidi Jmour ? | Sur la côte ouest de Djerba : une petite mosquée blanche, des rochers, et le soleil en face le soir.
+? Que faire le soir à Djerba ? | Le coucher de soleil d'abord, puis un thé ou un dîner à Houmt Souk ou à la marina.
+? Comment réussir sa photo de coucher de soleil ? | Mets quelqu'un, un bateau ou un palmier devant le soleil, et reste dix minutes après : les couleurs montent encore.
+
+@street | #tunisia #streetart #djerbahood | Djerbahood, street art, village d'Erriadh, fresques, art de rue en Tunisie
+? C'est quoi Djerbahood ? | Un musée à ciel ouvert dans le village d'Erriadh, lancé en 2014 : environ 150 artistes de 30 nationalités ont peint les murs.
+? Où se trouve Djerbahood ? | À Erriadh, au centre de l'île, à quelques kilomètres au sud de Houmt Souk et tout près de la Ghriba.
+? Combien de temps pour visiter Djerbahood ? | Une à deux heures à pied en flânant. Le matin tôt ou en fin d'après-midi, la lumière est plus douce.
+? Faut-il un plan pour Djerbahood ? | Pas besoin : les fresques sont dans les ruelles du village. Des gens habitent là, alors on reste discret devant les portes.
+
+@portes | #tunisia #architecture #travelphotography | portes de Djerba, architecture djerbienne, murs blancs, bougainvilliers, villages de Tunisie
+? Où trouver les plus belles portes de Djerba ? | Dans les ruelles de Houmt Souk et d'Erriadh. Marche lentement et regarde les clous et les arches.
+? C'est quoi un houch djerbien ? | La maison traditionnelle de l'île : des murs blancs, peu d'ouvertures dehors, et toute la vie autour de la cour.
+? C'est quoi un menzel ? | Le domaine familial djerbien : la maison, le puits et les terres autour, avec oliviers et palmiers.
+? Pourquoi Djerba est au patrimoine mondial de l'UNESCO ? | Depuis 2023, pour sa façon d'occuper l'île : des quartiers dispersés, des mosquées et des lieux de culte partout.
+
+@maison | #tunisia #architecture #unesco | maison djerbienne, houch, menzel, architecture traditionnelle, patrimoine de Djerba
+? C'est quoi un houch djerbien ? | La maison traditionnelle de l'île, tournée vers sa cour. Dehors, des murs blancs. Dedans, l'ombre et la fraîcheur.
+? Djerba est classée à l'UNESCO ? | Oui, depuis septembre 2023, pour son habitat dispersé et ses lieux de culte.
+? Quelle différence entre houch et menzel ? | Le houch, c'est la maison. Le menzel, c'est tout le domaine : la maison, le puits, les arbres et les champs.
+? Peut-on dormir dans une maison djerbienne ? | Oui, plusieurs houchs sont devenus des maisons d'hôtes, surtout à Erriadh et autour de Houmt Souk et Midoun.
+
+@souk | #tunisia #souk #houmtsouk | souk de Djerba, marché de Houmt Souk, artisanat, souvenirs, que faire à Houmt Souk
+? Quel jour est le marché à Djerba ? | Houmt Souk le lundi et le jeudi, Midoun le vendredi. Viens le matin.
+? Que faire à Houmt Souk ? | Le souk, le fort Borj Ghazi Mustapha, le port, l'église Saint-Joseph et les petites places pour un café.
+? Quels souvenirs ramener de Djerba ? | Une poterie de Guellala, un couffin tressé, une couverture tissée ou des épices.
+? Faut-il négocier au souk ? | Oui, avec le sourire. Demande le prix, compare deux boutiques, et prends ton temps.
+
+@midoun | #tunisia #midoun #marche | marché de Midoun, souk de Djerba, village de Midoun, que faire à Midoun
+? Quel jour est le marché de Midoun ? | Le vendredi matin. C'est le plus fréquenté de l'île.
+? Que faire à Midoun ? | Le marché du vendredi, les cafés du centre, et l'ancienne huilerie souterraine.
+
+@epices | #tunisia #epices #tunisianfood | épices de Tunisie, cumin, harissa, marché de Djerba, cuisine tunisienne
+? Quelles épices ramener de Tunisie ? | Cumin, coriandre, carvi, et de la harissa. Demande à goûter et fais fermer le sachet devant toi.
+
+@poterie | #tunisia #poterie #guellala | poterie de Guellala, artisanat de Djerba, céramique, atelier de potier
+? Où acheter de la poterie à Djerba ? | À Guellala, le village des potiers, au sud de l'île. Tu peux souvent voir le potier travailler.
+? Que voir à Guellala ? | Les ateliers de poterie, le musée de Guellala sur la hauteur, et le coucher de soleil depuis là-haut.
+? Comment ramener une poterie en avion ? | Emballée dans tes vêtements, en bagage cabine si elle est petite. Demande du papier bulle à l'atelier.
+
+@tissage | #tunisia #tissage #artisanat | tissage de Djerba, laine, métier à tisser, couverture djerbienne, artisanat tunisien
+? Où voir du tissage à Djerba ? | À Houmt Souk et dans les villages, chez les tisserands qui travaillent encore la laine sur des métiers en bois.
+? Quel artisanat à Djerba ? | Le tissage de la laine, la poterie de Guellala, la vannerie et la bijouterie.
+
+@couffin | #tunisia #artisanat #couffin | couffin de Djerba, panier tressé, vannerie, chapeau de paille, souvenirs de Tunisie
+? Quel souvenir ramener de Djerba ? | Un couffin tressé : il sert dès le premier jour de plage, et encore au marché à la maison.
+
+@peche | #tunisia #fishing #boat | pêcheurs de Djerba, barques, port de pêche, filets, traditions de l'île
+? Où voir les bateaux de pêche à Djerba ? | Aux ports de Houmt Souk et d'Ajim, et sur les petites plages d'Aghir et de Sidi Jmour. Le matin, c'est plus vivant.
+? Où manger du poisson à Djerba ? | Autour des ports et au marché de Houmt Souk. Demande la pêche du jour et le prix au poids avant de commander.
+? Peut-on pêcher à Djerba ? | Des pêcheurs proposent des sorties en barque. Demande le prix, la durée et les gilets avant de monter.
+? C'est quoi la pêche à Djerba ? | Des barques, des filets, et des pièges en palmes ou en jarres pour le poulpe, un savoir-faire de l'île.
+
+@oiseaux | #tunisia #birdwatching #birds | oiseaux de Djerba, lagune, hérons, spatules, nature en Tunisie, Ras Rmel
+? Quels oiseaux voir à Djerba ? | Flamants roses, hérons, aigrettes, spatules, cormorans et petits échassiers, surtout en hiver.
+? Où observer les oiseaux à Djerba ? | Sur les lagunes et à marée basse, vers Ras Rmel et le long des côtes calmes. Prends des jumelles et reste loin.
+? Que faire à Djerba en hiver ? | Regarder les oiseaux, marcher sur les plages vides, visiter les villages et le souk sans la foule.
+? Comment photographier les oiseaux sans les déranger ? | Zoom, patience, et pas de drone. S'ils lèvent la tête, c'est que tu es trop près.
+
+@flamants | #tunisia #flamingo #flamantrose | flamants roses de Djerba, île aux flamants, Ras Rmel, nature en Tunisie
+? Quand voir les flamants roses à Djerba ? | Plutôt en hiver, à Ras Rmel et dans les lagunes. Ils sont sauvages : leur présence n'est jamais garantie.
+
+@fort | #tunisia #houmtsouk #histoire | fort de Houmt Souk, Borj Ghazi Mustapha, Borj El Kebir, monument de Djerba, visite
+? Quel monument visiter à Houmt Souk ? | Le fort Borj Ghazi Mustapha, aussi appelé Borj El Kebir, face à la mer et à deux pas du port.
+? Que voir près du fort de Houmt Souk ? | Le port juste à côté, puis le souk et l'église Saint-Joseph, à pied.
+
+@mosquee | #tunisia #mosque #architecture | mosquées de Djerba, mosquée Fadhloun, architecture ibadite, patrimoine UNESCO
+? Quelle mosquée visiter à Djerba ? | La mosquée Fadhloun, entre Houmt Souk et Midoun : murs blancs, contreforts, allure de petit fort.
+? Y a-t-il une mosquée souterraine à Djerba ? | Oui, à Sedouikech. On ne voit presque que les dômes au milieu des oliviers.
+
+@ghriba | #tunisia #ghriba #patrimoine | synagogue de la Ghriba, Erriadh, histoire de Djerba, patrimoine, visite
+? Comment visiter la Ghriba à Djerba ? | Épaules et genoux couverts, tête couverte, et une pièce d'identité pour le contrôle à l'entrée. Pas de visite pendant le shabbat.
+? Où est la synagogue de la Ghriba ? | À Erriadh, au centre de l'île, tout près des fresques de Djerbahood.
+? Quand a lieu le pèlerinage de la Ghriba ? | Au printemps, pour la fête de Lag Ba'omer. La date change chaque année.
+
+@eglise | #tunisia #houmtsouk #patrimoine | église Saint-Joseph, Houmt Souk, patrimoine de Djerba, que visiter à Djerba
+? Y a-t-il une église à Djerba ? | Oui, l'église Saint-Joseph, à Houmt Souk, à quelques minutes à pied du souk.
+
+@cuisine | #tunisia #tunisianfood #couscous | cuisine djerbienne, couscous au poisson, riz djerbien, spécialités de Djerba, où manger
+? Que manger à Djerba ? | Le riz djerbien cuit à la vapeur, le couscous au poisson, le poulpe, la brik, et des salades bien relevées.
+? C'est quoi le riz djerbien ? | Du riz cuit à la vapeur avec des légumes, des herbes, des épices et de la viande. Chaque famille a sa recette.
+? Quel est le plat typique de Djerba ? | Le riz djerbien et le couscous au poisson se disputent la place. Choisis ton camp.
+
+@resto | #tunisia #tunisianfood #restaurant | restaurant à Djerba, manger face à la mer, poisson grillé, où manger à Djerba
+? Où manger à Djerba ? | Poisson grillé près des ports, tables les pieds dans le sable à Midoun et à la Séguia, petites adresses à Houmt Souk.
+? Où manger du poisson à Djerba ? | Près des ports de Houmt Souk et d'Ajim. Demande la pêche du jour et le prix au poids avant de commander.
+? Que manger à Djerba ? | Poisson grillé, poulpe, riz djerbien, couscous au poisson et brik à l'œuf.
+
+@the | #tunisia #tea #tunisianfood | thé à la menthe, café à Djerba, tradition tunisienne, pause thé
+? Où boire un thé à Djerba ? | Sur les places de Houmt Souk, dans les cafés d'Erriadh, ou face à la mer au coucher du soleil.
+
+@beignet | #tunisia #tunisianfood #streetfood | bambalouni, beignet tunisien, street food tunisienne, plage de Djerba
+? C'est quoi le beignet tunisien ? | Le bambalouni : un anneau de pâte frit devant toi, roulé dans le sucre, à manger tout de suite.
+
+@cheval | #tunisia #horse #horseriding | balade à cheval à Djerba, cheval sur la plage, excursion, activité à Djerba
+? Où faire du cheval à Djerba ? | Sur les plages de la zone touristique et autour de Midoun. Le matin tôt ou au coucher du soleil, il fait meilleur.
+? Combien coûte une balade à cheval à Djerba ? | Demande toujours le prix, la durée et le casque avant de monter, et compare deux clubs.
+? Balade à cheval à Djerba quand on débute ? | Dis-le tout de suite : on te donnera un cheval calme et on restera au pas.
+? Quelle activité faire à Djerba en couple ? | Une balade à cheval au coucher du soleil sur la plage, puis un poisson grillé.
+
+@dromadaire | #tunisia #camel #dromadaire | balade à dromadaire, dromadaire sur la plage, activité à Djerba, chameau en Tunisie
+? Chameau ou dromadaire en Tunisie ? | Une seule bosse : c'est un dromadaire. Même si tout le monde dit chameau.
+? Où faire une balade à dromadaire à Djerba ? | Sur la plage, surtout en fin de journée. Demande le prix et la durée avant de monter.
+? Comment choisir sa balade à dromadaire ? | Regarde l'animal : il doit être calme, en bonne santé et avoir de l'ombre et de l'eau.
+
+@quad | #tunisia #quad #adventure | quad à Djerba, buggy, excursion, piste, activité à Djerba, coucher de soleil
+? Où faire du quad à Djerba ? | Au départ de Midoun et d'Aghir, sur les pistes de l'intérieur et vers la mer.
+? Combien coûte le quad à Djerba ? | Ça dépend de la durée et du nombre de places. Demande le prix total, le casque et l'assurance avant de partir.
+? Que prendre pour une sortie en quad ? | Lunettes, foulard, chaussures fermées et de l'eau. La poussière, elle, est offerte.
+? Quad ou buggy à Djerba ? | Le quad si tu aimes piloter seul, le buggy si tu veux rire à deux.
+
+@bateau | #tunisia #boat #excursion | excursion en bateau à Djerba, bateau pirate, catamaran, île aux flamants, sortie en mer
+? Où prendre le bateau pirate à Djerba ? | À la marina de Houmt Souk. Il part vers Ras Rmel, qu'on appelle l'île aux flamants.
+? Que faire en mer à Djerba ? | Bateau pirate, catamaran, sortie dauphins, ou une petite barque avec un pêcheur.
+? L'excursion en bateau à Djerba vaut le coup ? | Pour la baignade au large et l'ambiance, oui. Demande ce qui est compris : repas, boissons, transfert.
+? Que prendre pour une sortie en mer ? | Crème, chapeau, serviette, un coupe-vent, et de quoi garder ton téléphone au sec.
+
+@dauphins | #tunisia #dolphin #boat | dauphins à Djerba, sortie en mer, excursion dauphins, Méditerranée
+? Peut-on voir des dauphins à Djerba ? | Oui, au large, en bateau. Ils sont sauvages : certains jours tu les vois, d'autres non.
+? Comment choisir une sortie dauphins ? | Prends un bateau qui coupe le moteur, garde ses distances et ne les poursuit pas.
+
+@parachute | #tunisia #parasailing #adventure | parachute ascensionnel à Djerba, sports nautiques, activité à Djerba, vue sur la mer
+? Où faire du parachute ascensionnel à Djerba ? | Aux bases nautiques des plages de la zone touristique, vers Sidi Mahrez et la Séguia.
+? Que faire à Djerba quand on aime les sensations ? | Parachute ascensionnel, jet-ski, quad et kitesurf.
+? Le parachute ascensionnel, combien de temps ? | Quelques minutes en l'air. Demande le prix, la durée et le gilet avant de t'attacher.
+
+@jetski | #tunisia #jetski #watersports | jet-ski à Djerba, sports nautiques, activité à Djerba, mer turquoise
+? Où faire du jet-ski à Djerba ? | Aux bases nautiques des plages de Midoun. Demande le prix, la durée et le gilet avant de partir.
+
+@kite | #tunisia #kitesurf #kitesurfing | kitesurf à Djerba, lagon, vent, spot de kite en Tunisie, école de kitesurf
+? Quand faire du kitesurf à Djerba ? | Du printemps à l'automne. L'été, le vent se lève surtout l'après-midi. Le lagon est peu profond, pratique pour débuter.
+
+@crocodiles | #tunisia #crocodile #famille | crocodiles de Djerba, parc Djerba Explore, sortie en famille, que faire avec des enfants
+? Où voir des crocodiles à Djerba ? | Au parc Djerba Explore, à côté du phare de Taguermess : environ 400 crocodiles du Nil, un village et le musée Lalla Hadria.
+
+@musee | #tunisia #guellala #musee | musée de Guellala, traditions de Djerba, mariage djerbien, que visiter à Djerba
+? Quel musée visiter à Djerba ? | Le musée de Guellala pour les traditions, le musée Lalla Hadria pour l'art, et celui de Houmt Souk pour l'histoire de l'île.
+? Que faire à Guellala ? | Les potiers, le musée sur la hauteur, et la vue sur la mer en fin de journée.
+
+@phare | #tunisia #lighthouse #phare | phare de Taguermess, Djerba, côte est, Djerba Explore
+? Où est le phare de Djerba ? | À Taguermess, sur la côte est, près de Midoun et du parc Djerba Explore. Le phare est en service et ne se visite pas.
+
+@bac | #tunisia #ferry #roadtrip | bac de Djerba, ferry Ajim Jorf, traversée, aller à Djerba en voiture
+? Comment prendre le bac de Djerba ? | Entre Jorf, sur le continent, et Ajim, sur l'île. La traversée est courte, mais l'attente peut être longue l'été.
+? Peut-on aller à Djerba en voiture ? | Oui : par le bac entre Jorf et Ajim, ou par la chaussée d'El Kantara, du côté de Zarzis.
+
+@route | #tunisia #roadtrip #voyage | route de Djerba, aéroport Djerba-Zarzis, arriver à Djerba, taxi, retour au bled
+? Comment se déplacer à Djerba ? | Taxi jaune, voiture de location, scooter ou vélo. En taxi, demande le compteur.
+? Quel est l'aéroport de Djerba ? | Djerba-Zarzis, code DJE, à l'ouest de Houmt Souk.
+? Faut-il louer une voiture à Djerba ? | Pour les villages et les plages loin de l'hôtel, c'est pratique. Pour Houmt Souk seul, un taxi suffit.
+
+@nature | #tunisia #nature #printemps | nature de Djerba, fleurs, palmiers, oliviers, printemps en Tunisie, balade
+? À quoi ressemble Djerba au printemps ? | Des fleurs sauvages, de l'herbe sous les palmiers et des journées douces. L'été, tout redevient doré.
+? Que faire à Djerba hors saison ? | Marcher dans la campagne, faire du vélo entre les oliviers, visiter les villages et les ateliers.
+? Quels arbres poussent à Djerba ? | Des oliviers très vieux, des palmiers, des figuiers et des grenadiers.
+? Djerba, c'est vert ? | Au printemps, oui. Après les pluies, la campagne fleurit quelques semaines.
+
+@olive | #tunisia #huiledolive #oliveoil | huile d'olive de Djerba, huilerie souterraine, oliviers, Midoun, patrimoine
+? Où voir une huilerie souterraine à Djerba ? | À Midoun. On y pressait les olives sous la terre, à l'abri de la chaleur.
+
+@soir | #tunisia #houmtsouk #nightlife | Djerba le soir, Houmt Souk, que faire le soir à Djerba, ramadan en Tunisie
+? Que faire le soir à Djerba ? | Marcher à Houmt Souk, prendre un thé sur une place, ou dîner à la marina.
+
+@henne | #tunisia #henna #mehndi | henné à Djerba, tatouage au henné, mariage tunisien, tradition
+? Où faire un tatouage au henné à Djerba ? | À Houmt Souk, à Midoun et sur certaines plages. Demande du henné naturel, et refuse le « henné noir » : il peut brûler la peau.
+
+@hotel | #tunisia #piscine #vacances | hôtel à Djerba, piscine, plage, séjour tout compris, vacances en famille
+? Où dormir à Djerba ? | Près de Midoun et de Sidi Mahrez pour la plage, à Houmt Souk ou Erriadh pour la vie de village.
+? Que faire à Djerba en dehors de l'hôtel ? | Houmt Souk, Djerbahood, Guellala et la Ghriba. En deux jours, tu as déjà un beau tour.
+
+@ramadan | #tunisia #ramadan #ramadanmubarak | ramadan à Djerba, ramadan en Tunisie, mosquée de Midoun, soirées de ramadan
+? Partir à Djerba pendant le ramadan ? | Oui. Les journées sont calmes et les soirées très animées. Certains cafés et restaurants ouvrent seulement après le coucher du soleil.
+
+@aid | #tunisia #eidmubarak #aidmoubarak | aïd en Tunisie, Aïd mabrouk, famille, fête, Djerba
+? Comment dit-on bonne fête en Tunisie ? | Aïd mabrouk ! Et on répond pareil, avec un gâteau dans la main.
+
+@eclipse | #tunisia #eclipse #eclipse2027 | éclipse totale du 2 août 2027, éclipse à Djerba, éclipse en Tunisie, voyage éclipse
+? Où voir l'éclipse du 2 août 2027 ? | Djerba est dans la bande où l'éclipse est totale, le matin. Hors de cette bande, le soleil ne disparaît pas complètement.
+? Comment regarder l'éclipse sans danger ? | Avec des lunettes certifiées ISO 12312-2. On ne regarde jamais le soleil sans protection tant qu'il en reste un bout.
+
+@archives | #tunisia #histoire #vintage | Djerba autrefois, photo ancienne, dattes, palmeraie, histoire de la Tunisie
+? À quoi ressemblait Djerba avant ? | Des palmiers, des jardins, et les dattes qu'on cueillait en grimpant tout en haut.
+
+@sejour | #tunisia #voyage #travel | que faire à Djerba, visiter Djerba, itinéraire, week-end à Djerba, vacances en Tunisie
+? Que faire à Djerba en deux jours ? | Jour 1 : Houmt Souk, le fort et le port. Jour 2 : Erriadh et ses fresques, la Ghriba, puis Guellala au coucher du soleil.
+? Que voir absolument à Djerba ? | Houmt Souk, Djerbahood, la Ghriba, Guellala, la mosquée Fadhloun, et une plage.
+? Quand partir à Djerba ? | Avril à juin et septembre à octobre pour visiter tranquille, juin à octobre pour se baigner.
+
+@+ | |
+? Quand partir à Djerba ? | Avril à juin et septembre à octobre pour visiter sans grosse chaleur. Juin à octobre pour se baigner.
+? Combien de jours pour visiter Djerba ? | Trois jours pour l'essentiel, une semaine pour ajouter la plage et une excursion dans le désert.
+? Où se trouve Djerba ? | Au sud-est de la Tunisie, dans le golfe de Gabès. C'est la plus grande île d'Afrique du Nord.
+? Comment se déplacer à Djerba ? | Taxi jaune, voiture de location, scooter ou vélo.
+? Djerba, île ou presqu'île ? | Une île. On y arrive en avion, par le bac d'Ajim ou par la chaussée d'El Kantara.
+? Quelle monnaie à Djerba ? | Le dinar tunisien. On le change sur place, car il ne sort pas du pays.
+? Quelle langue parle-t-on à Djerba ? | L'arabe tunisien, et le français est très compris. On entend encore l'amazigh dans certains villages.
+? Comment s'habiller à Djerba ? | Léger à la plage, épaules et genoux couverts dans les lieux de culte, et un pull pour les soirs d'hiver.
+? Djerba ou Hammamet ? | Hammamet pour rester près de Tunis. Djerba pour une île, ses villages et le désert pas loin.
+? Djerba avec des enfants ? | Plage de sable, crocodiles à Djerba Explore, balade en bateau, et beignets. Tout le monde dort bien le soir.
+? Peut-on aller dans le désert depuis Djerba ? | Oui : Tataouine, Chenini, Douz ou Ksar Ghilane. Sur deux jours, tu profites plus que dans l'aller-retour.
+? Star Wars a été tourné à Djerba ? | Oui, en 1976, à Ajim et du côté de Sidi Jmour, pour le tout premier film.
+? Djerba, c'est dangereux ? | Pour une réponse à jour, lis la fiche Tunisie de France Diplomatie avant de partir. Sur place, garde les réflexes de tout voyage.
+? Passeport ou carte d'identité pour Djerba ? | La règle dépend de ton pays et de ton voyage. Vérifie sur le site officiel de ton pays avant de réserver.
+? Quel jour est le marché à Djerba ? | Houmt Souk le lundi et le jeudi, Midoun le vendredi.
+? Djerba est à l'UNESCO ? | Oui, depuis septembre 2023.
+
+0104P | plage | La grande plage d'Aghir à marée basse, au sud-est de Djerba : du sable clair, une eau très calme et presque personne.
+0106C | sejour | Deux jours à Djerba en images : le souk, les barques sur l'eau turquoise, l'artisanat, et un dîner face à la mer.
+0108R | route | L'arrivée à Djerba en avion, puis la première balançoire les pieds dans l'eau turquoise.
+0110R | peche | Des barques de pêche posées sur le sable à marée basse, au bord de la mer à Djerba.
+0111P | maison | Une petite construction traditionnelle blanche à la porte verte, sur un chemin de terre dans la campagne de Djerba.
+0113C | portes | Six portes de Djerba, bleues et vertes, entre les jarres, les murs blancs et les bougainvilliers.
+0115R | plage | Une plage de Djerba en hiver : ciel gris, rochers et vagues. L'île hors saison, c'est aussi ça.
+0117P | oiseaux | Des spatules blanches en vol au-dessus de la mer à Djerba, un des grands oiseaux de l'hiver.
+0118P | portes | Un bougainvillier rose, un mur blanc et une vieille porte bleue, dans une rue de Djerba.
+0120C | oiseaux | Héron cendré, spatules, aigrette garzette, bécasseau et courlis : les oiseaux qu'on croise l'hiver au bord de l'eau à Djerba.
+0122R | route | La route bordée de palmiers, les taxis jaunes, le retour au pays : l'arrivée à Djerba vue de la voiture.
+0124R | street | Une balade à pied dans les ruelles du village d'Erriadh, à Djerba, un matin presque sans personne.
+0125P | oiseaux | Des cormorans perchés sur l'épave d'un vieux bateau échoué, au bord de la mer à Djerba.
+0127C | street | Djerbahood, au village d'Erriadh : des fresques de street art à chaque coin de rue, sur les murs blancs de Djerba.
+0129R | fort | Le fort Borj Ghazi Mustapha à Houmt Souk : l'entrée en pierre, les voûtes et les longs couloirs, à Djerba.
+0131P | nature | Une piste de sable entre les palmiers, dans la campagne de Djerba, sous la lumière d'hiver.
+0201P | flamants | Des flamants roses dans l'eau peu profonde, serrés les uns contre les autres. À Djerba, l'hiver est leur saison.
+0203C | poterie | Les mains du potier, le tour et le four : la poterie de Guellala, au sud de Djerba, encore faite à la main.
+0205R | coucher | Un ciel rose et violet au-dessus de la mer à marée basse, un soir d'hiver à Djerba.
+0207R | tissage | Un métier à tisser en bois et une couverture de laine rayée, dans une maison traditionnelle de Djerba.
+0208P | ramadan | Une mosquée blanche de Midoun, à Djerba, éclairée la nuit pour le début du ramadan.
+0210C | mosquee | Les mosquées blanches de Djerba, dont la mosquée Fadhloun : chaux, contreforts et formes simples, sur une île classée à l'UNESCO.
+0212R | coucher | Le ciel devient orange au-dessus de la mer à Djerba, avec un ponton en bois à l'horizon.
+0214P | the | Le thé à la menthe, versé de haut dans les petits verres, comme on le sert à Djerba et dans toute la Tunisie.
+0215P | nature | Un arbre en fleurs au milieu des fleurs jaunes : la fin de l'hiver dans la campagne de Djerba.
+0217C | epices | Les étals d'épices, de fruits secs et de couleurs, au marché de Djerba : cumin, curcuma, piment et harissa.
+0219R | resto | Du poisson frais grillé sur la braise, au bord de la mer à Djerba.
+0221R | coucher | Le soleil se couche sur une plage de Djerba, avec une voile au loin.
+0222P | nature | Une fleur jaune de printemps, au milieu d'un champ entier à Djerba.
+0224C | soir | Une rue illuminée après le repas, une mosquée de Midoun la nuit et une ruelle au crépuscule : Djerba le soir.
+0226R | dromadaire | Un dromadaire blanc et l'ancien système pour tirer l'eau du puits, comme autrefois dans les jardins de Djerba.
+0228P | archives | La cueillette des dattes à Djerba en 1959 : un homme en haut du palmier, et toute la palmeraie autour.
+0301P | maison | Une tour blanche aux volets bleus, avec ses petites tables dehors, sous le ciel de Djerba.
+0303C | fort | Le fort de Houmt Souk à Djerba, Borj Ghazi Mustapha : ses remparts, ses palmiers et la mer juste derrière.
+0305R | maison | L'architecture d'une maison de Djerba : une entrée voûtée, des arcades blanches et la cour au soleil.
+0307R | bateau | Djerba vue du ciel : une langue de sable, des eaux vertes et turquoise, et des bateaux au mouillage.
+0308P | maison | Un salon traditionnel à Djerba : murs blancs, arcades bleues, coussins, tapis et masques de terre cuite.
+0310C | aid | Une grande table de fête à Djerba : couscous, salades, plats en céramique et toute la famille autour.
+0312R | coucher | Un coucher de soleil orange et violet au bord de la route, face à la mer à Djerba.
+0314P | poterie | Un grand plat en céramique peint à la main, vert et bleu, au milieu des poteries de Guellala, à Djerba.
+0315P | portes | Une porte bleue de Djerba sous un énorme bougainvillier rose.
+0317C | portes | Des portes en bois, des murs à la chaux et des jarres : les maisons blanches de Djerba, de l'extérieur.
+0319R | musee | Guellala, le village blanc au sud de Djerba : le minaret, la cour et le bougainvillier.
+0321R | quad | Une sortie en quad sur les pistes de sable de Djerba, entre les palmiers et les oliviers.
+0322P | nature | De l'herbe verte, un palmier et une maison à coupole blanche : le printemps à Djerba.
+0324C | nature | Les fleurs sauvages du printemps à Djerba, au pied des palmiers.
+0326R | cheval | Une balade à cheval sur la plage de Djerba, dans la lumière dorée du soir.
+0328P | route | Une vieille voiture orange découverte devant les maisons blanches, au centre d'un village de Djerba.
+0329P | peche | Un pêcheur de Djerba prépare ses filets dans sa barque bleue et blanche.
+0331C | peche | Les barques de pêche colorées de Djerba, dans la lagune et au mouillage.
+0402R | peche | Les filets et les barques au port de pêche de Houmt Souk, à Djerba.
+0404R | route | La route vers la mer, vue de la voiture, avec les taxis jaunes de Djerba.
+0405P | nature | Une arche en pierre ouverte sur une palmeraie de Djerba.
+0407C | souk | Céramiques, jarres, couffins et tapis dans les boutiques du souk de Djerba : des idées de souvenirs.
+0409R | coucher | Une mer très calme, une barque et un ponton, juste avant le coucher du soleil à Djerba.
+0411P | maison | Une vieille roue en bois contre un mur blanc, à côté d'une porte bleue, à Djerba.
+0412P | dromadaire | Des dromadaires sellés sur la plage de Djerba, avec leurs pompons et la mer derrière.
+0414C | bac | Le bac entre Jorf et Ajim, la traversée en ferry pour rejoindre Djerba en voiture.
+0416R | bac | L'arrivée au port d'Ajim, côté Djerba : l'eau claire, la digue et le bac.
+0418R | quad | Des buggys en file sur les pistes de Djerba, vus de près et depuis un drone.
+0419P | plage | Une plage de Djerba à marée basse, avec les rides du sable sous une eau peu profonde et une caravane au loin.
+0421C | maison | La cour d'une maison à Djerba : bassin, carreaux colorés, arcades et fleurs.
+0423R | cheval | L'eau turquoise de Djerba vue depuis le dos d'un cheval : on voit le fond.
+0425P | portes | Une porte verte en arche, entre deux cactus, dans un village de Djerba.
+0426P | resto | Une terrasse en bois sous les palmiers, face à la plage de Djerba.
+0428C | cheval | Une balade à cheval sur la plage de Djerba, au bord de l'eau, en groupe ou au galop.
+0430R | cheval | Un cheval et son cavalier se baignent dans la mer à Djerba.
+0502R | coucher | Un vieux ponton en bois sur la mer, au coucher du soleil, à Djerba.
+0503P | resto | Un poisson grillé et une salade tunisienne, servis à bord d'une barque bleue à Djerba.
+0505C | peche | Marée basse à Djerba : ancre et barques à Aghir, dunes de Ras Rmel et petit port de Sidi Jmour.
+0507R | quad | Le départ d'une excursion en quad à Djerba, filmé par drone, jusqu'à la mer.
+0509P | ghriba | Des arcades bleues et blanches dans une synagogue du village d'Erriadh, à Djerba.
+0510P | street | Une ruelle d'Erriadh couverte de fresques et de bougainvilliers : bienvenue à Djerbahood.
+0512C | midoun | Midoun, à Djerba : une calèche, des couffins et les étals de fruits et légumes du marché.
+0514R | plage | Une mer transparente et de petites vagues sur une plage de sable à Djerba.
+0516R | street | Le street art de Djerbahood à Erriadh : fresques, vélo accroché au mur et ruelles blanches.
+0517P | aid | La porte bleue d'une mosquée blanche de Djerba, pour souhaiter une bonne fête de l'Aïd.
+0519C | henne | Des mains décorées au henné : fleurs, lignes fines, tradition des fêtes et des mariages à Djerba.
+0521R | bateau | Une sortie en bateau à moteur sur l'eau turquoise de Djerba.
+0523P | parachute | Un parachute ascensionnel coloré au-dessus de la mer turquoise de Djerba.
+0524P | dromadaire | Un dromadaire marche au bord de l'eau, sur une plage de Djerba.
+0526C | resto | Des restaurants de plage à Djerba : terrasses en bois, poisson grillé et vue sur la mer.
+0528R | jetski | Du jet-ski sur une mer verte et transparente à Djerba.
+0530R | plage | La première baignade de la saison à Djerba : mer turquoise, sable fin et petites vagues.
+0531P | plage | Un parasol en palmes et deux transats sur le sable, au soleil couchant, à Djerba.
+0602C | street | D'autres fresques de Djerbahood, à Erriadh : couleurs, portraits et lettres géantes sur les maisons de Djerba.
+0604R | parachute | Trois personnes décollent en parachute ascensionnel depuis la plage de Djerba.
+0606P | peche | Une petite barque de pêche au mouillage, dans les vagues, à Djerba.
+0607P | dromadaire | Un dromadaire tout curieux sur la plage de Djerba.
+0609C | sejour | Des vacances entre amis à Djerba : la plage, le transat, le souk, les ruelles, et chacun son rôle.
+0611R | plage | Deux transats sous un parasol, le matin, sur une plage de sable à Djerba.
+0613R | bateau | Le bateau pirate de Djerba, en route vers le large depuis Houmt Souk.
+0614P | plage | Un salon en bois sur le sable, des cactus et la mer turquoise : une plage de Djerba.
+0616C | bateau | Une journée en catamaran à Djerba : le départ, la sieste sur les filets et la baignade au large.
+0618R | bateau | Un catamaran sur l'eau verte de Djerba, filmé par drone.
+0620P | plage | L'eau transparente d'une plage de Djerba, avec le sable juste dessous.
+0621P | plage | Une longue plage de sable à Djerba, vue du ciel, avec les hôtels et la mer turquoise.
+0623C | plage | Cinq bleus de Djerba : lagon, port d'Aghir, banc de sable, large et plage de Midoun.
+0625R | plage | Une baignade dans l'eau turquoise de Djerba, filmée au ras des vagues.
+0627R | plage | Une plage de Djerba vue de l'ombre d'une paillote, avec le vent et la mer bleue.
+0628P | plage | Un lit suspendu sous une paillote, face à la plage de Djerba.
+0630C | poterie | Un atelier de potier à Guellala, les jarres empilées et les vases peints : l'artisanat de Djerba.
+0702R | bateau | Le bateau coupe le moteur au large de Djerba, et l'eau devient complètement transparente.
+0704P | dromadaire | Une caravane de dromadaires au coucher du soleil, avec son reflet sur la plage de Djerba.
+0705P | plage | Une plage de sable blanc et une mer turquoise, à perte de vue, à Djerba.
+0707C | plage | La fin d'une journée de plage à Djerba : paillotes, transats vides et lumière dorée.
+0709R | plage | Du sable clair, des paillotes, des palmiers et une mer turquoise : une plage de Djerba qu'on prend souvent pour les Maldives.
+0711R | plage | La plage de Djerba au coucher du soleil, quand personne ne veut rentrer.
+0712P | dromadaire | Une caravane de dromadaires en file sur le sable, au bord de la mer à Djerba.
+0714C | portes | Le bleu des portes, des fenêtres et des volets de Djerba, à Houmt Souk, Midoun et dans les villages.
+0716R | parachute | Un parachute ascensionnel rouge décolle de la plage de Djerba.
+0718P | dromadaire | Un dromadaire passe derrière une éclaboussure, au bord de la mer à Djerba.
+0719P | hotel | La piscine d'un hôtel de Djerba, juste devant la plage et la mer turquoise.
+0721C | cuisine | Une table djerbienne : couscous de Djerba, salades, œufs, légumes et pastèque.
+0723R | cheval | Un cheval gris au bord d'une mer bleue, sur la plage de Djerba.
+0725R | resto | Une table dressée les pieds dans l'eau, avec la braise et le coucher du soleil, à Djerba.
+0726P | kite | Un saut en kitesurf au-dessus du lagon de Djerba.
+0728C | eclipse | L'éclipse totale de soleil du lundi 2 août 2027, vue depuis Djerba.
+0730R | beignet | Des beignets tunisiens frits et dorés, préparés sur place à Djerba.
+0801P | peche | Une barque rouge et bleue posée sur le sable, sous les palmiers, à Djerba.
+0802P | eclipse | Le soleil se lève sur la mer à Djerba, le jour de l'éclipse totale du 2 août 2027.
+0804C | dromadaire | Les dromadaires de la plage de Djerba, de tout près, avec un petit et sa mère.
+0806R | plage | L'eau claire de Djerba filmée au ras de la surface, en pleine baignade.
+0808R | dauphins | Un dauphin aperçu au large de Djerba pendant une sortie en bateau.
+0809P | hotel | Un jardin d'hôtel avec coupole blanche et palmiers, juste au bord de la mer à Djerba.
+0811C | maison | L'ombre des vieilles maisons de Djerba : murs épais, arcades de Houmt Souk et jarres.
+0813R | plage | Le chemin de sable, puis la mer transparente, sur une plage de Djerba.
+0815P | coucher | Les bateaux du port de Djerba en ombre chinoise, au coucher du soleil.
+0816P | peche | Des barques blanches posées sur le sable, devant une mer très bleue, à Djerba.
+0818C | couffin | Des couffins, des chapeaux et des paniers tressés, dans les boutiques de Djerba.
+0820R | plage | Une crique de sable à Djerba et la mer à quelques pas.
+0822R | bateau | La mer de Djerba entre vert et bleu, depuis le bateau puis vue du ciel.
+0823P | plage | Des parasols en palmes sur une plage de Djerba, et un chien qui dort au soleil.
+0825C | dromadaire | Une balade en caravane de dromadaires au coucher du soleil, sur la plage de Djerba.
+0827R | coucher | Le bruit de l'eau sous le ponton, en fin de journée, à Djerba.
+0829P | resto | Un restaurant de plage à Djerba, avec ses tables en bois sous une grande toile ajourée.
+0830P | peche | Une vieille felouque bleue ensablée sur une plage de Djerba.
+0901C | plage | La fin de l'été à Djerba : plage, pédalos, parasols et palmiers.
+0903R | bateau | Le retour du bateau pirate vers Djerba, avec la musique et l'écume derrière.
+0905R | plage | Une mer turquoise et des vagues toutes douces sur le sable de Djerba.
+0906P | peche | Deux barques bleues sur une eau turquoise, en septembre à Djerba.
+0908C | souk | Le souk de Houmt Souk à Djerba : tissus, tapis, boutiques et ruelles couvertes.
+0910R | plage | Une baignade en septembre à Djerba, dans une mer encore chaude et transparente.
+0912P | portes | Une porte en bois, un palmier et un bougainvillier rose, contre un mur blanc de Djerba.
+0913P | peche | Un tas de filets verts et de flotteurs rouges devant la mer, à Djerba.
+0915C | portes | Les détails de Djerba : fenêtre en fer forgé bleu, moucharabieh, mosaïques et chapeau de paille.
+0917R | coucher | Une anse calme de Djerba au coucher du soleil, avec une petite barque.
+0919R | quad | Une sortie en buggy sur les pistes de Djerba, avec beaucoup de poussière.
+0920P | souk | Des panneaux de bois peints avec des musiciens traditionnels, dans une ruelle de Djerba.
+0922C | peche | Le matin sur l'eau à Djerba : une barque, des pêcheurs et la mer toute plate.
+0924R | plage | Une mer d'huile, transparente, au bord d'une plage de Djerba.
+0926P | cheval | Un cavalier en ombre chinoise sur la plage de Djerba, au coucher du soleil.
+0927P | nature | Des pommes sur la branche, dans un jardin de Mezraya, à Djerba.
+0929C | nature | Les plantes de septembre à Djerba : la grande scille blanche, les plantes du sable et un jardin peint.
+1001R | crocodiles | Les crocodiles du Nil du parc Djerba Explore, à Djerba, au soleil et dans l'eau.
+1003R | ghriba | La cour blanche et bleue de la Ghriba, à Erriadh, au centre de Djerba.
+1004P | souk | Une boutique à la porte bleue avec ses tissus, et un vélo posé devant, à Djerba.
+1006C | ghriba | La synagogue de la Ghriba à Djerba : la cour, les arcades, le bois et les carreaux bleus.
+1008R | bateau | Borj El Agreb, un rocher entouré par la mer, à Djerba.
+1010P | street | Une fresque de Djerbahood : un minaret, un chapeau djerbien et beaucoup de couleurs.
+1011P | oiseaux | Un flamant rose passe devant deux pêcheurs dans leur barque, à Djerba.
+1013C | quad | Une sortie en buggy à Djerba : les pistes, les palmiers et la plage au coucher du soleil.
+1015R | dauphins | Une sortie en mer à Djerba pour voir les dauphins sauvages.
+1017R | the | Une banquette, un tapis et un thé, dans un café de village à Djerba.
+1018P | street | Une grande fresque violette sur un mur d'Erriadh, à Djerbahood.
+1020C | maison | Trois coins tranquilles de Djerba : une cour blanche, une banquette sous une fresque et un salon en bois.
+1022R | coucher | La campagne puis la mer de Djerba, dans la dernière demi-heure de soleil.
+1024P | oiseaux | Une aigrette garzette en plein repas dans les herbes de la lagune, à Djerba.
+1025P | cheval | Un cheval brun devant une vieille maison en pierre à coupoles, sous les palmiers de Djerba.
+1027C | maison | Des jarres, des jardins et des maisons à coupoles blanches, à Djerba.
+1029R | coucher | Un tapis, des coussins et un thé sur la plage de Djerba, au coucher du soleil.
+1031R | quad | Une balade en quad au bord de la mer à Djerba, au crépuscule.
+1101P | street | Des lettres géantes de street art sur les murs d'un village de Djerba, sous un ciel gris.
+1103C | olive | Un vieil olivier et l'huilerie souterraine El Fsili de Midoun, à Djerba : meules en pierre et voûtes.
+1105R | cheval | Deux chevaux dans une eau très claire, puis le coucher du soleil, à Djerba.
+1107P | souk | Un homme traverse la grande rue du souk, entre les étals de Djerba.
+1108P | phare | Le phare rouge et blanc de Ras Taguermess, sur la côte est de Djerba, avec un mouton devant.
+1110C | quad | Un tour de l'intérieur de Djerba en buggy et en quad, entre palmiers, camions et coucher de soleil.
+1112R | coucher | Un soleil rouge derrière un ponton, juste avant le dîner, à Djerba.
+1114R | musee | Le musée de Guellala à Djerba : des personnages grandeur nature racontent les métiers et les fêtes de l'île.
+1115P | plage | Une plage de Djerba en novembre : eau transparente et personne à l'horizon.
+1117C | sejour | Djerba selon la saison : les fleurs en février, la plage en été, les olives en novembre, le calme en hiver.
+1119R | route | La route du retour à Djerba, avec les palmiers et le ciel violet du soir.
+1121P | maison | Un vieil escalier de pierre et une porte bleue au palais Ben Ayed, à Djerba.
+1122P | street | Une femme en bleu peinte sur un mur de Djerbahood, à Erriadh.
+1124C | tissage | Le tissage traditionnel à Djerba : la laine, les fils, le métier en bois et les couvertures.
+1126R | plage | Une langue de sable entre deux eaux turquoise à Djerba, filmée par drone.
+1128R | plage | Le bruit de la mer et une eau transparente à Djerba.
+1129P | oiseaux | Une grande aigrette dans l'eau dorée, au coucher du soleil, à Djerba.
+1201C | eglise | L'église Saint-Joseph de Houmt Souk, à Djerba : ses deux clochers et sa porte bleue.
+1203R | plage | La mer de Djerba en décembre : turquoise, claire, et un peu fraîche.
+1205P | portes | Une porte verte sous un bougainvillier blanc et rouge, à Djerba.
+1206P | maison | Une maison blanche et un grand palmier, à la tombée de la nuit, à Djerba.
+1208C | souk | Les petites rues de Houmt Souk, à Djerba : passages voûtés, cours fleuries et boutiques d'artisans.
+1210R | coucher | Le soleil se couche derrière les rochers et une barque, au bord de l'eau à Djerba.
+1212R | coucher | Les dernières minutes de soleil sur une plage de Djerba.
+1213P | plage | Une plage de Djerba vue du ciel, avec ses parasols et ses transats bien alignés.
+1215C | oiseaux | Des hérons et des pêcheurs dans la lumière du coucher de soleil, à Djerba.
+1217R | coucher | Une plage de Djerba en décembre, avec sa paillote en bois et le ciel du soir.
+1219P | maison | Une chaise en bois au soleil, dans une cour ouverte sur les palmiers de Djerba.
+1220P | street | Une pieuvre géante peinte sur une petite maison d'Erriadh, à Djerbahood.
+1222C | coucher | Quatre couchers de soleil à Djerba : sous les parasols, en quad, près d'un palmier et sur la mer.
+1224R | coucher | La côte de Djerba en hiver, entre les murs blancs et la mer à marée basse.
+1226R | coucher | Sept couchers de soleil de Djerba, à la suite.
+1227P | portes | Une maison blanche et sa porte bleue, entre deux jarres et un palmier, à Djerba.
+1229C | sejour | L'année 2027 à Djerba en cinq photos : ruelles, flamants roses, poisson grillé, pêcheurs et caravane.
+1231R | bateau | Une année de sorties à Djerba : bateau, mer turquoise, plage et couchers de soleil.
+0102P | coucher | Le coucher de soleil à Sidi Yati, à Djerba, avec une silhouette au bord de l'eau.
+
+@suite | |
+> Enregistre cette publication pour ton prochain voyage à Djerba.
+> Envoie-la à la personne avec qui tu veux partir à Djerba.
+> Suis @visitedjerba : chaque jour, la météo, les vols et les pharmacies de garde de Djerba.
+> Une question sur Djerba ? Pose-la en commentaire.
+> Tu connais Djerba ? Donne ton meilleur conseil en commentaire.
+> Suis @visitedjerba pour voir Djerba toute l'année.
+= visiter Djerba, vacances à Djerba, île de Djerba. Djerba island, Tunisia, things to do in Djerba. جربة تونس

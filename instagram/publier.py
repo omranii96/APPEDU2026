@@ -71,7 +71,7 @@ def annee(now, stock=None, retires=()):
         N = [f"{r['id']}.mp4"] if r["format"] == "Reel" else [f"{r['id']}-{i+1}.jpg" for i in range(int(r["images"]))]
         s = Path(stock) if stock else rapatrier(N); F = [s / n for n in N]
         if abs_ := [f.name for f in F if not f.exists()]: raise Stop(f"{r['id']} : fichiers absents {abs_}")
-        L.append(dict(id=r["id"], format=r["format"], legende=r["legende"], fichiers=F, alt=("Djerba. " + r["mots_a_l_image"]).strip()[:900]))
+        L.append(dict(id=r["id"], format=r["format"], legende=r["legende"], fichiers=F, alt=(r.get("texte_alternatif") or "Djerba. " + r["mots_a_l_image"]).strip()[:900]))
     return L
 def conteneur(p, U):
     m = f"{ACCOUNT}/media"

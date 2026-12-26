@@ -1,4 +1,4 @@
-import json, unittest
+import re, json, unittest
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
@@ -65,6 +65,12 @@ class T(unittest.TestCase):
         self.assertTrue(all("height:1350px" in h for h in K.composer(D, J)))
         t = "".join(K.composer(D, J)) + K.legende(D, J); self.assertNotIn("emain", t); self.assertTrue(K.legende(D, J).startswith("Djerba, aujourd’hui : la météo, les vols et les pharmacies de cette nuit."))
         E = {**D, "meteo2": me, "arrivees2": v(40), "departs2": v(40)}; h = "".join(K.composer(E, J)); self.assertNotIn("arrivees", E); self.assertNotIn("à venir", h); self.assertIn("dimanche 27 décembre", h); self.assertIn("aujourd’hui et demain", K.legende(E, J))   # l'ete : trop d'images, on garde demain
+    def test_legende_recherche(self):
+        w = lambda *n: dict(vols=[dict(heure="08:00", ville=x, compagnie="c", vol="A1", statut=t) for x, t in n]); me = dict(ciel="pluie", max=17, moments=[], infos=[("Vent", "20 km/h, nord")], conseil="c")
+        ph = dict(liste=[dict(nom="Pharmacie X", zone="Midoun", tel="75 000 000", garde="nuit")]); t = K.legende(dict(meteo=me, arrivees=w(("Lyon", ""), ("Nice", "Annulé"), ("Lyon", "")), pharmacies=ph), J)
+        self.assertIn("Depuis Lyon.", t); self.assertNotIn("Nice", t); self.assertNotIn("partent", t); self.assertIn("17°", t); self.assertIn("Pharmacie X, Midoun : 75 000 000", t)
+        for x in (t, K.legende(dict(meteo=me), J)): tags = re.findall(r"#\w+", x); self.assertEqual((len(tags), len(set(tags)), tags[:2]), (5, 5, ["#djerba", "#tunisie"])); self.assertIsNone(re.search(r"\bvo(us|tre|s)\b|[—–]", x))
+        self.assertNotIn("harmacie", K.legende(dict(meteo=me), J)); self.assertNotIn("Quels vols", K.legende(dict(meteo=me), J))
     def test_vols_a_venir(self):
         V = [dict(heure=h, statut=s) for h, s in (("08:00", ""), ("11:00", "Prévu 12:30"), ("11:10", "Retardé"), ("11:39", ""), ("11:40", ""), ("23:50", "Prévu 00:40"))]
         self.assertEqual([v["heure"] for v in K.a_venir(V, "11:40")], ["11:00", "11:10", "11:40", "23:50"])

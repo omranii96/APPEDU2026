@@ -1,9 +1,9 @@
 {
  "vols-arrivees": {
-  "releve": "2026-12-26T13:41+01:00",
+  "releve": "2026-12-26T20:39+01:00",
   "source": "https://www.oaca.nat.tn/vols/api/flight/filter",
   "niveau": "officiel",
-  "nombre": 22,
+  "nombre": 21,
   "brut": [
    {
     "commentaire": "",
@@ -96,18 +96,18 @@
    {
     "commentaire": "",
     "aeroport": "DJERBA",
-    "direction": "LYON ",
-    "heure": "15:00",
-    "compagnie": "NOUVEL AIR",
-    "numVol": "BJ575"
-   },
-   {
-    "commentaire": "",
-    "aeroport": "DJERBA",
     "direction": "NANTES",
     "heure": "15:00",
     "compagnie": "NOUVEL AIR",
     "numVol": "BJ705"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "DJERBA",
+    "direction": "LYON ",
+    "heure": "15:00",
+    "compagnie": "NOUVEL AIR",
+    "numVol": "BJ575"
    },
    {
     "commentaire": "",
@@ -152,14 +152,6 @@
    {
     "commentaire": "",
     "aeroport": "DJERBA",
-    "direction": "TOULOUSE",
-    "heure": "21:20",
-    "compagnie": "NOUVEL AIR",
-    "numVol": "BJ741"
-   },
-   {
-    "commentaire": "",
-    "aeroport": "DJERBA",
     "direction": "MARSEILLE",
     "heure": "21:20",
     "compagnie": "NOUVEL AIR",
@@ -168,26 +160,26 @@
    {
     "commentaire": "",
     "aeroport": "DJERBA",
-    "direction": "PARIS CDG",
-    "heure": "21:50",
+    "direction": "TOULOUSE",
+    "heure": "21:20",
     "compagnie": "NOUVEL AIR",
-    "numVol": "BJ509"
+    "numVol": "BJ741"
    },
    {
     "commentaire": "",
     "aeroport": "DJERBA",
     "direction": "PARIS CDG",
-    "heure": "23:20",
+    "heure": "21:50",
     "compagnie": "NOUVEL AIR",
-    "numVol": "BJ703"
+    "numVol": "BJ509"
    }
   ]
  },
  "vols-departs": {
-  "releve": "2026-12-26T13:41+01:00",
+  "releve": "2026-12-26T20:39+01:00",
   "source": "https://www.oaca.nat.tn/vols/api/flight/filter",
   "niveau": "officiel",
-  "nombre": 23,
+  "nombre": 21,
   "brut": [
    {
     "commentaire": "",
@@ -304,26 +296,10 @@
    {
     "commentaire": "",
     "aeroport": "DJERBA",
-    "direction": "MEDINE",
-    "heure": "15:30",
-    "compagnie": "NOUVEL AIR",
-    "numVol": "BJ4740"
-   },
-   {
-    "commentaire": "",
-    "aeroport": "DJERBA",
     "direction": "TOULOUSE",
     "heure": "16:00",
     "compagnie": "NOUVEL AIR",
     "numVol": "BJ740"
-   },
-   {
-    "commentaire": "",
-    "aeroport": "DJERBA",
-    "direction": "PARIS CDG",
-    "heure": "16:30",
-    "compagnie": "NOUVEL AIR",
-    "numVol": "BJ702"
    },
    {
     "commentaire": "",

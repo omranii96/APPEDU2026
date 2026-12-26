@@ -49,9 +49,22 @@ def composer(D, auj, fond=None):
         P_ = tete + v2; [D.pop(k, None) for k in ("arrivees", "departs")]
     if len(P_) > 10: raise Q.Absente(f"{len(P_)} images : Instagram en accepte 10 au plus par l’API")
     return P_
+def villes(D, *cles):
+    """Villes des vols affiches, sans doublon ni vol annule, dans l'ordre des horaires."""
+    return list(dict.fromkeys(v["ville"] for k in cles for v in D.get(k, {}).get("vols", []) if "nnul" not in v["statut"]))
 def legende(D, auj, fond=None):
-    """Dit ce que montre le carrousel, sans accroche hors sujet. Courte : les horaires et les numeros sont sur les images."""
-    c = (["Météo : MET Norway, CC BY 4.0."] if "meteo" in D or "meteo2" in D else []) + ([f"{fond['credit']}, recadrée."] if fond else [])   # imposes par leur licence CC BY
-    q = (["la météo"] if "meteo" in D or "meteo2" in D else []) + (["les vols"] if any(k.startswith(("arr", "dep")) for k in D) else []) + (["les pharmacies de cette nuit"] if "pharmacies" in D else [])
-    l = [f"Djerba, aujourd’hui{' et demain' if any(k.endswith('2') for k in D) else ''} : {', '.join(q[:-1]) + ' et ' if len(q) > 1 else ''}{q[-1]}.", M.date_fr(auj).capitalize() + ".", "Pharmacies : appelle avant de te déplacer." if "pharmacies" in D else "", " ".join(c)]
-    return "\n\n".join(x for x in l if x)
+    """Dit ce que montre le carrousel, repond aux questions que les gens tapent avec les seules donnees du jour, puis mots recherches et 5 hashtags (maximum d'Instagram)."""
+    vols = any(k.startswith(("arr", "dep")) for k in D); met = "meteo" in D or "meteo2" in D; dem = any(k.endswith("2") for k in D); en = date_fr(auj).split()[-1]
+    c = (["Météo : MET Norway, CC BY 4.0."] if met else []) + ([f"{fond['credit']}, recadrée."] if fond else [])   # imposes par leur licence CC BY
+    q = (["la météo"] if met else []) + (["les vols"] if vols else []) + (["les pharmacies de cette nuit"] if "pharmacies" in D else [])
+    l = [f"Djerba, aujourd’hui{' et demain' if dem else ''} : {', '.join(q[:-1]) + ' et ' if len(q) > 1 else ''}{q[-1]}.", date_fr(auj).capitalize() + "."]
+    jours = [(n, D[k]) for n, k in (("Aujourd’hui", "meteo"), ("Demain", "meteo2")) if k in D]
+    if jours: l.append("Quel temps fait-il à Djerba ?\n" + "\n".join(f"{n} : {d['max']}° au plus chaud, {M.MOTS[d['ciel']].lower()}, vent {dict(d['infos'])['Vent']}." for n, d in jours))
+    for t, cles in (("Quels vols arrivent à Djerba ?", ("arrivees", "arrivees2")), ("Quels vols partent de Djerba ?", ("departs", "departs2"))):
+        if v := villes(D, *cles): l.append(f"{t}\n{'Depuis' if 'arrivent' in t else 'Vers'} {', '.join(v)}. Les horaires sont sur les images : vérifie toujours avec ta compagnie.")
+    if "pharmacies" in D: l.append("Quelle pharmacie est ouverte cette nuit à Djerba ?\n" + "\n".join(f"{p['nom']}, {p['zone']} : {p['tel']}" for p in D["pharmacies"]["liste"]) + "\nAppelle avant de te déplacer.")
+    l.append("Enregistre cette publication et suis @visitedjerba : on recommence chaque jour.")
+    mots = ([f"météo Djerba, température à Djerba en {en}"] if met else []) + (["aéroport Djerba-Zarzis, vols Djerba, arrivées et départs"] if vols else []) + (["pharmacie de nuit Djerba, pharmacie de garde Houmt Souk et Midoun"] if "pharmacies" in D else [])
+    l.append(", ".join(mots).capitalize().replace("djerba", "Djerba").replace("zarzis", "Zarzis").replace("houmt souk", "Houmt Souk").replace("midoun", "Midoun") + ", vacances à Djerba, île de Djerba, Tunisie. Djerba weather, Djerba airport, Tunisia. جربة تونس")
+    tags = (["#meteo"] if met else []) + (["#aeroport"] if vols else []) + (["#pharmacie"] if "pharmacies" in D else []) + ["#vacances", "#voyage"]
+    return "\n\n".join(x for x in l + [" ".join(c), " ".join(["#djerba", "#tunisie"] + tags[:3])] if x)
