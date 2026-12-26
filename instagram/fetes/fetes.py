@@ -51,10 +51,10 @@ def photo(x):
     """Titre en haut, ou en bas (place = bas) quand un visage occupe le haut."""
     H = x["H"]; d = sous(x["titre"], 88, 136); bas = x["place"] == "bas"; y = H - (300 if H == 1920 else 64) - d - 116 if bas else 262 if H == 1920 else 76
     v = f'<div class=a style="left:0;right:0;bottom:0;height:{H-y+330}px;background:linear-gradient({N}00,{N}C8 42%,{N}EB)"></div>' if bas else nuit(900 if H == 1920 else 640)
-    return Y.page(img(x["f"], x["pos"], H) + v + titre(x["titre"], y) + mot(x["phrase"], f"left:74px;right:{250 if bas else 150}px;top:{y+d}px") + ar(x["arabe"], f"right:72px;top:{y+6}px;font-size:58px") + (Y.logo(f"right:64px;bottom:{300 if H == 1920 else 64}px", 134) if bas else signe(x)) + credit(x["credit"]), N, H)
+    return Y.page(img(x["f"], x["pos"], H) + v + titre(x["titre"], y) + mot(x["phrase"], f"left:74px;right:{250 if bas else 150}px;top:{y+d}px") + ar(x["arabe"], f"right:72px;top:{y+6}px;font-size:46px") + (Y.logo(f"right:64px;bottom:{300 if H == 1920 else 64}px", 134) if bas else signe(x)) + credit(x["credit"]), N, H)
 def carte(x):
     H = x["H"]; p = 1130 if H == 1920 else 850
-    return Y.page(img(x["f"], x["pos"], p) + titre(x["titre"], p + 52, N, N, CORAIL, 80, 128) + mot(x["phrase"], f"left:74px;width:700px;top:{p+52+sous(x['titre'], 80, 128)}px", N, 44) + ar(x["arabe"], f"right:72px;top:{p+58}px;font-size:58px", N) + Y.logo(f"right:64px;top:{p+300}px", 134, False) + credit(x["credit"], N), I, H)
+    return Y.page(img(x["f"], x["pos"], p) + titre(x["titre"], p + 52, N, N, CORAIL, 80, 128) + mot(x["phrase"], f"left:74px;width:700px;top:{p+52+sous(x['titre'], 80, 128)}px", N, 44) + ar(x["arabe"], f"right:72px;top:{p+58}px;font-size:46px", N) + Y.logo(f"right:64px;top:{p+300}px", 134, False) + credit(x["credit"], N), I, H)
 def sobre(x):
     a, _, b = x["titre"].partition(" / "); p = 760
     return Y.page(img(x["f"], x["pos"], p, 262) + Y.bloc(e(a), f"left:72px;top:{262+p+70}px;font-size:60px;color:{I}", "g") + Y.bloc(e(b), f"left:72px;right:72px;top:{262+p+146}px;font-size:{min(92, int(1700/len(b)))}px;line-height:1.05;color:{I}", "g") + mot(x["phrase"], f"left:74px;top:{262+p+290}px;width:700px", I, 40) + Y.logo("right:64px;bottom:300px", 120) + credit(x["credit"]), N, x["H"])
@@ -79,7 +79,7 @@ def textes(annee):
 def legende(t, d, cr):
     """Accroche, questions que les gens tapent (reponses deja verifiees dans v3/annee/seo.txt, choisies par le champ questions), mots recherches, credit, 5 hashtags."""
     T, _, _ = seo.lire(); G = {k.replace("\u00a0", " "): v for k, v in T["+"]["qr"]}; q = [f"{k}\n{G[k]}" for k in (x.strip() for x in t.get("questions", "").split("|")) if k]
-    return "\n\n".join([t["legende"], *q, f"{f'Djerba en {MOIS[d.month-1]}, ' if d else ''}{T['=']}"] + ([f"Photo : {cr}, recadrée."] if cr else []) + [" ".join(seo.BASE + t["tags"].split())])
+    return "\n\n".join([t["legende"], *q, f"{f'Djerba en {MOIS[d.month-1]}, ' if d else ''}{T['='] if t.get('arabe') else re.sub(r'[ .]*[\u0600-\u06FF ]+$', '.', T['='])}"] + ([f"Photo : {cr}, recadrée."] if cr else []) + [" ".join(seo.BASE + t["tags"].split())])
 def main(medias, sortie, fichier, voulus=()):
     P, out = Photos(medias), Path(sortie); out.mkdir(parents=True, exist_ok=True); D = list(csv.DictReader(Path(fichier).read_text("utf-8").splitlines(), delimiter=";")); annee = max(int(x["date"][:4]) for x in D if x["date"]); T = textes(annee); plan = []
     if len({x["id"] for x in D}) != len(D) or {x["id"] for x in D} - set(T): raise SystemExit(f"id en double ou sans texte : {({x['id'] for x in D} - set(T))}")
