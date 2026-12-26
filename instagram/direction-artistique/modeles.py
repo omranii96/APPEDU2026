@@ -16,7 +16,7 @@ def photo(f, pos, st):
 def b(s, st, cl=""): return Y.bloc(s, st, cl)
 def voix(a, k, st, s1, s2, c1, c2, v=R, large=790):
     """Le titre a deux voix ; la seconde se regle sur la place libre et ne touche jamais le logo."""
-    s2 = min(s2, int(large / (.70 * max(map(len, k))))); return b(f'<div class=g style="font-size:{s1}px;color:{c1}">{Y.virgule(e(a), v, s1)}</div><div class=k style="font-size:{s2}px;color:{c2};margin-top:8px">{"<br>".join(e(x) for x in k)}</div>', st)
+    s2 = min(s2, int(large / (.70 * max(map(len, k))))); return b(f'<div class=g style="font-size:{s1}px;color:{c1}">{Y.virgule(e(a), v, s1)}</div><div class=k style="font-size:{s2}px;line-height:1;color:{c2};margin-top:4px">{"<br>".join(e(x) for x in k)}</div>', st)
 def page(corps, fond, h): return Y.page(corps, fond, h).replace("</style>", CSS + "</style>")
 
 def commente(mot, promesse, f, pos):
@@ -59,10 +59,10 @@ def semaine(a, k, jours, conseil, f, pos):
         L += (f'<div style="height:{h}px;background:{J};color:{N};margin:8px 0;padding:0 64px;display:flex;align-items:center;justify-content:space-between"><span class=k style="font-size:84px">{e(j)}</span><span class=g style="font-size:66px;white-space:nowrap">{e(lieu)}</span></div>' if lieu else f'<div style="height:{h}px;padding:0 64px;display:flex;align-items:center;color:{I}B8"><span class=s style="font-size:44px">{e(j.capitalize())}</span></div>'); y += h + (16 if lieu else 0)
     return page(voix(a, k, "left:64px;top:262px", 88, 118, I, J) + Y.logo("right:64px;top:278px", 134) + b(L, "left:0;right:0;top:520px") + photo(f, pos, f"left:0;right:0;top:{y+124}px;bottom:0") + b("", f"left:0;right:0;top:{y+123}px;height:130px;background:linear-gradient({N},{N}00)") + b(e(conseil), f"left:64px;top:{y+44}px;color:{I};font-size:46px", "s"), N, 1920), 1920
 
-def fete(arabe, a, k, f, pos, voile=.34, bas=False):
+def fete(arabe, a, k, f, pos, voile=.34, bas=False, cadre="inset:0"):
     """L'arabe d'abord et en tres grand, a droite ; le francais lui repond en bas a gauche."""
     v = f"{round(voile*255):02X}"; z = min(250, int(950 / max(map(len, arabe)) / .46))
-    return page(photo(f, pos, "inset:0") + b("", f"left:0;right:0;top:0;height:900px;background:linear-gradient({N}{v},{N}{v} 55%,{N}00)") + b("", f"left:0;right:0;bottom:0;height:520px;background:linear-gradient({N}00,{N}E6 70%)")
+    return page(photo(f, pos, cadre) + b("", f"left:0;right:0;top:0;height:900px;background:linear-gradient({N}{v},{N}{v} 55%,{N}00)") + b("", f"left:0;right:0;bottom:0;height:520px;background:linear-gradient({N}00,{N}E6 70%)")
         + b("<br>".join(arabe), f"right:64px;top:10px;color:{I};font-size:{z}px;line-height:1.02;text-align:right;white-space:nowrap", "ar") + voix(a, k, "left:64px;bottom:62px", 128 if len(a) < 6 else 88, 128, I, J, large=790 if bas else 1000) + Y.logo("right:64px;bottom:62px" if bas else "left:64px;top:72px", 130), N, 1350), 1350
 
 D = "djerba/"
@@ -72,10 +72,10 @@ EXEMPLES = {
         ("HOUMT SOUK", "Le matin, le souk", D + "houmt-souk/houmt-souk-08.jpg", "50% 75%", 506, 96), ("ERRIADH", "Midi, les fresques", D + "djerbahood/djerbahood-03.jpg", "50% 50%", 506, 316),
         ("GUELLALA", "Puis les potiers", D + "poterie-de-guellala/poterie-de-guellala-14.jpg", "50% 50%", 506, 690), ("AJIM", "Le soir, le port", D + "bac-d-ajim/bac-d-ajim-02.jpg", "62% 30%", 64, 880)]),
     "3-prenoms": lambda: prenoms("Cet été,", ["ON ATTEND"], [("YASMINE", "ياسمين"), ("SAMI", "سامي"), ("MARIEM", "مريم"), ("YOUSSEF", "يوسف"), ("INÈS", "إيناس"), ("SKANDER", "إسكندر"), ("NOUR", "نور")], "Ton prénom manque ? Écris-le.", D + "lagune-et-ras-rmel/lagune-et-ras-rmel-02.jpg", "50% 41%"),
-    "4-envoie-la-a": lambda: envoie("Envoie-la à celui", ["QUI TRAÎNE", "DERRIÈRE"], D + "dromadaires/dromadaires-13.jpg", "50% 78%"),
+    "4-envoie-la-a": lambda: envoie("Envoie-la à celui", ["QUI TRAÎNE", "DERRIÈRE"], D + "dromadaires/dromadaires-01.jpg", "50% 100%"),
     "5-info-pratique": lambda: semaine("Les marchés", ["DE LA SEMAINE"], [("LUNDI", "Houmt Souk"), ("MARDI", ""), ("MERCREDI", ""), ("JEUDI", "Houmt Souk"), ("VENDREDI", "Midoun"), ("SAMEDI", ""), ("DIMANCHE", "")], "Viens le matin.", D + "houmt-souk/houmt-souk-07.jpg", "50% 70%"),
     "6-fete-aid": lambda: fete(["عيد", "مبارك"], "Aïd", ["MABROUK"], D + "mosquees/mosquees-40.jpg", "46% 50%"),
-    "6-fete-20-mars": lambda: fete(["عيد", "الاستقلال"], "20 mars,", ["L’INDÉPENDANCE"], D + "borj-el-kebir/borj-el-kebir-03.jpg", "33% 50%", .4, True),
+    "6-fete-20-mars": lambda: fete(["عيد", "الاستقلال"], "20 mars,", ["L’INDÉPENDANCE"], D + "borj-el-kebir/borj-el-kebir-03.jpg", "0 0", .24, True, "left:-570px;top:-100px;width:2340px;height:1755px"),
 }
 if __name__ == "__main__":
     if len(sys.argv) < 3: sys.exit(__doc__)

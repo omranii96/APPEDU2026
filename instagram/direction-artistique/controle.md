@@ -34,7 +34,7 @@ Vu : 71 stories images et 288 images de publications 2027, en planches à la tai
 | 1. Commente MOT | Le mot est l'image, écrit aussi grand que possible | `bac-d-ajim-02`, Houss 2020, CC0 |
 | 2. Itinéraire | La vraie île vue du ciel, le trajet dessiné dessus | `vue-du-ciel-01`, NASA, domaine public ; `bac-d-ajim-02`, Houss 2020, CC0 ; autres photos : agence |
 | 3. Prénoms | Une liste en deux écritures, français et arabe | `lagune-et-ras-rmel-02`, agence |
-| 4. Envoie-la à… | Le dos d'une carte postale, avec le logo en timbre | `dromadaires-13`, agence |
+| 4. Envoie-la à… | Le dos d'une carte postale, avec le logo en timbre | `dromadaires-01`, Benoît Prieur, CC0 (déjà prévue en `0712P-1` : ne pas publier les deux) |
 | 5. Info pratique (story) | Une semaine en sept lignes, les jours utiles en jaune | `houmt-souk-07`, agence |
 | 6. Fête officielle | L'arabe d'abord, en très grand ; deux exemples | `mosquees-40`, Rais67, CC0 ; `borj-el-kebir-03`, El Golli Mohamed, CC BY-SA 4.0 |
 
