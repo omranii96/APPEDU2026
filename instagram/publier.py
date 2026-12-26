@@ -1,11 +1,11 @@
 """Publie sur @visitedjerba. Sans --apply : simulation, rien n'est envoye.
   python3 publier.py midi  [--apply]                  le carrousel du jour (meteo, vols, pharmacies), cree AUJOURD'HUI par quotidien/jour.py --midi
-  python3 publier.py annee --stock DOSSIER [--apply]  la publication de v3/annee/calendrier-2027.csv arrivee a l'heure
+  python3 publier.py annee [--apply]                  la publication de v3/annee/calendrier-2027.csv arrivee a l'heure
 Aucun jeton ici : le proxy de l'environnement l'ajoute vers graph.facebook.com.
 Meta lit les fichiers par une adresse publique : ils passent dans diffusion/ (depot public) au moment de la publication, puis en sont retires.
 Jamais deux fois : journal.json, puis la liste des legendes deja sur le compte. Une image manquante, un visuel perime ou un retard trop grand = rien ne part.
 Codes : 0 rien a signaler, 1 un echec a signaler."""
-import argparse, csv, json, shutil, subprocess, sys, time
+import argparse, csv, hashlib, json, shutil, subprocess, sys, tempfile, time
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -31,12 +31,22 @@ def midi(now):
     if not 3 <= len(F) <= 10: raise Stop(f"{len(F)} image(s) : trop de rubriques manquent, on ne publie pas")
     if not 10 <= now.hour < 17: raise Stop("hors de la plage 10 h - 17 h")
     return [dict(id=f"midi-{now.date()}", format="Carrousel", legende=(d / "legende.txt").read_text("utf-8").strip(), fichiers=F, alt=f"Visit Djerba, infos du {now:%d/%m/%Y} : météo, vols et pharmacies")]
-def annee(now, stock, retires=()):
+def rapatrier(noms):
+    """Ne prend dans le depot prive que les fichiers du jour, et refuse un fichier abime."""
+    d = Path(tempfile.mkdtemp()); S = dict(reversed(l.split()) for l in (ICI / "v3/annee/2027.sha256").read_text().splitlines())
+    for n in noms:
+        r = subprocess.run(["gh", "api", f"repos/omranii96/visitdjerba-medias/contents/2027/{n}", "-H", "Accept: application/vnd.github.raw"], capture_output=True)
+        if r.returncode: raise Stop(f"{n} : illisible dans visitdjerba-medias ({r.stderr.decode(errors='replace')[:160]})")
+        if hashlib.sha256(r.stdout).hexdigest() != S.get(n): raise Stop(f"{n} : fichier abime ou modifie, on ne publie pas")
+        (d / n).write_bytes(r.stdout)
+    return d
+def annee(now, stock=None, retires=()):
     L = []
     for r in csv.DictReader((ICI / "v3/annee/calendrier-2027.csv").open(encoding="utf-8-sig"), delimiter=";"):
         t = datetime.fromisoformat(f"{r['date']}T{r['heure']}").replace(tzinfo=TUNIS); limite = timedelta(minutes=90) if r["id"] == "0802P" else RETARD
         if not t - AVANCE <= now < t + limite or r["id"] in retires: continue
-        F = [Path(stock) / f"{r['id']}.mp4"] if r["format"] == "Reel" else [Path(stock) / f"{r['id']}-{i+1}.jpg" for i in range(int(r["images"]))]
+        N = [f"{r['id']}.mp4"] if r["format"] == "Reel" else [f"{r['id']}-{i+1}.jpg" for i in range(int(r["images"]))]
+        s = Path(stock) if stock else rapatrier(N); F = [s / n for n in N]
         if abs_ := [f.name for f in F if not f.exists()]: raise Stop(f"{r['id']} : fichiers absents {abs_}")
         L.append(dict(id=r["id"], format=r["format"], legende=r["legende"], fichiers=F, alt=("Djerba. " + r["mots_a_l_image"]).strip()[:900]))
     return L
@@ -71,9 +81,8 @@ def lancer(L, now, apply):
         except (Stop, RuntimeError, OSError, subprocess.CalledProcessError) as e: print("ÉCHEC ", p["id"], ":", e); code = 1
     return code
 if __name__ == "__main__":
-    A = argparse.ArgumentParser(); A.add_argument("quoi", choices=["midi", "annee"]); A.add_argument("--stock"); A.add_argument("--apply", action="store_true"); A.add_argument("--now", help="simulation seulement"); a = A.parse_args()
+    A = argparse.ArgumentParser(); A.add_argument("quoi", choices=["midi", "annee"]); A.add_argument("--stock", help="dossier local, a la place du depot prive"); A.add_argument("--apply", action="store_true"); A.add_argument("--now", help="simulation seulement"); a = A.parse_args()
     if a.now and a.apply: A.error("--now est réservé à la simulation")
-    if a.quoi == "annee" and not a.stock: A.error("--stock manque")
     now = datetime.fromisoformat(a.now).replace(tzinfo=TUNIS) if a.now else datetime.now(TUNIS); ret = ICI / "v3/annee/retirees.txt"
     try: sys.exit(lancer(midi(now) if a.quoi == "midi" else annee(now, a.stock, ret.read_text().split() if ret.exists() else ()), now, a.apply))
     except Stop as e: print("ARRÊT :", e); sys.exit(1)
