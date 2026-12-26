@@ -8,10 +8,12 @@ class T_(unittest.TestCase):
     def setUp(s):
         s.t = tempfile.TemporaryDirectory(); s.d = Path(s.t.name); s.addCleanup(s.t.cleanup)
         for n in ("0106C-1", "0106C-2", "0106C-3", "0106C-4", "0106C-5", "0802P-1"): (s.d / f"{n}.jpg").write_bytes(b"x")
-        (s.d / "0108R.mp4").write_bytes(b"x")
+        [(s.d / f"{n}.mp4").write_bytes(b"x") for n in ("0108R", "0110R", "0307R")]
     def test_heures(s):
         s.assertEqual([p["id"] for p in P.annee(T("2027-01-06T18:50"), s.d)], ["0106C"]); s.assertEqual(P.annee(T("2027-01-06T18:20"), s.d), []); s.assertEqual(P.annee(T("2027-01-07T00:00"), s.d), [])
-        s.assertEqual([p["id"] for p in P.annee(T("2027-01-08T19:10"), s.d)], ["0108R"]); s.assertEqual([p["id"] for p in P.annee(T("2027-08-02T07:50"), s.d)], ["0802P"]); s.assertEqual(P.annee(T("2027-08-02T19:00"), s.d), [])
+        s.assertEqual([p["id"] for p in P.annee(T("2027-01-10T19:10"), s.d)], ["0110R"]); s.assertEqual([p["id"] for p in P.annee(T("2027-08-02T07:50"), s.d)], ["0802P"]); s.assertEqual(P.annee(T("2027-08-02T19:00"), s.d), [])
+    def test_avancees(s):
+        s.assertEqual([p["id"] for p in P.annee(T("2026-12-27T18:50"), s.d)], ["0108R"]); s.assertEqual([p["id"] for p in P.annee(T("2027-01-08T18:50"), s.d)], ["0307R"])
     def test_retiree(s): s.assertEqual(P.annee(T("2027-01-06T19:00"), s.d, ["0106C"]), [])
     def test_absente(s):
         (s.d / "0106C-3.jpg").unlink()

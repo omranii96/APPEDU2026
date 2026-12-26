@@ -47,9 +47,10 @@ def rapatrier(noms):
         (d / n).write_bytes(r.stdout)
     return d
 def annee(now, stock=None, retires=()):
-    L = []
+    L = []; av = ICI / "v3/annee/avances.csv"   # avances.csv : publications avancees, leur date d'origine reste vide
+    A = {x["id"]: x for x in csv.DictReader(av.read_text("utf-8").splitlines(), delimiter=";")} if av.exists() else {}
     for r in csv.DictReader((ICI / "v3/annee/calendrier-2027.csv").open(encoding="utf-8-sig"), delimiter=";"):
-        t = datetime.fromisoformat(f"{r['date']}T{r['heure']}").replace(tzinfo=TUNIS); limite = timedelta(minutes=90) if r["id"] == "0802P" else RETARD
+        r = {**r, **A.get(r["id"], {})}; t = datetime.fromisoformat(f"{r['date']}T{r['heure']}").replace(tzinfo=TUNIS); limite = timedelta(minutes=90) if r["id"] == "0802P" else RETARD
         if not t - AVANCE <= now < t + limite or r["id"] in retires: continue
         N = [f"{r['id']}.mp4"] if r["format"] == "Reel" else [f"{r['id']}-{i+1}.jpg" for i in range(int(r["images"]))]
         s = Path(stock) if stock else rapatrier(N); F = [s / n for n in N]

@@ -69,3 +69,5 @@ Le même jour : ce qui n'est pas confirmé n'apparaît pas, et on n'écrit pas �
 
 ## 26 décembre 2026 : tous les jours, aujourd'hui et demain
 Demande du propriétaire : stories et publication chaque jour, avec aujourd'hui et demain. À midi : le carrousel (météo des deux jours, pharmacies de cette nuit, vols à venir, vols de demain) et trois stories (météo du jour, météo de demain, pharmacies). Les pharmacies de demain ne sont pas annoncées : le site ne les donne que le jour même. Si le carrousel dépasse dix images, les vols du jour sautent. `suivi.csv` note le nombre d'abonnés chaque jour. Objectif du propriétaire : +20 000 abonnés d'ici mars 2027 (départ : 25 554). Jamais d'abonnés achetés ni de robots.
+
+Les Reels commencent le 27 décembre au lieu du 4 janvier, à la demande du propriétaire : `annee/avances.csv`. Les créneaux d'origine qui se libèrent (21 février, 7 mars, 16 avril, 9 et 25 juillet) attendent de nouvelles vidéos.
