@@ -30,7 +30,7 @@ def midi(now):
     if max(ages) > AGE_MIDI: raise Stop("carrousel trop ancien : relance quotidien/jour.py --midi")
     if not 3 <= len(F) <= 10: raise Stop(f"{len(F)} image(s) : trop de rubriques manquent, on ne publie pas")
     if not 10 <= now.hour < 17: raise Stop("hors de la plage 10 h - 17 h")
-    return [dict(id=f"midi-{now.date()}", format="Carrousel", legende=(d / "legende.txt").read_text("utf-8").strip(), fichiers=F, alt=f"Visit Djerba, infos du {now:%d/%m/%Y} : météo, vols et pharmacies")]
+    return [dict(id=f"midi-{now.date()}", format="Carrousel", legende=(d / "legende.txt").read_text("utf-8").strip(), fichiers=F, alt=f"Visit Djerba, infos du {now:%d/%m/%Y} : météo et vols de demain" + (", pharmacies de cette nuit" if "Pharmacies" in (d / "legende.txt").read_text("utf-8") else ""))]
 def rapatrier(noms):
     """Ne prend dans le depot prive que les fichiers du jour, et refuse un fichier abime."""
     d = Path(tempfile.mkdtemp()); S = dict(reversed(l.split()) for l in (ICI / "v3/annee/2027.sha256").read_text().splitlines())

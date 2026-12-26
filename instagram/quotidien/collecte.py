@@ -59,14 +59,25 @@ def vols(j, sens):
     n = maintenant(); return dict(vols=R, source="OACA, aéroport de Djerba", releve=f"{n:%H:%M} le {n:%d/%m}")
 
 # --- pharmacies : deux sites doivent donner le meme numero ------------------------------------------------------
-def lire_nuit(h, j):
+LOCALITES = {"Midoun": "djerba-midoun/", "Houmt Souk": "djerba-houmt-souk/", "Ajim": "djerba-ajim/"}
+def page_du_jour(h, j):
     """pharmaciedegarde.tn : la page doit porter la date du jour et un releve de moins de 24 h."""
     d = re.search(r'class="date">[^<\d]*(\d+)(?:er)? (\S+) (\d{4})<', h); r = re.search(r"Dernier relevé[^<]*? le (\d+)(?:er)? (\S+) (\d{4}) à (\d+):(\d+)", h)
     try: jour = date(int(d[3]), MOIS.index(d[2]) + 1, int(d[1])); rel = datetime(int(r[3]), MOIS.index(r[2]) + 1, int(r[1]), int(r[4]), int(r[5]), tzinfo=TUNIS)
     except (TypeError, ValueError) as x: raise Absente("pharmaciedegarde.tn : date illisible") from x
     if jour != j: raise Absente(f"pharmaciedegarde.tn affiche le {jour:%d/%m}, pas le {j:%d/%m} : à lancer le jour même")
     if not timedelta(0) <= maintenant() - rel + timedelta(minutes=10) <= timedelta(hours=24): raise Absente(f"pharmaciedegarde.tn : dernier relevé trop ancien ({rel:%d/%m %H:%M})")
-    R = []
+    return rel
+def lire_local(h, j, zone):
+    """Page d'une localite : la liste « Pharmacies de nuit » y est des le matin, avec la date du jour. Le nombre annonce doit etre lu en entier."""
+    page_du_jour(h, j); d = re.search(r'<details[^>]* id="nuit">(.*?)</details>', h, re.S)
+    if not d: return []
+    R = [dict(garde="nuit", nom=texte(n), zone=zone, adresse=texte(a), tel=tel(b)) for n, a, b in re.findall(r'<li class="ph" id="nuit-\d+".*?<h3>(.*?)</h3>.*?<p>(.*?)</p>\s*<b>([^<]*\d[^<]*)</b>', d[1], re.S)]
+    nb = re.search(r'class="nb">(\d+)<', d[1])
+    if not nb or int(nb[1]) != len(R): raise Absente(f"pharmaciedegarde.tn : liste de nuit incomplète à {zone}")
+    return R
+def lire_nuit(h, j):
+    rel = page_du_jour(h, j); R = []
     for g in re.findall(r'<section class="groupe" id="g-djerba-.*?</section>', h, re.S):
         zone = texte(re.search(r'class="lieu"><a[^>]*>(.*?)</a>', g, re.S)[1]).replace("Djerba ", "")
         for li in re.findall(r'<li class="ph".*?</li>', g, re.S):
@@ -95,8 +106,11 @@ def concorde(p, autres):
 def lisible(p):
     a = re.sub(r"\s*[-,]?\s*\b(medenine|djerba|jerba|houmt souk|houmet souk|midoun)\b", "", p["adresse"], flags=re.I).strip(" ,-"); n = re.sub(r"^Pharmacie (de Nuit )?", "", p["nom"])
     return {**p, "nom": "Pharmacie " + n, "adresse": (a[:1].upper() + a[1:]) or "adresse par téléphone", "tel": bel(p["tel"])}
-def pharmacies(j, a=None, b=None):
-    A, rel = lire_nuit(a or lire(NUIT), j); nuit, garde = lire_garde(b or lire(GARDE), j)
+def pharmacies(j, a=None, b=None, local=None):
+    A, rel = lire_nuit(a or lire(NUIT), j)
+    if not any(p["garde"] == "nuit" for p in A) and (local or not a):   # avant 19 h 30, la page du gouvernorat ne montre que les pharmacies de jour
+        A += [p for z, u in LOCALITES.items() for p in lire_local((local or (lambda u: lire(NUIT + u)))(u), j, z)]
+    nuit, garde = lire_garde(b or lire(GARDE), j)
     ok = [p for p in A if concorde(p, nuit if p["garde"] == "nuit" else garde)]
     ecart = [p["nom"] for p in A if p not in ok]; autres = [k for k, n in nuit + (garde if any(p["garde"] == "jour" for p in A) else []) if not any(concorde(p, [(k, n)]) for p in A)]
     if not a: preuve(j, "pharmacies", dict(sources=[NUIT, GARDE], niveau="deux sites concordants", confirmees=ok, non_confirmees=ecart, seulement_second_site=autres))
