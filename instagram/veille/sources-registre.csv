@@ -22,6 +22,7 @@ priorite,source,famille,sert_a,lien,etat,lecture_automatique,frequence,fiabilite
 1,"Djerba Explore, infos pratiques",Musées et visites,Tarifs et horaires,https://www.djerbaexplore.com/informations-pratiques/,Contrôlé : la page s'ouvre,oui,Chaque mois,1 Officiel,,2026-12-26,"Au 26/12, le nourrissage des crocodiles est suspendu."
 1,Musée de Guellala,Musées et visites,"Visite, contact",https://www.musee-djerba-guellala.com/,Contrôlé : la page s'ouvre,oui,Chaque mois,1 Officiel,,2026-12-26,
 1,Musée du patrimoine de Djerba (agence AMVPPC),Musées et visites,Musée de Houmt Souk,https://www.patrimoinedetunisie.com.tn/en/museums/the-museum-of-the-traditional-heritage-of-djerba/,Contrôlé : la page s'ouvre,oui,Chaque mois,1 Officiel,,2026-12-26,
+1,Fort Ghazi Mustapha (agence AMVPPC),Musées et visites,Histoire du fort,https://www.patrimoinedetunisie.com.tn/monuments/borj-ghazi-mustapha-djerba/apercu/,Contrôlé : la page s'ouvre,oui,Chaque mois,1 Officiel,,2026-12-26,Construit en 1425.
 1,"Météo tunisienne, vigilance",Météo et mer,Alertes officielles,https://www.meteo.tn/fr/vigilance-meterologique,Contrôlé : la page s'ouvre,oui,Chaque jour,1 Officiel,,2026-12-26,
 1,"Météo tunisienne, mer côtière",Météo et mer,Vent et vagues,https://www.meteo.tn/fr/meteo-marine-zone-cotiere,Contrôlé : la page s'ouvre,oui,Chaque jour,1 Officiel,,2026-12-26,Lien lu sur le site officiel.
 1,MET Norway,Météo et mer,Prévisions du carrousel de midi,https://api.met.no/,À contrôler,non,Chaque jour,1 Officiel,,,Déjà utilisé.
@@ -44,11 +45,12 @@ priorite,source,famille,sert_a,lien,etat,lecture_automatique,frequence,fiabilite
 2,"Office du tourisme, Discover Tunisia",Annonces officielles tunisiennes,"Festivals, lieux",https://www.discovertunisia.com/,Contrôlé : la page s'ouvre,oui,Chaque mois,1 Officiel,,2026-12-26,
 2,Ministère des Affaires culturelles,Annonces officielles tunisiennes,"Festivals, musées",https://www.culture.gov.tn/,Contrôlé : la page s'ouvre,oui,Chaque semaine,1 Officiel,,2026-12-26,
 2,Ministère de l'Éducation,Annonces officielles tunisiennes,Vacances scolaires,https://www.education.gov.tn/,Ne répond pas,non,Chaque mois,1 Officiel,,2026-12-26,
-2,Ministère de l'Équipement,Annonces officielles tunisiennes,"Bac, pont, routes",,Adresse manquante,non,À fixer,,,,"C'est lui qui gère les bacs, d'après la presse."
+2,Ministère de l'Équipement,Annonces officielles tunisiennes,"Pont, routes",,Adresse manquante,non,À fixer,,,,Les bacs dépendent du ministère des Transports depuis la décision du 31 août 2024.
 2,Gouvernorat de Médenine,Annonces officielles tunisiennes,Annonces locales,,Adresse manquante,non,À fixer,,,,
 2,Mairie de Houmt Souk,Annonces officielles tunisiennes,"Travaux, marchés",,Adresse manquante,non,À fixer,,,,
 2,Mairie de Midoun,Annonces officielles tunisiennes,"Travaux, marchés",https://idaraty.tn/fr/organisations/municipalite-midoun,À ouvrir à la main,non,Chaque mois,3 À recouper,Une source officielle,2026-12-26,"Fiche d'annuaire, pas le site de la mairie."
 2,Mairie d'Ajim,Annonces officielles tunisiennes,"Travaux, bac",,Adresse manquante,non,À fixer,,,,
+2,"Bacs de Djerba, décision du gouvernement",Annonces officielles tunisiennes,Qui gère les bacs,https://www.pm.gov.tn/fr/article/cmr-transfert-de-la-tutelle-sur-les-bacs-de-djerba-au-ministere-des-transports,Contrôlé : la page s'ouvre,oui,Chaque mois,1 Officiel,,2026-12-26,"Transports, et plus Équipement (31/08/2024)."
 2,TripAdvisor,Avis et réservation,Avis récents,https://www.tripadvisor.fr/,À contrôler,non,Chaque mois,3 À recouper,Une source officielle,,Ne jamais recopier un avis.
 2,Booking,Avis et réservation,"Hôtels, avis",https://www.booking.com/,À contrôler,non,Chaque mois,3 À recouper,Une source officielle,,
 2,Oazis,Billetterie,Soirées et billets,https://oazis.app/,Contrôlé : la page s'ouvre,oui,Chaque semaine,2 Reconnu,Le lieu ou l'organisateur,2026-12-26,"L'accueil s'ouvre, les fiches refusent la lecture automatique."
@@ -79,6 +81,14 @@ priorite,source,famille,sert_a,lien,etat,lecture_automatique,frequence,fiabilite
 2,Djerbahood,Musées et visites,Fresques d'Erriadh,https://djerbahood.com/,Contrôlé : la page s'ouvre,oui,Chaque mois,1 Officiel,,2026-12-26,
 2,Synagogue de la Ghriba,Musées et visites,"Visite, pèlerinage",,Adresse manquante,non,À fixer,,,,Date et sécurité : source officielle seulement.
 2,Artisanat tunisien (ONAT),Musées et visites,"Salons, artisans",https://www.artisanat.nat.tn/,Contrôlé : la page s'ouvre,oui,Chaque mois,1 Officiel,,2026-12-26,
+2,"Yalla Djerba, Houmt Souk",Musées et visites,Visites et horaires,https://www.yalladjerba.com/visiter/houmt-souk-que-voir-que-faire,Contrôlé : la page s'ouvre,oui,Chaque mois,2 Reconnu,Le lieu ou l'organisateur,2026-12-26,Page datée d’octobre 2026.
+2,"Yalla Djerba, Midoun",Musées et visites,"Marché, Fadhloun",https://www.yalladjerba.com/visiter/midoun-que-voir-que-faire,Contrôlé : la page s'ouvre,oui,Chaque mois,2 Reconnu,Le lieu ou l'organisateur,2026-12-26,Page datée d’octobre 2026.
+2,"Yalla Djerba, Guellala",Musées et visites,Potiers et musée,https://www.yalladjerba.com/visiter/guellala-potiers-et-musee,Contrôlé : la page s'ouvre,oui,Chaque mois,2 Reconnu,Le lieu ou l'organisateur,2026-12-26,Page datée d’octobre 2026.
+2,"Yalla Djerba, artisanat",Musées et visites,Ateliers,https://www.yalladjerba.com/visiter/artisanat-de-djerba,Contrôlé : la page s'ouvre,oui,Chaque mois,2 Reconnu,Le lieu ou l'organisateur,2026-12-26,Page datée d’octobre 2026.
+2,"Yalla Djerba, sept monuments UNESCO",Musées et visites,Circuit et horaires,https://www.yalladjerba.com/visiter/road-trip-monuments-unesco-djerba,Contrôlé : la page s'ouvre,oui,Chaque mois,2 Reconnu,Le lieu ou l'organisateur,2026-12-26,Page datée d’octobre 2026.
+2,"Yalla Djerba, Ras Rmel",Musées et visites,"Flamants, bateau",https://www.yalladjerba.com/visiter/ras-rmel-flamants-roses,Contrôlé : la page s'ouvre,oui,Chaque mois,2 Reconnu,Le lieu ou l'organisateur,2026-12-26,Page datée d’octobre 2026.
+2,"Yalla Djerba, plages",Musées et visites,"Plages, droit d’accès",https://www.yalladjerba.com/visiter/plus-belles-plages-de-djerba,Contrôlé : la page s'ouvre,oui,Chaque mois,2 Reconnu,Le lieu ou l'organisateur,2026-12-26,Page datée d’octobre 2026.
+2,"Yalla Djerba, activités nautiques",Musées et visites,"Kitesurf, plongée",https://www.yalladjerba.com/visiter/activites-nautiques-a-djerba,Contrôlé : la page s'ouvre,oui,Chaque mois,2 Reconnu,Le lieu ou l'organisateur,2026-12-26,Page datée d’octobre 2026.
 2,"Météo tunisienne, pêche en mer",Météo et mer,Conditions en mer,https://www.meteo.tn/fr/marine-peche,Contrôlé : la page s'ouvre,oui,Chaque jour,1 Officiel,,2026-12-26,
 2,Business News,Presse,"Économie, tourisme",https://businessnews.com.tn/,Contrôlé : la page s'ouvre,oui,Chaque semaine,2 Reconnu,Le lieu ou l'organisateur,2026-12-26,
 2,Kapitalis,Presse,Actualité,https://kapitalis.com/,Contrôlé : la page s'ouvre,oui,Chaque semaine,2 Reconnu,Le lieu ou l'organisateur,2026-12-26,
@@ -133,8 +143,14 @@ priorite,source,famille,sert_a,lien,etat,lecture_automatique,frequence,fiabilite
 3,La Taverne,Hôtels et restaurants,"Dîners, soirées",,Adresse manquante,non,Chaque semaine,,,,Suivi par Sortir à Djerba.
 3,Bach Hamba,Hôtels et restaurants,Dîners,,Adresse manquante,non,Chaque semaine,,,,Suivi par Sortir à Djerba.
 3,Café Restaurant 203,Hôtels et restaurants,Soirées,,Adresse manquante,non,Chaque semaine,,,,Suivi par Sortir à Djerba.
+3,El Fondouk (fiche Destination Djerba),Hôtels et restaurants,Adresse et téléphone,https://destination-djerba.com/etablissement/el-fondouk/,Contrôlé : la page s'ouvre,oui,Chaque mois,2 Reconnu,Le lieu ou l'organisateur,2026-12-26,+216 28 988 276
+3,El Hanout (fiche Destination Djerba),Hôtels et restaurants,Adresse et téléphone,https://destination-djerba.com/etablissement/el-hanout/,Contrôlé : la page s'ouvre,oui,Chaque mois,2 Reconnu,Le lieu ou l'organisateur,2026-12-26,+216 26 692 643
+3,Haroun (fiche Destination Djerba),Hôtels et restaurants,Adresse et téléphone,https://destination-djerba.com/etablissement/haroun/,Contrôlé : la page s'ouvre,oui,Chaque mois,2 Reconnu,Le lieu ou l'organisateur,2026-12-26,"+216 75 650 488. Son site : leharoun.tn, à ouvrir."
 3,Institut national du patrimoine,Musées et visites,Sites historiques,https://www.inp2020.tn/,Contrôlé : la page s'ouvre,oui,Chaque mois,1 Officiel,,2026-12-26,Site qui semble ancien.
 3,UNESCO,Musées et visites,Djerba au patrimoine mondial,https://whc.unesco.org/,À contrôler,non,Une fois par an,1 Officiel,,,
+3,Huilerie souterraine Fsili,Musées et visites,Visite,https://destination-djerba.com/etablissement/huilerie-souterraine-fsili/,Contrôlé : la page s'ouvre,oui,Chaque mois,2 Reconnu,Le lieu ou l'organisateur,2026-12-26,"+216 27 111 169. Prix lu chez Yalla Djerba : 10 DT, 7 DT enfant."
+3,Atelier de tissage Riadh Ben Taher,Musées et visites,Artisanat,https://destination-djerba.com/etablissement/atelier-de-tissage-riadh-ben-taher/,Contrôlé : la page s'ouvre,oui,Chaque mois,2 Reconnu,Le lieu ou l'organisateur,2026-12-26,+216 97 635 049
+3,Global Kite (fiche Destination Djerba),Musées et visites,Kitesurf,https://destination-djerba.com/etablissement/global-kite/,Contrôlé : la page s'ouvre,oui,Chaque mois,2 Reconnu,Le lieu ou l'organisateur,2026-12-26,"+216 22 792 515. Son site : kitesurfdjerba.com, à ouvrir."
 3,Météo-France,Météo et mer,Départs de France,https://meteofrance.com/,Contrôlé : la page s'ouvre,oui,Chaque semaine,1 Officiel,,2026-12-26,
 3,Jawhara FM,Presse,Actualité,https://www.jawharafm.net/,Contrôlé : la page s'ouvre,oui,Chaque semaine,2 Reconnu,Le lieu ou l'organisateur,2026-12-26,
 3,Leaders,Presse,Culture,https://www.leaders.com.tn/,À ouvrir à la main,non,Chaque mois,2 Reconnu,Le lieu ou l'organisateur,2026-12-26,La page revient vide.
