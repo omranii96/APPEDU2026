@@ -213,7 +213,7 @@
 ? Comment s'habiller à Djerba ? | Léger à la plage, épaules et genoux couverts dans les lieux de culte, et un pull pour les soirs d'hiver.
 ? Djerba ou Hammamet ? | Hammamet pour rester près de Tunis. Djerba pour une île, ses villages et le désert pas loin.
 ? Djerba avec des enfants ? | Plage de sable, crocodiles à Djerba Explore, balade en bateau, et beignets. Tout le monde dort bien le soir.
-? Peut-on aller dans le désert depuis Djerba ? | Oui : Tataouine, Chenini, Douz ou Ksar Ghilane. Sur deux jours, tu profites plus que dans l'aller-retour.
+? Peut-on aller dans le désert depuis Djerba ? | Oui : Tataouine, Chenini ou Douz. Regarde la carte officielle de ton pays avant de partir. Sur deux jours, tu profites plus que dans l'aller-retour.
 ? Star Wars a été tourné à Djerba ? | Oui, en 1976, à Ajim et du côté de Sidi Jmour, pour le tout premier film.
 ? Djerba, c'est dangereux ? | Pour une réponse à jour, lis la fiche Tunisie de France Diplomatie avant de partir. Sur place, garde les réflexes de tout voyage.
 ? Passeport ou carte d'identité pour Djerba ? | La règle dépend de ton pays et de ton voyage. Vérifie sur le site officiel de ton pays avant de réserver.
@@ -240,11 +240,11 @@
 0203C | poterie | Les mains du potier, le tour et le four : la poterie de Guellala, au sud de Djerba, encore faite à la main.
 0205R | coucher | Un ciel rose et violet au-dessus de la mer à marée basse, un soir d'hiver à Djerba.
 0207R | tissage | Un métier à tisser en bois et une couverture de laine rayée, dans une maison traditionnelle de Djerba.
-0208P | ramadan | Une mosquée blanche de Midoun, à Djerba, éclairée la nuit pour le début du ramadan.
+0208P | ramadan | Le minaret illuminé d'une mosquée de Midoun, à Djerba, la nuit.
 0210C | mosquee | Les mosquées blanches de Djerba, dont la mosquée Fadhloun : chaux, contreforts et formes simples, sur une île classée à l'UNESCO.
 0212R | coucher | Le ciel devient orange au-dessus de la mer à Djerba, avec un ponton en bois à l'horizon.
 0214P | the | Le thé à la menthe, versé de haut dans les petits verres, comme on le sert à Djerba et dans toute la Tunisie.
-0215P | nature | Un arbre en fleurs au milieu des fleurs jaunes : la fin de l'hiver dans la campagne de Djerba.
+0215P | nature | Un pavot orange en fleur devant les palmiers, dans la campagne de Djerba.
 0217C | epices | Les étals d'épices, de fruits secs et de couleurs, au marché de Djerba : cumin, curcuma, piment et harissa.
 0219R | resto | Du poisson frais grillé sur la braise, au bord de la mer à Djerba.
 0221R | coucher | Le soleil se couche sur une plage de Djerba, avec une voile au loin.
@@ -252,12 +252,12 @@
 0224C | soir | Une rue illuminée après le repas, une mosquée de Midoun la nuit et une ruelle au crépuscule : Djerba le soir.
 0226R | dromadaire | Un dromadaire blanc et l'ancien système pour tirer l'eau du puits, comme autrefois dans les jardins de Djerba.
 0228P | archives | La cueillette des dattes à Djerba en 1959 : un homme en haut du palmier, et toute la palmeraie autour.
-0301P | maison | Une tour blanche aux volets bleus, avec ses petites tables dehors, sous le ciel de Djerba.
+0301P | maison | Une tour blanche à la porte bleue, au musée de Guellala, sous le ciel de Djerba.
 0303C | fort | Le fort de Houmt Souk à Djerba, Borj Ghazi Mustapha : ses remparts, ses palmiers et la mer juste derrière.
 0305R | maison | L'architecture d'une maison de Djerba : une entrée voûtée, des arcades blanches et la cour au soleil.
 0307R | bateau | Djerba vue du ciel : une langue de sable, des eaux vertes et turquoise, et des bateaux au mouillage.
 0308P | maison | Un salon traditionnel à Djerba : murs blancs, arcades bleues, coussins, tapis et masques de terre cuite.
-0310C | aid | Une grande table de fête à Djerba : couscous, salades, plats en céramique et toute la famille autour.
+0310C | aid | Une grande table de fête à Djerba : couscous, poisson grillé, salades et plats en céramique.
 0312R | coucher | Un coucher de soleil orange et violet au bord de la route, face à la mer à Djerba.
 0314P | poterie | Un grand plat en céramique peint à la main, vert et bleu, au milieu des poteries de Guellala, à Djerba.
 0315P | portes | Une porte bleue de Djerba sous un énorme bougainvillier rose.
@@ -283,7 +283,7 @@
 0419P | plage | Une plage de Djerba à marée basse, avec les rides du sable sous une eau peu profonde et une caravane au loin.
 0421C | maison | La cour d'une maison à Djerba : bassin, carreaux colorés, arcades et fleurs.
 0423R | cheval | L'eau turquoise de Djerba vue depuis le dos d'un cheval : on voit le fond.
-0425P | portes | Une porte verte en arche, entre deux cactus, dans un village de Djerba.
+0425P | portes | Une porte verte dans un encadrement de pierre sculptée, à Djerba.
 0426P | resto | Une terrasse en bois sous les palmiers, face à la plage de Djerba.
 0428C | cheval | Une balade à cheval sur la plage de Djerba, au bord de l'eau, en groupe ou au galop.
 0430R | cheval | Un cheval et son cavalier se baignent dans la mer à Djerba.
@@ -315,7 +315,7 @@
 0614P | plage | Un salon en bois sur le sable, des cactus et la mer turquoise : une plage de Djerba.
 0616C | bateau | Une journée en catamaran à Djerba : le départ, la sieste sur les filets et la baignade au large.
 0618R | bateau | Un catamaran sur l'eau verte de Djerba, filmé par drone.
-0620P | plage | L'eau transparente d'une plage de Djerba, avec le sable juste dessous.
+0620P | plage | L'eau transparente d'une lagune de Djerba, avec le sable juste dessous.
 0621P | plage | Une longue plage de sable à Djerba, vue du ciel, avec les hôtels et la mer turquoise.
 0623C | plage | Cinq bleus de Djerba : lagon, port d'Aghir, banc de sable, large et plage de Midoun.
 0625R | plage | Une baignade dans l'eau turquoise de Djerba, filmée au ras des vagues.
@@ -323,7 +323,7 @@
 0628P | plage | Un lit suspendu sous une paillote, face à la plage de Djerba.
 0630C | poterie | Un atelier de potier à Guellala, les jarres empilées et les vases peints : l'artisanat de Djerba.
 0702R | bateau | Le bateau coupe le moteur au large de Djerba, et l'eau devient complètement transparente.
-0704P | dromadaire | Une caravane de dromadaires au coucher du soleil, avec son reflet sur la plage de Djerba.
+0704P | dromadaire | Des dromadaires en file avec leurs cavaliers, au bord de l'eau à Djerba.
 0705P | plage | Une plage de sable blanc et une mer turquoise, à perte de vue, à Djerba.
 0707C | plage | La fin d'une journée de plage à Djerba : paillotes, transats vides et lumière dorée.
 0709R | plage | Du sable clair, des paillotes, des palmiers et une mer turquoise : une plage de Djerba qu'on prend souvent pour les Maldives.
@@ -331,7 +331,7 @@
 0712P | dromadaire | Une caravane de dromadaires en file sur le sable, au bord de la mer à Djerba.
 0714C | portes | Le bleu des portes, des fenêtres et des volets de Djerba, à Houmt Souk, Midoun et dans les villages.
 0716R | parachute | Un parachute ascensionnel rouge décolle de la plage de Djerba.
-0718P | dromadaire | Un dromadaire passe derrière une éclaboussure, au bord de la mer à Djerba.
+0718P | dromadaire | Un cheval et un dromadaire avancent au loin dans l'eau, à Djerba.
 0719P | hotel | La piscine d'un hôtel de Djerba, juste devant la plage et la mer turquoise.
 0721C | cuisine | Une table djerbienne : couscous de Djerba, salades, œufs, légumes et pastèque.
 0723R | cheval | Un cheval gris au bord d'une mer bleue, sur la plage de Djerba.
@@ -339,7 +339,7 @@
 0726P | kite | Un saut en kitesurf au-dessus du lagon de Djerba.
 0728C | eclipse | L'éclipse totale de soleil du lundi 2 août 2027, vue depuis Djerba.
 0730R | beignet | Des beignets tunisiens frits et dorés, préparés sur place à Djerba.
-0801P | peche | Une barque rouge et bleue posée sur le sable, sous les palmiers, à Djerba.
+0801P | peche | Une barque seule sur une mer toute plate, devant les rochers, à Djerba.
 0802P | eclipse | Le soleil se lève sur la mer à Djerba, le jour de l'éclipse totale du 2 août 2027.
 0804C | dromadaire | Les dromadaires de la plage de Djerba, de tout près, avec un petit et sa mère.
 0806R | plage | L'eau claire de Djerba filmée au ras de la surface, en pleine baignade.
@@ -348,19 +348,19 @@
 0811C | maison | L'ombre des vieilles maisons de Djerba : murs épais, arcades de Houmt Souk et jarres.
 0813R | plage | Le chemin de sable, puis la mer transparente, sur une plage de Djerba.
 0815P | coucher | Les bateaux du port de Djerba en ombre chinoise, au coucher du soleil.
-0816P | peche | Des barques blanches posées sur le sable, devant une mer très bleue, à Djerba.
+0816P | peche | Des barques bleues posées sur le sable à marée basse, dans un petit port de Djerba.
 0818C | couffin | Des couffins, des chapeaux et des paniers tressés, dans les boutiques de Djerba.
 0820R | plage | Une crique de sable à Djerba et la mer à quelques pas.
 0822R | bateau | La mer de Djerba entre vert et bleu, depuis le bateau puis vue du ciel.
 0823P | plage | Des parasols en palmes sur une plage de Djerba, et un chien qui dort au soleil.
-0825C | dromadaire | Une balade en caravane de dromadaires au coucher du soleil, sur la plage de Djerba.
+0825C | dromadaire | Une balade en caravane de dromadaires au bord de la mer, sur la plage de Djerba.
 0827R | coucher | Le bruit de l'eau sous le ponton, en fin de journée, à Djerba.
 0829P | resto | Un restaurant de plage à Djerba, avec ses tables en bois sous une grande toile ajourée.
 0830P | peche | Une vieille felouque bleue ensablée sur une plage de Djerba.
 0901C | plage | La fin de l'été à Djerba : plage, pédalos, parasols et palmiers.
 0903R | bateau | Le retour du bateau pirate vers Djerba, avec la musique et l'écume derrière.
 0905R | plage | Une mer turquoise et des vagues toutes douces sur le sable de Djerba.
-0906P | peche | Deux barques bleues sur une eau turquoise, en septembre à Djerba.
+0906P | peche | Une barque blanche seule sur une eau turquoise, à Djerba.
 0908C | souk | Le souk de Houmt Souk à Djerba : tissus, tapis, boutiques et ruelles couvertes.
 0910R | plage | Une baignade en septembre à Djerba, dans une mer encore chaude et transparente.
 0912P | portes | Une porte en bois, un palmier et un bougainvillier rose, contre un mur blanc de Djerba.
@@ -371,7 +371,7 @@
 0920P | souk | Des panneaux de bois peints avec des musiciens traditionnels, dans une ruelle de Djerba.
 0922C | peche | Le matin sur l'eau à Djerba : une barque, des pêcheurs et la mer toute plate.
 0924R | plage | Une mer d'huile, transparente, au bord d'une plage de Djerba.
-0926P | cheval | Un cavalier en ombre chinoise sur la plage de Djerba, au coucher du soleil.
+0926P | cheval | Des chevaux et leurs cavaliers au bord de l'eau, devant les palmiers de Djerba.
 0927P | nature | Des pommes sur la branche, dans un jardin de Mezraya, à Djerba.
 0929C | nature | Les plantes de septembre à Djerba : la grande scille blanche, les plantes du sable et un jardin peint.
 1001R | crocodiles | Les crocodiles du Nil du parc Djerba Explore, à Djerba, au soleil et dans l'eau.
@@ -384,11 +384,11 @@
 1013C | quad | Une sortie en buggy à Djerba : les pistes, les palmiers et la plage au coucher du soleil.
 1015R | dauphins | Une sortie en mer à Djerba pour voir les dauphins sauvages.
 1017R | the | Une banquette, un tapis et un thé, dans un café de village à Djerba.
-1018P | street | Une grande fresque violette sur un mur d'Erriadh, à Djerbahood.
+1018P | street | Une grande fresque de visages et de chapeaux sur un mur, à Djerbahood.
 1020C | maison | Trois coins tranquilles de Djerba : une cour blanche, une banquette sous une fresque et un salon en bois.
 1022R | coucher | La campagne puis la mer de Djerba, dans la dernière demi-heure de soleil.
 1024P | oiseaux | Une aigrette garzette en plein repas dans les herbes de la lagune, à Djerba.
-1025P | cheval | Un cheval brun devant une vieille maison en pierre à coupoles, sous les palmiers de Djerba.
+1025P | cheval | Un cheval et un dromadaire côte à côte dans l'eau, devant les palmiers de Djerba.
 1027C | maison | Des jarres, des jardins et des maisons à coupoles blanches, à Djerba.
 1029R | coucher | Un tapis, des coussins et un thé sur la plage de Djerba, au coucher du soleil.
 1031R | quad | Une balade en quad au bord de la mer à Djerba, au crépuscule.
@@ -401,7 +401,7 @@
 1112R | coucher | Un soleil rouge derrière un ponton, juste avant le dîner, à Djerba.
 1114R | musee | Le musée de Guellala à Djerba : des personnages grandeur nature racontent les métiers et les fêtes de l'île.
 1115P | plage | Une plage de Djerba en novembre : eau transparente et personne à l'horizon.
-1117C | sejour | Djerba selon la saison : les fleurs en février, la plage en été, les olives en novembre, le calme en hiver.
+1117C | sejour | Djerba selon la saison : les flamants en février, la plage en été, les olives en novembre, le calme en hiver.
 1119R | route | La route du retour à Djerba, avec les palmiers et le ciel violet du soir.
 1121P | maison | Un vieil escalier de pierre et une porte bleue au palais Ben Ayed, à Djerba.
 1122P | street | Une femme en bleu peinte sur un mur de Djerbahood, à Erriadh.
@@ -411,8 +411,8 @@
 1129P | oiseaux | Une grande aigrette dans l'eau dorée, au coucher du soleil, à Djerba.
 1201C | eglise | L'église Saint-Joseph de Houmt Souk, à Djerba : ses deux clochers et sa porte bleue.
 1203R | plage | La mer de Djerba en décembre : turquoise, claire, et un peu fraîche.
-1205P | portes | Une porte verte sous un bougainvillier blanc et rouge, à Djerba.
-1206P | maison | Une maison blanche et un grand palmier, à la tombée de la nuit, à Djerba.
+1205P | portes | Une porte bleue sous un grand bougainvillier rose, à Djerba.
+1206P | maison | Un grand palmier et une vieille maison blanche au bord de la mer, à la tombée du jour, à Djerba.
 1208C | souk | Les petites rues de Houmt Souk, à Djerba : passages voûtés, cours fleuries et boutiques d'artisans.
 1210R | coucher | Le soleil se couche derrière les rochers et une barque, au bord de l'eau à Djerba.
 1212R | coucher | Les dernières minutes de soleil sur une plage de Djerba.
@@ -424,7 +424,7 @@
 1222C | coucher | Quatre couchers de soleil à Djerba : sous les parasols, en quad, près d'un palmier et sur la mer.
 1224R | coucher | La côte de Djerba en hiver, entre les murs blancs et la mer à marée basse.
 1226R | coucher | Sept couchers de soleil de Djerba, à la suite.
-1227P | portes | Une maison blanche et sa porte bleue, entre deux jarres et un palmier, à Djerba.
+1227P | portes | Une grande porte en bois fermée, sous une arche en pierre, à Djerba.
 1229C | sejour | L'année 2027 à Djerba en cinq photos : ruelles, flamants roses, poisson grillé, pêcheurs et caravane.
 1231R | bateau | Une année de sorties à Djerba : bateau, mer turquoise, plage et couchers de soleil.
 0102P | coucher | Le coucher de soleil à Sidi Yati, à Djerba, avec une silhouette au bord de l'eau.

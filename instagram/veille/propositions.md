@@ -2,7 +2,7 @@
 
 Textes à relire avec la source le jour de la publication. Sources et dates de lecture : `agenda.csv`.
 Avant les stories 1, 5, 8 et 9, rouvrir le site officiel depuis un téléphone : d'ici, il n'a été lu que par le moteur de recherche.
-Les soirées du 31 décembre sont à part, plus bas : une seule source, donc un appel à chaque lieu avant de publier.
+Les soirées du 31 décembre sont à part, plus bas : les six lieux cités ont confirmé, d'après le propriétaire.
 
 ## 1. Le passeport, obligatoire
 À publier : dès maintenant.
@@ -58,28 +58,34 @@ Enfant tunisien ou binational : la Tunisie peut demander autre chose. Renvoyer v
 > Cette nuit, la France change d'heure. Pas la Tunisie.
 > Dès dimanche, quand il est midi à Paris, il est 11 h à Djerba.
 
-# Réveillon du 31 décembre : trois stories, après appel
+# Réveillon du 31 décembre : six stories, un lieu par story
 
-Le 26 décembre 2026, le propriétaire a accepté les noms d'hôtels dans les stories.
-Une seule source donne ces programmes, et aucune seconde n'a été trouvée. Retirer tout lieu qui n'a pas confirmé par téléphone. Prix et détails : `agenda.csv`.
+**Règle du propriétaire, 26 décembre 2026 : pour les soirées et les lieux, une story ou une publication par endroit, toujours. Jamais de mélange.** Design premium et immersif pour chacune. Les noms d'hôtels sont acceptés.
+Le propriétaire a indiqué que les six lieux ont confirmé. Prix non reconfirmés : ils n'apparaissent pas.
 
-## R1. Le 31, tu sors où ?
-À publier : 29 décembre.
-> Radisson Blu Palace : un groupe, puis des DJ.
-> Grand Casino : dîner, chanteuse et DJ.
-> Réserve avant d'y aller.
+Images prêtes dans `reveillon/images/`, à refaire avec `python3 reveillon/stories.py reveillon/images`. Ambiances dessinées : ni photo de l'hôtel, ni image fabriquée par une IA. Une vraie photo envoyée par le lieu, avec son accord, peut remplacer le fond.
 
-## R2. Dîner et artistes, le 31
-À publier : 29 décembre.
-> Sidi Mansour : dîner de gala et artistes, dès 19 h 30.
-> Djerba Castille : quatre artistes annoncés, vers 19 h.
-> Appelle pour savoir s'il reste des places.
+| Image | Lieu | Ambiance | Date proposée |
+|---|---|---|---|
+| `1-radisson-blu-palace.jpg` | Radisson Blu Palace | la scène du concert | 28 décembre |
+| `2-grand-casino.jpg` | Grand Casino | le micro sous la lumière | 28 décembre |
+| `3-sidi-mansour.jpg` | Sidi Mansour | la table aux bougies | 29 décembre |
+| `4-djerba-castille.jpg` | Djerba Castille | quatre artistes, quatre lumières | 29 décembre |
+| `5-el-fondouk.jpg` | El Fondouk | la cour sous les étoiles | 30 décembre |
+| `6-dar-el-bhar.jpg` | Dar El Bhar | la mer sous la lune | 30 décembre |
 
-## R3. Un réveillon plus calme ?
-À publier : 30 décembre.
-> El Fondouk, à Houmt Souk : dîner dès 21 h.
-> Dar El Bhar : dîner et animations, dès 19 h.
-> Réserve ta table avant le 31.
+**Validé par le propriétaire le 26 décembre 2026 : « Tout est validé »**, en réponse à la question sur les six images, les numéros du Radisson et du Castille, le programme et les heures de publication (15 h 10 et 22 h 10, les 28, 29 et 30 décembre, dans l'ordre du tableau). Le tableau ci-dessous garde l'état des recherches faites avant cet accord.
+
+**Vérification des numéros, 26 décembre 2026.** Heures, artistes et numéros viennent tous d'une seule page par lieu, sur sortiradjerba.com. Aucune page officielle d'un lieu n'a été lue. « Tous ont confirmé » (propriétaire) ne précise pas si les numéros, les heures et les artistes sont compris.
+
+| Lieu | Numéro affiché | Retrouvé ailleurs ? |
+|---|---|---|
+| Radisson Blu Palace | +216 99 24 25 19 | non : **à vérifier avant publication** (un annuaire donne le 75 757 600) |
+| Grand Casino | +216 75 757 537 | oui, plusieurs annuaires (le portable 29 210 542, non retrouvé, est retiré) |
+| Sidi Mansour | +216 75 745 555 | oui, Momondo et Trip.com |
+| Djerba Castille | +216 93 991 891 | non : **à vérifier avant publication** |
+| El Fondouk | +216 28 988 276 | oui, Hotels.com et Wanderlog ; d'autres fiches donnent d'autres numéros : à vérifier de préférence |
+| Dar El Bhar | +216 75 757 350 | oui, plusieurs fiches |
 
 # En attente, à ne pas publier encore
 
