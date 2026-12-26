@@ -99,3 +99,7 @@ Images prêtes dans `reveillon/images/`, à refaire avec `python3 reveillon/stor
 | Semi-marathon | la date 2027 |
 | Jours de marché (Houmt Souk, Midoun) | une source officielle ; les guides se contredisent un peu |
 | Bac d'Ajim | des horaires officiels |
+
+## Mise à jour du 26 décembre 2026, au soir
+
+Dix-huit stories du réveillon programmées, du 27 au 30 décembre (`fetes/publication.csv`). Dar El Bhar est retiré : soirée complète sur le site de l'hôtel. Djerba Castille : Salem Azabou ajouté d'après l'affiche, heure retirée.
