@@ -2,7 +2,7 @@
 
 Textes à relire avec la source le jour de la publication. Sources et dates de lecture : `agenda.csv`.
 Avant les stories 1, 5, 8 et 9, rouvrir le site officiel depuis un téléphone : d'ici, il n'a été lu que par le moteur de recherche.
-Les soirées du 31 décembre sont à part, plus bas : une seule source, donc un appel à chaque lieu avant de publier.
+Les soirées du 31 décembre sont à part, plus bas : les six lieux cités ont confirmé, d'après le propriétaire.
 
 ## 1. Le passeport, obligatoire
 À publier : dès maintenant.
@@ -58,10 +58,10 @@ Enfant tunisien ou binational : la Tunisie peut demander autre chose. Renvoyer v
 > Cette nuit, la France change d'heure. Pas la Tunisie.
 > Dès dimanche, quand il est midi à Paris, il est 11 h à Djerba.
 
-# Réveillon du 31 décembre : trois stories, après appel
+# Réveillon du 31 décembre : trois stories, lieux confirmés
 
 Le 26 décembre 2026, le propriétaire a accepté les noms d'hôtels dans les stories.
-Une seule source donne ces programmes, et aucune seconde n'a été trouvée. Retirer tout lieu qui n'a pas confirmé par téléphone. Prix et détails : `agenda.csv`.
+Il a ensuite indiqué que les six lieux ont confirmé. Prix non reconfirmés : ne pas les écrire. Prix et détails : `agenda.csv`.
 
 ## R1. Le 31, tu sors où ?
 À publier : 29 décembre.
