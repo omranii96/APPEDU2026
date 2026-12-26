@@ -16,7 +16,7 @@ def meteo(d, jour):
     return page(fond + bloc("Aujourd’hui", f"left:72px;top:262px;color:{L};font-size:100px", "t") + bloc(e(date_fr(jour)), f"left:76px;top:372px;color:{L};font-size:42px")
         + bloc(f'{d["max"]}°', f"left:62px;top:470px;color:{L};font-size:330px", "c") + ciel(d["ciel"], 270, "right:76px;top:466px") + bloc(e(M.MOTS[d["ciel"]]), f"left:72px;top:768px;color:{L};font-size:58px", "b")
         + bloc(ligne, f"left:72px;right:72px;top:868px;display:flex;gap:30px;color:{L};border-top:3px solid {L}88;padding-top:22px") + logo("right:72px;top:246px", 140, L)
-        + bloc("Météo : MET Norway, CC BY 4.0", f"left:72px;top:1440px;color:{L};font-size:22px"), N)   # credit impose par la licence, une story n'a pas de legende
+        + bloc("MET Norway, CC BY 4.0", f"left:20px;bottom:12px;color:{L};font-size:14px;opacity:.75"), N)   # credit impose par la licence, une story n'a pas de legende
 def pharmacies(d, jour):
     S = [p for p in d["liste"] if p["garde"] == "nuit"][:5]
     croix = f'<svg class=a viewBox="0 0 100 100" style="right:72px;top:272px;width:170px"><path d="M36 6h28v30h30v28H64v30H36V64H6V36h30z" fill="{L}"/></svg>'
