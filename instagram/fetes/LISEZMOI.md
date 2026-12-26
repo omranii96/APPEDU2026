@@ -13,3 +13,7 @@ Fêtes lunaires (Ramadan, les deux Aïds, Hégire, Mouled) : la date du fichier 
 Sobres, en story seulement, sans jeu ni question : 9 avril, 8 mai, 1er novembre, 11 novembre.
 
 Le 14 janvier n'est plus férié en Tunisie : le décret 2021-223 l'a remplacé par le 17 décembre.
+
+## Versions festives et animées (propositions)
+
+`festif/preparer.py` découpe les décors, `festif/festif.py` rend une scène (`fort`, `mer` ou `rue`) en image, ou en vidéo de 7 s sans son avec `--anime`. Il faut `scipy` et `ffmpeg`.
