@@ -63,6 +63,7 @@ REPOS=(
   "compte:kgelster/awesome-ecom-skills"
   # --- Web design / UI / UX  [catégorie : design] ---
   "design:nextlevelbuilder/ui-ux-pro-max-skill|.claude/skills"
+  "design:osamajamalai/design-director"
   "design:Leonxlnx/taste-skill"
   "design:vercel-labs/agent-skills"
   "design:bergside/awesome-design-skills|skills"
