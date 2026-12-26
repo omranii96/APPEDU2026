@@ -44,3 +44,14 @@ Pour ces sites, seul le résumé du moteur de recherche est lisible. Les autoris
 
 À écarter : politique, accidents, faits divers, rumeurs, et les pages qui parlent d'une année passée.
 Piège vu ce jour : « Réveillon 2026 » désigne souvent la soirée du 31 décembre 2025.
+
+## Le réflexe « où sortir » (demande du propriétaire, 26 décembre 2026)
+
+Visit Djerba doit devenir le réflexe pour savoir où sortir, quoi faire et ce qui se passe sur l'île.
+
+- `python3 veille/soirees.py 14` lit l'agenda, les recherches et les pages officielles des lieux, puis montre les nouveautés et les soirées complètes. Ajouter à `LIEUX` chaque nouvelle page officielle trouvée.
+- Chaque jour, compléter par des recherches web : hôtels, restaurants, bars, clubs, désert, presse, blogs, et ce que Google montre de Facebook, Instagram et TikTok.
+- Instagram ne peut pas être lu directement : la connexion Meta n'a pas le droit de consulter d'autres comptes (`instagram_manage_insights`). Ne pas contourner.
+- « Ce soir à Djerba » : une story par jour, un seul lieu, vers 16 h 10. Images : `python3 veille/reveillon/stories.py SORTIE liste.json`, dix-neuf décors, un différent chaque jour.
+- « Ce week-end à Djerba » : le jeudi, une image par sortie, jamais deux lieux sur la même.
+- Une heure ou un numéro n'est publié que s'il est sur l'affiche, dans le texte, ou recoupé ailleurs. Le champ « Heure de début » de l'agenda est souvent une valeur par défaut (vu : 23 h au Radisson, alors que l'affiche dit 19 h).
