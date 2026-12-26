@@ -3,6 +3,8 @@
   python3 publier.py story [--apply]                  les stories meteo du jour, creees AUJOURD'HUI par quotidien/stories.py
   python3 publier.py pharmacies [--apply]             la story des pharmacies de cette nuit, a 18 h, creee par quotidien/stories.py pharmacies
   python3 publier.py jeux [--apply]                   la story jeu, question, photo ou video du creneau (9 h 10, 13 h 10, 16 h 10, 20 h 10), voir quotidien/jeux.py
+  python3 publier.py guides [--apply]                 la publication « Commente MOT » arrivee a l'heure, voir guides/guides.json ; envois.py envoie ensuite le guide
+  python3 publier.py actu [--apply]                   la story d'actualite du jour, creee AUJOURD'HUI par quotidien/actu.py
   python3 publier.py annee [--apply]                  la publication de v3/annee/calendrier-2027.csv arrivee a l'heure
 Aucun jeton ici : le proxy de l'environnement l'ajoute vers graph.facebook.com.
 Meta lit les fichiers par une adresse publique : ils passent dans diffusion/ (depot public) au moment de la publication, puis en sont retires.
@@ -73,6 +75,18 @@ def annee(now, stock=None, retires=()):
         if abs_ := [f.name for f in F if not f.exists()]: raise Stop(f"{r['id']} : fichiers absents {abs_}")
         L.append(dict(id=r["id"], format=r["format"], legende=r["legende"], fichiers=F, alt=(r.get("texte_alternatif") or "Djerba. " + r["mots_a_l_image"]).strip()[:900]))
     return L
+def guides(now, dossier=None):
+    """Une publication « Commente MOT » ne part que si le guide promis est complet : le texte et toutes ses pages."""
+    d = Path(dossier) if dossier else ICI / "guides"; L = []
+    for g in json.loads((d / "guides.json").read_text("utf-8")):
+        t = datetime.fromisoformat(f"{g['date']}T{g['heure']}").replace(tzinfo=TUNIS)
+        if not t - AVANCE <= now < t + RETARD: continue
+        F = [d / "images" / n for n in g["post"]]
+        if abs_ := [n for n in g["post"] + g["pages"] if not (d / "images" / n).exists()]: raise Stop(f"guide {g['mot']} : images absentes {abs_}")
+        if not g["pages"] or not 0 < len(g["reponse"].encode()) <= 880: raise Stop(f"guide {g['mot']} : rien de complet a envoyer")
+        if f"Commente {g['mot']}" not in g["legende"]: raise Stop(f"guide {g['mot']} : le mot n'est pas dans la legende")
+        L.append(dict(id=f"guide-{g['mot']}", format="Carrousel" if len(F) > 1 else "Photo", legende=g["legende"], fichiers=F, alt=g["alt"][:900]))
+    return L
 def conteneur(p, U):
     m = f"{ACCOUNT}/media"
     if p["format"] == "Reel": return call(m, post=True, media_type="REELS", video_url=U[0], caption=p["legende"], share_to_feed="true", thumb_offset="1200")["id"]
@@ -109,11 +123,11 @@ def lancer(L, now, apply):
         except (Stop, RuntimeError, OSError, subprocess.CalledProcessError) as e: print("ÉCHEC ", p["id"], ":", e); code = 1
     return code
 if __name__ == "__main__":
-    A = argparse.ArgumentParser(); A.add_argument("quoi", choices=["midi", "story", "pharmacies", "jeux", "annee"]); A.add_argument("--stock", help="dossier local, a la place du depot prive"); A.add_argument("--apply", action="store_true"); A.add_argument("--now", help="simulation seulement"); a = A.parse_args()
+    A = argparse.ArgumentParser(); A.add_argument("quoi", choices=["midi", "story", "pharmacies", "jeux", "guides", "actu", "annee"]); A.add_argument("--stock", help="dossier local, a la place du depot prive"); A.add_argument("--apply", action="store_true"); A.add_argument("--now", help="simulation seulement"); a = A.parse_args()
     if a.now and a.apply: A.error("--now est réservé à la simulation")
     now = datetime.fromisoformat(a.now).replace(tzinfo=TUNIS) if a.now else datetime.now(TUNIS); ret = ICI / "v3/annee/retirees.txt"
     if a.apply:
         try: suivi(now)
         except Exception as e: print("Suivi des abonnés non noté :", e)
-    try: sys.exit(lancer(midi(now) if a.quoi == "midi" else stories(now) if a.quoi == "story" else stories(now, ("pharmacies",)) if a.quoi == "pharmacies" else jeux(now, a.stock) if a.quoi == "jeux" else annee(now, a.stock, ret.read_text().split() if ret.exists() else ()), now, a.apply))
+    try: sys.exit(lancer(midi(now) if a.quoi == "midi" else stories(now) if a.quoi == "story" else stories(now, ("pharmacies",)) if a.quoi == "pharmacies" else stories(now, ("actu",)) if a.quoi == "actu" else guides(now, a.stock) if a.quoi == "guides" else jeux(now, a.stock) if a.quoi == "jeux" else annee(now, a.stock, ret.read_text().split() if ret.exists() else ()), now, a.apply))
     except Stop as e: print("ARRÊT :", e); sys.exit(1)

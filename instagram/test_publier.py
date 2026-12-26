@@ -47,7 +47,17 @@ class Jeux(unittest.TestCase):
     def test_video(s):
         with mock.patch.object(P, "call", return_value={"id": "1"}) as c: P.conteneur(dict(format="Story"), ["https://x/a.mp4"]); s.assertEqual(c.call_args.kwargs, dict(post=True, media_type="STORIES", video_url="https://x/a.mp4"))
     def test_stock_complet(s):
-        """Chaque ligne de jeux.txt a son fichier, et chaque jour ses quatre stories."""
+        """Chaque ligne de jeux.txt a son fichier, et chaque jour ses quatre stories au moins."""
         import sys; sys.path.insert(0, str(P.ICI / "quotidien")); L = [l.split() for l in (P.ICI / "quotidien/jeux.txt").read_text("utf-8").splitlines() if l[:2] == "20"]
-        a = sorted(f"{d}-{int(h):02d}10" + (".mp4" if t == "vid" else ".jpg") for d, h, t, *_ in L); b = sorted(l.split()[1] for l in (P.ICI / "quotidien/jeux.sha256").read_text().splitlines()); s.assertEqual(a, b); s.assertEqual(len(a), 4 * len({x[:10] for x in a}))
+        a = sorted(f"{d}-{int(h):02d}10" + (".mp4" if t == "vid" else ".jpg") for d, h, t, *_ in L); b = sorted(l.split()[1] for l in (P.ICI / "quotidien/jeux.sha256").read_text().splitlines()); s.assertEqual(a, b); [s.assertTrue({f"{j}-{h}" for h in ("0910", "1310", "1610", "2010")} <= {x[:15] for x in a}, j) for j in {x[:10] for x in a}]
+class Guides(unittest.TestCase):
+    def faire(s, now, **x):
+        import json
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t); (d / "images").mkdir(); [(d / "images" / n).write_bytes(b"x") for n in ("A-post-1.jpg", "A-post-2.jpg", "A-1.jpg")]
+            g = dict(mot="A", legende="Commente A et on t'envoie", alt="a", post=["A-post-1.jpg", "A-post-2.jpg"], pages=["A-1.jpg"], reponse="ok", date="2026-12-29", heure="19:00"); (d / "guides.json").write_text(json.dumps([{**g, **x}])); return [p["id"] for p in P.guides(T(now), d)]
+    def test_heure(s): s.assertEqual(s.faire("2026-12-29T18:50"), ["guide-A"]); s.assertEqual(s.faire("2026-12-29T12:00"), []); s.assertEqual(s.faire("2026-12-30T00:10"), [])
+    def test_incomplet(s):
+        for x in (dict(pages=["B-1.jpg"]), dict(pages=[]), dict(reponse=""), dict(reponse="é" * 441), dict(legende="Regarde")):
+            with s.assertRaises(P.Stop): s.faire("2026-12-29T18:50", **x)
 if __name__ == "__main__": unittest.main()
