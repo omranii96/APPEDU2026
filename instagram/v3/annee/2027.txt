@@ -1,5 +1,6 @@
 # Une semaine = lundi, mercredi, vendredi, dimanche.   type | images ou plans | mots a l'image | legende | cadre (facultatif)
 # P photo, C carrousel (image=mots; ...), R Reel (plan[:secondes]). "=C01" reprend une fiche validee du pilote.
+# 26 images refaites a part (recadrage, couleurs, logo) : ../../direction-artistique/corrections.py, a relancer apres produire.py images
 W1
 P | WM-150 | | On t'a gardé de la place.
 C | =C01 | | 
@@ -26,12 +27,12 @@ C | WM-326=Rien que ses mains.; WM-116; WM-115; 119 | | Guellala. Elles font ça
 R | 98:4 99:4 | | Ce ciel-là n'a pas de filtre. On a vérifié deux fois.
 R | 194:3 195 191 | | Le fil, le cadre, la couverture. Dans cet ordre, et sans se presser. | reel vague
 W6
-P | WM-414 | Ramadan mabrouk. | Que ce mois soit doux chez toi.
+P | WM-421 | Ramadan mabrouk. | Que ce mois soit doux chez toi.
 C | WM-329=Tout ce blanc.; WM-363; WM-426; WM-427; WM-434 | | Des mosquées toutes simples. C'est peut-être pour ça qu'on les regarde longtemps.
 R | 134:7 | | Encore quelques minutes.
 P | D044 | | Verse de haut. Oui, encore plus haut. | vague or
 W7
-P | 222 | | Mets tes lunettes, il y a du pollen et du soleil.
+P | WM-235 | | Mets tes lunettes, il y a du pollen et du soleil.
 C | 253=Goûte avant de choisir.; 259; 180; 187 | | Tu voulais juste du cumin.
 R | 180:2.6 182 183:2.6 184:2.6 | Ce soir, on grille. | Celui qui surveille la braise mange le premier. C'est la règle.
 R | 104:6 | | Rentre. Ils t'attendent pour manger.
@@ -41,7 +42,7 @@ C | 204=Le soir, ça repart.; WM-413; 063 | | Après le repas, tout le monde res
 R | 187:2.6 188:2.6 197 200 | | Il a une idée très précise de l'heure du déjeuner.
 P | WM-134 | Djerba, 1959. | Montre-la à quelqu'un qui a connu ça. | pellicule encre
 W9
-P | 268 | | Tu connais cette tour. Tout le monde l'a prise en photo, et on comprend.
+P | poterie-de-guellala-15 | | Tu connais cette tour. Tout le monde l'a prise en photo, et on comprend.
 C | WM-165=Le fort, tranquillement.; WM-243; WM-278; WM-167 | | Borj Ghazi Mustapha. Monte, on voit la mer de là-haut.
 R | 189 190:2.4 193 196 198 | | Une maison djerbienne, une marche à la fois.
 R | 48:2.8 49:2.6 51:3.6 | L'île, d'un peu plus haut. | Cherche le voilier.
@@ -52,7 +53,7 @@ R | 101:4 102:4 | | Celui qui voulait « juste marcher cinq minutes ».
 P | WM-105 | | Elle est trop belle pour les olives. Tu mettras des olives quand même.
 W11
 P | 200 | | Rose, bleu, et toi qui passes devant pour la dixième fois. | arche or
-C | 072=Bonjour, y'a quelqu'un ?; 177; 250; 151 | | On frappe toujours un peu trop fort.
+C | 072=Bonjour, y'a quelqu'un ?; WM-370; 250; 151 | | On frappe toujours un peu trop fort.
 R | 231 233:2 234:2.2 235:2.1 236:2.2 | Guellala | Là-haut, c'est tout blanc. Prends les lunettes.
 R | 163 161 164:2.2 162 | | Il y en a toujours un qui part avant les autres.
 W12
@@ -79,7 +80,7 @@ W16
 P | 153 | | Marche. Encore. Voilà, tu as de l'eau aux chevilles.
 C | 146=On t'ouvre la cour.; 148; 147; 091 | | Tu avais dit que tu visitais. Tu ne ressors pas.
 R | 81:3.6 82:3.6 | | On voit tes pieds. Et ceux du voisin. | reel vague
-P | 243 | | Vert, pour changer.
+P | WM-367 | | Vert, pour changer.
 W17
 P | 020 | | La table est libre. Ça ne va pas durer.
 C | D174=Un tour sur la plage ?; D171; D172; 032 | | Le cheval blanc adore les photos. Celui de derrière, moins.
@@ -87,7 +88,7 @@ R | 249:1.6 250:4.5 251:3.4 | Lui aussi voulait se baigner. | Tu gardes les chau
 R | 109:3.6 111:3.6 | | Le ponton craque un peu. C'est normal, il est vieux.
 W18
 P | 089 | | Tu n'as pas la table avec vue. Tu as la table dans le bateau.
-C | WM-146=Marée basse.; WM-287; WM-121; WM-143 | | La mer est sortie. Elle revient.
+C | WM-147=Marée basse.; WM-287; WM-121; WM-143 | | La mer est sortie. Elle revient.
 R | 157:2 159 165:3 167:2.6 | Tout le groupe est là ? | Non. Il y en a toujours un qui cherche son casque.
 P | WM-342 | | Du bleu jusque dans les coins.
 W19
@@ -139,7 +140,7 @@ W28
 P | WM-042 | | Il attend celui de devant. Qui attend celui de devant.
 C | WM-172=Ce bleu, partout.; WMP-006; WM-198; WM-442; WM-430 | | Une porte, une fenêtre, un volet. Compte-les.
 R | 206:4 207:4 | | Ses copains lui font coucou. Il ne lâche rien.
-P | 114 | | Celui qui passe derrière n'était pas invité. | tirage corail
+P | cheval-et-caleche-06 | | Eux, la mer, ils la traversent à pied. | tirage corail
 W29
 P | 179 | | Piscine ou mer ? Tu as déjà fait trois allers-retours.
 C | D048=Commande pour quatre.; WM-481; D049 | | On est deux.
@@ -149,7 +150,7 @@ W30
 P | WM-078 | | Lui, il aime quand ça souffle.
 C | =C07 | | 
 R | 203 | | Une. Bon, deux. Et une pour la route.
-P | 241 | | Garée là depuis ce matin. Elle a raison.
+P | REJ-039 | | Garée là depuis ce matin. Elle a raison.
 W31
 P | WM-052 | C'est aujourd'hui. | L'éclipse, c'est ce matin. Tu gardes tes lunettes d'éclipse tant qu'il reste un bout de soleil. | vague encre
 C | 008=Tu lui donnes quel prénom ?; 169; WM-153; WM-302 | | Il répond à tous. Surtout s'il y a une datte.
@@ -161,13 +162,13 @@ C | WM-107=À l'ombre.; 174; WM-079; 097 | | Entre midi et quatre, on ne discute
 R | 57:3 58:4 | | Juste ça.
 P | 112 | | Le dernier rentre toujours avec le soleil.
 W33
-P | 172 | | Les bateaux font la sieste aussi.
+P | barques-et-peche-21 | | Les bateaux font la sieste aussi.
 C | 113=Un couffin, et le voilà plein.; WM-104; 098 | | La plage, le marché, le linge. Il fait tout.
 R | 38:2.6 43 45:3 | | Le chemin vaut la baignade.
 R | 295:4 296:4 | | Vert ou bleu ? On débat encore.
 W34
 P | WM-125 | | Celui de gauche ne loue pas de transat. Il dort.
-C | 074=Le soleil s'en va, eux aussi.; D177; D176; D175 | | En file, sans dépasser. | vague vague
+C | dromadaires-13=Un pas, puis l'autre.; D177; dromadaires-10; D175 | | En file, sans dépasser. | vague vague
 R | 171:3.4 172:2.4 174:3 | | Quelqu'un a dit « chut ».
 P | 160 | | Déjeuner sous la dentelle.
 W35
@@ -176,8 +177,8 @@ C | WM-084=Dernière semaine.; WM-174; 142; WM-199 | | On ne compte pas les jour
 R | 63:3.4 64:3.4 | | Tu as dit au revoir à tout le monde ? Alors on reste.
 R | 129:3.4 130:3.4 | | Envoie-la à quelqu'un qui est au bureau.
 W36
-P | 086 | | Septembre a fait partir tout le monde. Presque.
-C | 233=La rentrée, version souk.; 123; WM-009 | | Tu n'as besoin de rien. Tu ressors avec trois sacs.
+P | WM-901 | | Septembre a fait partir tout le monde. Presque.
+C | WM-903=La rentrée, version souk.; 123; WM-009 | | Tu n'as besoin de rien. Tu ressors avec trois sacs.
 R | 55:3 56:4 | L'eau est encore chaude. | Dis-le à ton chef.
 P | 201 | | On a sonné. C'est la bougainvillée qui a répondu. | arche chaux
 W37
@@ -206,12 +207,12 @@ C | D401=Tu conduis, je crie.; D409; D406 | | Les virages, c'est toi. Les cris, 
 R | 258:3 208:3 210:3 | | Tout le monde regarde du même côté.
 R | 11 13 | Un thé ? | On ne dit pas non au premier. Ni au deuxième.
 W42
-P | 185 | | Le mur parle beaucoup. On écoute.
+P | djerbahood-04 | | Le mur parle beaucoup. On écoute.
 C | 194=Tu entres, tu te poses.; 224; 021 | | Le coin près de la fenêtre est déjà pris. Par le chat.
 R | 279 281:4.6 | | La dernière demi-heure, c'est la meilleure.
 P | WM-015 | | Il a commandé une salade.
 W43
-P | 251 | | Deux belles choses qui ne se connaissaient pas.
+P | cheval-et-caleche-03 | | Deux belles choses qui ne se connaissaient pas.
 C | 248=On prend son temps.; 121; 229; 231 | | Des vieux murs, des palmiers, et personne qui t'attend.
 R | 222:4 223 | | Quelqu'un a pensé au thé ? | reel encre
 R | 313 317:4 | | Le soleil descend, personne ne freine.
@@ -239,9 +240,9 @@ W48
 P | WM-033 | | Il a la plus belle lumière de l'île, et il cherche à manger.
 C | WM-210=L'église de Houmt Souk.; WM-211; WM-212 | | Saint-Joseph, à deux pas du souk. Tu étais peut-être passé devant. | arche or
 R | 148:3 149:3.6 | | Décembre, et tu hésites encore à mettre les pieds.
-P | 199 | | Vert, rouge, blanc. Elle s'est habillée toute seule.
+P | WM-418 | | Bleu, rose, blanc. Elle s'est habillée toute seule.
 W49
-P | WM-184 | | La lumière est allumée. Rentre.
+P | WM-184 | | Le jour baisse. Rentre.
 C | WM-057=Houmt Souk, les petites rues.; WM-046; 124; WM-394; 106 | | On devait juste acheter du pain.
 R | 59:4.4 | | Reste jusqu'au bout. Il finit bien.
 R | 103:7 | | Une minute de plus, et on rentre. Promis.
@@ -251,12 +252,12 @@ C | WM-034=L'heure des oiseaux.; WM-035; WM-016; WM-022 | | Eux, ils ne ratent j
 R | 108:4.8 | | Il fait frais, mais regarde.
 P | 075 | | Assieds-toi. Quelqu'un va bien venir.
 W51
-P | 126 | | La maison est petite, il a insisté.
+P | djerbahood-03 | | La maison est petite, il a insisté.
 C | 095=Un soir, n'importe où ici.; 099; WM-195; D104 | | Ta place, c'est laquelle ?
 R | 70:3.6 71:3.6 | | L'air est froid et tu es bien.
 R | 134:2 120:2 108:1.8 59:2 102:2 98:2 71:2 | Lequel ? | Sept couchers de soleil. Tu gardes lequel ?
 W52
-P | 156 | | On ferme doucement. À l'année prochaine.
-C | 155=2027, c'était ça.; 039; 089; 166; 074 | | Et toi, ta photo de l'année ? Envoie-la, on la partage. | tirage or
+P | WM-902 | | On ferme doucement. À l'année prochaine.
+C | 155=2027, c'était ça.; 039; 089; 166; dromadaires-13 | | Et toi, ta photo de l'année ? Envoie-la, on la partage. | tirage or
 R | 1:2 31:2 257:2 184:2 245:2 134:2.4 | On remet ça en 2028 ? | Garde ta serviette pas loin.
 P | WM-119 | | Dernier dimanche. On ne parle pas, on regarde.
