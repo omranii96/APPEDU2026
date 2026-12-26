@@ -12,3 +12,23 @@ Non vérifié : reconnaissance réelle, unicité, lassitude, effet sur les abonn
 
 Règles retenues : cadre 60 px sur les côtés et 44 en haut et en bas ; oiseau 290 px, 200 sous une liste, 400 à 420 en story ; bec nuit sur clair, chaux sur sombre ; coin choisi par photo, jamais sur le sujet, sans miroir ; date sur toute info ; 4 lignes par image ; plume seulement à la place d'une vraie virgule ; aucun soleil si la météo ne l'annonce pas.
 À contrôler : 30 vraies photos ; revoir la règle si l'oiseau gêne plus de 3 d'entre elles.
+
+# Suite : brief V6 et choix du propriétaire (26/12/2026, soir)
+
+Le brief V6 (autre outil) critiquait la version « plumes ». Vérifié et exact : ses contrastes, et la perte de 13 % de photo avec un cadre de 40 px. Le cadre au flamant en retirait 17 %.
+Six versions sur les mêmes photos (`apercus/v6-variantes.png`), un juge IA neuf par version, vignettes de 120 px, 6 cibles et 8 distracteurs :
+
+| Version | Reconnues | Erreurs | Plaisir |
+|---|---|---|---|
+| Photo nue | 0/6 | 4 | 8 |
+| Une plume | 6/6 | 0 | 8 |
+| Ligne et petit flamant | 6/6 | 0 | 7,5 |
+| Flamant seul | 6/6 | 0 | 6 |
+| Cadre et trois plumes | 6/6 | 1 | 5 |
+| Cadre et flamant | 6/6 | 1 | 5 |
+
+Un seul juge par version, cherchant activement une signature : indication, pas preuve. Le petit logo n'a pas été testé.
+Propriétaire : « j'aime pas l'idée du flamand partout », « je préfère un petit logo réduit ou la virgule/plume c'est pas mal ». Le vote pour le cadre au flamant est donc annulé.
+
+Version retenue à lui soumettre (`finale.py`) : photo entière, une plume (112 px sur 1080), pas de cadre, pas de motif, fonds unis, El Messiri 600 et Archivo, titres libres de 1 à 2 lignes, plume-virgule si la phrase en a une, carrousel du jour ouvert par une photo.
+Écarts avec le brief V6 : photos nues à 10 % environ et non 30 %, puisqu'elles ne sont pas reconnues ; carrousel quotidien gardé, demande du propriétaire.
