@@ -25,7 +25,9 @@ Lu en extraits. À relire sur les sites officiels avant chaque publication.
 | Monts Chaambi, Selloum, Mghila, Orbata, Semmama | France : fortement déconseillé | Aucune marche dans ces montagnes |
 | Entre Kasserine, Sbeitla, Sidi Bouzid et Gafsa | France : prudence, rester sur les grands axes | Sbeitla : de jour, par la route principale |
 
-Ksar Ghilane n'est nommé dans aucun extrait officiel. Elle semble au nord de la ligne française, mais **ce n'est pas confirmé** : le site de France Diplomatie est bloqué d'ici (nouvel essai le 26 décembre 2026). Elle est au sud de la ligne suisse. Écrire : « regardez la carte officielle de votre pays avant de partir ».
+Ksar Ghilane n'est nommé dans aucun extrait officiel. Elle semble au nord de la ligne française, mais **ce n'est pas confirmé** : le site de France Diplomatie est bloqué d'ici (nouvel essai le 26 décembre 2026). Elle est au sud de la ligne suisse. Pour toute étape du Sud, écrire : « regardez la carte officielle de votre pays avant de partir ».
+
+**Règle : ne plus proposer Ksar Ghilane.** Étape de remplacement : Douz.
 
 Les agences vendent bien Midès, Tataouine et Ksar Ghilane. Cela ne remplace pas l'avis officiel, qui peut jouer sur l'assurance du voyageur.
 
@@ -171,10 +173,13 @@ Le découpage en trois jours tient. La mention de l'avis officiel est présente,
 | 3 | « Environ 2 h jusqu'à Tataouine. » | « Environ 2 h 15 jusqu'à Tataouine, puis 30 min jusqu'à Chenini. » | `routes.csv` | Basse |
 | 3 | « Fais le plein avant de quitter la ville » | « Fais le plein à Tataouine avant Ksar Ghilane » | Relecture | Basse |
 
-**Point ouvert, gravité haute** : Ksar Ghilane est au sud de la ligne où la Suisse déconseille le tourisme (voir Sécurité). La carte française n'a pas pu être lue. Deux choix :
+**Choix retenu le 26 décembre 2026 avec l'équipe des guides, par prudence** : Ksar Ghilane est retirée de tous les guides et remplacée par Douz. Elle est au sud de la ligne où la Suisse déconseille le tourisme (voir Sécurité), et la carte française n'a pas pu être lue. Les corrections du tableau qui citent Ksar Ghilane ne servent donc plus.
 
-- **Le plus prudent** : remplacer Ksar Ghilane par Douz. Jour 2 : Tataouine, Matmata, Douz, environ 3 h 50 de route. Jour 3 : retour à Djerba, environ 4 h. Source : `routes.csv`.
-- **Garder Ksar Ghilane** : seulement après lecture de la carte française, avec un chauffeur, et en écrivant page 4 : « La Suisse déconseille le tourisme dans cette zone. Regarde la carte officielle de ton pays : ton assurance peut en dépendre. »
+- Jour 1 : Djerba, Tataouine, Chenini. Environ 2 h 15, puis 30 min. Avec la mention de l'avis officiel.
+- Jour 2 : Tataouine, Matmata, Douz. Environ 3 h 50, plus 30 min si la nuit est à Chenini.
+- Jour 3 : Douz à Djerba. Environ 4 h.
+
+Temps sans arrêt, source `routes.csv`. Dunes de Douz : avec un guide, jamais vers le sud. Pas de juin à août.
 
 ### 4. WEEKEND : à corriger
 

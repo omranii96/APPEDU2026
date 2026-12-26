@@ -62,7 +62,8 @@ Ces temps ne comptent ni visite, ni repas, ni attente au bac.
 Ce sont des propositions, pas des programmes d'agence. Les temps comptent 20 % de marge.
 
 **À écrire dans tout guide qui va dans le Sud :**
-- Tataouine, Chenini, Douiret, Ksar Ghilane, Chebika, Tamerza : regardez la carte officielle de votre pays avant de partir. Tataouine est proche de la limite de l'avis britannique, Tamerza est sur la ligne de l'avis belge. Voir controle.md.
+- Tataouine, Chenini, Douiret, Chebika, Tamerza : regardez la carte officielle de votre pays avant de partir. Tataouine est proche de la limite de l'avis britannique, Tamerza est sur la ligne de l'avis belge, Chenini et Douiret un peu au sud de la ligne suisse. Voir controle.md.
+- Pas de Ksar Ghilane : elle est dans la zone où la Suisse déconseille le tourisme. Les agences la vendent, nos trames la remplacent par Douz. Aucune sortie au sud de Douz.
 - De juin à août : pas de Sud ni de désert. Les trames B et H restent sur l'île. Les trames C, D et I ne se font pas.
 
 ### Le calendrier qui commande tout à Djerba
@@ -93,22 +94,26 @@ Version bus : dormir à Houmt Souk. Midoun et Ajim en bus, Erriadh en taxi.
 
 ### C. Couple, 8 jours
 1. à 3. Djerba : Houmt Souk, Erriadh, une soirée de plage.
-4. Djerba, Tataouine, Chenini, nuit à Chenini. 3 h 15.
-5. Chenini à Ksar Ghilane par le goudron, nuit sur place. 3 h 40.
-6. Journée libre à Ksar Ghilane, deuxième nuit.
-7. Ksar Ghilane à Djerba. Environ 4 h 10 par la route directe, à confirmer avec le chauffeur. Environ 5 h 40 par Tataouine.
+4. Djerba à Matmata par la chaussée, nuit sur place. 3 h 20.
+5. Matmata à Douz, dunes en fin de journée avec un guide, nuit à Douz. 1 h 50.
+6. Douz à Matmata, avec un arrêt à Tamezret, nuit sur place. 1 h 50, plus l'arrêt.
+7. Matmata à Djerba par la chaussée. 3 h 20.
 8. Départ.
+
+Variante plus courte : jours 4 et 5 à Tataouine et Chenini, 3 h 15 par trajet, puis deux jours à Djerba.
 
 ### D. Amis, ou tour du Sud, 7 jours sur place, plus l'arrivée et le départ
 1. Djerba, Tataouine, Chenini. 3 h 15.
-2. Chenini à Ksar Ghilane. 3 h 40.
-3. Ksar Ghilane, Douz, Tozeur. 5 h 15.
+2. Chenini, Tataouine, Matmata, Douz. 5 h 20 : partir à 8 h, un seul arrêt long.
+3. Matinée à Douz, puis Tozeur. 2 h 15.
 4. Chebika le matin, 2 h aller-retour. Tamerza seulement après lecture de la carte officielle : la boucle passe alors à 3 h. Pas Midès. Après-midi libre à Tozeur. Mos Espa demande une autre demi-journée, en 4x4 avec chauffeur : durée à demander sur place.
 5. Tozeur, Douz, Matmata. 4 h 05.
 6. Matmata à Djerba par la chaussée. 3 h 20. Toujane seulement si le chauffeur confirme le temps du détour.
 7. Repos à Djerba.
 
-Pour voir le marché de Douz, fini vers midi : commencer un dimanche (l'étape 5 tombe un jeudi, partir de Tozeur à 8 h) ou un mardi (l'étape 3 tombe un jeudi, partir de Ksar Ghilane à 8 h).
+Pour voir le marché de Douz, fini vers midi : commencer un dimanche (l'étape 5 tombe un jeudi, partir de Tozeur à 8 h) ou un mardi (l'étape 3 tombe un jeudi, vous êtes déjà sur place).
+
+Version courte, 3 jours : Djerba, Tataouine, Chenini (3 h 15), puis Matmata et Douz (5 h 20 depuis Chenini, 4 h 40 depuis Tataouine), puis Douz à Djerba (4 h 50).
 
 ### E. Solo, 6 jours
 Base à Houmt Souk ou Erriadh. Quatre jours sur l'île selon le calendrier. Un jour libre. En option : excursion en groupe avec chauffeur vers Tataouine et Chenini, 6 h 30 de route au total.
@@ -140,9 +145,9 @@ Des modules à glisser entre les jours de famille :
 3. Tunis à Kairouan. 2 h 55. Partir à 7 h 30, voir la Grande Mosquée avant 14 h. Pas un vendredi.
 4. Kairouan à Tozeur. 5 h 25. Partir à 8 h.
 5. Chebika. Tamerza seulement après lecture de la carte officielle.
-6. Tozeur, Douz, Ksar Ghilane. 5 h 15.
-7. Ksar Ghilane à Chenini. 3 h 40.
-8. Chenini à Djerba. 3 h 15.
+6. Tozeur à Douz par le Chott el-Jérid, nuit à Douz. 2 h 15.
+7. Douz à Matmata, nuit sur place. 1 h 50.
+8. Matmata à Djerba par la chaussée. 3 h 20.
 9. Djerba.
 10. Vol au départ de Djerba.
 
