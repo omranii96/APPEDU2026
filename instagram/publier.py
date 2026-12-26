@@ -33,7 +33,7 @@ def midi(now):
     if not 10 <= now.hour < 17: raise Stop("hors de la plage 10 h - 17 h")
     return [dict(id=f"midi-{now.date()}", format="Carrousel", legende=(d / "legende.txt").read_text("utf-8").strip(), fichiers=F, alt=f"Visit Djerba, infos du {now:%d/%m/%Y} : météo et vols d'aujourd'hui et de demain" + (", pharmacies de cette nuit" if "Pharmacies" in (d / "legende.txt").read_text("utf-8") else ""))]
 def stories(now):
-    F = [f for n in ("meteo", "meteo-demain", "pharmacies") if (f := ICI / "quotidien/sortie" / f"{now.date()}-stories" / f"{n}.jpg").exists()]
+    F = [f for n in ("meteo", "meteo-demain", "meteo-semaine", "pharmacies") if (f := ICI / "quotidien/sortie" / f"{now.date()}-stories" / f"{n}.jpg").exists()]
     if not F: raise Stop("les stories d'aujourd'hui n'existent pas : lance d'abord quotidien/stories.py")
     if any(now - datetime.fromtimestamp(f.stat().st_mtime, TUNIS) > AGE_MIDI for f in F): raise Stop("stories trop anciennes : relance quotidien/stories.py")
     return [dict(id=f"story-{now.date()}-{f.stem}", format="Story", legende="", fichiers=[f], alt="") for f in F]

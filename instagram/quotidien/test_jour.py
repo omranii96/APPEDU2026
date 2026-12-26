@@ -68,6 +68,11 @@ class T(unittest.TestCase):
     def test_vols_a_venir(self):
         V = [dict(heure=h, statut=s) for h, s in (("08:00", ""), ("11:00", "Prévu 12:30"), ("11:10", "Retardé"), ("11:39", ""), ("11:40", ""), ("23:50", "Prévu 00:40"))]
         self.assertEqual([v["heure"] for v in K.a_venir(V, "11:40")], ["11:00", "11:10", "11:40", "23:50"])
+    def test_semaine(self):
+        t0 = datetime(2026, 12, 26, tzinfo=timezone.utc)
+        def f(pluie=0, n=40, code="clearsky_day"): return json.dumps({"properties": {"timeseries": [{"time": (t0 + timedelta(hours=6 * i)).isoformat().replace("+00:00", "Z"), "data": {"instant": {"details": {"air_temperature": 12, "wind_speed": 3, "wind_from_direction": 0}}, "next_6_hours": {"summary": {"symbol_code": code}, "details": {"air_temperature_max": 17.6, "precipitation_amount": pluie}}}} for i in range(n)]}})
+        S = Q.semaine(J, f()); self.assertEqual((len(S), S[6][0], S[0][1:]), (7, date(2027, 1, 1), ("soleil", 18))); self.assertEqual(Q.semaine(J, f(3, code="rain"))[2][1], "pluie"); self.assertIn("1er janvier", ST.semaine(S, J))
+        with self.assertRaises(Q.Absente): Q.semaine(J, f(n=20))
     def test_meteo_lancee_a_midi(self):
         d = json.loads(brut()); d["properties"]["timeseries"] = d["properties"]["timeseries"][12:]
         self.assertEqual([m["nom"] for m in Q.meteo(J, json.dumps(d))["moments"]], ["Après-midi", "Soir"])

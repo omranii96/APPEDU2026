@@ -48,6 +48,21 @@ def meteo(j, brut=None):
     return dict(ciel=c, max=mx, moments=[dict(nom=n, temp=T(h), ciel="lune" if h == 19 and genre(ici(h)) in ("soleil", "eclaircies") and int(soleil(j).split()[0]) < 19 else genre(ici(h))) for n, h in (("Matin", 9), ("Après-midi", 14), ("Soir", 19)) if h in jour],
         infos=[("Vent", f"{round(vent[0]/5)*5} km/h, {rose(vent[1])}"), ("Lever du soleil", soleil(j, True)), ("Coucher du soleil", soleil(j))], conseil=conseil)
 
+def semaine(j, brut=None):
+    """Sept jours a partir de j : [(jour, ciel, maximum)]. Au-dela de deux jours, MET Norway donne un point toutes les 6 h : on lit son maximum annonce."""
+    brut = brut or lire(f"https://api.met.no/weatherapi/locationforecast/2.0/complete?lat={LAT}&lon={LON}"); H, R = {}, []
+    for t in json.loads(brut)["properties"]["timeseries"]:
+        q = datetime.fromisoformat(t["time"].replace("Z", "+00:00")).astimezone(TUNIS); H.setdefault(q.date(), {})[q.hour] = t["data"]
+    for k in range(7):
+        d = j + timedelta(days=k)
+        try: m = meteo(d, brut); R.append((d, m["ciel"], m["max"])); continue   # memes chiffres que les stories du jour et de demain
+        except Absente: pass
+        S = [v["next_6_hours"] for h, v in H.get(d, {}).items() if 6 <= h <= 14 and "air_temperature_max" in v.get("next_6_hours", {}).get("details", {})]
+        if len(S) < 2: raise Absente(f"prévisions incomplètes pour le {d:%d/%m}")
+        G = [genre(x["summary"]["symbol_code"]) for x in S]; mm = max(x["details"].get("precipitation_amount", 0) for x in S)
+        R.append((d, "orage" if "orage" in G else "pluie" if "pluie" in G and mm >= 1 else next((g for g in reversed(G) if g != "pluie"), "nuages"), round(max(x["details"]["air_temperature_max"] for x in S))))
+    return R
+
 def fiche(rubrique, j):
     """Rotation : une fiche par jour, sans repetition avant la fin de la liste."""
     p = ICI / "donnees" / "fiches.json"; L = [f for f in json.loads(p.read_text("utf-8")).get(rubrique, []) if f.get("actif", True)]

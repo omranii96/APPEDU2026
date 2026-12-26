@@ -1,4 +1,4 @@
-"""Stories du jour (9:16) : la meteo d'aujourd'hui, celle de demain et les pharmacies de cette nuit. Ne publie rien (voir ../publier.py story).
+"""Stories du jour (9:16) : la meteo d'aujourd'hui, celle de demain, celle de la semaine et les pharmacies de cette nuit. Ne publie rien (voir ../publier.py story).
 python3 stories.py      sortie/AAAA-MM-JJ-stories/meteo.jpg et pharmacies.jpg ; code 1 s'il en manque une
 Rien d'important dans les 250 px du haut ni les 300 px du bas : Instagram y pose ses boutons."""
 import subprocess, sys, tempfile
@@ -17,6 +17,10 @@ def meteo(d, jour, titre="Aujourd’hui", photo=None):
         + bloc(f'{d["max"]}°', f"left:62px;top:470px;color:{L};font-size:330px", "c") + ciel(d["ciel"], 270, "right:76px;top:466px") + bloc(e(M.MOTS[d["ciel"]]), f"left:72px;top:768px;color:{L};font-size:58px", "b")
         + bloc(ligne, f"left:72px;right:72px;top:868px;display:flex;gap:30px;color:{L};border-top:3px solid {L}88;padding-top:22px") + logo("right:72px;top:246px", 140, L)
         + bloc("MET Norway, CC BY 4.0", f"left:20px;bottom:12px;color:{L};font-size:14px;opacity:.75"), N)   # credit impose par la licence, une story n'a pas de legende
+def semaine(S, jour):
+    lig = "".join(f'<div style="display:grid;grid-template-columns:330px 120px 1fr auto;align-items:center;height:148px;border-top:3px solid {L}44"><div><b class=b style="font-size:46px;line-height:1.1;display:block">{"Aujourd’hui" if i == 0 else e(M.JOURS[d.weekday()].capitalize())}</b><span style="font-size:30px;opacity:.85">{e(date_fr(d).split(" ", 1)[1])}</span></div><div style="position:relative;height:100px">{ciel(c, 100, "left:0;top:0")}</div><span style="font-size:34px;padding-left:14px">{e(M.MOTS[c])}</span><b class=b style="font-size:68px">{t}°</b></div>' for i, (d, c, t) in enumerate(S))
+    return page(bloc("La semaine<br>à Djerba", f"left:72px;top:250px;color:{L};font-size:92px", "t") + logo("right:72px;top:246px", 140, L) + bloc(lig, f"left:72px;right:72px;top:490px;color:{L}")
+        + bloc("MET Norway, CC BY 4.0", f"left:20px;bottom:12px;color:{L};font-size:14px;opacity:.75"), W)
 def pharmacies(d, jour):
     S = [p for p in d["liste"] if p["garde"] == "nuit"][:5]
     croix = f'<svg class=a viewBox="0 0 100 100" style="right:72px;top:272px;width:170px"><path d="M36 6h28v30h30v28H64v30H36V64H6V36h30z" fill="{L}"/></svg>'
@@ -27,7 +31,7 @@ def main():
     j = datetime.now(Q.TUNIS).date(); out = ICI / "sortie" / f"{j}-stories"; out.mkdir(parents=True, exist_ok=True); code = 0
     for f in out.glob("*.jpg"): f.unlink()
     with tempfile.TemporaryDirectory() as t:
-        for nom, lire, dessin in (("meteo", Q.meteo, meteo), ("meteo-demain", lambda j: Q.meteo(j + timedelta(days=1)), lambda d, j: meteo(d, j + timedelta(days=1), "Demain", PHOTO2)), ("pharmacies", C.pharmacies, pharmacies)):
+        for nom, lire, dessin in (("meteo", Q.meteo, meteo), ("meteo-demain", lambda j: Q.meteo(j + timedelta(days=1)), lambda d, j: meteo(d, j + timedelta(days=1), "Demain", PHOTO2)), ("meteo-semaine", Q.semaine, semaine), ("pharmacies", C.pharmacies, pharmacies)):
             try: Path(t, nom + ".html").write_text(dessin(lire(j), j), "utf-8")
             except Exception as x: code = 1; print("  sautée :", nom, "—", x)
         subprocess.run(["node", str(ICI / "rendu.js"), t, str(out)], check=True)
