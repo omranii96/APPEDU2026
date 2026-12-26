@@ -99,3 +99,9 @@ Demande du propriétaire : penser toujours au référencement, aux questions que
 - Hashtags : 5 au plus par publication, limite appliquée par Instagram depuis décembre 2025. Toujours #djerba et #tunisie, puis trois du sujet. L'API de recherche de hashtags demande une validation de Meta : aucun chiffre disponible.
 - Réponses sans prix, sans promesse, et renvoi au site officiel pour la sécurité et les papiers.
 - Carrousel de chaque jour : la légende répond aux mêmes questions avec les seules données du jour.
+
+## Packs et série de fiction, 26 décembre 2026
+
+- Un texte déjà incrusté dans une photo ou une vidéo est accepté. Aucun autre compte, page, agence ou marque de voyage ne doit apparaître : on recadre, on coupe ou on écarte. Contrôle : lecture automatique du texte sur chaque vidéo, puis vérification à l'œil des cas signalés.
+- Série « Léa et Sami » : personnages et dialogues inventés, lieux, dates et chiffres réels, avec une fiche de sources par épisode. Phrases de tous les jours, pas de métaphore, pas de titre poétique, pas de voix de documentaire. La première phrase est une réplique.
+- Aucune image, musique, logo ou personnage tiré d'un film. Les voix de synthèse sont signalées en légende.
