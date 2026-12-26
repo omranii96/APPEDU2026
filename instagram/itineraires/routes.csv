@@ -1,0 +1,67 @@
+depart,arrivee,source_1,km_1,temps_1,source_2,km_2,temps_2,temps_retenu_sans_arret,temps_conseille_avec_marge_20pct,statut,note,verifie_le
+Djerba,Tozeur,Rome2Rio,371,5 h 28,planderoute.net,377,5 h 15,5 h 28,6 h 35,2 sources proches,Trop long pour un aller-retour dans la journée.,2026-12-26
+Djerba,Douz,Rome2Rio,260,4 h 00,,,,4 h 00,4 h 50,1 source,Cohérent avec la somme Djerba-Matmata + Matmata-Douz.,2026-12-26
+Djerba,Tataouine,Rome2Rio,132,2 h 12,himmera.com,128,1 h 44,2 h 12,2 h 40,2 sources proches,Par la chaussée d'El Kantara.,2026-12-26
+Djerba (Midoun),Matmata,planderoute.net,170,2 h 46,mytransfers.com (depuis l'aéroport),118,2 h 16,2 h 46,3 h 20,2 sources divergentes,"118 km suppose sans doute le bac d'Ajim, 170 km la chaussée. Attente au bac non comptée.",2026-12-26
+Djerba,Gabès,Rome2Rio,168,2 h 26,,,,2 h 26,3 h 00,1 source,,2026-12-26
+Djerba,Zarzis,Rome2Rio,52,52 min,himmera.com,48,55 min,55 min,1 h 10,2 sources proches,,2026-12-26
+Djerba,Ksar Ghilane,Rome2Rio,198,3 h 25,,,,3 h 25,4 h 10,1 source,Les agences partent à 6 h 30 et arrivent vers 11 h avec arrêts : grosse journée. Trajet et revêtement à confirmer. Par Tataouine : 4 h 42 sans marge.,2026-12-26
+Djerba,Sfax,Rome2Rio,309,,,,,,,1 source,Temps de voiture non trouvé.,2026-12-26
+Djerba,El Jem,Rome2Rio,376,4 h 27,,,,4 h 27,5 h 25,1 source,,2026-12-26
+Djerba,Sousse,Rome2Rio,438,5 h 07,,,,5 h 07,6 h 10,1 source,,2026-12-26
+Djerba,Tunis,Rome2Rio,534,7 h 18,,,,7 h 18,8 h 50,1 source,Prendre l'avion ou couper par une nuit.,2026-12-26
+Gabès,Matmata,Rome2Rio,42,39 min,journeum.com,40,,39 min,50 min,2 sources proches,,2026-12-26
+Gabès,El Jem,Rome2Rio,197,2 h 28,,,,2 h 28,3 h 00,1 source,,2026-12-26
+Gabès,Sousse,Rome2Rio,261,3 h 07,,,,3 h 07,3 h 45,1 source,,2026-12-26
+Matmata,Douz,Rome2Rio,99,1 h 30,planderoute.net,91,1 h 08,1 h 30,1 h 50,2 sources proches,,2026-12-26
+Matmata,Tozeur,planderoute.net,235,3 h 24,,,,3 h 24,4 h 05,1 source,Par Douz et le Chott el-Jérid.,2026-12-26
+Matmata,Tataouine,planderoute.net,127 à 132,2 h 19,,,,2 h 19,2 h 50,1 source,,2026-12-26
+Matmata,Ksar Ghilane,planderoute.net,100,1 h 28,,,,1 h 28,1 h 50,1 source,Temps optimiste ; route réelle à confirmer sur place.,2026-12-26
+Matmata,Sfax,planderoute.net,205,3 h 13,,,,3 h 13,3 h 55,1 source,,2026-12-26
+Matmata,El Jem,somme Matmata-Gabès + Gabès-El Jem,239,3 h 07,,,,3 h 07,3 h 45,calcul,,2026-12-26
+Matmata,Sousse,somme Matmata-Gabès + Gabès-Sousse,303,3 h 46,,,,3 h 46,4 h 35,calcul,,2026-12-26
+Matmata,Tunis,planderoute.net,473,,,,,,,1 source,Temps non trouvé. À couper par une nuit.,2026-12-26
+Toujane,Tataouine,Rome2Rio,82,1 h 39,,,,1 h 39,2 h 00,1 source,Route de montagne.,2026-12-26
+Matmata,Djerba par Toujane,,,,,,,,,à vérifier,Détour non chiffré.,2026-12-26
+Tataouine,Chenini,expedia.com,18,,Routard,20,,30 min,40 min,2 sources proches,Temps estimé par nous.,2026-12-26
+Tataouine,Douiret,expedia.com,20,,lepetitjournal.com,20,,30 min,40 min,2 sources proches,Temps estimé par nous.,2026-12-26
+Tataouine,Ksar Hadada,expedia.com,20,,"Wikipédia (Ghomrassen, 5 km avant)",26,,35 min,45 min,2 sources divergentes,Temps estimé par nous.,2026-12-26
+Tataouine,Ksar Ouled Soltane,Routard,40,,,,,,,à vérifier,"Une seule source, chiffre peut-être trop grand. Ne pas l'imprimer.",2026-12-26
+Tataouine,Ksar Ghilane,elrancho.fr et autres guides,130 à 140,2 h 30,thetunisiaguide.com et autres guides,105 (en partie piste),3 h 00,2 h 30,3 h 00,2 sources divergentes,"Goudron jusqu'au bord de l'oasis. Par Chenini : piste, 4x4 avec chauffeur.",2026-12-26
+Douz,Ksar Ghilane,guides de voyage,145,2 h 30,autre guide,80 (sans doute piste),1 h 30,2 h 30,3 h 00,2 sources divergentes,Prendre 145 km et 2 h 30. La piste directe : 4x4 avec guide seulement.,2026-12-26
+Chenini,Douiret (à pied),Wikiloc,"8,3 à 11,3",,Le grand tour (agence) : environ 4 h,,4 h 00,4 h 00,4 h 00,2 sources proches,Marche avec guide local. Pas en été.,2026-12-26
+Douz,Tozeur,planderoute.net,126,1 h 52,,,,1 h 52,2 h 15,1 source,Par le Chott el-Jérid.,2026-12-26
+Tozeur,Chebika,excursionniste local,,50 min,geodatos.net (vol d'oiseau ?),48,,50 min,1 h 00,1 source,Kilométrage routier non confirmé.,2026-12-26
+Tozeur,Tamerza,himmera.com,67,56 min,excursionniste local (via Chebika),,1 h 10,1 h 10,1 h 25,2 sources proches,,2026-12-26
+Tozeur,boucle Chebika-Tamerza-Midès,excursionniste local,,2 h 25,,,,2 h 25,2 h 55,1 source,Prévoir 5 h avec les visites. Midès : voir sécurité.,2026-12-26
+Tozeur,Nefta,Rome2Rio,25,23 min,geodatos.net,24,,23 min,30 min,2 sources proches,,2026-12-26
+Tozeur,Ong Jemel / Mos Espa,,,,,,,,,à vérifier,Aucun chiffre trouvé. Piste et sable : 4x4 avec chauffeur.,2026-12-26
+Tozeur,Gafsa,Rome2Rio,92,1 h 30,,,,1 h 30,1 h 50,1 source,,2026-12-26
+Tozeur,Sousse,Rome2Rio,344,,wanderlog.com,348,5 h 12,5 h 12,6 h 15,2 sources proches,,2026-12-26
+Tozeur,Tunis,Rome2Rio,430,6 h 57,,,,6 h 57,8 h 25,1 source,,2026-12-26
+Kairouan,Tozeur,Kairouan-Nefta (Rome2Rio) moins Nefta-Tozeur,290,4 h 28,,,,4 h 28,5 h 25,calcul,Aucune source directe.,2026-12-26
+Kairouan,Sbeitla,fromto.travel,106,1 h 38,,,,1 h 38,2 h 00,1 source,,2026-12-26
+Sbeitla,Tozeur,,,,,,,,,à vérifier,Aucun chiffre trouvé.,2026-12-26
+Kairouan,El Jem,fromto.travel,74,1 h 14,planderoute.net,94,1 h 15,1 h 15,1 h 30,2 sources divergentes,"Kilométrage différent, temps identique.",2026-12-26
+Tunis,Kairouan,Rome2Rio,153 à 162,2 h 23,depart-travel-services.com,150,,2 h 23,2 h 55,2 sources proches,,2026-12-26
+Tunis,Hammamet,Rome2Rio,67,47 min,daytrip.com,67,,47 min,1 h 00,2 sources proches,,2026-12-26
+Tunis,Sousse,Rome2Rio,144,1 h 40,daytrip.com,148,,1 h 40,2 h 00,2 sources proches,Autoroute A1.,2026-12-26
+Tunis,El Jem,Rome2Rio,204,,somme Tunis-Sousse + Sousse-El Jem,209 à 223,2 h 50,2 h 50,3 h 25,2 sources proches,Le temps affiché par Rome2Rio (5 h 03) est écarté : impossible pour 204 km d'autoroute.,2026-12-26
+Sousse,Kairouan,Rome2Rio,56,49 min,daytrip.com,56,,49 min,1 h 00,2 sources proches,,2026-12-26
+Sousse,El Jem,himmera.com,75,1 h 10,daytrip.com,71,1 h 00,1 h 10,1 h 25,2 sources proches,Rome2Rio donne 65 km.,2026-12-26
+Hammamet,Kairouan,daytrip.com,112,1 h 30,,,,1 h 30,1 h 50,1 source,,2026-12-26
+Hammamet,El Jem,Rome2Rio,147,1 h 35,,,,1 h 35,1 h 55,1 source,,2026-12-26
+Tunis,Dougga,easyvoyage.co.uk (depuis l'aéroport),117,1 h 50,Rome2Rio (depuis Carthage),124,1 h 40,1 h 50,2 h 15,2 sources proches,,2026-12-26
+Tunis,Bizerte,Rome2Rio,67,47 min,,,,47 min,1 h 00,1 source,,2026-12-26
+Tunis,Tabarka,Rome2Rio,156 à 176,3 h 00,himmera.com,182,2 h 21,3 h 00,3 h 40,2 sources divergentes,Compter 180 km.,2026-12-26
+Tabarka,Bizerte,Rome2Rio,133,2 h 11,,,,2 h 11,2 h 40,1 source,,2026-12-26
+Tabarka,Bulla Regia,audleytravel.com,45,,easyvoyage.co.uk,60 à 77,,,,2 sources divergentes,Ne pas imprimer de chiffre.,2026-12-26
+Tabarka,Le Kef,Rome2Rio,118,1 h 53,,,,1 h 53,2 h 20,1 source,Longe la zone frontalière : voir sécurité.,2026-12-26
+Dougga,Tabarka,Rome2Rio,122,2 h 07,,,,2 h 07,2 h 35,1 source,,2026-12-26
+Dougga,Bulla Regia,audleytravel.com,46,,aaa.com,65,1 h 00,1 h 00,1 h 15,2 sources divergentes,,2026-12-26
+Dougga,Le Kef,Rome2Rio,64,1 h 03,nomadicbackpacker.com,60,,1 h 03,1 h 20,2 sources proches,,2026-12-26
+Houmt Souk,Aéroport de Djerba,"FA-015, FA-016",8 à 9,20 min,,,,20 min,25 min,2 sources proches,Repris du dépôt.,2026-12-26
+Houmt Souk,Midoun,FA-017,16 à 17,18 min,,,,18 min,25 min,2 sources proches,Repris du dépôt.,2026-12-26
+Houmt Souk,"Erriadh (Djerbahood, Ghriba)",FA-018,7,7 min,,,,10 min,15 min,2 sources proches,Repris du dépôt.,2026-12-26
+Houmt Souk,Guellala,FA-019,19 à 20,28 min,,,,28 min,35 min,2 sources proches,Repris du dépôt.,2026-12-26
+Ajim,Jorf (bac),edjerba.com,,15 min,"FA-013, FA-014",,,15 min,15 min,1 source,Traversée seule. Attente d'une demi-heure à trois heures en haute saison. Arrêt si vent fort. Horaires de nuit contradictoires.,2026-12-26
