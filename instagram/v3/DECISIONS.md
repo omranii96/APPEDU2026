@@ -75,3 +75,6 @@ Les Reels commencent le 27 décembre au lieu du 4 janvier, à la demande du prop
 ## 26 décembre 2026 : réponses aux messages privés
 Demande du propriétaire : répondre aux nouveaux messages seulement, avec des informations sûres uniquement, sur un ton informel, amical et proche, avec quelques emojis quand c'est pertinent. Outil : `messages.py`. Le dépôt est public : aucun message ni nom n'y est enregistré. Prix, réservations, réclamations, partenariats et tout ce qui n'est pas certain restent au propriétaire.
 Accords (demande du propriétaire, 26/12/2026) : avant chaque réponse, relire la conversation pour savoir si la personne parle d'elle au féminin ou au masculin (« je suis ravie », « je suis venu »…) et accorder. Sans indice clair de sa part, ne pas deviner d'après le nom ou la photo : tourner la phrase sans accord. Jamais de double forme du type « frileux ou frileuse ».
+
+## 26 décembre 2026 : proposition de charte V2 (en attente du choix du propriétaire)
+`charte-v2/` : le flamant du logo actuel seul, El Messiri (titres, français et arabe) et Archivo (infos), cinq couleurs (chaux, nuit, porte, flamant, argile), marge de chaux et flamant en signature. Rien n'est appliqué aux publications avant son accord.
