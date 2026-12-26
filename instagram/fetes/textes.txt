@@ -1,0 +1,394 @@
+; Un bloc par fete, retrouve par son id dans dates-AAAA.csv. Aucun texte ne contient l'annee ni la date d'une fete lunaire.
+; modele : photo (plein cadre), carte (photo + aplat), an (l'annee en grand, le soleil fait le zero), compte (grand chiffre), choix (A, B, C), sobre (sans jaune ni jeu)
+; place = bas : titre en bas, quand un visage est en haut. logo = gauche : quand le coin droit est charge.
+; photo : chemin dans packs/photos @cadrage story @cadrage publication. titre : « a / b », les deux voix de la charte. {annee} et {hegire} se remplissent seuls.
+; questions : titres exacts pris dans le bloc @+ de v3/annee/seo.txt. Rien les jours de fete nationale ou religieuse.
+; formats : story, post. heure : proposition, hors des creneaux deja pris (9 h 10, 13 h 10, 16 h 10, 20 h 10 et midi).
+
+[j2]
+modele = compte
+formats = story
+heure = 11:10
+photo = djerba/paddle/paddle-03@50,60
+logo = gauche
+titre = {annee}, c’est dans / 2 jours
+phrase = Et ton prochain séjour à Djerba, c’est dans combien de jours ?
+
+[resolution]
+modele = choix
+formats = story
+heure = 18:30
+photo = djerba/lagune-et-ras-rmel/lagune-et-ras-rmel-02@60,25
+titre = Ta bonne résolution / pour Djerba ?
+choix = Rester plus longtemps | Goûter à tout | Couper le téléphone
+phrase = Envoie-nous A, B ou C.
+
+[reveillon]
+modele = photo
+formats = story
+heure = 18:30
+photo = djerba/borj-el-kebir/borj-el-kebir-09@38,50
+titre = Encore / quelques heures
+phrase = Tu fêtes ça où, ce soir ?
+
+[voeux]
+modele = an
+formats = story post
+heure = 00:05
+photo = djerba/couchers-de-soleil/couchers-de-soleil-05@45,50
+soleil = 45.5,34.5
+titre = Bonne année,
+arabe = كل عام وأنت بخير
+phrase = Et à très vite sur l’île.
+legende = Bonne année {annee} ! كل عام وأنت بخير
+ On te souhaite la santé, du temps avec les tiens et, si tu peux, quelques jours ici.
+ Identifie la personne avec qui tu veux venir cette année.
+questions = Quand partir à Djerba ? | Combien de jours pour visiter Djerba ?
+tags = #bonneannee #nouvelan #vacances
+alt = Lever de soleil sur la mer à Djerba, avec les mots « Bonne année {annee} ».
+
+[ensemble]
+modele = photo
+formats = story
+heure = 11:10
+photo = djerba/barques-et-peche/barques-et-peche-05@30,50
+titre = On commence / {annee} ensemble
+phrase = Envoie-la à la personne avec qui tu commences l’année.
+
+[sansdate]
+modele = photo
+formats = story post
+photo = djerba/couchers-de-soleil/couchers-de-soleil-07@50,60@50,90
+titre = Bonne année / à toi
+phrase = Et à tous ceux que tu aimes.
+legende = Bonne année à toi, et à tous ceux que tu aimes.
+ Un vœu pour cette année ? Écris-le en commentaire.
+questions = Quand partir à Djerba ? | Où se trouve Djerba ?
+tags = #bonneannee #nouvelan #vacances
+alt = Un pêcheur les pieds dans l’eau, le soir, à Sidi Yati, à Djerba.
+
+[valentin]
+modele = photo
+formats = story post
+heure = 11:10
+photo = djerba/barques-et-peche/barques-et-peche-02@50,60@50,70
+titre = 14 février, / à deux
+phrase = Tu l’emmènes où, à Djerba ?
+legende = Bonne Saint-Valentin à vous deux.
+ Une plage, un café, une balade en barque : tu l’emmènes où, à Djerba ?
+questions = Comment se déplacer à Djerba ?
+tags = #saintvalentin #couple #vacances
+alt = Deux barques côte à côte sur une eau calme, à Djerba.
+
+[ramadan]
+modele = carte
+formats = story post
+heure = 18:30
+photo = tunisie/cuisine/cuisine-02@55,50@55,30
+titre = Ramadan / mabrouk
+arabe = رمضان مبارك
+phrase = Qui fait les meilleures bricks chez toi ?
+legende = Ramadan mabrouk à toi et à ta famille. رمضان مبارك
+ Qui fait les meilleures bricks chez toi ? Identifie cette personne, elle le mérite.
+tags = #ramadan #ramadanmubarak #dattes
+alt = Un homme récolte des dattes en haut d’un palmier, en Tunisie.
+
+[femmes]
+modele = carte
+formats = story
+heure = 11:10
+photo = sahara-et-sud/dunes/dunes-12@52,50
+titre = 8 mars, / pour elles
+phrase = Journée internationale des droits des femmes.
+
+[fitr]
+modele = photo
+formats = story post
+heure = 08:10
+photo = djerba/mosquees/mosquees-40@48,50@48,50
+titre = Aïd / mabrouk
+arabe = عيدكم مبروك
+phrase = Chez toi, on mange quoi ce matin ?
+legende = Aïd mabrouk à toi et à toute la famille. عيدكم مبروك
+ Chez toi, on mange quoi ce matin ?
+tags = #aidmabrouk #aidelfitr #eidmubarak
+alt = Une mosquée de Djerba sous un ciel rose.
+
+[habit]
+modele = photo
+formats = story post
+heure = 11:10
+photo = djerba/musees-et-parure/musees-et-parure-06@50,60@50,30
+place = bas
+titre = 16 mars, / en habit
+phrase = Journée nationale de l’artisanat et de l’habit traditionnel en Tunisie.
+legende = Le 16 mars, la Tunisie met l’habit traditionnel à l’honneur.
+ Celui de la photo est dans un musée de Djerba.
+ Il y a encore une tenue de ta grand-mère à la maison ? Raconte-nous.
+tags = #habittraditionnel #artisanat #patrimoine
+alt = Un habit traditionnel rouge et blanc exposé au musée, à Djerba.
+
+[independance]
+modele = carte
+formats = story post
+heure = 11:10
+photo = djerba/villes-et-places/villes-et-places-01@52,40@52,20
+titre = 20 mars, / vive la Tunisie
+arabe = تحيا تونس
+phrase = Bonne fête de l’Indépendance.
+legende = Vive la Tunisie ! تحيا تونس
+ Le 20 mars 1956, la Tunisie devenait indépendante. Bonne fête à tous les Tunisiens, ici et ailleurs.
+ Tu la fêtes d’où, cette année ?
+tags = #20mars #independance #tunisien
+alt = Le drapeau tunisien sur un bâtiment blanc et bleu de Midoun, à Djerba.
+
+[paques]
+modele = photo
+formats = story post
+heure = 11:10
+photo = djerba/eglise-de-houmt-souk/eglise-de-houmt-souk-01@50,50@50,60
+titre = Bon lundi / de Pâques
+phrase = L’église Saint-Joseph, à Houmt Souk.
+legende = Bon lundi de Pâques à ceux qui le fêtent.
+ L’église Saint-Joseph est à Houmt Souk, à deux pas du souk.
+ Tu étais déjà passé devant ?
+questions = Quand partir à Djerba ?
+tags = #paques #houmtsouk #eglise
+alt = La façade de l’église Saint-Joseph à Houmt Souk, à Djerba.
+
+[martyrs]
+modele = sobre
+formats = story
+heure = 09:40
+photo = djerba/couchers-de-soleil/couchers-de-soleil-13@50,50
+titre = 9 avril / Journée des Martyrs
+phrase = La Tunisie se souvient.
+
+[travail]
+modele = carte
+formats = story post
+heure = 11:10
+photo = djerba/poterie-de-guellala/poterie-de-guellala-03@35,50@40,50
+titre = 1er mai, / bonne fête
+phrase = À toutes celles et tous ceux qui travaillent.
+legende = Bonne fête du Travail à toutes celles et tous ceux qui travaillent, et à ceux qui travaillent aussi aujourd’hui.
+ Sur la photo, les mains d’un potier de Djerba.
+ C’est quoi, ton métier ?
+questions = Quel jour est le marché à Djerba ?
+tags = #1ermai #poterie #artisanat
+alt = Les mains d’un potier sur un vase, à Djerba.
+
+[ascension]
+modele = photo
+formats = story post
+heure = 11:10
+photo = djerba/lagune-et-ras-rmel/lagune-et-ras-rmel-10@50,50@50,50
+titre = Et toi, / tu fais le pont ?
+phrase = C’est l’Ascension. Quatre jours, et la mer au bout.
+legende = Tu fais le pont, ou tu travailles vendredi ?
+ Si tu avais quatre jours à Djerba, tu commencerais par quoi ?
+questions = Combien de jours pour visiter Djerba ? | Comment se déplacer à Djerba ?
+tags = #ascension #weekend #plage
+alt = Un ponton en bois sur une eau turquoise, à Djerba.
+
+[mai8]
+modele = sobre
+formats = story
+heure = 09:40
+photo = djerba/barques-et-peche/barques-et-peche-15@50,50
+titre = 8 mai / Victoire de 1945
+phrase = On se souvient.
+
+[pentecote]
+modele = photo
+formats = story
+heure = 11:10
+photo = djerba/plages/plages-12@60,50
+titre = Un lundi / sans réveil
+phrase = C’est la Pentecôte. Tu fais quoi de ta journée ?
+
+[adha]
+modele = photo
+formats = story post
+heure = 08:10
+photo = djerba/mosquees/mosquees-28@50,60@50,70
+logo = gauche
+titre = Aïdkom / mabrouk
+arabe = عيدكم مبروك
+phrase = Une pensée pour ceux qui le fêtent loin de la famille.
+legende = Aïdkom mabrouk ! عيدكم مبروك
+ Une pensée pour ceux qui le fêtent loin de la famille cette année.
+ Tu le passes où, toi ?
+tags = #aidmabrouk #aideladha #eidmubarak
+alt = Une mosquée blanche entre deux palmiers, à Djerba.
+
+[meres]
+modele = photo
+formats = story post
+heure = 10:10
+photo = djerba/portes/portes-01@38,50@38,75
+titre = Appelle / ta mère
+phrase = C’est sa fête aujourd’hui, en Tunisie et en France.
+legende = Appelle ta mère. C’est sa fête aujourd’hui, en Tunisie et en France.
+ Elle te dit quoi à chaque fois que tu pars en voyage ? Écris-le en commentaire.
+tags = #fetedesmeres #maman #famille
+alt = Une porte bleue sous une grande bougainvillée rose, à Djerba.
+
+[hegire]
+modele = carte
+formats = story post
+heure = 11:10
+photo = djerba/mosquees/mosquees-12@50,50@50,50
+titre = Bonne année / {hegire}
+arabe = كل عام وأنتم بخير
+phrase = Une nouvelle année commence dans le calendrier musulman.
+legende = Bonne année {hegire} ! كل عام وأنتم بخير
+ Une nouvelle année commence dans le calendrier musulman. On te la souhaite douce, à toi et aux tiens.
+tags = #hegire #nouvelan #mosquee
+alt = Une mosquée ancienne de Djerba dans la lumière du soir.
+
+[peres]
+modele = photo
+formats = story post
+heure = 10:10
+photo = djerba/barques-et-peche/barques-et-peche-16@50,60@50,80
+logo = gauche
+titre = Et ton père, / tu l’as appelé ?
+phrase = C’est sa fête aujourd’hui en France.
+legende = Et ton père, tu l’as appelé ? C’est sa fête aujourd’hui en France.
+ Le tien, il est plutôt pêche, sieste ou barbecue ?
+tags = #fetedesperes #papa #peche
+alt = Un homme pêche à la ligne depuis les rochers d’Aghir, à Djerba.
+
+[musique]
+modele = photo
+formats = story post
+heure = 18:30
+photo = djerba/musique-et-fetes/musique-et-fetes-01@50,70@50,35
+place = bas
+titre = Monte / le son
+phrase = C’est la fête de la musique. Tu mets quoi en premier ?
+legende = Monte le son, c’est la fête de la musique.
+ Donne-nous un morceau tunisien à écouter ce soir.
+tags = #fetedelamusique #musiquetunisienne #tradition
+alt = Un musicien joue du tambour devant un mur blanc, à Djerba.
+
+[juillet14]
+modele = carte
+formats = story post
+heure = 11:10
+photo = djerba/barques-et-peche/barques-et-peche-01@22,50@22,60
+titre = 14 juillet, / bonne fête
+phrase = À tous ceux qui sont en France aujourd’hui.
+legende = Bon 14 juillet à tous ceux qui sont en France aujourd’hui.
+ Tu le passes là-bas, ou tu es déjà à Djerba ?
+questions = Combien de jours pour visiter Djerba ?
+tags = #14juillet #france #vacances
+alt = Des barques de pêche sur une eau calme, à Djerba.
+
+[republique]
+modele = carte
+formats = story post
+heure = 11:10
+photo = djerba/borj-el-kebir/borj-el-kebir-03@33,40@33,30
+titre = 25 juillet, / bonne fête
+phrase = La Tunisie fête la République.
+legende = Bonne fête de la République à tous les Tunisiens.
+ Le 25 juillet 1957, la Tunisie devenait une république.
+ Sur la photo, le fort Borj Ghazi Mustapha, à Houmt Souk. Tu l’as déjà visité ?
+tags = #25juillet #houmtsouk #patrimoine
+alt = Le drapeau tunisien sur le fort Borj Ghazi Mustapha, à Houmt Souk.
+
+[femme]
+modele = photo
+formats = story post
+heure = 11:10
+photo = djerba/musees-et-parure/musees-et-parure-11@50,50@50,30
+place = bas
+titre = 13 août, / fête de la femme
+phrase = Envoie-la à ta mère, ta sœur, ta fille, tes copines.
+legende = Bonne fête à toutes les Tunisiennes.
+ Le 13 août, c’est la fête de la femme en Tunisie. Identifie celle que tu veux remercier aujourd’hui.
+tags = #13aout #femmetunisienne #fetedelafemme
+alt = Une femme de Djerba en habit traditionnel blanc et rouge.
+
+[mouled]
+modele = photo
+formats = story post
+heure = 11:10
+photo = djerba/mosquees/mosquees-32@30,50@35,50
+titre = Mouled / mabrouk
+arabe = مولد مبارك
+phrase = Alors, qui a fait l’assida ?
+legende = Mouled mabrouk à toi et à ta famille. مولد مبارك
+ Alors, qui a fait l’assida cette année ? Montre-nous la déco.
+tags = #mouled #assida #assidazgougou
+alt = Une mosquée blanche éclairée la nuit, à Midoun, à Djerba.
+
+[aout15]
+modele = carte
+formats = story post
+heure = 11:10
+photo = djerba/plages/plages-01@20,50@25,50
+titre = 15 août, / on ne bouge plus
+phrase = Lui, il a trouvé sa place.
+legende = 15 août, on ne bouge plus. Lui, il a trouvé sa place.
+ Et toi, tu es à Djerba, ou tu regardes les photos des autres ?
+questions = Quand partir à Djerba ? | Djerba avec des enfants ?
+tags = #15aout #plage #ete
+alt = Un chien dort sur le sable blanc, sous les parasols en paille, à Djerba.
+
+[evacuation]
+modele = carte
+formats = story post
+heure = 11:10
+photo = tunisie/bizerte/bizerte-03@50,50@50,50
+titre = 15 octobre, / fête de l’Évacuation
+phrase = À Bizerte, dans le nord du pays.
+legende = 15 octobre, fête de l’Évacuation en Tunisie.
+ Le 15 octobre 1963, le dernier soldat français quittait le pays, à Bizerte.
+ Quelqu’un de ta famille t’a déjà raconté cette période ?
+tags = #15octobre #bizerte #histoire
+alt = Le vieux port de Bizerte, dans le nord de la Tunisie.
+
+[toussaint]
+modele = sobre
+formats = story
+heure = 09:40
+photo = djerba/oliviers-et-flore/oliviers-et-flore-01@50,50
+titre = 1er novembre / Toussaint
+phrase = Une pensée pour ceux qui nous manquent.
+
+[nov11]
+modele = sobre
+formats = story
+heure = 09:40
+photo = djerba/barques-et-peche/barques-et-peche-22@50,50
+titre = 11 novembre / Armistice de 1918
+phrase = On se souvient.
+
+[revolution]
+modele = carte
+formats = story post
+heure = 11:10
+photo = tunisie/tunis/tunis-08@30,50@30,50
+titre = 17 décembre, / fête de la Révolution
+phrase = Tunis, avenue Habib-Bourguiba.
+legende = 17 décembre, fête de la Révolution en Tunisie.
+ Sur la photo, l’avenue Habib-Bourguiba, à Tunis.
+ Tu étais où, toi, en décembre 2010 ?
+tags = #17decembre #tunis #histoire
+alt = L’avenue Habib-Bourguiba et ses arbres, à Tunis.
+
+[noel]
+modele = photo
+formats = story post
+heure = 10:10
+photo = djerba/couchers-de-soleil/couchers-de-soleil-04@62,50@66,50
+titre = Ici, le sapin / est un palmier
+phrase = Joyeux Noël à ceux qui le fêtent.
+legende = Joyeux Noël à ceux qui le fêtent. Ici, le sapin est un palmier.
+ Tu passes Noël au chaud ou à la neige ?
+questions = Comment s'habiller à Djerba ? | Quand partir à Djerba ?
+tags = #noel #joyeuxnoel #vacances
+alt = Un palmier devant la mer au coucher du soleil, à Djerba.
