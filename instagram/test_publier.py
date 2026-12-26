@@ -65,6 +65,6 @@ class Fetes(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             [(Path(t) / l.split()[1]).write_text("x") for l in (P.ICI / "fetes/fetes.sha256").read_text().splitlines()]; return [p["id"] for p in P.fetes(T(now), t)]
     def test_nouvel_an(s):
-        s.assertEqual(s.ids("2026-12-31T21:10"), ["fete-2026-12-31-reveillon-story"]); s.assertEqual(s.ids("2027-01-01T08:10"), ["fete-2027-01-01-voeux-story"]); s.assertEqual(s.ids("2027-01-01T09:10"), ["fete-2027-01-01-voeux-story", "fete-2027-01-01-voeux-post"]); s.assertEqual(s.ids("2026-12-28T09:10"), [])
+        for t, L in {"2026-12-30T11:10": ["2026-12-30-j2-story"], "2026-12-30T18:30": ["2026-12-30-resolution-story"], "2026-12-31T18:30": ["2026-12-31-reveillon-story"], "2027-01-01T00:05": ["2027-01-01-voeux-story"], "2027-01-01T10:50": ["2027-01-01-voeux-post", "2027-01-01-ensemble-story"], "2026-12-28T09:10": []}.items(): s.assertEqual(sorted(s.ids(t)), sorted("fete-" + x for x in L), t)
     def test_pas_de_fete_lunaire(s): s.assertNotIn("lune-", (P.ICI / "fetes/publication.csv").read_text("utf-8")); s.assertEqual(s.ids("2027-02-08T09:10"), [])
 if __name__ == "__main__": unittest.main()
