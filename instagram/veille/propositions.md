@@ -58,28 +58,21 @@ Enfant tunisien ou binational : la Tunisie peut demander autre chose. Renvoyer v
 > Cette nuit, la France change d'heure. Pas la Tunisie.
 > Dès dimanche, quand il est midi à Paris, il est 11 h à Djerba.
 
-# Réveillon du 31 décembre : trois stories, lieux confirmés
+# Réveillon du 31 décembre : six stories, un lieu par story
 
-Le 26 décembre 2026, le propriétaire a accepté les noms d'hôtels dans les stories.
-Il a ensuite indiqué que les six lieux ont confirmé. Prix non reconfirmés : ne pas les écrire. Prix et détails : `agenda.csv`.
+**Règle du propriétaire, 26 décembre 2026 : pour les soirées et les lieux, une story ou une publication par endroit, toujours. Jamais de mélange.** Design premium et immersif pour chacune. Les noms d'hôtels sont acceptés.
+Le propriétaire a indiqué que les six lieux ont confirmé. Prix non reconfirmés : ils n'apparaissent pas.
 
-## R1. Le 31, tu sors où ?
-À publier : 29 décembre.
-> Radisson Blu Palace : un groupe, puis des DJ.
-> Grand Casino : dîner, chanteuse et DJ.
-> Réserve avant d'y aller.
+Images prêtes dans `reveillon/images/`, à refaire avec `python3 reveillon/stories.py reveillon/images`. Ambiances dessinées : ni photo de l'hôtel, ni image fabriquée par une IA. Une vraie photo envoyée par le lieu, avec son accord, peut remplacer le fond.
 
-## R2. Dîner et artistes, le 31
-À publier : 29 décembre.
-> Sidi Mansour : dîner de gala et artistes, dès 19 h 30.
-> Djerba Castille : quatre artistes annoncés, vers 19 h.
-> Appelle pour savoir s'il reste des places.
-
-## R3. Un réveillon plus calme ?
-À publier : 30 décembre.
-> El Fondouk, à Houmt Souk : dîner dès 21 h.
-> Dar El Bhar : dîner et animations, dès 19 h.
-> Réserve ta table avant le 31.
+| Image | Lieu | Ambiance | Date proposée |
+|---|---|---|---|
+| `1-radisson-blu-palace.jpg` | Radisson Blu Palace | la scène du concert | 28 décembre |
+| `2-grand-casino.jpg` | Grand Casino | le micro sous la lumière | 28 décembre |
+| `3-sidi-mansour.jpg` | Sidi Mansour | la table aux bougies | 29 décembre |
+| `4-djerba-castille.jpg` | Djerba Castille | quatre artistes, quatre lumières | 29 décembre |
+| `5-el-fondouk.jpg` | El Fondouk | la cour sous les étoiles | 30 décembre |
+| `6-dar-el-bhar.jpg` | Dar El Bhar | la mer sous la lune | 30 décembre |
 
 # En attente, à ne pas publier encore
 
