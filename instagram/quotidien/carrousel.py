@@ -29,7 +29,7 @@ def vols(d, jour, sens, quand="Demain"):
         V = d["vols"][i * pas:(i + 1) * pas]; h = min(76, 820 // max(8, len(V)))
         lig = "".join(f'<div style="display:grid;grid-template-columns:150px 1fr auto;align-items:center;height:{h}px;border-top:2px solid {Y.I}38;white-space:nowrap"><b style="font-weight:700;font-size:40px;color:{c}">{e(v["heure"])}</b><span style="overflow:hidden;text-overflow:ellipsis"><b style="font-weight:700;font-size:{36 if len(v["ville"]) < 20 else 28}px">{e(v["ville"])}</b><span style="font-size:26px;margin-left:16px">{e(v["compagnie"])}</span></span><span style="text-align:right;font-size:28px">{"<b style=font-weight:700;color:"+Y.J+">"+e(v["statut"])+"</b> &nbsp;" if v.get("statut") else ""}{e(v["vol"])}</span></div>' for v in V)
         R.append(page(Y.titre("Chez nous," if arr else "Déjà,", "ils arrivent" if arr else "ils repartent", 56, c=c, v=Y.R if arr else Y.J, s1=78, s2=118)
-            + bloc(f'<b style="font-weight:700">{e(quand)}</b>, ' + e(date_fr(jour)) + (" · arrivées" if arr else " · départs") + (" à venir" if quand != "Demain" else "") + (f" · {i+1}/{nb}" if nb > 1 else ""), f"left:64px;top:266px;color:{Y.I};font-size:38px") + bloc(lig, f"left:64px;right:64px;top:338px;color:{Y.I}")
+            + bloc(f'<b style="font-weight:700">{e(quand)}</b>, ' + e(date_fr(jour)) + (" · à venir" if quand != "Demain" else "") + (f" · {i+1}/{nb}" if nb > 1 else ""), f"left:64px;top:266px;color:{Y.I};font-size:38px") + bloc(lig, f"left:64px;right:64px;top:338px;color:{Y.I}")
             + bloc("Un horaire peut changer : vérifie avec ta compagnie.", f"left:64px;bottom:64px;width:820px;color:{Y.I};font-size:32px;line-height:1.25") + Y.logo("right:56px;bottom:40px", 98), Y.N))
     return R
 def pharmacies(d, jour):
