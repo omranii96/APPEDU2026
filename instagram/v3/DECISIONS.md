@@ -64,3 +64,5 @@ Le propriétaire a demandé la publication automatique de 2027 et, tous les jour
 
 ## 26 décembre 2026 : le carrousel de midi parle d'aujourd'hui
 Le propriétaire a fait supprimer le premier carrousel : la météo doit être celle du jour, pas du lendemain, et la légende doit dire ce que montrent les images, sans accroche hors sujet. Météo et vols sont donc ceux du jour, avec les pharmacies de la nuit.
+
+Le même jour : ce qui n'est pas confirmé n'apparaît pas, et on n'écrit pas « pas confirmé ». Plus de sources, ni sur les images ni dans la légende. Restent en légende les deux crédits imposés par la licence CC BY : météo (MET Norway) et photo.

@@ -61,7 +61,7 @@ class T(unittest.TestCase):
         for x in ({**D, "arrivees": v(60), "departs": v(60)}, dict(meteo=me)):
             with self.assertRaises(Q.Absente): K.composer(x, J)
         sans = {k: x for k, x in D.items() if k != "pharmacies"}; self.assertNotIn("harmacie", "".join(K.composer(sans, J)) + K.legende(sans, J)); self.assertLess(len(K.legende(D, J)), 2200)
-        self.assertIn("pas confirmée à midi", "".join(K.pharmacies(ph, J))); self.assertNotIn("pas confirmée", "".join(K.pharmacies(ph, V)))
+        t = "".join(K.composer(D, J)) + K.legende(D, J); [self.assertNotIn(x, t) for x in ("confirmée", "Source", "OACA", "pharmaciedegarde")]
         self.assertTrue(all("height:1350px" in h for h in K.composer(D, J)))
         t = "".join(K.composer(D, J)) + K.legende(D, J); self.assertNotIn("emain", t); self.assertTrue(K.legende(D, J).startswith("Aujourd’hui à Djerba, samedi 26 décembre : la météo, les arrivées, les départs et les pharmacies de cette nuit."))
     def test_meteo_lancee_a_midi(self):
