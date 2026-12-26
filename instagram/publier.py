@@ -1,5 +1,6 @@
 """Publie sur @visitedjerba. Sans --apply : simulation, rien n'est envoye.
   python3 publier.py midi  [--apply]                  le carrousel du jour (meteo, vols, pharmacies), cree AUJOURD'HUI par quotidien/jour.py --midi
+  python3 publier.py story [--apply]                  les stories du jour (meteo, pharmacies), creees AUJOURD'HUI par quotidien/stories.py
   python3 publier.py annee [--apply]                  la publication de v3/annee/calendrier-2027.csv arrivee a l'heure
 Aucun jeton ici : le proxy de l'environnement l'ajoute vers graph.facebook.com.
 Meta lit les fichiers par une adresse publique : ils passent dans diffusion/ (depot public) au moment de la publication, puis en sont retires.
@@ -31,6 +32,11 @@ def midi(now):
     if not 3 <= len(F) <= 10: raise Stop(f"{len(F)} image(s) : trop de rubriques manquent, on ne publie pas")
     if not 10 <= now.hour < 17: raise Stop("hors de la plage 10 h - 17 h")
     return [dict(id=f"midi-{now.date()}", format="Carrousel", legende=(d / "legende.txt").read_text("utf-8").strip(), fichiers=F, alt=f"Visit Djerba, infos du {now:%d/%m/%Y} : météo et vols du jour" + (", pharmacies de cette nuit" if "Pharmacies" in (d / "legende.txt").read_text("utf-8") else ""))]
+def stories(now):
+    F = [f for n in ("meteo", "pharmacies") if (f := ICI / "quotidien/sortie" / f"{now.date()}-stories" / f"{n}.jpg").exists()]
+    if not F: raise Stop("les stories d'aujourd'hui n'existent pas : lance d'abord quotidien/stories.py")
+    if any(now - datetime.fromtimestamp(f.stat().st_mtime, TUNIS) > AGE_MIDI for f in F): raise Stop("stories trop anciennes : relance quotidien/stories.py")
+    return [dict(id=f"story-{now.date()}-{f.stem}", format="Story", legende="", fichiers=[f], alt="") for f in F]
 def rapatrier(noms):
     """Ne prend dans le depot prive que les fichiers du jour, et refuse un fichier abime."""
     d = Path(tempfile.mkdtemp()); S = dict(reversed(l.split()) for l in (ICI / "v3/annee/2027.sha256").read_text().splitlines())
@@ -53,6 +59,7 @@ def annee(now, stock=None, retires=()):
 def conteneur(p, U):
     m = f"{ACCOUNT}/media"
     if p["format"] == "Reel": return call(m, post=True, media_type="REELS", video_url=U[0], caption=p["legende"], share_to_feed="true", thumb_offset="1200")["id"]
+    if p["format"] == "Story": return call(m, post=True, media_type="STORIES", image_url=U[0])["id"]
     if len(U) == 1: return call(m, post=True, image_url=U[0], caption=p["legende"], alt_text=p["alt"])["id"]
     K = [call(m, post=True, image_url=u, is_carousel_item="true", alt_text=p["alt"])["id"] for u in U]
     for k in K: wait_ready(k)
@@ -75,14 +82,14 @@ def lancer(L, now, apply):
     if not L: print("Rien à publier maintenant."); return 0
     ligne = {norm(m.get("caption")) for m in call(f"{ACCOUNT}/media", fields="caption", limit=50)["data"]}
     for p in L:
-        if p["id"] in J or norm(p["legende"]) in ligne: print("DÉJÀ PUBLIÉ ", p["id"]); continue
+        if p["id"] in J or p["legende"] and norm(p["legende"]) in ligne: print("DÉJÀ PUBLIÉ ", p["id"]); continue
         if not apply: print("SIMULATION ", p["id"], p["format"], [f.name for f in p["fichiers"]], "|", p["legende"][:90].replace("\n", " ")); continue
         try: print("PUBLIÉ ", p["id"], publier(p, now))
         except (Stop, RuntimeError, OSError, subprocess.CalledProcessError) as e: print("ÉCHEC ", p["id"], ":", e); code = 1
     return code
 if __name__ == "__main__":
-    A = argparse.ArgumentParser(); A.add_argument("quoi", choices=["midi", "annee"]); A.add_argument("--stock", help="dossier local, a la place du depot prive"); A.add_argument("--apply", action="store_true"); A.add_argument("--now", help="simulation seulement"); a = A.parse_args()
+    A = argparse.ArgumentParser(); A.add_argument("quoi", choices=["midi", "story", "annee"]); A.add_argument("--stock", help="dossier local, a la place du depot prive"); A.add_argument("--apply", action="store_true"); A.add_argument("--now", help="simulation seulement"); a = A.parse_args()
     if a.now and a.apply: A.error("--now est réservé à la simulation")
     now = datetime.fromisoformat(a.now).replace(tzinfo=TUNIS) if a.now else datetime.now(TUNIS); ret = ICI / "v3/annee/retirees.txt"
-    try: sys.exit(lancer(midi(now) if a.quoi == "midi" else annee(now, a.stock, ret.read_text().split() if ret.exists() else ()), now, a.apply))
+    try: sys.exit(lancer(midi(now) if a.quoi == "midi" else stories(now) if a.quoi == "story" else annee(now, a.stock, ret.read_text().split() if ret.exists() else ()), now, a.apply))
     except Stop as e: print("ARRÊT :", e); sys.exit(1)

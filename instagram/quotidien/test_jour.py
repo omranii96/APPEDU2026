@@ -2,7 +2,7 @@ import json, unittest
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
-import copy, publications as B, redaction as RD, accroches as A, carrousel as K, collecte as C, modeles as M, sources as Q
+import copy, stories as ST, publications as B, redaction as RD, accroches as A, carrousel as K, collecte as C, modeles as M, sources as Q
 J = date(2026, 12, 26)
 def brut(code="clearsky_day", vent=5):
     t0 = datetime(2026, 12, 26, tzinfo=timezone.utc) - timedelta(hours=1)
@@ -69,6 +69,11 @@ class T(unittest.TestCase):
         self.assertEqual([m["nom"] for m in Q.meteo(J, json.dumps(d))["moments"]], ["Après-midi", "Soir"])
         d["properties"]["timeseries"] = d["properties"]["timeseries"][5:]
         with self.assertRaises(Q.Absente): Q.meteo(J, json.dumps(d))
+    def test_stories(self):
+        with le(V): ph = ST.pharmacies(C.pharmacies(V, NUIT, GARDE), V)
+        self.assertEqual(sum(x in ph for x in ("75 760 115", "75 650 707", "75 732 027", "75 731 376")), 4)
+        for code, photo in (("clearsky_day", True), ("rain", False)): self.assertEqual("c041" in ST.meteo(Q.meteo(J, brut(code)), J), photo)
+        self.assertNotIn("Source", ph); self.assertNotIn("confirmée", ph)
     def test_publications(self):
         T = B.lire(); X = B.credits(); self.assertEqual({k: v for k, v in RD.controler(T, B.PH, X).items() if v}, {}); self.assertGreaterEqual(len({p["format"] for p in T}), 12)
         for p in T: self.assertTrue(1 <= len(p["slides"]) <= 10); self.assertEqual(len(B.images(p)), len(p["slides"])); self.assertLess(len(B.legende(p)), 2200, p["id"])
