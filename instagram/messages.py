@@ -1,11 +1,14 @@
 """Messages prives de @visitedjerba. Ce depot est public : aucun message, nom ou identifiant n'y est jamais enregistre.
   python3 messages.py                                     les nouveaux messages qui attendent une reponse
+  python3 messages.py veiller [MINUTES]                   regarde toutes les 40 s et s'arrete des qu'un message pas encore vu arrive (115 min au plus)
   python3 messages.py repondre ID_MESSAGE "texte" [--apply]   repond a ce message precis (sans --apply : simulation)
 Garde-fous : seulement les messages recus depuis DEBUT et il y a moins de 24 h (regle d'Instagram), seulement si personne n'a repondu depuis, un seul envoi, jamais de lien."""
-import json, re, sys
+import json, re, sys, time
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from publish import ACCOUNT, call
 DEBUT = datetime(2026, 12, 26, 12, 40, tzinfo=timezone.utc)   # « uniquement les nouveaux messages » (proprietaire, 26/12/2026)
+VUS = Path.home() / ".visitdjerba-messages-vus"   # hors du depot : identifiants deja montres, pour ne pas reveiller deux fois
 CHAMPS = "id,updated_time,messages.limit(12){id,created_time,from,message,attachments,story,is_unsupported}"
 def quand(s): return datetime.strptime(s, "%Y-%m-%dT%H:%M:%S%z")
 def attente(C, now):
@@ -29,11 +32,27 @@ def repondre(mid, texte, apply):
     if not M: print("ARRÊT : ce message n'est plus le dernier, a déjà une réponse, ou n'est pas nouveau"); return 1
     if not apply: print("SIMULATION :", texte); return 0
     call(f"{ACCOUNT}/messages", post=True, recipient=json.dumps({"id": M[-1]["from"]["id"]}), message=json.dumps({"text": texte})); print("ENVOYÉ :", texte); return 0
-def main(a):
-    if a and a[0] == "repondre": return repondre(a[1], a[2], "--apply" in a[3:])
-    L = lire(); print(f"{len(L)} message(s) à traiter")
+def neufs(L, vus): return [M for M in L if M[-1]["id"] not in vus]
+def veiller(minutes=115, pause=40):
+    fin = time.monotonic() + minutes * 60; pannes = 0
+    while time.monotonic() < fin:
+        try:
+            pannes = 0 if (L := lire()) is not None else pannes
+            if neufs(L, VUS.read_text().split() if VUS.exists() else []):
+                time.sleep(15); montrer(lire()); return 0   # laisse finir une rafale de messages
+        except Exception as x:
+            pannes += 1
+            if pannes >= 10: print("VEILLE ARRÊTÉE : Instagram injoignable :", x); return 1
+        time.sleep(pause)
+    print("Veille terminée, aucun nouveau message."); return 0
+def montrer(L):
+    print(f"{len(L)} message(s) à traiter")
     for M in L:
         print(f"\n== {M[-1]['from'].get('username')}   ID_MESSAGE {M[-1]['id']}")
         for m in M[-8:]: print("  ", m["created_time"][:16], "nous" if m["from"].get("username") == "visitedjerba" else "eux ", "|", m.get("message") or "(sans texte)", "| pièce jointe" if m.get("attachments") else "", "| répond à une story" if m.get("story") else "")
-    return 0
+    with VUS.open("a") as f: f.writelines(M[-1]["id"] + "\n" for M in L)
+def main(a):
+    if a and a[0] == "repondre": return repondre(a[1], a[2], "--apply" in a[3:])
+    if a and a[0] == "veiller": return veiller(float(a[1]) if len(a) > 1 else 115)
+    montrer(lire()); return 0
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))
