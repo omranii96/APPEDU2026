@@ -91,17 +91,20 @@ Désert : guide et véhicule adaptés. La Belgique signale une autorisation du g
 
 ## Relecture des PDF corrigés
 
-Faite le 26 décembre 2026 sur le commit `911e8b7` : textes des 19 PDF, messages, légendes, et images de publication de dix guides (SEMAINE, FAMILLE, SUD, ECLIPSE, TUNISIE, AMIS, BUDGET, WEEKEND, SPORT, RETOUR).
+Faite le 26 décembre 2026, commits `911e8b7` et `7089a8a` : textes des 19 PDF, messages, légendes et les 57 images de publication.
 
-- **Bons à envoyer : 18 guides.** SEMAINE, FAMILLE, SUD, WEEKEND, BUDGET, COUPLE, TUNISIE, PREMIER, TAXI, PLUIE, PHOTO, FILM, AMIS, SOLO, CALME, SPORT, RETOUR, VALISE.
-- **Encore une correction : ECLIPSE.**
+- **Les 19 guides sont bons à envoyer.** ECLIPSE a reçu ses deux dernières corrections (lunettes, heures de Houmt Souk), dans le PDF et dans l'image.
+- Les 19 PDF s'ouvrent sans compte et sont identiques à ceux du dépôt. La simulation de la publication SEMAINE, le 29 décembre à 19 h, fonctionne.
 
-| Où | Texte actuel | Texte juste | Pourquoi | Gravité |
-|---|---|---|---|---|
-| ECLIPSE, PDF p. 3 et `ECLIPSE-post-2.jpg` | « 10 h 09 : Le Soleil est entièrement caché. Tu peux enlever tes lunettes, seulement maintenant. » | « Vers 10 h 09 : Quand le Soleil est entièrement caché, et pas avant, tu peux enlever tes lunettes. » | On ne doit pas enlever ses lunettes à l'heure de la montre. L'instant change selon l'endroit | **Haute** |
-| Même page, même image | Le lieu n'est plus écrit | Ajouter : « Heures de Houmt Souk, à Djerba. Ailleurs, l'éclipse peut rester partielle : garde tes lunettes. » | Une personne ailleurs en Tunisie pourrait suivre ces heures | **Haute** |
+### Tataouine et Chenini : l'avis français
 
-La première phrase venait de notre propre proposition : elle n'était pas assez prudente.
+Source : page « Sécurité » de France Diplomatie et sa version PDF, mise à jour le 15 septembre 2026, lues en extraits de recherche. La carte elle-même n'a pas été vue.
+
+- Déconseillé sauf raison impérative : au sud et à l'est de la ligne Bir Rjim Maatoug, Borj Bourguiba, Ben Guerdane. Le reste du pays est en vigilance renforcée, avec des exceptions près des frontières et dans les montagnes de l'ouest.
+- **Calcul approché : Tataouine est à environ 30 km au nord de cette ligne, Chenini à environ 40 km.** Base : Borj Bourguiba, village de la délégation de Remada (32,205 N, 10,030 E).
+- **Réserve** : un ancien site de la ville de Tataouine porte le même nom. Si la ligne passait par lui, Tataouine serait juste dessus. C'est peu probable, mais le texte ne le précise pas.
+- Le Royaume-Uni (75 km de la Libye) et la Suisse (ligne Tozeur, Douz, Tataouine, Zarzis) sont plus stricts.
+- Décision : garder Tataouine et Chenini, avec la phrase « Regarde la carte officielle de ton pays avant de partir », déjà présente dans SEMAINE, SUD et AMIS.
 
 La suite de ce fichier décrit la première version des guides (`870cd35`). Elle est gardée comme historique.
 
