@@ -79,3 +79,4 @@ Accords (demande du propriétaire, 26/12/2026) : avant chaque réponse, relire l
 ## 26 décembre 2026 : proposition de charte V2 (en attente du choix du propriétaire)
 `charte-v2/` : le flamant du logo actuel seul, El Messiri (titres, français et arabe) et Archivo (infos), cinq couleurs (chaux, nuit, porte, flamant, argile), marge de chaux et flamant en signature. Rien n'est appliqué aux publications avant son accord.
 Le propriétaire refuse le flamant seul : le dessin du logo actuel ne change pas, seules ses couleurs peuvent changer (`logo_couleurs.py`, six versions, choix en attente).
+Choix du propriétaire : version 3, flamant rose, avec le soleil jaune (`logo_final.py`). Dessin inchangé. Photo de profil : `charte-v2/logo/photo-de-profil.png`.

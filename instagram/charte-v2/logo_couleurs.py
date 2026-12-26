@@ -5,7 +5,7 @@ G = dict(oiseau=[0], bec=[1, 16, 17], corps=[15], vague=[2], palmier=[3], nom=ra
 BB = (min(o["bb"][0] for o in O) - 14, min(o["bb"][1] for o in O) - 14, max(o["bb"][2] for o in O) + 14, max(o["bb"][3] for o in O) + 14)
 def logo(k, st="", bb=BB):
     q = {i: k.get(g, k["base"]) for g, I in G.items() for i in I}
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{bb[0]} {bb[1]} {bb[2]-bb[0]} {bb[3]-bb[1]}" style="{st}">' + "".join(f'<path fill-rule="evenodd" fill="{q[i]}" d="{o["d"]}"/>' for i, o in enumerate(O)) + "</svg>"
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{bb[0]} {bb[1]} {bb[2]-bb[0]} {bb[3]-bb[1]}" style="{st}">' + "".join(f'<path fill-rule="evenodd" fill="{q[i]}"{f' stroke="{q[i]}" stroke-width="1.6"' if i in (1, 16, 17) else ""} d="{o["d"]}"/>' for i, o in enumerate(O)) + "</svg>"
 def v(base, terre, eau, oiseau=None, corps=None, bec=None, slogan=None, soleil=None): return dict(base=base, ile=terre, soleil=soleil or terre, sable=terre, traits=terre, slogan=slogan or terre, bec=bec or terre, vague=eau, corps=corps or eau, oiseau=oiseau or base)
 OR = "#C8963E"
 V = [("1-or-mat", "Or mat", "Vos couleurs actuelles, sans les dégradés", CHAUX, v(NUIT, OR, PORTE, slogan="#946614")),
