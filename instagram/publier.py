@@ -4,6 +4,7 @@
   python3 publier.py pharmacies [--apply]             la story des pharmacies de cette nuit, a 18 h, creee par quotidien/stories.py pharmacies
   python3 publier.py jeux [--apply]                   la story jeu, question, photo ou video du creneau (9 h 10, 13 h 10, 16 h 10, 20 h 10), voir quotidien/jeux.py
   python3 publier.py guides [--apply]                 la publication « Commente MOT » arrivee a l'heure, voir guides/guides.json ; envois.py envoie ensuite le guide
+  python3 publier.py fetes [--apply]                  les stories et publications des fetes a date fixe, voir fetes/publication.csv
   python3 publier.py actu [--apply]                   la story d'actualite du jour, creee AUJOURD'HUI par quotidien/actu.py
   python3 publier.py annee [--apply]                  la publication de v3/annee/calendrier-2027.csv arrivee a l'heure
 Aucun jeton ici : le proxy de l'environnement l'ajoute vers graph.facebook.com.
@@ -76,16 +77,25 @@ def annee(now, stock=None, retires=()):
         L.append(dict(id=r["id"], format=r["format"], legende=r["legende"], fichiers=F, alt=(r.get("texte_alternatif") or "Djerba. " + r["mots_a_l_image"]).strip()[:900]))
     return L
 def guides(now, dossier=None):
-    """Une publication « Commente MOT » ne part que si le guide promis est complet : le texte et toutes ses pages."""
+    """Une publication « Commente MOT » ne part que si le guide promis est complet : le texte et son PDF."""
     d = Path(dossier) if dossier else ICI / "guides"; L = []
     for g in json.loads((d / "guides.json").read_text("utf-8")):
         t = datetime.fromisoformat(f"{g['date']}T{g['heure']}").replace(tzinfo=TUNIS)
         if not t - AVANCE <= now < t + RETARD: continue
         F = [d / "images" / n for n in g["post"]]
-        if abs_ := [n for n in g["post"] + g["pages"] if not (d / "images" / n).exists()]: raise Stop(f"guide {g['mot']} : images absentes {abs_}")
-        if not g["pages"] or not 0 < len(g["reponse"].encode()) <= 880: raise Stop(f"guide {g['mot']} : rien de complet a envoyer")
+        if abs_ := [n for n in g["post"] if not (d / "images" / n).exists()]: raise Stop(f"guide {g['mot']} : images absentes {abs_}")
+        if not g.get("pdf") or not (d / "pdf" / g["pdf"]).is_file() or (d / "pdf" / g["pdf"]).read_bytes()[:5] != b"%PDF-" or not 0 < len(g["reponse"].encode()) <= 700: raise Stop(f"guide {g['mot']} : rien de complet a envoyer")
         if f"Commente {g['mot']}" not in g["legende"]: raise Stop(f"guide {g['mot']} : le mot n'est pas dans la legende")
         L.append(dict(id=f"guide-{g['mot']}", format="Carrousel" if len(F) > 1 else "Photo", legende=g["legende"], fichiers=F, alt=g["alt"][:900]))
+    return L
+def fetes(now, stock=None):
+    """Seulement les dates fixes : Ramadan, Aid, Hegire et Mouled attendent l'annonce officielle et ne sont pas dans la liste."""
+    L = []
+    for r in csv.DictReader((ICI / "fetes/publication.csv").open(encoding="utf-8"), delimiter=";"):
+        n = r["fichier"]; t = datetime.fromisoformat(f"{r['date']}T{r['heure']}").replace(tzinfo=TUNIS); post = n.endswith("-post.jpg")
+        if not t - AVANCE <= now < t + (RETARD if post else timedelta(hours=2)): continue
+        N = [n] + ([n.replace("-post.jpg", "-legende.txt")] if post else []); d = Path(stock) if stock else rapatrier(N, "fetes", "fetes/fetes.sha256")
+        L.append(dict(id=f"fete-{Path(n).stem}", format="Photo" if post else "Story", legende=(d / N[1]).read_text("utf-8").strip() if post else "", fichiers=[d / n], alt=f"Visit Djerba, {r['fete']}" if post else ""))
     return L
 def conteneur(p, U):
     m = f"{ACCOUNT}/media"
@@ -123,11 +133,11 @@ def lancer(L, now, apply):
         except (Stop, RuntimeError, OSError, subprocess.CalledProcessError) as e: print("ÉCHEC ", p["id"], ":", e); code = 1
     return code
 if __name__ == "__main__":
-    A = argparse.ArgumentParser(); A.add_argument("quoi", choices=["midi", "story", "pharmacies", "jeux", "guides", "actu", "annee"]); A.add_argument("--stock", help="dossier local, a la place du depot prive"); A.add_argument("--apply", action="store_true"); A.add_argument("--now", help="simulation seulement"); a = A.parse_args()
+    A = argparse.ArgumentParser(); A.add_argument("quoi", choices=["midi", "story", "pharmacies", "jeux", "guides", "fetes", "actu", "annee"]); A.add_argument("--stock", help="dossier local, a la place du depot prive"); A.add_argument("--apply", action="store_true"); A.add_argument("--now", help="simulation seulement"); a = A.parse_args()
     if a.now and a.apply: A.error("--now est réservé à la simulation")
     now = datetime.fromisoformat(a.now).replace(tzinfo=TUNIS) if a.now else datetime.now(TUNIS); ret = ICI / "v3/annee/retirees.txt"
     if a.apply:
         try: suivi(now)
         except Exception as e: print("Suivi des abonnés non noté :", e)
-    try: sys.exit(lancer(midi(now) if a.quoi == "midi" else stories(now) if a.quoi == "story" else stories(now, ("pharmacies",)) if a.quoi == "pharmacies" else stories(now, ("actu",)) if a.quoi == "actu" else guides(now, a.stock) if a.quoi == "guides" else jeux(now, a.stock) if a.quoi == "jeux" else annee(now, a.stock, ret.read_text().split() if ret.exists() else ()), now, a.apply))
+    try: sys.exit(lancer(midi(now) if a.quoi == "midi" else stories(now) if a.quoi == "story" else stories(now, ("pharmacies",)) if a.quoi == "pharmacies" else stories(now, ("actu",)) if a.quoi == "actu" else guides(now, a.stock) if a.quoi == "guides" else fetes(now, a.stock) if a.quoi == "fetes" else jeux(now, a.stock) if a.quoi == "jeux" else annee(now, a.stock, ret.read_text().split() if ret.exists() else ()), now, a.apply))
     except Stop as e: print("ARRÊT :", e); sys.exit(1)
