@@ -1,5 +1,6 @@
 """Stories du jour (9:16) : la meteo d'aujourd'hui, celle de demain, celle de la semaine et les pharmacies de cette nuit. Ne publie rien (voir ../publier.py story).
-python3 stories.py      sortie/AAAA-MM-JJ-stories/meteo.jpg et pharmacies.jpg ; code 1 s'il en manque une
+python3 stories.py              midi : meteo, meteo-demain, meteo-semaine dans sortie/AAAA-MM-JJ-stories/ ; code 1 s'il en manque une
+python3 stories.py pharmacies   18 h : seulement les pharmacies de cette nuit
 Rien d'important dans les 250 px du haut ni les 300 px du bas : Instagram y pose ses boutons."""
 import subprocess, sys, tempfile
 from datetime import datetime, timedelta
@@ -10,6 +11,7 @@ import style as Y
 ICI = Path(__file__).resolve().parent
 PHOTO = (ICI / "photos-libres/c041.jpg", "50% 62%"); PHOTO2 = (ICI / "photos-libres/c145.jpg", "50% 60%")   # port d'Ajim et marabout de Sidi Ali a Aghir, CC0 : aucun credit a afficher
 CREDIT = "MET Norway, CC BY 4.0"   # credit impose par la licence, une story n'a pas de legende
+MIDI = ("meteo", "meteo-demain", "meteo-semaine")
 def credit(c): return bloc(CREDIT, f"left:20px;bottom:12px;color:{c};font-size:14px")
 def meteo(d, jour, titre="Aujourd’hui", photo=None):
     I = dict(d["infos"]); cases = [(m["nom"], f'{m["temp"]}°') for m in d["moments"]] + [("Vent", I["Vent"].split(",")[0]), ("Coucher", I["Coucher du soleil"])]
@@ -25,13 +27,17 @@ def pharmacies(d, jour):
     rang = lambda p: Y.ligne(f'<b style="font-weight:700;font-size:50px;line-height:1.1;display:block">{e(p["zone"])}</b><span style="font-size:{35 if len(p["adresse"]) < 38 and len(p["nom"]) < 38 else 29}px;line-height:1.22;display:block;margin-top:4px">{e(p["nom"])}<br>{e(p["adresse"])}</span>', e(p["tel"]), 190, 58)
     return Y.page(Y.titre("", "Pharmacies<br>de cette nuit", 262, 72, s2=116) + bloc(f"{e(date_fr(jour))}, de 19 h 30 à 8 h 30", f"left:74px;top:496px;color:{Y.I};font-size:42px")
         + bloc("".join(map(rang, S)), f"left:72px;right:72px;top:580px;color:{Y.I}") + bloc("Appelle avant de te déplacer.<br>Urgence médicale : 190 (SAMU)", f"left:72px;top:1540px;color:{Y.I};font-size:38px;font-weight:600") + (Y.logo("right:72px;top:1536px", 98) if len(S) > 4 else Y.logo("right:72px;top:1460px", 130)), Y.N)
-def main():
+def main(voulues=()):
+    voulues = voulues or MIDI
     j = datetime.now(Q.TUNIS).date(); out = ICI / "sortie" / f"{j}-stories"; out.mkdir(parents=True, exist_ok=True); code = 0
-    for f in out.glob("*.jpg"): f.unlink()
+    for n in voulues: (out / f"{n}.jpg").unlink(missing_ok=True)
     with tempfile.TemporaryDirectory() as t:
         for nom, lire, dessin in (("meteo", Q.meteo, meteo), ("meteo-demain", lambda j: Q.meteo(j + timedelta(days=1)), lambda d, j: meteo(d, j + timedelta(days=1), "Demain", PHOTO2)), ("meteo-semaine", Q.semaine, semaine), ("pharmacies", C.pharmacies, pharmacies)):
+            if nom not in voulues: continue
             try: Path(t, nom + ".html").write_text(dessin(lire(j), j), "utf-8")
             except Exception as x: code = 1; print("  sautée :", nom, "—", x)
         subprocess.run(["node", str(ICI / "rendu.js"), t, str(out)], check=True)
-    print("Stories :", *sorted(map(str, out.glob("*.jpg")))); return code
-if __name__ == "__main__": sys.exit(main())
+    print("Stories :", *[str(f) for n in voulues if (f := out / f"{n}.jpg").exists()]); return code
+if __name__ == "__main__":
+    if set(sys.argv[1:]) - {*MIDI, "pharmacies"}: sys.exit("nom inconnu : " + " ".join(sys.argv[1:]))
+    sys.exit(main(sys.argv[1:]))
