@@ -2,7 +2,7 @@
 
 Textes à relire avec la source le jour de la publication. Sources et dates de lecture : `agenda.csv`.
 Avant les stories 1, 5, 8 et 9, rouvrir le site officiel depuis un téléphone : d'ici, il n'a été lu que par le moteur de recherche.
-Aucune soirée d'hôtel ici : une seule source, et c'est au propriétaire de choisir.
+Les soirées du 31 décembre sont à part, plus bas : une seule source, donc un appel à chaque lieu avant de publier.
 
 ## 1. Le passeport, obligatoire
 À publier : dès maintenant.
@@ -57,6 +57,29 @@ Enfant tunisien ou binational : la Tunisie peut demander autre chose. Renvoyer v
 À publier : 27 mars.
 > Cette nuit, la France change d'heure. Pas la Tunisie.
 > Dès dimanche, quand il est midi à Paris, il est 11 h à Djerba.
+
+# Réveillon du 31 décembre : trois stories, après appel
+
+Le 26 décembre 2026, le propriétaire a accepté les noms d'hôtels dans les stories.
+Une seule source donne ces programmes, et aucune seconde n'a été trouvée. Retirer tout lieu qui n'a pas confirmé par téléphone. Prix et détails : `agenda.csv`.
+
+## R1. Le 31, tu sors où ?
+À publier : 29 décembre.
+> Radisson Blu Palace : un groupe, puis des DJ.
+> Grand Casino : dîner, chanteuse et DJ.
+> Réserve avant d'y aller.
+
+## R2. Dîner et artistes, le 31
+À publier : 29 décembre.
+> Sidi Mansour : dîner de gala et artistes, dès 19 h 30.
+> Djerba Castille : quatre artistes annoncés, vers 19 h.
+> Appelle pour savoir s'il reste des places.
+
+## R3. Un réveillon plus calme ?
+À publier : 30 décembre.
+> El Fondouk, à Houmt Souk : dîner dès 21 h.
+> Dar El Bhar : dîner et animations, dès 19 h.
+> Réserve ta table avant le 31.
 
 # En attente, à ne pas publier encore
 
