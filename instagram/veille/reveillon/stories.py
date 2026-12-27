@@ -51,10 +51,10 @@ def affiche(fond, nom, t, tete, suite, mention):
         + f'<div class=a style="left:60px;right:60px;top:396px;text-align:center;color:{Y.I}"><div class=k style="font-size:{int(t * .74)}px;line-height:.92">{nom}</div><div style="display:flex;align-items:center;justify-content:center;gap:26px;margin-top:26px;font-size:44px;font-weight:700"><i style="width:90px;height:3px;background:{Y.J}"></i>Jeudi 31 décembre<i style="width:90px;height:3px;background:{Y.J}"></i></div></div>'
         + f'<div class=a style="left:60px;right:60px;bottom:312px;text-align:center;color:{Y.I}"><div class=g style="font-size:{60 if len(mention) < 30 else 44}px;white-space:nowrap">{mention}</div><div class=k style="font-size:{s}px;color:{Y.J};line-height:.98;margin-top:20px;white-space:nowrap">{"<br>".join(tete)}</div><div style="font-size:42px;line-height:1.28;margin-top:24px;font-weight:600">{suite}</div></div>' + (bloc(cred, f"left:20px;bottom:12px;color:{Y.I};font-size:24px") if cred else ""), Y.N)
 if __name__ == "__main__":
-    if sys.argv[2:3] and sys.argv[2].endswith(".json"):  # la veille du jour : memes champs que L, dans une liste JSON
-        import json; L = [tuple(x) for x in json.loads(Path(sys.argv.pop(2)).read_text("utf-8"))]
+    if sys.argv[2:3] and sys.argv[2].endswith(".json"):  # la veille du jour : memes champs que L, dans une liste JSON ; le numero est remplace par la photo de fond (« w119@50,40 », « losiris »...)
+        import json; AFFICHE.clear(); L = [tuple(x) for x in json.loads(Path(sys.argv.pop(2)).read_text("utf-8"))]
     out = Path(sys.argv[1]).resolve(); out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as d:
         V = [x for x in L if len(sys.argv) < 3 or str(x[1]) in sys.argv[2].split(",")]
-        for f, s, *x in V: Path(d, f + ".html").write_text(affiche(FONDS[s], x[0], x[1], *AFFICHE[s]) if s in AFFICHE else story(FONDS[s], *x), "utf-8")
+        for f, s, *x in V: Path(d, f + ".html").write_text(affiche(FONDS.get(s, s), x[0], x[1], *AFFICHE[s]) if s in AFFICHE else story(FONDS.get(s, s), *x), "utf-8")
         subprocess.run(["node", str(ICI.parents[1] / "quotidien/rendu.js"), d, str(out)], check=True)

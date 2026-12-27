@@ -1,5 +1,5 @@
-"""Stories utiles : bac, aujourd'hui, vols modifies, vigilance, ce soir, week-end, semaine pratique, idees. Ne publie rien (voir ../publier.py utile).
-python3 utile.py            choisit les rubriques de l'heure (table HEURES) ; python3 utile.py bac cesoir ... pour en nommer
+"""Stories utiles : bac, aujourd'hui, vols modifies, vigilance, cinema du soir, semaine pratique, idees. Ne publie rien (voir ../publier.py utile).
+python3 utile.py            choisit les rubriques de l'heure (table HEURES) ; python3 utile.py bac vols ... pour en nommer
 Regle : chaque donnee a une duree de vie (PEREMPTION). Absente, trop vieille ou douteuse, la rubrique saute. Jamais de numero de telephone de reservation. Fond : vraies photos de Djerba."""
 import csv, html, json, re, subprocess, sys, tempfile, urllib.parse
 from datetime import date, datetime, timedelta
@@ -8,7 +8,7 @@ import collecte as C, sources as Q, style as Y
 from modeles import JOURS, MOIS, bloc, date_fr, e
 ICI = Path(__file__).resolve().parent; Absente = Q.Absente; PH = ICI / "photos-libres"
 PEREMPTION = dict(bac=timedelta(minutes=30), mer=timedelta(hours=24), euro=timedelta(days=5))   # age maximal de l'observation au moment du dessin
-HEURES = {8: ("alerte", "aujourdhui"), 10: ("bac",), 11: ("vols", "semaine", "idees"), 16: ("alerte", "bac-soir"), 17: ("cesoir", "weekend")}
+HEURES = {8: ("alerte", "aujourdhui"), 10: ("bac",), 11: ("vols", "semaine", "idees"), 16: ("alerte", "bac-soir"), 17: ("cesoir",)}
 def h(x): return re.sub(r"^0?(\d+):(\d\d)$", lambda m: m[1] + " h" + ("" if m[2] == "00" else " " + m[2]), x)
 def texte(brut): return [x.strip() for x in html.unescape(re.sub("<[^>]+>", "\n", re.sub(r"(?s)<(script|style|head|svg).*?</\1>", " ", brut))).split("\n") if x.strip()]
 def lire(url):
@@ -27,6 +27,9 @@ def bac(n, lire=lire):
         except (Absente, KeyError, ValueError, TypeError) as x: print("  bac", cote, "sauté :", x)
     if not R: raise Absente("aucune observation du bac de moins de 30 minutes")
     return R
+def r_bac_soir(n):
+    if max(b["minutes"] for b in bac(n)) < 60: raise Absente("moins d'une heure d'attente : la story du matin suffit")
+    return r_bac(n)
 def duree(m):
     """Arrondi a 10 minutes : l'estimation n'est pas plus precise."""
     m = round(m / 10) * 10
@@ -103,6 +106,7 @@ def r_bac(n):
     return carte(("bac.jpg", "38% 60%"), "Le bac d’Ajim,", f"à {h(f'{vu:%H:%M}')}", [ligne(b["nom"], f'{b["sens"]}, {b["voitures"]} voiture{"s" if b["voitures"] > 1 else ""} en attente', duree(b["minutes"]), 72 if b["minutes"] >= 5 else 46, 40) for b in B], "Attente estimée d’après les voyageurs sur place. Elle change vite : regarde l’heure en haut avant de prendre la route.")
 def r_aujourdhui(n):
     j = n.date(); w = j.weekday(); L = []
+    if j < date(2026, 12, 31): raise Absente("commence le 31 décembre, après les stories du réveillon")
     L.append(ligne("Le marché", MARCHES[w][1], MARCHES[w][0]) if w in MARCHES else ligne("La criée aux poissons", "vers 9 h, au marché central", "Houmt Souk"))
     try: m = mer(j); L.append(ligne("La mer", f"vagues jusqu’à {m['vagues']:.1f} m".replace(".", ","), m["etat"]))
     except Exception as x: print("  mer sautée :", x)
@@ -130,29 +134,12 @@ def r_vols(n):
     if not L: raise Absente("aucun vol annulé ni retardé de 30 minutes ou plus")
     return carte(("c041.jpg", "50% 60%"), "Les vols,", "ce qui change", [x for _, x in sorted(L)[:5]], f"Relevé à {h(f'{n:%H:%M}')}, aéroport de Djerba. Vérifie toujours auprès de ta compagnie.")
 def r_cesoir(n):
-    j = n.date()
-    if (j.month, j.day) == (12, 31): raise Absente("réveillon : une story par lieu, déjà faite")
-    S = []
-    try: S = [s for s in cinema(j) if s["heure"] >= max("18:00", f"{n + timedelta(minutes=30):%H:%M}")]
-    except Absente as x: print("  cinéma sauté :", x)
-    A = [r for r in agenda(j, j) if re.match(r"soir|(1[89]|2\d):\d\d", r["heure"])]
-    L = [ligne(r["titre"].split(",")[0], r["lieu"], h(r["heure"]) if ":" in r["heure"] else "Ce soir", 50) for r in A[:3]]
+    """Un seul lieu par story (regle du proprietaire) : ici les films de L'Agora. Les soirees ont chacune leur story, par la veille des sorties."""
     P = {}
-    for s in S: P.setdefault((s["titre"], s["lieu"]), []).append(h(s["heure"]))
-    L += [ligne(t, "Cinéma, " + l, " · ".join(H[:3]), 46 if len(H) > 1 else 50) for (t, l), H in list(P.items())[:5 - len(L)]]
-    if len(L) < 2: raise Absente("moins de deux sorties sûres ce soir")
-    return carte(("c066.jpg", "50% 60%"), "On sort,", "ce soir", L, "Places encore libres au moment de notre passage." if S else "")
-def r_weekend(n):
-    j = n.date(); v = j + timedelta(days=(4 - j.weekday()) % 7); L = []
-    for r in agenda(v, v + timedelta(days=2))[:3]: L.append(ligne(r["titre"].split(",")[0], r["lieu"], JOURS[r["jour"].weekday()].capitalize() + (f" {h(r['heure'])}" if re.fullmatch(r"\d\d:\d\d", r["heure"]) else ""), 42))
-    F = {}
-    for k in range(3):
-        try:
-            for s in cinema(v + timedelta(days=k)): F.setdefault(s["titre"], (s["lieu"], []))[1].append(JOURS[(v + timedelta(days=k)).weekday()][:3])
-        except Absente as x: print("  cinéma sauté :", x)
-    for t, (l, J) in list(F.items())[:2]: L.append(ligne(t, "Cinéma, " + l, ", ".join(dict.fromkeys(x.capitalize() + "." for x in J)), 38))
-    L.append(ligne("Marché de Midoun", "le grand marché de la semaine", "Vendredi matin", 42)); L.append(ligne("Coucher du soleil", "samedi", Q.soleil(v + timedelta(days=1)), 46))
-    return carte(("c145.jpg", "50% 55%"), "Ce week-end,", "à Djerba", L[:6], f"Du {date_fr(v)} au {date_fr(v + timedelta(days=2))}.")
+    for s in cinema(n.date()):
+        if s["lieu"] == "L’Agora" and s["heure"] >= max("18:00", f"{n + timedelta(minutes=30):%H:%M}"): P.setdefault(s["titre"], []).append(h(s["heure"]))
+    if not P: raise Absente("aucune séance avec des places ce soir")
+    return carte(("c066.jpg", "50% 60%"), "Au cinéma,", "ce soir", [ligne(t, "", " · ".join(H[:3]), 46) for t, H in list(P.items())[:5]], "À L’Agora Djerba, à Houmt Souk. Il restait des places à notre passage.")
 def r_semaine(n):
     j = n.date(); L = [ligne("Marché de Houmt Souk", "le matin", "Lundi, jeudi", 44), ligne("Marché de Midoun", "le matin", "Vendredi", 44)]; pied = ""
     try: x = euro(j); L.insert(0, ligne("1 euro", "cours moyen de la Banque centrale", f"{x['valeur']} dinars", 60)); pied = f"Cours du {date_fr(x['jour'])}. Chaque bureau de change affiche le sien."
@@ -167,8 +154,8 @@ def r_idees(n):
     except Exception: c = False
     L = T["abri" if c else k]; f = L[j.toordinal() // 7 % len(L)]
     return carte((f["photo"], "50% 55%"), f["petit"], f["grand"], [ligne(a, b, d, 40) for a, b, d in f["lignes"] if not (d.startswith("Sauf ") and JOURS[j.weekday()] in d)], f.get("pied", ""))
-R = {"bac": r_bac, "bac-soir": r_bac, "aujourdhui": r_aujourdhui, "alerte": r_alerte, "vols": r_vols, "cesoir": r_cesoir, "weekend": r_weekend, "semaine": r_semaine, "idees": r_idees}
-JOUR = {"weekend": (3,), "semaine": (0,), "idees": (2, 5)}   # rubriques hebdomadaires : seulement ces jours-la (lundi = 0)
+R = {"bac": r_bac, "bac-soir": r_bac_soir, "aujourdhui": r_aujourdhui, "alerte": r_alerte, "vols": r_vols, "cesoir": r_cesoir, "semaine": r_semaine, "idees": r_idees}
+JOUR = {"semaine": (0,), "idees": (2, 5)}   # rubriques hebdomadaires : seulement ces jours-la (lundi = 0)
 def main(voulues=()):
     n = datetime.now(Q.TUNIS); N = [x for x in (voulues or HEURES.get(n.hour, ())) if voulues or n.date().weekday() in JOUR.get(x, range(7))]
     out = ICI / "sortie" / f"{n.date()}-stories"; out.mkdir(parents=True, exist_ok=True)
