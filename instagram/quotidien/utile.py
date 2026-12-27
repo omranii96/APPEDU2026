@@ -61,7 +61,7 @@ def vigilance(n, brut=None):
     import base64; p = Z[0].get("pictogramme") or ""; k = re.search(r"<title>(.*?)</title>", base64.b64decode(p.split(",", 1)[1] + "==").decode("utf-8", "replace")) if "," in p else None
     return dict(niveau="Jaune" if v >= 200 else "Orange" if v >= 90 else "Rouge", quoi=k[1].strip().capitalize() if k else "", fin=fin)
 def euro(j, brut=None):
-    t = " ".join(texte(brut or lire("https://www.bct.gov.tn/bct/siteprod/index.jsp"))); m = re.search(r"COURS MOYENS DES DEVISES (\d\d)/(\d\d)/(\d{4}).{0,200}?EUR: 1 (\d,\d{3,4})", t)
+    t = " ".join(texte(brut or lire("https://www.bct.gov.tn/bct/siteprod/index.jsp"))); m = re.search(r"COURS MOYENS DES DEVISES\s+(\d\d)/(\d\d)/(\d{4}).{0,400}?EUR:\s+1\s+(\d,\d{3,4})", t)
     if not m: raise Absente("cours de l'euro illisible")
     d = date(int(m[3]), int(m[2]), int(m[1])); v = float(m[4].replace(",", "."))
     if not timedelta(0) <= j - d <= PEREMPTION["euro"] or not 2.5 < v < 5: raise Absente(f"cours du {d:%d/%m} écarté")

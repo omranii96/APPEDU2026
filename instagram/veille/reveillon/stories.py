@@ -1,4 +1,4 @@
-"""Stories du reveillon : UN lieu par story, jamais deux. python3 stories.py SORTIE [numeros] (rien n'est publie). Fond : une vraie photo de Djerba ou du desert, jamais la terrasse d'un autre lieu.
+"""Stories du reveillon : UN lieu par story, jamais deux. python3 stories.py SORTIE [numeros] (rien n'est publie). Fond : la vraie photo du lieu si on l'a, sinon une vraie photo de Djerba ou du desert, jamais la terrasse d'un autre lieu.
 Faits lus le 26/12/2026 sur l'affiche ou la page de chaque lieu ; aucun prix. Heure absente = non recoupe. Rien d'important dans les 250 px du haut ni les 300 px du bas."""
 import subprocess, sys, tempfile
 from pathlib import Path
@@ -17,7 +17,7 @@ L = [("1-radisson-blu-palace", 1, "Radisson<br>Blu Palace", 140, [("20 h", "Dîn
  ("9-desert-sabria", 9, "Une nuit<br>à Sabria", 158, [("14 h", "Rendez-vous à Sabria")], "Dromadaires, feu de bois, dîner et musique<br>sous les étoiles, puis nuit sous la tente", "Réveillon dans le désert", "Réserve ta place directement auprès du camp"),
  ("10-la-taverne", 10, "La<br>Taverne", 188, [("Dîner", "")], "Le menu du Nouvel An, dans la zone touristique"),
  ("11-the-moon-club", 11, "The Moon<br>Club", 144, [("DJ et spectacles", "")], "DJ Bench et DJ Amine-K, cabaret,<br>acrobaties aériennes et spectacle de feu"),
- ("12-jardins-de-toumana", 12, "Les Jardins<br>de Toumana", 104, [("Dîner", "")], "Le menu de la Saint-Sylvestre"),
+ ("12-jardins-de-toumana", 12, "Les Jardins<br>de Toumana", 104, [("19 h 30", "Cocktail"), ("20 h 30", "Dîner de gala")], "Et un DJ pour finir la soirée"),
  ("13-restaurant-haroun", 13, "Haroun", 158, [("Dîner en musique", "")], "Restaurant à la marina de Houmt Souk,<br>soirée animée par Ala et Amani"),
  ("14-hasdrubal-prestige", 14, "Hasdrubal<br>Prestige", 112, [("Dîner", "")], "Le menu de la Saint-Sylvestre,<br>avec cocktail de bienvenue"),
  ("15-djerba-aqua-resort", 15, "Djerba<br>Aqua Resort", 126, [("18 h 30", "Apéritif"), ("20 h", "Dîner de gala"), ("0 h 15", "DJ")], "Et des animations dès 9 h 30 du matin"),
@@ -26,22 +26,35 @@ L = [("1-radisson-blu-palace", 1, "Radisson<br>Blu Palace", 140, [("20 h", "Dîn
  ("18-bach-hamba", 18, "Bach<br>Hamba", 196, [("Le menu des fêtes", "")], "Trois formules, avec cocktail de bienvenue offert", "Tous les soirs, jusqu’au 31"),
  ("19-brunch-radisson", 19, "Radisson<br>Blu Palace", 140, [("11 h à 15 h", "Brunch du Nouvel An")], "Au restaurant Turquoise", "Vendredi 1er janvier")]
 MEDIA = Path("/home/user/media")   # photos reelles, jamais dans ce depot public : « w052 » et « 1265 » comme dans quotidien/jeux.py, « p204 » dans sources-2027
-FONDS = {1: "w052", 2: "p112@35,50", 3: "w016@30,50", 4: "pD406", 5: "w057", 6: "w022", 7: "p093", 8: "p234", 9: "546@50,50", 10: "p171", 11: "1028", 12: "w195@75,50", 13: "pD104", 14: "p026", 15: "460", 16: "463", 17: "463@75,50", 18: "pD049", 19: "306"}
+FONDS = {1: "w052", 2: "p112@35,50", 3: "w016@30,50", 4: "lcastille", 5: "w057", 6: "w022", 7: "p093", 8: "w119@50,40", 9: "lsabria@55,50", 10: "p171", 11: "1028", 12: "ltoumana@50,60", 13: "pD104", 14: "lhasdrubal", 15: "460", 16: "463", 17: "463@75,50", 18: "pD049", 19: "306"}
 def photo(k):
+    if k[0] == "l": n, _, pos = k[1:].partition("@"); x, y = (pos or "50,50").split(","); return MEDIA / f"prive/sources-2027/lieux/{n}.jpg", f"{x}% {y}%", ""   # la vraie photo du lieu, envoyee par le proprietaire ou prise sur la page officielle du lieu
     if k[0] != "p": import jeux; return jeux.Medias(MEDIA).photo(k)
     n, _, pos = k[1:].partition("@"); import json; x, y = (pos or "50,50").split(","); return json.loads((MEDIA / "pool.json").read_text())[n], f"{x}% {y}%", ""
 def story(fond, nom, t, prog, inv, haut="Réveillon, le 31", action="Réserve ta table directement auprès du lieu"):
     p = "".join(f'<div style="margin-right:54px"><div class=k style="font-size:{92 if len(prog) == 1 and len(h) < 14 else 74}px;color:{Y.J}">{h}</div><div style="font-size:42px;font-weight:600;margin-top:8px">{q}</div></div>' for h, q in prog)
-    f, cadre, cred = photo(fond)
-    return Y.page(Y.photo(f, cadre)
-        + f'<div class=a style="inset:0;background:linear-gradient({Y.N}D0,{Y.N}A6 22%,{Y.N}00 46%),linear-gradient({Y.N}00 48%,{Y.N}C4 64%,{Y.N}F0 84%)"></div>'
+    f, cadre, cred = photo(fond); H = 1920
+    from PIL import Image; w, h = Image.open(str(f).replace("%20", " ").replace("%28", "(").replace("%29", ")").replace("%27", "'")).size
+    if h * 2.6 < 1920: H = 1240   # petite photo : bandeau haut, pour rester nette
+    return Y.page(Y.photo(f, cadre, f"left:0;right:0;top:0;height:{H}px")
+        + f'<div class=a style="inset:0;background:linear-gradient({Y.N}D0,{Y.N}A6 22%,{Y.N}00 46%),linear-gradient({Y.N}00 48%,{Y.N}{'FF' if H < 1920 else 'C4'} 64%,{Y.N}F0 84%)"></div>'
         + bloc(haut, f"left:68px;top:262px;font-size:{76 if len(haut) < 20 else 62}px;color:{Y.I}", "g") + bloc(nom, f"left:62px;top:356px;font-size:{t}px;color:{Y.I};line-height:.9", "k") + Y.logo("right:68px;top:258px", 128)
         + f'<div class=a style="left:68px;right:68px;bottom:312px;color:{Y.I}"><div style="display:flex">{p}</div><div style="font-size:42px;line-height:1.28;margin-top:26px">{inv}</div><div style="display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid {Y.I}55;margin-top:30px;padding-top:24px"><span style="font-size:42px">{action}</span></div></div>' + (bloc(cred, f"left:20px;bottom:12px;color:{Y.I};font-size:24px") if cred else ""), Y.N)
+# Soirees avec artistes : composition d'affiche (lieu et date centres, artistes en tres grand). numero -> (tete d'affiche, suite, mention)
+AFFICHE = {1: (["Stanbeat", "Full Band"], "DJ Raf et DJ Mahdouch", "Dîner 20 h · Concert 22 h 30 · DJ à minuit"), 2: (["Sarrah Smida", "& Cadence Band"], "Chahinez et DJ HEN-TN", "Dîner de gala à 20 h"),
+ 3: (["Mohsen Howess", "Zaydboun", "Mariem Jerbi"], "Ayoub Hamza, Wassim Marweni, Liba Show", "Dîner de gala à 19 h 30"), 4: (["Abdallah Kriden", "Mira", "Salem Azabou"], "Hatem Abid et Aymen Rebai", "Grande soirée"),
+ 8: (["Bassem Salem", "Samar Ettayeb", "Cheba Mariem"], "Cheb Ridha, Cheb Abdou, Mohamed Hajji<br>et Aymen Lahmedi", "Cabaret"), 11: (["DJ Bench", "× DJ Amine-K"], "Cabaret, acrobaties aériennes et spectacle de feu", "La nuit du Nouvel An"),
+ 17: (["Hammouda", "en live"], "Jazz et soul, après un duo tunisien et arabesque", "Dîner et concert")}
+def affiche(fond, nom, t, tete, suite, mention):
+    f, cadre, cred = photo(fond); s = min(150, int(940 / (.70 * max(map(len, tete)))))
+    return Y.page(Y.photo(f, cadre) + f'<div class=a style="inset:0;background:linear-gradient({Y.N}E6,{Y.N}99 24%,{Y.N}00 44%),linear-gradient({Y.N}00 42%,{Y.N}B8 60%,{Y.N}F2 82%)"></div>' + Y.logo("left:484px;top:252px", 112)
+        + f'<div class=a style="left:60px;right:60px;top:396px;text-align:center;color:{Y.I}"><div class=k style="font-size:{int(t * .74)}px;line-height:.92">{nom}</div><div style="display:flex;align-items:center;justify-content:center;gap:26px;margin-top:26px;font-size:44px;font-weight:700"><i style="width:90px;height:3px;background:{Y.J}"></i>Jeudi 31 décembre<i style="width:90px;height:3px;background:{Y.J}"></i></div></div>'
+        + f'<div class=a style="left:60px;right:60px;bottom:312px;text-align:center;color:{Y.I}"><div class=g style="font-size:{60 if len(mention) < 30 else 44}px;white-space:nowrap">{mention}</div><div class=k style="font-size:{s}px;color:{Y.J};line-height:.98;margin-top:20px;white-space:nowrap">{"<br>".join(tete)}</div><div style="font-size:42px;line-height:1.28;margin-top:24px;font-weight:600">{suite}</div></div>' + (bloc(cred, f"left:20px;bottom:12px;color:{Y.I};font-size:24px") if cred else ""), Y.N)
 if __name__ == "__main__":
     if sys.argv[2:3] and sys.argv[2].endswith(".json"):  # la veille du jour : memes champs que L, dans une liste JSON
         import json; L = [tuple(x) for x in json.loads(Path(sys.argv.pop(2)).read_text("utf-8"))]
     out = Path(sys.argv[1]).resolve(); out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as d:
         V = [x for x in L if len(sys.argv) < 3 or str(x[1]) in sys.argv[2].split(",")]
-        for f, s, *x in V: Path(d, f + ".html").write_text(story(FONDS[s], *x), "utf-8")
+        for f, s, *x in V: Path(d, f + ".html").write_text(affiche(FONDS[s], x[0], x[1], *AFFICHE[s]) if s in AFFICHE else story(FONDS[s], *x), "utf-8")
         subprocess.run(["node", str(ICI.parents[1] / "quotidien/rendu.js"), d, str(out)], check=True)
