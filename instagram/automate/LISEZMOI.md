@@ -1,6 +1,6 @@
 # Automate des guides (Cloudflare, gratuit)
 
-Un passage par minute, jour et nuit, sans IA : commentaire ou message avec le mot d'un guide, contrôle de l'abonnement, puis le PDF. Pas d'abonnement confirmé, pas de guide. Les vraies questions restent à la session « Publication Visit Djerba ».
+Un passage toutes les 2 minutes, jour et nuit, sans IA : commentaire ou message avec le mot d'un guide, contrôle de l'abonnement, puis le PDF. Pas d'abonnement confirmé, pas de guide. Les vraies questions restent à la session « Publication Visit Djerba ».
 
 - `regles.mjs`, `passage.mjs`, `worker.mjs` : le programme. `donnees.json` : mots, textes et PDF, relus toutes les 10 minutes.
 - Guide ou PDF changé : commiter et pousser, puis `python3 automate/preparer.py`, commiter et pousser `donnees.json`.
@@ -9,4 +9,4 @@ Un passage par minute, jour et nuit, sans IA : commentaire ou message avec le mo
 - Mise en place : `python3 automate/installer.py` (contrôle), puis `--apply` (simulation), puis `--actif oui --apply`.
 - **Jamais deux envois à la fois** : quand l'automate est actif, `envois.py` et l'envoi des guides de `messages.py veiller` sont arrêtés.
 - PDF : contrôle par `python3 automate/controle_pdf.py`. **Jamais de contrôle par Instagram** : il partage le quota des vrais envois (blocage du 27/12/2026).
-- Quota : au-delà de 75 % annoncés par Meta, l'automate ralentit ; les demandes attendent et partent une seule fois, jamais après 24 h (messages) ou 6 jours et 20 h (commentaires).
+- Quota : le quota de l'application (en-tête X-App-Usage) est partagé avec les publications. Au-delà de 60 %, ou en cas de blocage, l'automate n'envoie rien et attend 10 à 15 minutes ; les demandes attendent et partent une seule fois, jamais après 24 h (messages) ou 6 jours et 20 h (commentaires).

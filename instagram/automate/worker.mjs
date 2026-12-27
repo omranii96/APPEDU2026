@@ -1,4 +1,4 @@
-// Automate des guides @visitedjerba, chez Cloudflare (offre gratuite) : un passage par minute, jour et nuit, sans IA.
+// Automate des guides @visitedjerba, chez Cloudflare (offre gratuite) : un passage toutes les 2 minutes, jour et nuit, sans IA.
 // Secret : JETON_META. Variable : ACTIF ("oui" pour envoyer, sinon simulation). Page d'accueil : etat, sans rien de personnel.
 import { DurableObject } from "cloudflare:workers";
 import { passage } from "./passage.mjs";
@@ -14,7 +14,7 @@ export class Automate extends DurableObject {
       if (!this.donnees) { etat.erreur = "guides illisibles"; return; }
       const memoire = { lit: k => S.get(k), ecrit: (k, v) => S.put(k, v), oublie: k => S.delete(k) };
       const r = await passage({ jeton: this.env.JETON_META, donnees: this.donnees, memoire, appel: (u, o) => fetch(u, o), actif: this.env.ACTIF === "oui" });
-      etat.erreur = r.erreur; etat.attendre = r.limite ? maintenant + 300e3 : r.ralentir ? maintenant + 170e3 : 0; etat.jauge = r.jauge; etat.appels = r.appels;
+      etat.erreur = r.erreur; etat.attendre = r.limite ? maintenant + 900e3 : r.ralentir ? maintenant + 600e3 : 0; etat.jauge = r.jauge; etat.appels = r.appels;
       for (const l of r.journal) { const k = l.split(" ").slice(0, 2).join(" "); etat.total[k] = (etat.total[k] || 0) + 1; }
       etat.journal = [...r.journal.map(l => new Date(maintenant).toISOString().slice(0, 16) + " " + l), ...etat.journal].slice(0, 30);
     } catch (x) { etat.erreur = "panne " + x.name; }

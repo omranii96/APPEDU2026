@@ -2,7 +2,7 @@
 // memoire : { lit(k), ecrit(k, v), oublie(k) } ; appel : fetch ; rien de personnel n'est affiche ni garde (identifiants de messages seulement).
 import * as R from "./regles.mjs";
 const API = "https://graph.facebook.com/v26.0", H = 3600e3;
-export const JAUGE_MAX = 75;   // % du quota horaire annonce par Meta : au-dela, on ralentit avant d'etre bloque
+export const JAUGE_MAX = 60;   // % du quota horaire de l'application : au-dela, plus d'envoi ici, le reste est garde pour les publications (meme quota)
 export const PLAFOND_APPELS = 40;   // offre gratuite : 50 appels par passage
 class Arret extends Error {} class Refuse extends Error {} class Incertain extends Error {} class Plein extends Error {}
 const LIMITE = c => [4, 17, 32, 190, 341, 368, 613].includes(c) || (c >= 80000 && c < 80100);
@@ -27,7 +27,10 @@ export async function passage({ jeton, donnees, memoire, appel, actif, maintenan
     try { const v = (await meta(id, { fields: "is_user_follow_business" })).is_user_follow_business; return typeof v === "boolean" ? v : null; }
     catch (x) { if (x instanceof Arret || x instanceof Plein) throw x; return null; }
   };
-  const place = n => { if (jauge >= JAUGE_MAX) throw new Plein(`quota à ${jauge} %, on ralentit`); if (appels + n > PLAFOND_APPELS) throw new Plein("suite au prochain passage"); };   // jamais un envoi coupe en deux
+  let verifiee = false;
+  const place = async n => {
+    if (!verifiee && actif) { verifiee = true; await meta("app", { fields: "id" }); }   // seul appel de lecture qui rend X-App-Usage ; bloque, il arrete le passage avant tout envoi
+    if (jauge >= JAUGE_MAX) throw new Plein(`quota à ${jauge} %, on ralentit`); if (appels + n > PLAFOND_APPELS) throw new Plein("suite au prochain passage"); };   // jamais un envoi coupe en deux
   async function inviter(dest, texte, g) {
     const text = R.dit(texte, g);
     try { return await message(dest, { text, quick_replies: [{ content_type: "text", title: g.mot, payload: g.mot }] }); }
@@ -59,7 +62,7 @@ export async function passage({ jeton, donnees, memoire, appel, actif, maintenan
       for (const c of C.sort((x, y) => quand(x.timestamp) - quand(y.timestamp))) {
         if (R.nous(c) || !qui(c) || faits.has(qui(c)) || maintenant - quand(c.timestamp) > delai) continue;
         const d = R.demande(c.text, g, G); if (!d) continue;
-        faits.add(qui(c)); place(4);
+        faits.add(qui(c)); await place(4);
         const ok = !!c.from?.id && await abonne(c.from.id) === true, dest = { comment_id: c.id };
         if (!actif) { dire("SIMULATION commentaire", d.mot, ok ? "guide" : "invitation"); simule = true; continue; }
         let mot = choix(ok ? R.MERCI : R.ECRIT, c.id); await memoire.ecrit(`fait:c${c.id}`, maintenant);
@@ -75,7 +78,7 @@ export async function passage({ jeton, donnees, memoire, appel, actif, maintenan
   }
   async function livrer(C, g, avecTexte) {
     const der = C.at(-1), id = der.from.id, cle = `fait:m${der.id}`; if (await memoire.lit(cle)) return;
-    place(4); const ab = await abonne(id), prec = C.findLast(R.nous)?.message || "";
+    await place(4); const ab = await abonne(id), prec = C.findLast(R.nous)?.message || "";
     if (ab !== true && ab === null && prec === R.dit(R.A_CONFIRMER, g)) { await memoire.ecrit(cle, maintenant); dire("ABONNEMENT INVÉRIFIABLE", g.mot, ": laissé à une personne"); return; }
     if (!actif) { dire("SIMULATION message", g.mot, ab === true ? "guide" : "invitation"); return; }
     await memoire.ecrit(cle, maintenant);
@@ -99,7 +102,7 @@ export async function passage({ jeton, donnees, memoire, appel, actif, maintenan
     }
   }
   let erreur = "";
-  try { await messages(); if (Math.floor(maintenant / 60e3) % 3 === 0) await commentaires(); }   // messages chaque minute, commentaires toutes les trois : environ 100 appels par heure
+  try { await messages(); if (Math.floor(maintenant / 60e3) % 6 === 0) await commentaires(); }   // messages toutes les 2 minutes, commentaires toutes les 6
   catch (x) { erreur = `${x.constructor.name} ${x instanceof Arret || x instanceof Refuse || x instanceof Incertain || x instanceof Plein ? x.message : ""}`.trim(); dire("ARRÊT DU PASSAGE", erreur); }
   return { journal, erreur, limite: erreur.startsWith("Arret"), ralentir: jauge >= JAUGE_MAX, jauge, appels };
 }

@@ -32,7 +32,7 @@ def main():
     with tempfile.NamedTemporaryFile("w", suffix=".json") as f:
         json.dump(m, f); f.flush()
         exiger("programme", cf("PUT", f"{b}/scripts/{NOM}", formulaire=[f"metadata=@{f.name};type=application/json", *(f"{x}=@{ICI / x};filename={x};type=application/javascript+module" for x in FICHIERS)]))
-    exiger("passage chaque minute", cf("PUT", f"{b}/scripts/{NOM}/schedules", [dict(cron="* * * * *")]))
+    exiger("passage toutes les 2 minutes", cf("PUT", f"{b}/scripts/{NOM}/schedules", [dict(cron="*/2 * * * *")]))
     d = cf("GET", b + "/subdomain"); d = d[1] if d[0] and d[1] else exiger("adresse", cf("PUT", b + "/subdomain", dict(subdomain="visitdjerba")))
     exiger("page d'état", cf("POST", f"{b}/scripts/{NOM}/subdomain", dict(enabled=True))); print(f"État : https://{NOM}.{d['subdomain']}.workers.dev/")
 if __name__ == "__main__": main()
