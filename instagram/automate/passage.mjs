@@ -2,18 +2,20 @@
 // memoire : { lit(k), ecrit(k, v), oublie(k) } ; appel : fetch ; rien de personnel n'est affiche ni garde (identifiants de messages seulement).
 import * as R from "./regles.mjs";
 const API = "https://graph.facebook.com/v26.0", H = 3600e3;
+export const JAUGE_MAX = 75;   // % du quota horaire annonce par Meta : au-dela, on ralentit avant d'etre bloque
 export const PLAFOND_APPELS = 40;   // offre gratuite : 50 appels par passage
 class Arret extends Error {} class Refuse extends Error {} class Incertain extends Error {} class Plein extends Error {}
 const LIMITE = c => [4, 17, 32, 190, 341, 368, 613].includes(c) || (c >= 80000 && c < 80100);
 const quand = s => Date.parse(s.replace(/\+0000$/, "Z")), choix = (L, id) => L[[...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % L.length];
 export async function passage({ jeton, donnees, memoire, appel, actif, maintenant = Date.now() }) {
-  let appels = 0; const journal = [], dire = (...x) => journal.push(x.join(" "));
+  let appels = 0, jauge = 0; const journal = [], dire = (...x) => journal.push(x.join(" "));
   const G = R.guides(donnees, new Date(maintenant + H).toISOString().slice(0, 10));
   async function meta(chemin, params, post = false) {
     if (++appels > PLAFOND_APPELS) throw new Plein("suite au prochain passage");
     const p = new URLSearchParams(params); let r, d;
     try { r = await appel(`${API}/${chemin}${post ? "" : "?" + p}`, { method: post ? "POST" : "GET", headers: { Authorization: `Bearer ${jeton}` }, ...(post ? { body: p } : {}) }); d = await r.json(); }
     catch (x) { throw new Incertain(x.name || "reseau"); }
+    for (const h of ["x-app-usage", "x-business-use-case-usage"]) for (const n of (r.headers?.get(h) || "").matchAll(/"(?:call_count|total_cputime|total_time)":(\d+)/g)) jauge = Math.max(jauge, +n[1]);
     if (r.ok) return d;
     const c = d?.error?.code || 0;
     if (LIMITE(c) || r.status === 429) throw new Arret(`code ${c}`);
@@ -25,7 +27,7 @@ export async function passage({ jeton, donnees, memoire, appel, actif, maintenan
     try { const v = (await meta(id, { fields: "is_user_follow_business" })).is_user_follow_business; return typeof v === "boolean" ? v : null; }
     catch (x) { if (x instanceof Arret || x instanceof Plein) throw x; return null; }
   };
-  const place = n => { if (appels + n > PLAFOND_APPELS) throw new Plein("suite au prochain passage"); };   // jamais un envoi coupe en deux
+  const place = n => { if (jauge >= JAUGE_MAX) throw new Plein(`quota à ${jauge} %, on ralentit`); if (appels + n > PLAFOND_APPELS) throw new Plein("suite au prochain passage"); };   // jamais un envoi coupe en deux
   async function inviter(dest, texte, g) {
     const text = R.dit(texte, g);
     try { return await message(dest, { text, quick_replies: [{ content_type: "text", title: g.mot, payload: g.mot }] }); }
@@ -99,5 +101,5 @@ export async function passage({ jeton, donnees, memoire, appel, actif, maintenan
   let erreur = "";
   try { await messages(); if (Math.floor(maintenant / 60e3) % 3 === 0) await commentaires(); }   // messages chaque minute, commentaires toutes les trois : environ 100 appels par heure
   catch (x) { erreur = `${x.constructor.name} ${x instanceof Arret || x instanceof Refuse || x instanceof Incertain || x instanceof Plein ? x.message : ""}`.trim(); dire("ARRÊT DU PASSAGE", erreur); }
-  return { journal, erreur, limite: erreur.startsWith("Arret"), appels };
+  return { journal, erreur, limite: erreur.startsWith("Arret"), ralentir: jauge >= JAUGE_MAX, jauge, appels };
 }

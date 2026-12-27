@@ -8,3 +8,5 @@ Un passage par minute, jour et nuit, sans IA : commentaire ou message avec le mo
 - Tests : `python3 automate/test_automate.py` et `node --test automate/test_passage.mjs`.
 - Mise en place : `python3 automate/installer.py` (contrôle), puis `--apply` (simulation), puis `--actif oui --apply`.
 - **Jamais deux envois à la fois** : quand l'automate est actif, `envois.py` et l'envoi des guides de `messages.py veiller` sont arrêtés.
+- PDF : contrôle par `python3 automate/controle_pdf.py`. **Jamais de contrôle par Instagram** : il partage le quota des vrais envois (blocage du 27/12/2026).
+- Quota : au-delà de 75 % annoncés par Meta, l'automate ralentit ; les demandes attendent et partent une seule fois, jamais après 24 h (messages) ou 6 jours et 20 h (commentaires).
