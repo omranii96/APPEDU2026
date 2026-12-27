@@ -23,4 +23,12 @@ class T(unittest.TestCase):
         P = [dict(data=[dict(updated_time=maintenant, messages=c((maintenant, M.ACCOUNT))["messages"])], paging=dict(cursors=dict(after="s"), next="u")), dict(data=[dict(updated_time=maintenant, **d)])]
         with mock.patch.object(M, "call", side_effect=P) as q: s.assertEqual(len(M.lire()), 1); s.assertEqual(q.call_args.kwargs["after"], "s")
     def test_refus(s): [s.assertTrue(M.refus(t)) for t in ("", "va sur https://x.y", "Prix : [prix]", "a" * 901)]; s.assertIsNone(M.refus("Lundi, 18° ☀️"))
+class Ton(unittest.TestCase):
+    def nous(s, *T): return [dict(message=t, **{"from": dict(id=M.ACCOUNT)}) for t in T]
+    def test_exemples_du_proprietaire(s):
+        for t in ("Franchement, un bon pull et un coupe-vent devraient suffire. Le soir, prends quand même un truc un peu chaud 😊", "Oui ça devrait aller, surtout si vous restez à l'hôtel !", "Haha impossible de choisir 😄", "Haha t'inquiète, le plus important c'est d'en profiter 😂", "Inchallah 🤲", "❤️"): s.assertEqual(M.ton(t), [], t)
+    def test_robot(s):
+        for t in ("Avec plaisir ! Bon séjour en famille !", "Oui 😊 profite 🌴", "Oui. Non. Peut-être. Voilà.", "a" * 221, "N’hésite pas si besoin", "18 degrés demain selon la météo"): s.assertTrue(M.ton(t), t)
+    def test_repetitions(s):
+        s.assertTrue(M.ton("Avec plaisir, à bientôt", s.nous("Avec plaisir 😊"))); s.assertTrue(M.ton("Salut, oui", s.nous("Salut toi"))); s.assertTrue(M.ton("Oui demain 😊", s.nous("Top 😊", "Oui 😊"))); s.assertEqual(M.ton("❤️", s.nous("Top 😊", "Oui 😊")), []); s.assertEqual(M.ton("a" * 300, (), True), [])
 if __name__ == "__main__": unittest.main()

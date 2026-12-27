@@ -8,6 +8,9 @@ Essais du 26 décembre 2026, depuis cet environnement. « Bloqué » veut dire q
 |---|---|---|
 | [Sortir à Djerba, agenda](https://www.sortiradjerba.com/events/) | soirées, concerts, films, invités | Le plus complet pour les soirées. Seul à les donner : à confirmer auprès de l'établissement. Lire les pages 1 à 3, et ouvrir chaque fiche. |
 | [Sortir à Djerba, articles](https://www.sortiradjerba.com/feed/) | vols, tourisme | Bon point de départ, pas une source officielle. |
+| [The Comedy Nights](https://the-comedy-nights.com/) | stand-up à Tunis, Sousse et Djerba (Dar Djerba en été) | Lu par `soirees.py`. « hors Djerba » : pas de story, sauf demande du propriétaire. |
+| [Jardins de Toumana](https://toumana.com/en/events) | DJ, jazz, karaoké, brunchs, expositions | Page officielle, lue par `soirees.py`. |
+| [Dar Oomi](https://daroomi.com/evenements/) | maison d'hôtes à louer pour un mariage ou une fête, près de Zarzis | Pas d'agenda public : la page ne donne aucune date. À lire une fois par mois. |
 | [Webdo, flux](https://www.webdo.tn/fr/feed/) et [recherche « djerba »](https://www.webdo.tn/fr/?s=djerba) | musées, soldes, fêtes, vie locale | Laisser de côté politique et faits divers. |
 | [Mosaïque FM](https://www.mosaiquefm.net/fr) | annonces des ministères | Le texte des articles se lit dans le code de la page. |
 | [TAP, agence officielle](https://www.tap.info.tn/fr) | annonces nationales | La page s'ouvre avec l'outil de lecture web, pas avec curl (certificat incomplet). |

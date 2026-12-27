@@ -6,9 +6,9 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 import collecte as C, sources as Q, style as Y
 from modeles import JOURS, MOIS, bloc, date_fr, e
-ICI = Path(__file__).resolve().parent; Absente = Q.Absente; PH = ICI / "photos-libres"
+ICI = Path(__file__).resolve().parent; Absente = Q.Absente; PH = ICI / "photos-libres"; LIEUX = ICI.parents[2] / "media/prive/sources-2027/lieux"   # photos des lieux, depot prive
 PEREMPTION = dict(bac=timedelta(minutes=30), mer=timedelta(hours=24), euro=timedelta(days=5))   # age maximal de l'observation au moment du dessin
-HEURES = {8: ("alerte", "aujourdhui"), 10: ("bac",), 11: ("vols", "semaine", "idees"), 16: ("alerte", "bac-soir"), 17: ("cesoir",)}
+HEURES = {8: ("alerte", "aujourdhui"), 10: ("bac",), 11: ("vols", "semaine", "idees", "question"), 16: ("alerte", "bac-soir"), 17: ("cesoir",)}
 def h(x): return re.sub(r"^0?(\d+):(\d\d)$", lambda m: m[1] + " h" + ("" if m[2] == "00" else " " + m[2]), x)
 def texte(brut): return [x.strip() for x in html.unescape(re.sub("<[^>]+>", "\n", re.sub(r"(?s)<(script|style|head|svg).*?</\1>", " ", brut))).split("\n") if x.strip()]
 def lire(url):
@@ -98,7 +98,7 @@ def ligne(g, sous, d, taille=52, haut=0): return f'<div style="display:flex;alig
 def carte(ph, petit, grand, lignes, pied=""):
     """Texte ancre en bas, vraie photo sur tout le reste : jamais de grand vide."""
     f, cadre = ph; s2 = min(124, int(930 / (.66 * len(grand)))); haut = 262 + sum(212 if "font-size:72px" in l else 152 if "display:block;font-size:35px" in l else 116 for l in lignes) + (110 if pied else 0); p = 1920 - 312 - haut
-    return Y.page(Y.photo(PH / f, cadre, f"left:0;right:0;top:0;height:{p + 190}px") + f'<div class=a style="left:0;right:0;top:0;height:{p + 192}px;background:radial-gradient(ellipse 620px 480px at 100% 330px,{Y.N}B0,{Y.N}00),linear-gradient({Y.N}00 {100 * max(0, p - 230) // (p + 190)}%,{Y.N}CC {100 * p // (p + 190)}%,{Y.N} 100%)"></div>' + Y.logo("right:68px;top:258px", 128)
+    return Y.page(Y.photo(LIEUX / f[2:] if f.startswith("l:") else PH / f, cadre, f"left:0;right:0;top:0;height:{p + 190}px") + f'<div class=a style="left:0;right:0;top:0;height:{p + 192}px;background:radial-gradient(ellipse 620px 480px at 100% 330px,{Y.N}B0,{Y.N}00),linear-gradient({Y.N}00 {100 * max(0, p - 230) // (p + 190)}%,{Y.N}CC {100 * p // (p + 190)}%,{Y.N} 100%)"></div>' + Y.logo("right:68px;top:258px", 128)
         + f'<div class=a style="left:68px;right:68px;bottom:312px;color:{Y.I}"><div class=g style="font-size:72px;text-shadow:0 0 26px {Y.N}">{Y.virgule(e(petit), Y.R, 72)}</div><div class=k style="font-size:{s2}px;color:{Y.J};margin-top:4px;line-height:.95">{e(grand)}</div><div style="margin-top:34px;border-bottom:2px solid {Y.I}38">{"".join(lignes)}</div>'
         + (f'<p style="margin:26px 0 0;font-size:35px;line-height:1.3;text-wrap:pretty">{e(pied)}</p>' if pied else "") + "</div>", Y.N)
 def r_bac(n):
@@ -154,8 +154,14 @@ def r_idees(n):
     except Exception: c = False
     L = T["abri" if c else k]; f = L[j.toordinal() // 7 % len(L)]
     return carte((f["photo"], "50% 55%"), f["petit"], f["grand"], [ligne(a, b, d, 40) for a, b, d in f["lignes"] if not (d.startswith("Sauf ") and JOURS[j.weekday()] in d)], f.get("pied", ""))
-R = {"bac": r_bac, "bac-soir": r_bac_soir, "aujourdhui": r_aujourdhui, "alerte": r_alerte, "vols": r_vols, "cesoir": r_cesoir, "semaine": r_semaine, "idees": r_idees}
-JOUR = {"semaine": (0,), "idees": (2, 5)}   # rubriques hebdomadaires : seulement ces jours-la (lundi = 0)
+def r_question(n):
+    """Jeudi et dimanche : une vraie question de voyageur, la reponse vient de nos guides verifies. « fin » : date apres laquelle un prix ne sort plus."""
+    j = n.date(); L = json.loads((ICI / "donnees/idees.json").read_text("utf-8"))["questions"]; f = L[(j.toordinal() // 7 * 2 + (j.weekday() == 3)) % len(L)]
+    if str(j) > f.get("fin", "9999"): raise Absente("prix trop ancien, à revérifier")
+    if not (LIEUX / f["photo"][2:]).exists(): raise Absente("photo du dépôt privé absente")
+    return carte((f["photo"], "50% 50%"), f["petit"], f["grand"], [ligne(a, b, d, 40) for a, b, d in f["lignes"]], f["pied"])
+R = {"question": r_question, "bac": r_bac, "bac-soir": r_bac_soir, "aujourdhui": r_aujourdhui, "alerte": r_alerte, "vols": r_vols, "cesoir": r_cesoir, "semaine": r_semaine, "idees": r_idees}
+JOUR = {"semaine": (0,), "idees": (2, 5), "question": (3, 6)}   # rubriques hebdomadaires : seulement ces jours-la (lundi = 0)
 def main(voulues=()):
     n = datetime.now(Q.TUNIS); N = [x for x in (voulues or HEURES.get(n.hour, ())) if voulues or n.date().weekday() in JOUR.get(x, range(7))]
     out = ICI / "sortie" / f"{n.date()}-stories"; out.mkdir(parents=True, exist_ok=True)
