@@ -32,7 +32,7 @@ class Arret(Exception): "Limite ou acces : on arrete ce passage, tout reste a fa
 class Refuse(Exception): "Instagram a dit non : rien n'est parti."
 class Incertain(Exception): "Pas de reponse claire : c'est peut-etre parti, on ne relance pas."
 Bilan = namedtuple("Bilan", "envoyes reste")
-def mots(t): return re.findall(r"[a-z0-9]+", unicodedata.normalize("NFD", (t or "").lower().replace("œ", "oe")).encode("ascii", "ignore").decode())
+def mots(t): return re.findall(r"[a-z0-9]+", unicodedata.normalize("NFD", (t or "").lower().replace("œ", "oe").replace("’", "'")).encode("ascii", "ignore").decode())
 def proche(a, b):
     """Une seule faute : lettre en trop, en moins, changee, ou deux lettres inversees. Mots courts : exacts seulement."""
     if a == b: return True
