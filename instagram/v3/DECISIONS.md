@@ -114,3 +114,6 @@ Le propriétaire : « AUCUN crédit sur les images, j'ai l'accord pour tout. » 
 - Pharmacies : la story de 18 h et le carrousel de midi portent « Mis à jour tous les jours à 18 h ».
 
 - 27/12/2026 : Cyclone n'existe plus, ne jamais le citer. La base de 374 fiches du proprietaire est dans le depot prive (sources-2027/base-lieux). « La pepite » : mardi un lieu, vendredi une activite (« Contacte-nous pour reserver »), sans prix. Catamaran et cueillette des olives : hors saison, ne pas publier.
+
+- 27/12/2026, consignes du propriétaire rapportées par la session fêtes, pour les prochains guides : aucun montant, aucune année, aucun événement ponctuel, aucun artiste présenté comme résident sans confirmation. Pour chaque adresse : la raison d'y aller, l'ambiance, un lien Maps, le compte Instagram s'il est identifié. « En saison » seulement quand il le faut. Jamais de page pour faire du volume.
+- Guide SOIR : version de 24 pages en relecture chez le propriétaire. Ne remplacer la version de dix pages (instagram/guides) qu'après son accord ; sortie le 26/01/2027 à 19 h.
