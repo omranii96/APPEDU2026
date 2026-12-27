@@ -52,5 +52,17 @@
   "cle": "9-spot",
   "texte": "Tu y vas à quelle heure, toi ?",
   "levier": "avis"
+ },
+ {
+  "jour": "2026-12-28",
+  "cle": "6-hotel",
+  "texte": "Petite maison d’hôtes ou grand hôtel ?",
+  "levier": "choix"
+ },
+ {
+  "jour": "2026-12-28",
+  "cle": "9-spot",
+  "texte": "Tu y emmènes qui ?",
+  "levier": "proche"
  }
 ]

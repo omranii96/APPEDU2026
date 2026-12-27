@@ -10,9 +10,8 @@ from modeles import bloc, date_fr, e
 import style as Y
 ICI = Path(__file__).resolve().parent
 PHOTO = (ICI / "photos-libres/c041.jpg", "50% 62%"); PHOTO2 = (ICI / "photos-libres/c145.jpg", "50% 60%")   # port d'Ajim et marabout de Sidi Ali a Aghir, CC0 : aucun credit a afficher
-CREDIT = "MET Norway, CC BY 4.0"   # credit impose par la licence, une story n'a pas de legende
 MIDI = ("meteo", "meteo-demain", "meteo-semaine")
-def credit(c): return bloc(CREDIT, f"left:20px;bottom:12px;color:{c};font-size:14px")
+def credit(c): return ""   # regle du proprietaire, 27/12/2026 : aucun credit sur les images
 def meteo(d, jour, titre="Aujourd’hui", photo=None):
     I = dict(d["infos"]); cases = [(m["nom"], f'{m["temp"]}°') for m in d["moments"]] + [("Vent", I["Vent"].split(",")[0]), ("Coucher", I["Coucher du soleil"])]
     ligne = "".join(f'<div style="flex:1 1 auto"><div style="font-size:33px">{e(a)}</div><div style="font-size:48px;font-weight:700;margin-top:4px;white-space:nowrap">{e(b)}</div></div>' for a, b in cases)
@@ -26,7 +25,7 @@ def pharmacies(d, jour):
     S = [p for p in d["liste"] if p["garde"] == "nuit"][:5]
     rang = lambda p: Y.ligne(f'<b style="font-weight:700;font-size:50px;line-height:1.1;display:block">{e(p["zone"])}</b><span style="font-size:{35 if len(p["adresse"]) < 38 and len(p["nom"]) < 38 else 29}px;line-height:1.22;display:block;margin-top:4px">{e(p["nom"])}<br>{e(p["adresse"])}</span>', e(p["tel"]), 190, 58)
     return Y.page(Y.titre("", "Pharmacies<br>de cette nuit", 262, 72, s2=116) + bloc(f"{e(date_fr(jour))}, de 19 h 30 à 8 h 30", f"left:74px;top:496px;color:{Y.I};font-size:42px")
-        + bloc("".join(map(rang, S)), f"left:72px;right:72px;top:580px;color:{Y.I}") + bloc("Appelle avant de te déplacer.<br>Urgence médicale : 190 (SAMU)", f"left:72px;top:1540px;color:{Y.I};font-size:38px;font-weight:600") + (Y.logo("right:72px;top:1536px", 98) if len(S) > 4 else Y.logo("right:72px;top:1460px", 130)), Y.N)
+        + bloc("".join(map(rang, S)), f"left:72px;right:72px;top:580px;color:{Y.I}") + bloc(f'<span style="color:{Y.J}">Mis à jour tous les jours à 18 h, ici.</span><br>Appelle avant de te déplacer.<br>Urgence médicale : 190 (SAMU)', f"left:72px;top:{1494 if len(S) < 5 else 1544}px;color:{Y.I};font-size:38px;font-weight:600") + (Y.logo("right:72px;top:1536px", 98) if len(S) > 4 else Y.logo("right:72px;top:1460px", 130)), Y.N)
 def main(voulues=()):
     voulues = voulues or MIDI
     j = datetime.now(Q.TUNIS).date(); out = ICI / "sortie" / f"{j}-stories"; out.mkdir(parents=True, exist_ok=True); code = 0

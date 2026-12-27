@@ -1,19 +1,633 @@
-{"enfants": [
- {"photo": "c085.jpg", "pied": "Une activité te tente ? Contacte-nous pour réserver.", "petit": "Avec les enfants,", "grand": "4 idées", "lignes": [["La plage de Sidi Mahrez", "sable et eau peu profonde", "Gratuit"], ["Les crocodiles", "Djerba Explore, de 9 h à 17 h", "Sauf lundi"], ["Un tour de potier", "à Guellala, dès 20 dinars", "1 heure"], ["L’huilerie sous terre", "Fsili, 7 dinars par enfant", "Sauf lundi"]]},
- {"photo": "c069.jpg", "petit": "En famille,", "grand": "une journée", "lignes": [["La criée aux poissons", "marché central de Houmt Souk", "Vers 9 h"], ["Le fort et ses remparts", "face à la mer", "Sauf vendredi"], ["Les fresques d’Erriadh", "qui en trouve dix en premier ?", "Gratuit"], ["Goûter à la plage", "avant le coucher du soleil", "Gratuit"]]}],
-"gratuit": [
- {"photo": "c004.jpg", "petit": "Pour zéro dinar,", "grand": "4 idées", "lignes": [["Les fresques d’Erriadh", "à pied, dans les ruelles", "2 heures"], ["Les potiers au travail", "à Guellala, on regarde", "Le matin"], ["La criée aux poissons", "marché central, Houmt Souk", "Vers 9 h"], ["Le coucher du soleil", "à Sidi Jmour, côte ouest", "Le soir"]]},
- {"photo": "c059.jpg", "petit": "Sans rien payer,", "grand": "4 balades", "lignes": [["Les souks de Houmt Souk", "les ruelles couvertes", "Le matin"], ["Le port d’Ajim", "les barques et les filets", "Le matin"], ["La plage de Sidi Mahrez", "une longue marche au bord de l’eau", "Tout le jour"], ["Le coucher du soleil", "à Sidi Jmour, côte ouest", "Le soir"]]}],
-"abri": [
- {"photo": "c251.jpg", "pied": "Une activité te tente ? Contacte-nous pour réserver.", "petit": "Il pleut,", "grand": "on s’abrite", "lignes": [["L’huilerie sous terre", "Fsili, à Midoun, 10 dinars", "Sauf lundi"], ["Un atelier de poterie", "à Guellala, dès 20 dinars", "1 heure"], ["Le cinéma L’Agora", "avec des films en français", "Houmt Souk"], ["Un thé dans un café", "à Houmt Souk", "Au chaud"]]}],
-"questions": [
- {"photo": "l:ttg-barques.jpg", "petit": "Djerba, combien", "grand": "de jours ?", "lignes": [["Pour voir l’île", "villages, souks et plage", "3 jours"], ["Avec la mer et le Sud", "sans courir", "1 semaine"], ["Le désert", "mieux que l’aller-retour du jour", "1 nuit"]], "pied": "Une autre question ? Écris-nous ici, on te répond."},
- {"photo": "l:depart-ruelle-bleue.jpg", "petit": "Djerba,", "grand": "sans voiture ?", "lignes": [["À Houmt Souk ou près des hôtels", "taxis et trajets courts", "Oui"], ["Dans un village isolé", "deux ou trois jours suffisent", "Loue-en une"], ["Uber et Bolt", "ils ne roulent pas ici", "Non"]], "pied": "Une autre question ? Écris-nous ici, on te répond."},
- {"photo": "l:toumana-parasol-mer.jpg", "petit": "La mer, c’est", "grand": "quand ?", "lignes": [["Pour bien se baigner", "", "Juin à octobre"], ["En mars", "l’eau est encore fraîche", "17°"], ["Drapeau rouge", "même par grand soleil", "On reste au sable"]], "pied": "Une autre question ? Écris-nous ici, on te répond."},
- {"photo": "l:holiday-bracelets.jpg", "petit": "À Djerba, carte", "grand": "ou liquide ?", "lignes": [["Dans les hôtels", "Visa et Mastercard", "Carte"], ["Au souk et en taxi", "garde de la monnaie", "Liquide"], ["Retirer de l’argent", "retire moins souvent", "10 à 12 dinars de frais"]], "pied": "Une autre question ? Écris-nous ici, on te répond.", "fin": "2027-06-30"},
- {"photo": "l:depart-dromadaires.jpg", "petit": "Le désert", "grand": "en un jour ?", "lignes": [["L’aller-retour du jour", "possible, mais beaucoup de route", "Long"], ["Une nuit sur place", "coucher et lever du soleil", "Le mieux"], ["La bonne saison", "jamais de juin à août", "Octobre à avril"]], "pied": "Le désert te tente ? Contacte-nous pour réserver."},
- {"photo": "l:ontt-paillotes.jpg", "petit": "La plage", "grand": "des hôtels ?", "lignes": [["Le sable", "tu peux y marcher et te poser", "Public"], ["Tu dors à l’hôtel", "le transat est pour toi", "Compris"], ["Tu dors ailleurs", "demande le prix du transat avant", "Payant"], ["La plus connue", "sable et eau peu profonde", "Sidi Mahrez"]], "pied": "Une autre question ? Écris-nous ici, on te répond."},
- {"photo": "l:holiday-quad-plage.jpg", "petit": "Payer", "grand": "le bon prix ?", "lignes": [["Le taxi", "demande qu’il soit allumé", "Au compteur"], ["Compteur « en panne »", "", "Taxi suivant"], ["Bateau, calèche, quad", "avant de monter", "Prix d’abord"]], "pied": "Une autre question ? Écris-nous ici, on te répond."},
- {"photo": "l:depart-coucher.jpg", "petit": "De l’aéroport", "grand": "à Midoun ?", "lignes": [["La distance", "", "24 km"], ["Taxi de jour", "environ, pour la voiture entière", "18 dinars"], ["Taxi de 21 h à 5 h", "environ, pour la voiture entière", "28 dinars"]], "pied": "Une autre question ? Écris-nous ici, on te répond.", "fin": "2027-06-30"},
- {"photo": "l:ontt-pain.jpg", "petit": "Manger", "grand": "à petit prix ?", "lignes": [["Une brik", "bien chaude", "1 à 2 dinars"], ["Un repas local", "dans un petit restaurant", "10 à 20 dinars"], ["Le plat à goûter", "riz, herbes et légumes", "Rouz jerbi"]], "pied": "Une autre question ? Écris-nous ici, on te répond.", "fin": "2027-06-30"},
- {"photo": "l:ttg-fort-barque.jpg", "petit": "Pour un Français,", "grand": "quel papier ?", "lignes": [["Le passeport", "", "Obligatoire"], ["La carte d’identité", "même en voyage organisé", "Ne suffit plus"], ["Le visa", "jusqu’à trois mois", "Aucun"]], "pied": "Une autre question ? Écris-nous ici, on te répond."}]}
+{
+ "enfants": [
+  {
+   "photo": "c085.jpg",
+   "pied": "Une activité te tente ? Contacte-nous pour réserver.",
+   "petit": "Avec les enfants,",
+   "grand": "4 idées",
+   "lignes": [
+    [
+     "La plage de Sidi Mahrez",
+     "sable et eau peu profonde",
+     "Gratuit"
+    ],
+    [
+     "Les crocodiles",
+     "Djerba Explore, de 9 h à 17 h",
+     "Sauf lundi"
+    ],
+    [
+     "Un tour de potier",
+     "à Guellala, dès 20 dinars",
+     "1 heure"
+    ],
+    [
+     "L’huilerie sous terre",
+     "Fsili, 7 dinars par enfant",
+     "Sauf lundi"
+    ]
+   ]
+  },
+  {
+   "photo": "c069.jpg",
+   "petit": "En famille,",
+   "grand": "une journée",
+   "lignes": [
+    [
+     "La criée aux poissons",
+     "marché central de Houmt Souk",
+     "Vers 9 h"
+    ],
+    [
+     "Le fort et ses remparts",
+     "face à la mer",
+     "Sauf vendredi"
+    ],
+    [
+     "Les fresques d’Erriadh",
+     "qui en trouve dix en premier ?",
+     "Gratuit"
+    ],
+    [
+     "Goûter à la plage",
+     "avant le coucher du soleil",
+     "Gratuit"
+    ]
+   ]
+  }
+ ],
+ "gratuit": [
+  {
+   "photo": "c004.jpg",
+   "petit": "Pour zéro dinar,",
+   "grand": "4 idées",
+   "lignes": [
+    [
+     "Les fresques d’Erriadh",
+     "à pied, dans les ruelles",
+     "2 heures"
+    ],
+    [
+     "Les potiers au travail",
+     "à Guellala, on regarde",
+     "Le matin"
+    ],
+    [
+     "La criée aux poissons",
+     "marché central, Houmt Souk",
+     "Vers 9 h"
+    ],
+    [
+     "Le coucher du soleil",
+     "à Sidi Jmour, côte ouest",
+     "Le soir"
+    ]
+   ]
+  },
+  {
+   "photo": "c059.jpg",
+   "petit": "Sans rien payer,",
+   "grand": "4 balades",
+   "lignes": [
+    [
+     "Les souks de Houmt Souk",
+     "les ruelles couvertes",
+     "Le matin"
+    ],
+    [
+     "Le port d’Ajim",
+     "les barques et les filets",
+     "Le matin"
+    ],
+    [
+     "La plage de Sidi Mahrez",
+     "une longue marche au bord de l’eau",
+     "Tout le jour"
+    ],
+    [
+     "Le coucher du soleil",
+     "à Sidi Jmour, côte ouest",
+     "Le soir"
+    ]
+   ]
+  }
+ ],
+ "abri": [
+  {
+   "photo": "c251.jpg",
+   "pied": "Une activité te tente ? Contacte-nous pour réserver.",
+   "petit": "Il pleut,",
+   "grand": "on s’abrite",
+   "lignes": [
+    [
+     "L’huilerie sous terre",
+     "Fsili, à Midoun, 10 dinars",
+     "Sauf lundi"
+    ],
+    [
+     "Un atelier de poterie",
+     "à Guellala, dès 20 dinars",
+     "1 heure"
+    ],
+    [
+     "Le cinéma L’Agora",
+     "avec des films en français",
+     "Houmt Souk"
+    ],
+    [
+     "Un thé dans un café",
+     "à Houmt Souk",
+     "Au chaud"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "photo": "l:ttg-barques.jpg",
+   "petit": "Djerba, combien",
+   "grand": "de jours ?",
+   "lignes": [
+    [
+     "Pour voir l’île",
+     "villages, souks et plage",
+     "3 jours"
+    ],
+    [
+     "Avec la mer et le Sud",
+     "sans courir",
+     "1 semaine"
+    ],
+    [
+     "Le désert",
+     "mieux que l’aller-retour du jour",
+     "1 nuit"
+    ]
+   ],
+   "pied": "Une autre question ? Écris-nous ici, on te répond."
+  },
+  {
+   "photo": "l:depart-ruelle-bleue.jpg",
+   "petit": "Djerba,",
+   "grand": "sans voiture ?",
+   "lignes": [
+    [
+     "À Houmt Souk ou près des hôtels",
+     "taxis et trajets courts",
+     "Oui"
+    ],
+    [
+     "Dans un village isolé",
+     "deux ou trois jours suffisent",
+     "Loue-en une"
+    ],
+    [
+     "Uber et Bolt",
+     "ils ne roulent pas ici",
+     "Non"
+    ]
+   ],
+   "pied": "Une autre question ? Écris-nous ici, on te répond."
+  },
+  {
+   "photo": "l:toumana-parasol-mer.jpg",
+   "petit": "La mer, c’est",
+   "grand": "quand ?",
+   "lignes": [
+    [
+     "Pour bien se baigner",
+     "",
+     "Juin à octobre"
+    ],
+    [
+     "En mars",
+     "l’eau est encore fraîche",
+     "17°"
+    ],
+    [
+     "Drapeau rouge",
+     "même par grand soleil",
+     "On reste au sable"
+    ]
+   ],
+   "pied": "Une autre question ? Écris-nous ici, on te répond."
+  },
+  {
+   "photo": "l:holiday-bracelets.jpg",
+   "petit": "À Djerba, carte",
+   "grand": "ou liquide ?",
+   "lignes": [
+    [
+     "Dans les hôtels",
+     "Visa et Mastercard",
+     "Carte"
+    ],
+    [
+     "Au souk et en taxi",
+     "garde de la monnaie",
+     "Liquide"
+    ],
+    [
+     "Retirer de l’argent",
+     "retire moins souvent",
+     "10 à 12 dinars de frais"
+    ]
+   ],
+   "pied": "Une autre question ? Écris-nous ici, on te répond.",
+   "fin": "2027-06-30"
+  },
+  {
+   "photo": "l:depart-dromadaires.jpg",
+   "petit": "Le désert",
+   "grand": "en un jour ?",
+   "lignes": [
+    [
+     "L’aller-retour du jour",
+     "possible, mais beaucoup de route",
+     "Long"
+    ],
+    [
+     "Une nuit sur place",
+     "coucher et lever du soleil",
+     "Le mieux"
+    ],
+    [
+     "La bonne saison",
+     "jamais de juin à août",
+     "Octobre à avril"
+    ]
+   ],
+   "pied": "Le désert te tente ? Contacte-nous pour réserver."
+  },
+  {
+   "photo": "l:ontt-paillotes.jpg",
+   "petit": "La plage",
+   "grand": "des hôtels ?",
+   "lignes": [
+    [
+     "Le sable",
+     "tu peux y marcher et te poser",
+     "Public"
+    ],
+    [
+     "Tu dors à l’hôtel",
+     "le transat est pour toi",
+     "Compris"
+    ],
+    [
+     "Tu dors ailleurs",
+     "demande le prix du transat avant",
+     "Payant"
+    ],
+    [
+     "La plus connue",
+     "sable et eau peu profonde",
+     "Sidi Mahrez"
+    ]
+   ],
+   "pied": "Une autre question ? Écris-nous ici, on te répond."
+  },
+  {
+   "photo": "l:holiday-quad-plage.jpg",
+   "petit": "Payer",
+   "grand": "le bon prix ?",
+   "lignes": [
+    [
+     "Le taxi",
+     "demande qu’il soit allumé",
+     "Au compteur"
+    ],
+    [
+     "Compteur « en panne »",
+     "",
+     "Taxi suivant"
+    ],
+    [
+     "Bateau, calèche, quad",
+     "avant de monter",
+     "Prix d’abord"
+    ]
+   ],
+   "pied": "Une autre question ? Écris-nous ici, on te répond."
+  },
+  {
+   "photo": "l:depart-coucher.jpg",
+   "petit": "De l’aéroport",
+   "grand": "à Midoun ?",
+   "lignes": [
+    [
+     "La distance",
+     "",
+     "24 km"
+    ],
+    [
+     "Taxi de jour",
+     "environ, pour la voiture entière",
+     "18 dinars"
+    ],
+    [
+     "Taxi de 21 h à 5 h",
+     "environ, pour la voiture entière",
+     "28 dinars"
+    ]
+   ],
+   "pied": "Une autre question ? Écris-nous ici, on te répond.",
+   "fin": "2027-06-30"
+  },
+  {
+   "photo": "l:ontt-pain.jpg",
+   "petit": "Manger",
+   "grand": "à petit prix ?",
+   "lignes": [
+    [
+     "Une brik",
+     "bien chaude",
+     "1 à 2 dinars"
+    ],
+    [
+     "Un repas local",
+     "dans un petit restaurant",
+     "10 à 20 dinars"
+    ],
+    [
+     "Le plat à goûter",
+     "riz, herbes et légumes",
+     "Rouz jerbi"
+    ]
+   ],
+   "pied": "Une autre question ? Écris-nous ici, on te répond.",
+   "fin": "2027-06-30"
+  },
+  {
+   "photo": "l:ttg-fort-barque.jpg",
+   "petit": "Pour un Français,",
+   "grand": "quel papier ?",
+   "lignes": [
+    [
+     "Le passeport",
+     "",
+     "Obligatoire"
+    ],
+    [
+     "La carte d’identité",
+     "même en voyage organisé",
+     "Ne suffit plus"
+    ],
+    [
+     "Le visa",
+     "jusqu’à trois mois",
+     "Aucun"
+    ]
+   ],
+   "pied": "Une autre question ? Écris-nous ici, on te répond."
+  }
+ ],
+ "pepites": [
+  {
+   "photo": "l:ttg-fort-barque.jpg",
+   "cadre": "50% 60%",
+   "petit": "Houmt Souk,",
+   "grand": "Le fort",
+   "lignes": [
+    [
+     "Fort Ghazi Mustapha",
+     "au bord de la mer",
+     "1425"
+    ],
+    [
+     "L’entrée",
+     "fermé le vendredi",
+     "8 dinars"
+    ],
+    [
+     "Les horaires",
+     "l’hiver",
+     "9 h 30 à 16 h 30"
+    ]
+   ],
+   "pied": "Juste après, va te perdre dans les souks du centre.",
+   "fin": "2027-02-05"
+  },
+  {
+   "photo": "l:dreams-plage.jpg",
+   "cadre": "35% 60%",
+   "petit": "Guellala,",
+   "grand": "Chez Dreams",
+   "lignes": [
+    [
+     "Le poisson",
+     "pêche du jour, face à la mer",
+     "Local"
+    ],
+    [
+     "Les recettes",
+     "couscous au mérou, poulpe en gargoulette",
+     "Djerbien"
+    ],
+    [
+     "Les assiettes",
+     "faites par un potier du village",
+     "En argile"
+    ]
+   ],
+   "pied": "Réserve ta table ou contacte-nous.",
+   "fin": "2027-02-05"
+  },
+  {
+   "photo": "l:fadhloun-blanc.jpg",
+   "cadre": "30% 50%",
+   "petit": "Près de Midoun,",
+   "grand": "Fadhloun",
+   "lignes": [
+    [
+     "Une mosquée blanche",
+     "avec son moulin et ses citernes",
+     "XIVe siècle"
+    ],
+    [
+     "L’entrée",
+     "le matin, fermée le vendredi",
+     "5 dinars"
+    ],
+    [
+     "La tenue",
+     "la salle de prière ne se visite pas",
+     "Couvrante"
+    ]
+   ],
+   "pied": "Entièrement blanche : viens quand il y a du ciel bleu.",
+   "fin": "2027-02-05"
+  },
+  {
+   "photo": "l:hood-fresque-rue.jpg",
+   "cadre": "38% 50%",
+   "petit": "Erriadh,",
+   "grand": "Djerbahood",
+   "lignes": [
+    [
+     "Des fresques",
+     "dans les rues du village",
+     "Partout"
+    ],
+    [
+     "La visite",
+     "à toute heure",
+     "Gratuit"
+    ],
+    [
+     "À pied",
+     "prends ton temps",
+     "1 à 2 heures"
+    ]
+   ],
+   "pied": "Ce sont des maisons habitées : on parle doucement."
+  },
+  {
+   "photo": "l:holiday-lagon-drone.jpg",
+   "cadre": "50% 45%",
+   "petit": "En bateau,",
+   "grand": "Ras Rmel",
+   "lignes": [
+    [
+     "Une langue de sable",
+     "entourée d’eau claire",
+     "Au nord"
+    ],
+    [
+     "Les flamants roses",
+     "on les regarde de loin",
+     "Déc. à mars"
+    ],
+    [
+     "La sortie",
+     "seulement si la mer est calme",
+     "En bateau"
+    ]
+   ],
+   "pied": "Envie d’y aller ? Contacte-nous pour réserver.",
+   "fin": "2027-03-20"
+  },
+  {
+   "photo": "l:arena-padel.jpg",
+   "cadre": "50% 50%",
+   "petit": "À l’abri, Bourgo",
+   "grand": "Arena",
+   "lignes": [
+    [
+     "Padel, foot, basket",
+     "tout est couvert",
+     "À Midoun"
+    ],
+    [
+     "Les enfants aussi",
+     "petits et grands",
+     "Bienvenus"
+    ],
+    [
+     "S’il pleut",
+     "ou s’il fait trop chaud",
+     "Parfait"
+    ]
+   ],
+   "pied": "Demande les horaires et les terrains avant d’y aller."
+  },
+  {
+   "photo": "l:depart-musee-guellala.jpg",
+   "cadre": "50% 50%",
+   "petit": "Guellala,",
+   "grand": "Le musée",
+   "lignes": [
+    [
+     "Sur la colline",
+     "le point le plus haut de l’île",
+     "52 mètres"
+    ],
+    [
+     "À voir",
+     "mariages, métiers, fêtes d’autrefois",
+     "Djerba d’avant"
+    ],
+    [
+     "L’hiver",
+     "tous les jours",
+     "8 h à 18 h"
+    ]
+   ],
+   "pied": "Juste à côté, les potiers du village travaillent le matin.",
+   "fin": "2027-02-05"
+  },
+  {
+   "photo": "l:holiday-cavaliers-coucher.jpg",
+   "cadre": "45% 40%",
+   "petit": "Côte ouest,",
+   "grand": "Sidi Jmour",
+   "lignes": [
+    [
+     "Le soleil",
+     "se couche dans la mer",
+     "Chaque soir"
+    ],
+    [
+     "Arrive",
+     "avec une veste, il y a du vent",
+     "30 min avant"
+    ],
+    [
+     "Le retour",
+     "avec ton taxi",
+     "À fixer avant"
+    ]
+   ],
+   "pied": "Tu y es déjà allé ? Dis-nous en message."
+  },
+  {
+   "photo": "l:explore-place.jpg",
+   "cadre": "60% 50%",
+   "petit": "Midoun,",
+   "grand": "Djerba Explore",
+   "lignes": [
+    [
+     "Le village",
+     "ruelles, cafés et boutiques",
+     "À pied"
+    ],
+    [
+     "Les crocodiles",
+     "ils viennent du Nil",
+     "Environ 400"
+    ],
+    [
+     "Le musée Lalla Hadria",
+     "arts et histoire",
+     "Sur place"
+    ]
+   ],
+   "pied": "Fermé le lundi. Compte une bonne demi-journée avec des enfants.",
+   "fin": "2027-02-05"
+  },
+  {
+   "photo": "l:azur-terrasse.jpg",
+   "cadre": "50% 55%",
+   "petit": "Sidi Mahrez,",
+   "grand": "Villa Azur",
+   "lignes": [
+    [
+     "La terrasse",
+     "sur la plage de Sidi Mahrez",
+     "Vue mer"
+    ],
+    [
+     "Au menu",
+     "poissons et plats tunisiens",
+     "À la carte"
+    ],
+    [
+     "Pour y aller",
+     "depuis Houmt Souk",
+     "10 km"
+    ]
+   ],
+   "pied": "Réserve ta table ou contacte-nous."
+  }
+ ]
+}

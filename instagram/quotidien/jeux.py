@@ -27,7 +27,7 @@ class Medias:
         else: f = s.r / "src" / s.D[k]["p"]; c = s.C.get(k, "")
         if not f.exists(): raise SystemExit(f"photo absente : {t}")
         return str(f).replace("'", "%27").replace(" ", "%20").replace("(", "%28").replace(")", "%29"), f"{x}% {y}%", c
-def credit(c, bas=12, col=I): return Y.bloc(e(c), f"left:20px;bottom:{bas}px;color:{col};font-size:24px;text-shadow:0 0 8px {N if col == I else I}") if c else ""
+def credit(c, bas=12, col=I): return ""   # regle du proprietaire, 27/12/2026 : aucun credit sur les images
 def lum(f, cadrage, zone=(.72, .74, .96, .85)):
     """Clarte de la zone du logo, pour choisir sa version claire ou sombre."""
     im = Image.open(f.replace("%20", " ").replace("%27", "'").replace("%28", "(").replace("%29", ")")); im.draft("RGB", (800, 800)); im = im.convert("L"); w, h = im.size; x, y = (float(v) / 100 for v in cadrage.replace("%", "").split()); r = 9 / 16

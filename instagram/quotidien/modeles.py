@@ -46,8 +46,7 @@ def meteo(d, jour):
         + bloc(e(MOTS[c]), f"left:64px;top:800px;width:700px;color:{L};font-size:60px", "b")
         + bloc(mom, f"left:64px;right:64px;top:920px;height:290px;display:flex;color:{L}")
         + bloc(infos, f"left:64px;right:64px;top:1240px;background:{L};padding:14px 40px;border-radius:32px;font-size:40px")
-        + bloc(e(d["conseil"]), f"left:64px;top:1630px;width:680px;color:{L};font-size:40px", "b") + logo("right:64px;top:1612px", 140, L)
-        + bloc("Prévisions : MET Norway, CC BY 4.0", f"left:64px;top:1770px;color:{L};font-size:26px"), fond)
+        + bloc(e(d["conseil"]), f"left:64px;top:1630px;width:680px;color:{L};font-size:40px", "b") + logo("right:64px;top:1612px", 140, L), fond)
 
 def vols(d, jour, sens):
     """sens = arrivees ou departs. Tous les vols : une image par tranche de 11."""
@@ -108,4 +107,4 @@ def adresse(f, jour):
     return page(bloc(T[0], f"left:64px;top:240px;color:{enc};font-size:96px", "t") + logo("right:64px;top:240px", 160, None if enc == N else L)
         + ile(820, "left:130px;top:470px", carte if fond != W else L, [point(*f["gps"], 40, pt)])
         + bloc(f'<div class=t style="font-size:{taille(f["nom"], 84, 16, 50)}px;line-height:1">{e(f["nom"])}</div><div class=b style="font-size:44px;margin-top:22px">Côté {e(f["lieu"])} · {e(f["tel"])}</div><div style="font-size:38px;margin-top:20px">{e(q)}</div>', f"left:64px;right:64px;top:1240px;color:{enc}")
-        + bloc("Appelle avant d’y aller : horaires et saison peuvent changer.<br>" + e(f["credit"]), f"left:64px;right:64px;top:1600px;color:{enc};font-size:26px"), fond)
+        + bloc("Appelle avant d’y aller : horaires et saison peuvent changer.", f"left:64px;right:64px;top:1600px;color:{enc};font-size:26px"), fond)

@@ -39,7 +39,7 @@ def titre(t, y, c1=I, c2=J, plume=R, s1=88, s2=136):
 def ar(t, st, c=I): return Y.bloc(t, f"direction:rtl;letter-spacing:0;color:{c};{st}", "g") if t else ""
 def mot(t, st, c=I, z=46): return Y.bloc(e(t), f"color:{c};font-size:{z}px;font-weight:600;line-height:1.26;text-wrap:balance;{st}") if t else ""
 def nuit(h, k=.8): return f'<div class=a style="left:0;right:0;top:0;height:{h}px;background:linear-gradient({N}{round(k*255):02X},{N}{round(k*.82*255):02X} 52%,{N}00)"></div>'
-def credit(c, col=I): return Y.bloc(e(c), f"left:20px;bottom:12px;color:{col};font-size:14px" + (f";text-shadow:0 1px 3px {N}" if col == I else "")) if c else ""
+def credit(c, col=I): return ""   # regle du proprietaire, 27/12/2026 : aucun credit sur les images
 def sous(t, s1, s2): return round(s1 + 6 + corps(t.partition(" / ")[2], s2) * .93 + 44)   # du haut du titre au haut de la petite phrase
 def signe(x, coin=None):
     """Petit logo en bas a droite, version claire ou sombre selon la photo dessous."""

@@ -29,7 +29,7 @@ def couverture(M, g, appel):
     h = 290 if appel else 190
     return page(Y.photo(f, p, f"left:0;right:0;top:0;height:{H-h+10}px") + voile(620) + titre(a, b, "left:64px;top:70px", 330, 940, 132, I, J) + (Y.bloc(e(g["sous"]), f"left:68px;top:420px;color:{I};font-size:42px;font-weight:700;text-shadow:0 0 18px {N},0 0 6px {N}") if appel else "")
         + Y.bloc(bas, f"left:0;right:0;bottom:0;height:{h}px;background:{J};color:{N};padding:34px 64px 0") + Y.logo(f"right:56px;bottom:{(h-150)//2}px", 122, False) + credit(c), N)
-def credit(c): return Y.bloc(e(c), f"left:18px;top:14px;color:{I};font-size:14px;opacity:.85") if c else ""
+def credit(c): return ""   # regle du proprietaire, 27/12/2026 : aucun credit sur les images
 def etape(M, g, x, i, n, conseil="", haut=0):
     ph, a, b, lig = x[:4]; conseil = conseil or (x[4] if len(x) > 4 else ""); f, p, c = M.photo(ph); t_ = sum(len(t) for _, t in lig); hp = haut or (290 if t_ > 270 else 330 if len(lig) > 3 or t_ > 215 else 430 if conseil else 480)
     corps = "".join(f'<div style="display:grid;grid-template-columns:{250 if max(len(l) for l, _ in lig) > 3 else 90}px 1fr;gap:26px;border-top:2px solid {N}2E;padding:.62em 0"><b style="font-weight:800;line-height:1.24;color:#B23A2B">{e(l)}</b><span style="font-weight:500;line-height:1.32">{e(t)}</span></div>' for l, t in lig)
