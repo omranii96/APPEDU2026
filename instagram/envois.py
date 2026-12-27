@@ -101,6 +101,9 @@ def ordre(chemin, **k):
 def tentes(): return set(TENTES.read_text().split()) if TENTES.exists() else set()
 def note(i):
     with TENTES.open("a") as f: f.write(i + "\n")
+def oublie(i):
+    """La limite est tombee avant tout envoi : la demande sera reprise au passage suivant."""
+    L = TENTES.read_text().split(); TENTES.write_text("".join(x + "\n" for x in L if x != i)); print("Limite d'Instagram, rien n'est parti : demande gardée pour plus tard")
 _VU = {}
 def telechargement(lien):
     """L'adresse qui rend le PDF lui-meme : une page de partage Google repond meme quand le fichier est prive."""
@@ -211,16 +214,18 @@ def livrer(C, g, avec_texte, apply):
         try: inviter({"id": qui}, t, g); print("INVITATION envoyée, pas le guide :", g["mot"]); return True
         except (Refuse, Incertain, Arret) as x:
             print("INVITATION pas partie, pas relancée :", g["mot"], type(x).__name__, x)
-            if isinstance(x, Arret): raise
+            if isinstance(x, Arret): oublie(C[-1]["id"]); raise
             return False
     if not apply: print("SIMULATION : message →", g["mot"], "texte et PDF" if avec_texte else "PDF"); return True
-    note(C[-1]["id"])
+    note(C[-1]["id"]); parti = False
     try:
-        if avec_texte: message({"id": qui}, text=g["reponse"]); time.sleep(PAUSE)
+        if avec_texte: message({"id": qui}, text=g["reponse"]); parti = True; time.sleep(PAUSE)
         donner_pdf(qui, g); print("ENVOYÉ : message →", g["mot"]); return True
     except (Refuse, Incertain, Arret) as x:
         print("ENVOI INCOMPLET, pas relancé :", g["mot"], type(x).__name__, x)
-        if isinstance(x, Arret): raise
+        if isinstance(x, Arret):
+            if not parti: oublie(C[-1]["id"])
+            raise
         return False
 def messages(G, apply, now=None):
     n = 0; deja = tentes()

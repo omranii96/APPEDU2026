@@ -125,6 +125,12 @@ class Abonnes(Base):
         E.messages(s.G, True); s.assertEqual(len(s.posts), 1)
     def test_inconnu_deux_fois(s):
         s.suit = CONSENTEMENT; s.conv = [[msg("1", "SEMAINE"), msg("2", E.A_CONFIRMER.format(mot="SEMAINE"), "nous"), msg("3", "Envoyer SEMAINE")]]; s.assertEqual(E.messages(s.G, True), 0); s.assertEqual(s.posts, []); s.assertIn("une personne", s.sortie.getvalue())
+    def test_limite_reprise(s):
+        """Limite d'Instagram au premier envoi : rien n'est parti, la demande est reprise au passage suivant."""
+        for suit in (True, False):
+            s.posts.clear(); E.TENTES.unlink(missing_ok=True); s.suit = suit; s.conv = [[msg("1", "SEMAINE")]]; s.err = {"message": RuntimeError('Meta 403 : {"error":{"code":4}}')}; s.assertRaises(E.Arret, E.messages, s.G, True)
+            s.err = {}; s.posts.clear(); s.assertEqual(E.messages(s.G, True), 1); s.assertTrue(s.posts)
+    def test_limite_apres_le_texte(s): s.conv = [[msg("1", "SEMAINE")]]; s.err = {"attachment": RuntimeError('Meta 403 : {"error":{"code":4}}')}; s.assertRaises(E.Arret, E.messages, s.G, True); s.assertIn("1", E.tentes())
     def test_limite(s): s.suit = RuntimeError('Meta 400 : {"error":{"code":613}}'); s.conv = [[msg("1", "SEMAINE")]]; s.assertRaises(E.Arret, E.messages, s.G, True); s.assertEqual(s.posts, [])
     def test_a_la_main(s): s.suit = False; s.conv = [[msg("1", "tu as un truc pour des enfants ?")]]; E.main(["guide", "1", "FAMILLE", "--apply"]); s.assertEqual(len(s.prives()), 1); s.rien_de_secret()
     def test_commentaire(s):
