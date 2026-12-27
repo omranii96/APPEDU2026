@@ -61,7 +61,7 @@ Visit Djerba doit devenir le réflexe pour savoir où sortir, quoi faire et ce q
 
 ## Lieux de sortie : dernière soirée annoncée (relevé du 27 décembre 2026)
 
-**Confirmé par le propriétaire le 27 décembre 2026 : Sunset, La Tavla, Mùja, Boléro et Vega sont ouverts. Flamengo est le bar du Radisson Blu.** Ses informations passent avant les dates ci-dessous.
+**Confirmé par le propriétaire le 27 décembre 2026 : Sunset, La Tavla, Mùja, Boléro et Vega sont ouverts. Flamingo est le bar du Radisson Blu.** Ses informations passent avant les dates ci-dessous.
 
 Dates lues sur les pages de sortiradjerba.com, une seule source. Une annonce ne prouve pas que le lieu est ouvert ce soir : vérifier avant toute story. Relevé partiel : les deux premières pages de recherche pour chaque nom.
 
@@ -74,6 +74,6 @@ Dates lues sur les pages de sortiradjerba.com, une seule source. Une annonce ne 
 | Mùja | 30 août 2026 | ouvert (propriétaire) ; programme d'hiver non trouvé |
 | Boléro | 27 septembre 2025 | ouvert (propriétaire) ; programme récent non trouvé |
 | Vega Lounge | 4 août 2024 | ouvert (propriétaire) ; programme récent non trouvé |
-| Flamengo | aucune | bar du Radisson Blu (propriétaire). Les menus de l'hôtel écrivent « Flamingo », pour un restaurant : vérifier l'orthographe avant une story |
+| Flamingo | aucune | bar du Radisson Blu, orthographe confirmée par le propriétaire |
 
 À savoir (transmis par la discussion principale le 27 décembre 2026) : d'après le propriétaire, Cyclone n'existe plus, ne jamais le citer. Nouvelles adresses à suivre : Ferme de Lotos (Temlel), Valera Farm (Oued Zbib, Ajim), Dar Jilani, Dar Bibine. Le réveillon du Grand Bowling n'a qu'une source, l'affiche de l'agenda.
