@@ -66,7 +66,7 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
   async function pages(chemin, garder, maxi, params) {
     let L = [], p = params;
     for (let n = 0; n < maxi; n++) {
-      const r = await meta(chemin, p), D = r.data || [], after = r.paging?.cursors?.after; L = L.concat(D);
+      const r = await meta(chemin, p).catch(x => { if (x instanceof Incertain) return meta(chemin, p); throw x; }), D = r.data || [], after = r.paging?.cursors?.after; L = L.concat(D);
       if (!D.length || !after || !r.paging.next || !garder(D)) break;
       p = { ...params, after };
     }
@@ -76,17 +76,17 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
     const vieux = 30 * 24 * H, delai = (6 * 24 + 20) * H, qui = c => c.from?.id || c.username;
     const P = await pages(`${R.COMPTE}/media`, D => maintenant - quand(D.at(-1).timestamp) < vieux, 3, { fields: "id,caption,timestamp,comments_count", limit: 50 });
     for (const p of P) {
-      const g = R.annonce(p.caption, G);
+      const g = R.annonce(p.caption, G), emojis = R.emojiAccepte(p.caption);
       if (!g || maintenant - quand(p.timestamp) > vieux || !p.comments_count) continue;
       const vu = await memoire.lit(`lus:${p.id}`); if (vu?.n === p.comments_count && vu.fini && !(vu.reprendre <= maintenant)) continue;
       const C = await pages(`${p.id}/comments`, D => D.some(c => maintenant - quand(c.timestamp) < delai), 6, { fields: "id,text,timestamp,from,username,replies.limit(50){id,username,from}", limit: 50 });
       const repondu = c => (c.replies?.data || []).some(R.nous), servis = []; let simule = false, reprendre;
       for (const c of C) if (repondu(c) || await memoire.lit(`fait:c${c.id}`)) servis.push(c);
-      const double = (c, d) => servis.some(s => s.id === c.id || qui(s) === qui(c) && Math.abs(quand(s.timestamp) - quand(c.timestamp)) < DOUBLON && R.demande(s.text, g, G)?.cle === d.cle);
+      const double = (c, d) => servis.some(s => s.id === c.id || qui(s) === qui(c) && Math.abs(quand(s.timestamp) - quand(c.timestamp)) < DOUBLON && R.demande(s.text, g, G, emojis)?.cle === d.cle);
       for (const c of C.sort((x, y) => quand(x.timestamp) - quand(y.timestamp))) {
         if (R.nous(c) || !qui(c) || servis.some(s => s.id === c.id) || maintenant - quand(c.timestamp) > delai) continue;
-        if (R.robot(c.text)) { if (!await memoire.lit(`fait:l${c.id}`)) { await memoire.ecrit(`fait:l${c.id}`, maintenant); dire("À LIRE commentaire", ": une personne doit répondre"); } continue; }
-        const d = R.demande(c.text, g, G); if (!d || double(c, d)) continue;
+        if (R.robot(c.text) || emojis && R.fache(c.text)) { if (!await memoire.lit(`fait:l${c.id}`)) { await memoire.ecrit(`fait:l${c.id}`, maintenant); dire("À LIRE commentaire", ": une personne doit répondre"); } continue; }
+        const d = R.demande(c.text, g, G, emojis); if (!d || double(c, d)) continue;
         servis.push(c); const cree = quand(c.timestamp), revoir = () => { const q = maintenant + pause(maintenant - cree); reprendre = Math.min(reprendre ?? q, q); };
         if (await enPause("c" + c.id, cree)) { revoir(); continue; }
         await place(4); const ab = c.from?.id ? await abonne(c.from.id) : null;
@@ -124,7 +124,7 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
     }
   }
   async function messages() {
-    const L = await pages(`${R.COMPTE}/conversations`, D => D.at(-1).updated_time && maintenant - quand(D.at(-1).updated_time) < 24 * H, 4, { platform: "instagram", fields: "id,updated_time,messages.limit(12){id,created_time,from,message,attachments}", limit: 25 });
+    const L = await pages(`${R.COMPTE}/conversations`, D => D.at(-1).updated_time && maintenant - quand(D.at(-1).updated_time) < 24 * H, 8, { platform: "instagram", fields: "id,updated_time,messages.limit(12){id,created_time,from,message,attachments}", limit: 12 });
     for (const c of L) {
       const C = (c.messages?.data || []).sort((x, y) => quand(x.created_time) - quand(y.created_time)), retour = R.nous(C.at(-1) || {}) && Object.values(G).some(g => R.parmi(C.at(-1).message, g, "patienter")); if (retour) C.pop();
       const der = C.at(-1); if (!der || R.nous(der) || maintenant - quand(der.created_time) > 23.5 * H) continue;

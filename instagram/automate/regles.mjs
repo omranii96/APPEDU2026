@@ -51,7 +51,11 @@ export function seul(texte, G) {
   const L = colle(mots(texte), G), reste = L.filter(m => !POLI.has(m) || a(G, m));
   return L.length > 9 || new Set(reste).size !== 1 ? null : cherche(reste, G);
 }
-export const demande = (texte, g, G) => robot(texte) ? null : colle(mots(texte), G).some(m => proche(m, g.cle) && (m === g.cle || !a(G, m))) ? g : seul(texte, G);
+// « Commente FAMILLE ou un emoji » : sous ces publications seulement, un commentaire fait d'emojis vaut le mot. Jamais en message prive.
+export const emojiAccepte = legende => /\bou (?:un|n importe quel) emoji\b/.test(mots(legende).join(" "));
+export const queEmojis = t => /\p{So}/u.test(t || "") && !/[\p{L}\p{N}]/u.test(t);
+export const fache = t => queEmojis(t) && /[😠😡🤬👎🤮🤢💩🖕]/u.test(t);   // une personne lit, rien ne part
+export const demande = (texte, g, G, emojis = false) => emojis && queEmojis(texte) && !fache(texte) ? g : robot(texte) ? null : colle(mots(texte), G).some(m => proche(m, g.cle) && (m === g.cle || !a(G, m))) ? g : seul(texte, G);
 export const ditOui = t => { const L = mots(t); return L.length > 0 && L.length <= 6 && L.some(m => OUI.has(m)) && L.every(m => AVEC_OUI.has(m)); };
 export const nous = o => (o.from || {}).id === COMPTE || o.username === NOM || (o.from || {}).username === NOM;
 export function invitation(m, G) {
