@@ -24,7 +24,7 @@ class Stop(Exception): pass
 def git(*c): return subprocess.run(["git", "-C", str(ICI), *c], check=True, capture_output=True, text=True).stdout.strip()
 def journal(): return json.loads(JOURNAL.read_text("utf-8")) if JOURNAL.exists() else {}
 def pousser(msg):
-    if git("status", "--porcelain", "--", "journal.json", "diffusion"):
+    if git("status", "--porcelain", "--ignored", "--", "journal.json", "diffusion"):   # --ignored : .gitignore ecarte les .mp4, une video seule passait inapercue
         git("add", "-A", "-f", "--", *[p for p in ("journal.json", "diffusion") if (ICI / p).exists() or git("ls-files", p)]); git("commit", "-qm", msg)
     for k in range(4):
         try: git("push", "-q", "origin", f"HEAD:{BRANCHE}"); return git("rev-parse", "HEAD")

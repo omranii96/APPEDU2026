@@ -22,6 +22,14 @@ class T_(unittest.TestCase):
         d = s.d / "quotidien/sortie" / f"{now.date()}-carrousel"; d.mkdir(parents=True, exist_ok=True); (d / "legende.txt").write_text("a")
         for i in range(n): f = d / f"0{i+1}.jpg"; f.write_bytes(b"x"); x = (now - timedelta(hours=age)).timestamp(); os.utime(f, (x, x))
         with mock.patch.object(P, "ICI", s.d): return P.midi(now)
+    def test_video_seule_envoyee(s):
+        import subprocess; g = lambda *c, d: subprocess.run(["git", "-C", str(d), *c], check=True, capture_output=True, text=True).stdout.strip()
+        o, r = s.d / "origine", s.d / "copie"; o.mkdir(); g("init", "-q", "--bare", d=o); subprocess.run(["git", "clone", "-q", str(o), str(r)], check=True, capture_output=True)
+        g("config", "user.email", "t@t", d=r); g("config", "user.name", "t", d=r); (r / ".gitignore").write_text("*.mp4\n"); g("add", "-A", d=r); g("commit", "-qm", "a", d=r)
+        f = r / "diffusion/x/v.mp4"; f.parent.mkdir(parents=True); f.write_bytes(b"x")
+        with mock.patch.object(P, "ICI", r), mock.patch.object(P, "BRANCHE", "main"):
+            sha = P.pousser("video"); s.assertIn("diffusion/x/v.mp4", g("ls-tree", "-r", "--name-only", sha, d=o))
+            import shutil; shutil.rmtree(r / "diffusion"); sha = P.pousser("retrait"); s.assertNotIn("v.mp4", g("ls-tree", "-r", "--name-only", sha, d=o))
     def test_midi(s): s.assertEqual(len(s.midi(T("2027-01-05T11:50"))[0]["fichiers"]), 7)
     def test_midi_perime(s):
         with s.assertRaises(P.Stop): s.midi(T("2027-01-05T16:00"), age=5)
