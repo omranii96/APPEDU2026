@@ -58,3 +58,18 @@ Visit Djerba doit devenir le réflexe pour savoir où sortir, quoi faire et ce q
 - « Ce soir à Djerba » : une story par jour, un seul lieu, vers 16 h 10. Images : `python3 veille/reveillon/stories.py SORTIE liste.json`, dix-neuf décors, un différent chaque jour.
 - « Ce week-end à Djerba » : le jeudi, une image par sortie, jamais deux lieux sur la même.
 - Une heure ou un numéro n'est publié que s'il est sur l'affiche, dans le texte, ou recoupé ailleurs. Le champ « Heure de début » de l'agenda est souvent une valeur par défaut (vu : 23 h au Radisson, alors que l'affiche dit 19 h).
+
+## Lieux de sortie : dernière soirée annoncée (relevé du 27 décembre 2026)
+
+Lu sur les pages de sortiradjerba.com, une seule source. Une annonce ne prouve pas que le lieu est ouvert ce soir : vérifier avant toute story. Relevé partiel : les deux premières pages de recherche pour chaque nom.
+
+| Lieu | Dernière date annoncée | Ce qu'on peut dire |
+|---|---|---|
+| The Moon Club | 26 décembre 2026, puis réveillon | actif cet hiver |
+| Osiris Club | 26 décembre 2026 (aussi vu sur Tunis Events) | actif cet hiver |
+| Sunset Beach | 2 décembre 2026 (matchs diffusés) | actif début décembre, à confirmer |
+| La Tavla, aux Jardins de Toumana | 15 août 2026 | annonces d'été seulement, ouverture d'hiver non confirmée |
+| Mùja | 30 août 2026 | existe, annonces d'été seulement |
+| Boléro | 27 septembre 2025 | a existé, rien trouvé en 2026 : ne pas recommander |
+| Vega Lounge | 4 août 2024 | a existé, rien trouvé depuis : ne pas recommander |
+| Flamengo | aucune | aucun lieu trouvé : le seul résultat est un match de l'équipe de football Flamengo |
