@@ -1,6 +1,6 @@
 # Séries de VISIT DJERBA
 
-À valider par le propriétaire. Rien n'est publié ni programmé.
+Validé par le propriétaire le 27/12/2026. Dates proposées : `calendrier-propose.csv`.
 
 ## Ce que Google montre
 

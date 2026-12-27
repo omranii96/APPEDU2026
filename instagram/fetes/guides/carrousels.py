@@ -62,6 +62,6 @@ def main(ph, sortie, cles):
             if not any(Path(d).iterdir()): continue
             subprocess.run(["node", str(I_ / "quotidien/rendu.js"), d, str(out), str(z)], check=True)
             for f in Path(d).glob("*.html"): i = out / (f.stem + ".jpg"); im = Image.open(i).convert("RGB"); assert im.size == (1080, z) and not (lambda c: c[0] > 230 and c[1] < 40 and c[2] > 230)(im.getpixel((540 if z == 1920 else 8, 60))), i.name; im.save(i, quality=88, optimize=True)
-    T_ = ["Carrousels et stories à valider. Rien n’est publié.\n"] + [f"\n== carrousel-{c}, 6 images\n\n{v[4]}\n\n{v[5]}\n" for c, v in C.items()] + ["\n== Stories, l’autocollant se pose au milieu\n"] + [f"{k} : {v[3]}\n" for k, v in S.items()]
+    T_ = ["Carrousels et stories validés le 27/12/2026.\n"] + [f"\n== carrousel-{c}, 6 images\n\n{v[4]}\n\n{v[5]}\n" for c, v in C.items()] + ["\n== Stories, l’autocollant se pose au milieu\n"] + [f"{k} : {v[3]}\n" for k, v in S.items()]
     assert not any("—" in x for x in T_); (ICI / "carrousels.txt").write_text("".join(T_), "utf-8")
 main(a_[1], a_[2], a_[3:])
