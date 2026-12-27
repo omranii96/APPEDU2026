@@ -51,7 +51,7 @@ def slide(S, i, n):
     if k == "couverture":
         if S.get("points"): return carte({**S, "texte": None})
         return F.couv(S["photo"], t(S["titre"]), t(S.get("texte") or ""), S.get("pos", "50% 50%"), S.get("haut", False)) if S.get("photo") else p(b("left:64px;right:100px;bottom:64px", f"<h1>{t(S['titre'])}</h1><div style='margin-top:26px'>{t(S.get('texte') or '')}</div>", "b"), N)
-    if k == "archive": return p(ph(S["photo"], S.get("pos", "50% 50%"), "left:0;right:0;top:120px;height:820px") + b("left:64px;top:1000px;width:900px", t(S["titre"]), "", "h2") + b("left:64px;top:1100px;width:800px", t(S["texte"])) + b("left:64px;bottom:52px", "Photo : H. Grobe, 1960, CC BY 3.0", "s"))
+    if k == "archive": return p(ph(S["photo"], S.get("pos", "50% 50%"), "left:0;right:0;top:120px;height:820px") + b("left:64px;top:1000px;width:900px", t(S["titre"]), "", "h2") + b("left:64px;top:1100px;width:800px", t(S["texte"])))
     if k == "carte" and S.get("points"): return carte(S)
     if k == "tableau": return p(tableau(S, sombre), N if sombre else C)
     if S.get("lignes"): return p(liste(S, sombre), N if sombre else C)
