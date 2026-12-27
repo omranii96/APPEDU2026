@@ -1,6 +1,6 @@
 {
  "vols-arrivees": {
-  "releve": "2026-12-27T10:46+01:00",
+  "releve": "2026-12-27T11:29+01:00",
   "source": "https://www.oaca.nat.tn/vols/api/flight/filter",
   "niveau": "officiel",
   "nombre": 21,
@@ -14,7 +14,7 @@
     "numVol": "BJ4513"
    },
    {
-    "commentaire": "Retardé 11:00",
+    "commentaire": "Atterri 10:50",
     "aeroport": "DJERBA",
     "direction": "JEDDAH",
     "heure": "06:25",
@@ -62,7 +62,7 @@
     "numVol": "TO6410"
    },
    {
-    "commentaire": "En avance 10:45",
+    "commentaire": "Atterri 10:49",
     "aeroport": "DJERBA",
     "direction": "PARIS ORLY",
     "heure": "11:05",
@@ -78,7 +78,7 @@
     "numVol": "TU635"
    },
    {
-    "commentaire": "",
+    "commentaire": "Estimé 14:30",
     "aeroport": "DJERBA",
     "direction": "PARIS CDG",
     "heure": "13:50",
@@ -176,7 +176,7 @@
   ]
  },
  "vols-departs": {
-  "releve": "2026-12-27T10:46+01:00",
+  "releve": "2026-12-27T11:29+01:00",
   "source": "https://www.oaca.nat.tn/vols/api/flight/filter",
   "niveau": "officiel",
   "nombre": 21,
@@ -254,7 +254,7 @@
     "numVol": "LG204"
    },
    {
-    "commentaire": "Estimé 09:55",
+    "commentaire": "Décollé 10:52",
     "aeroport": "DJERBA",
     "direction": "NANTES",
     "heure": "09:40",
@@ -262,7 +262,7 @@
     "numVol": "TO8473"
    },
    {
-    "commentaire": "Embarquement",
+    "commentaire": "Estimé 11:20",
     "aeroport": "DJERBA",
     "direction": "PARIS ORLY",
     "heure": "11:00",
@@ -270,7 +270,7 @@
     "numVol": "TO6411"
    },
    {
-    "commentaire": "Enregistrement",
+    "commentaire": "Embarquement",
     "aeroport": "DJERBA",
     "direction": "PARIS ORLY",
     "heure": "11:50",
