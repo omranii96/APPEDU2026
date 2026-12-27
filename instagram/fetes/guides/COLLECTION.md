@@ -6,7 +6,7 @@ Colonne « Déjà » : mot du guide existant à refaire, au lieu d'en créer un 
 
 | Ordre | Guide | Mot demandé | Déjà | État |
 |---|---|---|---|---|
-| 1 | Djerba en famille | FAMILLE | ENFANTS | refait, 26 pages, à valider |
+| 1 | Djerba en famille | FAMILLE | ENFANTS | validé le 27/12/2026, sortie le 02/01/2027 à 19 h, à la place d’ENFANTS |
 | 2 | Se déplacer | TRANSPORT | TAXI | à refaire |
 | 3 | Toutes les activités | ACTIVITES | ACTIVITES | à refaire |
 | 4 | Quand partir | QUAND | SAISON | à refaire |
@@ -18,7 +18,7 @@ Colonne « Déjà » : mot du guide existant à refaire, au lieu d'en créer un 
 | 10 | Une semaine | SEMAINE | SEMAINE | à refaire |
 | 11 | En solo | SOLO | SOLO | à refaire |
 | 12 | Infos pratiques | INFOS | PRATIQUE, FAQ | à regrouper |
-| 13 | Le soir | SOIR | SOIR | refait, 24 pages, à valider |
+| 13 | Le soir | SOIR | SOIR | validé le 27/12/2026, sortie le 26/01/2027 à 19 h |
 | 14 | Shopping et souvenirs | SHOPPING | ARTISAN | à refaire |
 | 15 | Spa et bien-être | SPA | aucun | à créer |
 | 16 | Ramadan | RAMADAN | RAMADAN | à refaire |
