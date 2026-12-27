@@ -13,7 +13,9 @@ W = {x["id"]: x for x in json.loads((I_ / "v3/donnees/medias.json").read_text())
 class Photos:
     def __init__(s, r): s.r = Path(r).resolve()
     def photo(s, t):
-        k, _, pos = t.partition("@"); x, y = (pos or "50,50").split(","); f = s.r / ("photosV3" if re.fullmatch(r"P\d\d", k) else "photos/p") / f"{k}.jpg"
+        k, _, pos = t.partition("@"); x, y = (pos or "50,50").split(",")
+        if k[:2] == "l:": f = s.r / "lieux" / f"{k[2:]}.jpg"; assert f.exists(), t; return str(f), f"{x}% {y}%", ""   # photos des lieux, accord du proprietaire
+        f = s.r / ("photosV3" if re.fullmatch(r"P\d\d", k) else "photos/p") / f"{k}.jpg"
         if not f.exists(): raise SystemExit(f"photo absente : {t}")
         c = R.get(k) or W.get(k); a = re.sub(r"https?:\S*|User:|Ceci est un travail de l'", "", c["auteur"]).strip()[:44] if c else ""
         if k[0] == "W" and not c: raise SystemExit(f"credit absent : {k}")
@@ -26,6 +28,12 @@ def lie(h):   # cartes, telephones et sites : on touche, ca s'ouvre
     h = re.sub(r"\[\[(\w+)(?:\|([^\]]+))?\]\]", lambda m: a("https://www.google.com/maps/search/?api=1&amp;query=" + quote(T.CARTE[m[1]]), m[2] or "Ouvrir la carte"), h)
     h = re.sub(r"\+216 (\d\d) (\d{3}) (\d{3})", lambda m: a("tel:+216" + m[1] + m[2] + m[3], f"+216\u00a0{m[1]}\u00a0{m[2]}\u00a0{m[3]}"), h)
     return re.sub(r"(?<![/\w.])(lagoradjerba\.tn|meteo\.tn)", lambda m: a("https://www." + m[1], m[1]), h)
+_apercu, _appel = B.apercu, B.appel   # le guide complet montre ses chapitres, pas ses 40 pages
+B.apercu = lambda g, n: _apercu(g, g["chapitres"] if g.get("chapitres") else n)
+def appel(M, g):
+    if not g.get("chapitres"): return _appel(M, g)
+    F_ = B.F[g["mot"]]; B.F[g["mot"]] = ""; h = _appel(M, g | dict(pages=[("", a, b) for _, a, b in g["chapitres"]])); B.F[g["mot"]] = F_; return h
+B.appel = appel
 _page = B.page; B.page = lambda c, f: _page(lie(c), f)
 def main(photos, sortie, mots):
     M = Photos(photos); out = Path(sortie).resolve(); out.mkdir(parents=True, exist_ok=True); B.FICHES.update(F); L = [g for g in T.L if not mots or g["mot"] in mots]; J = []
@@ -37,7 +45,7 @@ def main(photos, sortie, mots):
     with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as h:
         with ThreadPoolExecutor(5) as ex: n = list(ex.map(lambda g: B.pdf(M, g, out / f'Visit-Djerba-{g["mot"]}.pdf', t), L))
         print({g["mot"]: x for g, x in zip(L, n)})
-        if not all(5 <= x <= 10 for x in n): raise SystemExit("a corriger")
+        if not all(5 <= x <= (45 if g.get("gros") else 10) for g, x in zip(L, n)): raise SystemExit("a corriger")
         for g in L:
             m = g["mot"]
             for i, c in enumerate((B.couverture(M, g, True), B.etape(M, g, g["pages"][0], 2, 3), B.appel(M, g)), 1): Path(h, f"{m}-post-{i}.html").write_text(c, "utf-8")

@@ -39,7 +39,7 @@ def pratique(M, g, n):
     corps = "".join(f'<div style="border-top:2px solid {I}38;padding:.72em 0;font-weight:600;line-height:1.32">{e(t)}</div>' for t in g["pratique"])
     return page(titre("À savoir,", "Avant de partir", "left:64px;top:84px", 220, 760, 104, I, J) + Y.logo("right:60px;top:92px", 130) + fit(corps, f"left:64px;right:64px;top:350px;color:{I}", 745, 45, 30) + Y.bloc("Activité, table ou désert ?<br>Contacte-nous pour réserver : @visitedjerba", f"left:64px;bottom:64px;color:{J};font-size:35px;line-height:1.3;font-weight:700") + Y.bloc(f"{n}/{n}", f"right:60px;bottom:66px;color:{I};font-size:28px;font-weight:700"), N)
 def ligne(a, b):   # « Gratuit, / Ou presque » se lit « Gratuit ou presque »
-    a = a.rstrip(","); return a, (" " if b.split()[0] in ("Et", "Ou") else " : ") + (b if b.split()[0].rstrip(",") in ("Houmt", "Kairouan", "Tunis", "Tataouine", "Matmata", "Ksar", "Erriadh", "Djerba", "Lundi", "Mos", "Douz") else b[0].lower() + b[1:])
+    a = a.rstrip(","); return a, (" " if b.split()[0] in ("Et", "Ou") else " : ") + (b if b.split()[0].rstrip(",") in ("Houmt", "Kairouan", "Tunis", "Tataouine", "Matmata", "Ksar", "Erriadh", "Djerba", "Lundi", "Mos", "Douz", "Ras") else b[0].lower() + b[1:])
 def appel(M, g):
     k = "".join(f'<div style="border-top:2px solid {N}2E;padding:.45em 0;font-weight:600">{e("".join(ligne(x[1], x[2])))}</div>' for x in g["pages"] + [FICHES[f] for f in F[g["mot"]].split()])
     k = fit(k, "left:0;right:0;top:0", 610, 40, 32)
