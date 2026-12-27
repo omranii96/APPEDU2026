@@ -5,6 +5,7 @@ export const ECRIT = ["On t'a écrit, regarde tes messages 📩", "Regarde tes m
 export const A_CONFIRMER = "Ton guide {mot} est prêt, il est réservé aux abonnés de @visitedjerba 😊 Pour le recevoir, touche le bouton ou écris-nous {mot}";
 export const PAS_ABONNE = "Ce guide est réservé aux abonnés 😊 Abonne-toi à @visitedjerba, puis touche le bouton ou écris-nous {mot}, et on te l'envoie";
 export const TOUJOURS_PAS = "On ne voit pas encore ton abonnement. Ouvre le profil @visitedjerba, touche Suivre, puis le bouton ici ou écris-nous {mot}";
+export const PATIENTE = "Instagram ne nous dit pas encore si tu es abonné·e à @visitedjerba 😊 Vérifie que c'est bien le cas, puis écris-nous {mot} en tapant le mot toi-même, et on regarde à nouveau";
 export const DOUTE = "Regarde tes messages. Si tu n'as rien reçu, envoie-nous {mot} en message privé.";
 export const REFUS = "On n'arrive pas à t'écrire. Envoie-nous {mot} en message privé et tu le reçois.";
 export const PERIME = "Ce programme est terminé, les dates sont passées. À la place, voici Djerba en 24 réponses : taxi, plage, budget, météo, papiers. Et pour les sorties du moment, regarde nos stories.";

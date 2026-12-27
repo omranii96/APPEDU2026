@@ -77,12 +77,16 @@ export async function passage({ jeton, donnees, memoire, appel, actif, maintenan
     }
   }
   async function livrer(C, g, avecTexte) {
-    const der = C.at(-1), id = der.from.id, cle = `fait:m${der.id}`; if (await memoire.lit(cle)) return;
-    await place(4); const ab = await abonne(id), prec = C.findLast(R.nous)?.message || "";
-    if (ab !== true && ab === null && prec === R.dit(R.A_CONFIRMER, g)) { await memoire.ecrit(cle, maintenant); dire("ABONNEMENT INVÉRIFIABLE", g.mot, ": laissé à une personne"); return; }
+    const der = C.at(-1), id = der.from.id, cle = `fait:d${der.id}`, essai = `fait:e${der.id}`; if (await memoire.lit(cle) || maintenant - (await memoire.lit(essai) || 0) < H / 6) return;
+    await place(4); const ab = await abonne(id), prec = C.findLast(R.nous)?.message || "", age = maintenant - quand(der.created_time);
+    // Instagram ne repond pas sur l'abonnement : jamais le guide, mais jamais le silence. On relit 10 minutes, on ecrit une fois, puis on relit toutes les 10 minutes.
+    const attend = ab === null && prec === R.dit(R.A_CONFIRMER, g), patiente = ab === null && prec === R.dit(R.PATIENTE, g);
+    if (attend && age < H / 6) return;
+    if (patiente) { if (!await memoire.lit(essai)) dire("ABONNEMENT INVÉRIFIABLE", g.mot, ": on relit"); await memoire.ecrit(essai, maintenant); return; }
     if (!actif) { dire("SIMULATION message", g.mot, ab === true ? "guide" : "invitation"); return; }
     await memoire.ecrit(cle, maintenant);
     try {
+      if (attend) { await message({ id }, { text: R.dit(R.PATIENTE, g) }); dire("ABONNEMENT INVÉRIFIABLE", g.mot, ": message envoyé, sans le guide"); return; }
       if (ab !== true) {
         await inviter({ id }, ab === null ? R.A_CONFIRMER : [R.PAS_ABONNE, R.TOUJOURS_PAS].some(t => prec === R.dit(t, g)) ? R.TOUJOURS_PAS : R.PAS_ABONNE, g); dire("INVITATION", g.mot); return;
       }
