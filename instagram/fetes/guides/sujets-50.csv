@@ -6,7 +6,7 @@ numero,sujet,accroche,mot,statut,priorite,note
 5,10 jours en Tunisie,"10 jours, de Tunis à Djerba",TUNISIE,Existe,,
 6,Le guide ultime de Djerba,Tout Djerba dans un seul PDF,COMPLET,À faire,,"À faire en dernier, avec les guides validés. On évite « ultime », que personne ne peut prouver."
 7,Djerba sans voiture,Pas de voiture ? Ça se fait très bien,TAXI,Existe,,
-8,Où dormir à Djerba,"Hôtel, maison ou centre-ville, où dormir ?",DORMIR,À faire,,Par zone et par type de logement. Prix à relever.
+8,Où dormir à Djerba,"Hôtel, maison ou centre-ville, où dormir ?",DORMIR,"Existe, fait le 26/12",,"Trois quartiers, taxe de séjour, questions à poser. Aucun hôtel nommé."
 9,Comment se déplacer,"Taxi, bus ou voiture, lequel coûte le moins ?",TAXI,À regrouper,,Même guide que « sans voiture ».
 10,À savoir avant de partir,"Passeport, argent, taxi, lis ça avant de partir",PRATIQUE,"Existe, fait le 26/12",,
 11,Djerba à petits prix,"Djerba dès 13 € par jour, hors vol et sorties",BUDGET,"Existe, fait le 26/12",1,
@@ -39,7 +39,7 @@ numero,sujet,accroche,mot,statut,priorite,note
 38,Où prendre ton petit-déjeuner,"Un petit-déjeuner à Djerba, où et combien ?",TABLES,À regrouper,,Même travail que les restaurants.
 39,Où manger du poisson frais,"Choisis ton poisson, on te le grille à côté",GOURMAND,"Existe, fait le 26/12",,
 40,Les plats à goûter,Tu as déjà goûté le rouz jerbi ?,GOURMAND,"Existe, fait le 26/12",,
-41,Où sortir le soir,"Le soir à Djerba, on va où ?",SOIR,À faire,,"Bars et boîtes : aucune liste vérifiée, il faut appeler."
+41,Où sortir le soir,"Le soir à Djerba, on va où ?",SOIR,"Existe, fait le 26/12",,Cinq lieux de sortie nommés. Horaires d’hiver à demander par téléphone.
 42,"Bars, rooftops et boîtes","Bars et boîtes de Djerba, ouverts ce mois-ci",SOIR,À regrouper,,Avec le guide SOIR. L’offre change selon la saison.
 43,Les sorties de ce week-end,"Ce week-end à Djerba, jour par jour",SORTIES,"Existe, fait le 26/12",1,À refaire chaque semaine. Celui-ci vaut du 1er au 3 janvier.
 44,Avec les enfants aujourd’hui,Les enfants s’ennuient ? Va là aujourd’hui,FAMILLE,À regrouper,,"En story, avec l’ouverture vérifiée le matin même."
