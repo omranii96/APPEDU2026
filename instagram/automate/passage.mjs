@@ -1,4 +1,4 @@
-// Un passage : lit les commentaires et les messages, envoie les guides demandes. Abonnes confirmes seulement.
+// Un passage : lit les commentaires et les messages, envoie les guides demandes. Jamais a une personne qu'Instagram dit non abonnee.
 // memoire : { lit(k), ecrit(k, v), oublie(k) } ; appel : fetch ; rien de personnel n'est affiche ni garde (identifiants de messages seulement).
 import * as R from "./regles.mjs";
 const API = "https://graph.facebook.com/v26.0", H = 3600e3;
@@ -6,11 +6,11 @@ export const JAUGE_MAX = 60;   // % du quota horaire de l'application : au-dela,
 export const PLAFOND_APPELS = 40;   // offre gratuite : 50 appels par passage
 export const RESERVE = 14;   // appels gardes aux commentaires quand une foule ecrit en message
 export const DOUBLON = 5 * 60e3;   // meme personne, meme mot, dans les 5 minutes : une seule reponse. Ensuite, chaque nouveau commentaire a la sienne
-class Arret extends Error {} class Refuse extends Error {} class Incertain extends Error {} class Plein extends Error {}
+class Arret extends Error {} class Refuse extends Error { constructor(c) { super(`code ${c}`); this.code = c; } } class Incertain extends Error {} class Plein extends Error {}
 const LIMITE = c => [4, 17, 32, 190, 341, 368, 613].includes(c) || (c >= 80000 && c < 80100);
 const quand = s => Date.parse(s.replace(/\+0000$/, "Z")), choix = (L, id) => L[[...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % L.length];
 export async function passage({ jeton, donnees, memoire, appel, actif, mesurer = false, maintenant = Date.now() }) {
-  let appels = 0, jauge = 0, plafond = PLAFOND_APPELS; const journal = [], dire = (...x) => journal.push(x.join(" "));
+  let appels = 0, jauge = 0, plafond = PLAFOND_APPELS; const journal = [], dire = (...x) => journal.push(x.join(" ").trim());
   const G = R.guides(donnees, new Date(maintenant + H).toISOString().slice(0, 10));
   async function meta(chemin, params, post = false) {
     if (++appels > plafond) throw new Plein("suite au prochain passage");
@@ -22,12 +22,14 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
     const c = d?.error?.code || 0;
     if (LIMITE(c) || r.status === 429) throw new Arret(`code ${c}`);
     if (r.status >= 500 || c === 1 || c === 2) throw new Incertain(`code ${c}`);
-    throw new Refuse(`code ${c}`);
+    throw new Refuse(c);
   }
   const message = (dest, m) => meta(`${R.COMPTE}/messages`, { recipient: JSON.stringify(dest), message: JSON.stringify(m) }, true);
+  // true, false, "muet" (Instagram refuse de le dire, code 230) ou null (panne). Decision du proprietaire, 27/12/2026, 21 h 08 : « Envoyer quand même le guide quand Instagram ne répond pas. »
+  const donne = ab => ab === true || ab === "muet";
   const abonne = async id => {
     try { const v = (await meta(id, { fields: "is_user_follow_business" })).is_user_follow_business; return typeof v === "boolean" ? v : null; }
-    catch (x) { if (x instanceof Arret || x instanceof Plein) throw x; return null; }
+    catch (x) { if (x instanceof Arret || x instanceof Plein) throw x; return x.code === 230 ? "muet" : null; }
   };
   const phrase = (g, id) => g.phrase ? `${g.phrase} ${choix(R.T.emojis, id)}` : g.reponse;
   // Reponse publique : jamais une des 20 dernieres sous cette publication, jamais deux fois de suite le meme emoji.
@@ -76,10 +78,10 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
         if (R.robot(c.text)) { if (!await memoire.lit(`fait:l${c.id}`)) { await memoire.ecrit(`fait:l${c.id}`, maintenant); dire("À LIRE commentaire", ": une personne doit répondre"); } continue; }
         const d = R.demande(c.text, g, G); if (!d || double(c, d)) continue;
         await place(4); servis.push(c);
-        const ab = c.from?.id ? await abonne(c.from.id) : null, ok = ab === true, dest = { comment_id: c.id };
+        const ab = c.from?.id ? await abonne(c.from.id) : null, ok = donne(ab), dest = { comment_id: c.id };
         if (!actif) { dire("SIMULATION commentaire", d.mot, ok ? "guide" : "invitation"); simule = true; continue; }
         let L = ok ? R.T.envoye : R.T.ecrit; await memoire.ecrit(`fait:c${c.id}`, maintenant);
-        try { if (ok) await message(dest, { text: `${phrase(d, c.id)}\n\n${R.TON_PDF}${d.url}` }); else await inviter(dest, choix(ab === null ? R.T.confirmer : R.T.inviter, c.id), d); dire("ENVOYÉ commentaire", d.mot, ok ? "guide" : "invitation"); }
+        try { if (ok) await message(dest, { text: `${phrase(d, c.id)}\n\n${R.TON_PDF}${d.url}` }); else await inviter(dest, choix(ab === null ? R.T.confirmer : R.T.inviter, c.id), d); dire("ENVOYÉ commentaire", d.mot, ok ? "guide" : "invitation", ab === "muet" ? "(abonnement non dit)" : ""); }
         catch (x) {
           if (x instanceof Arret) { await memoire.oublie(`fait:c${c.id}`); throw x; }
           L = R.T.rate; dire(x instanceof Refuse ? "REFUSÉ" : "INCERTAIN", "commentaire", d.mot, x.message);
@@ -91,21 +93,20 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
     }
   }
   async function livrer(C, g, retour) {
-    const der = C.at(-1), id = der.from.id, cle = `fait:${retour ? "r" : "d"}${der.id}`, essai = `fait:e${der.id}`; if (await memoire.lit(cle) || maintenant - (await memoire.lit(essai) || 0) < H / 6) return;
+    const der = C.at(-1), id = der.from.id, cle = `fait:${retour ? "r" : "d"}${der.id}`, essai = `fait:g${der.id}`; if (await memoire.lit(cle) || maintenant - (await memoire.lit(essai) || 0) < H / 6) return;
     await place(4); const ab = await abonne(id), prec = C.findLast(R.nous)?.message || "";
-    // Instagram ne repond pas sur l'abonnement : jamais le guide, mais jamais le silence. On ecrit une fois, tout de suite, puis on relit toutes les 10 minutes pendant 23 h.
-    // Constate le 27/12/2026 : 28 personnes sur 40 (code 230), et cela dure encore des heures apres leur message.
+    // Panne pendant la lecture de l'abonnement (ni oui, ni non, ni refus de le dire) : jamais le guide, mais jamais le silence. On ecrit une fois, tout de suite, puis on relit toutes les 10 minutes pendant 23 h.
     const patiente = ab === null && (retour || R.parmi(prec, g, "patienter")), attend = ab === null && !patiente;
     if (patiente) { await memoire.ecrit(essai, maintenant); return; }
-    if (!actif) { dire("SIMULATION message", g.mot, ab === true ? "guide" : "invitation"); return; }
+    if (!actif) { dire("SIMULATION message", g.mot, donne(ab) ? "guide" : "invitation"); return; }
     await memoire.ecrit(cle, maintenant);
     try {
       if (attend) { await memoire.ecrit(essai, maintenant); await message({ id }, { text: R.dit(choix(R.T.patienter, der.id), g) }); dire("ABONNEMENT INVÉRIFIABLE", g.mot, ": réponse envoyée, sans le guide ; le propriétaire peut vérifier le profil"); return; }
-      if (ab !== true) {
+      if (!donne(ab)) {
         await inviter({ id }, choix((R.parmi(prec, g, "inviter", "toujours_pas") ? R.T.toujours_pas : R.T.inviter).filter(t => R.dit(t, g) !== prec), der.id), g); dire("INVITATION", g.mot); return;
       }
       await donner({ id }, phrase(g, der.id), g);
-      dire("ENVOYÉ message", g.mot);
+      dire("ENVOYÉ message", g.mot, ab === "muet" ? "(abonnement non dit)" : "");
     } catch (x) {
       if (x instanceof Arret) await memoire.oublie(cle);
       dire("PAS PARTI", g.mot, x.constructor.name, x.message); if (x instanceof Arret) throw x;
