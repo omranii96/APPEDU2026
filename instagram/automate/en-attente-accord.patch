@@ -1,0 +1,202 @@
+diff --git a/instagram/automate/passage.mjs b/instagram/automate/passage.mjs
+index e017176..80ddd6c 100644
+--- a/instagram/automate/passage.mjs
++++ b/instagram/automate/passage.mjs
+@@ -1,4 +1,4 @@
+-// Un passage : lit les commentaires et les messages, envoie les guides demandes. Abonnes confirmes seulement.
++// Un passage : lit les commentaires et les messages, envoie les guides demandes. Jamais a une personne qu'Instagram dit non abonnee.
+ // memoire : { lit(k), ecrit(k, v), oublie(k) } ; appel : fetch ; rien de personnel n'est affiche ni garde (identifiants de messages seulement).
+ import * as R from "./regles.mjs";
+ const API = "https://graph.facebook.com/v26.0", H = 3600e3;
+@@ -6,11 +6,11 @@ export const JAUGE_MAX = 60;   // % du quota horaire de l'application : au-dela,
+ export const PLAFOND_APPELS = 40;   // offre gratuite : 50 appels par passage
+ export const RESERVE = 14;   // appels gardes aux commentaires quand une foule ecrit en message
+ export const DOUBLON = 5 * 60e3;   // meme personne, meme mot, dans les 5 minutes : une seule reponse. Ensuite, chaque nouveau commentaire a la sienne
+-class Arret extends Error {} class Refuse extends Error {} class Incertain extends Error {} class Plein extends Error {}
++class Arret extends Error {} class Refuse extends Error { constructor(c) { super(`code ${c}`); this.code = c; } } class Incertain extends Error {} class Plein extends Error {}
+ const LIMITE = c => [4, 17, 32, 190, 341, 368, 613].includes(c) || (c >= 80000 && c < 80100);
+ const quand = s => Date.parse(s.replace(/\+0000$/, "Z")), choix = (L, id) => L[[...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % L.length];
+ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer = false, maintenant = Date.now() }) {
+-  let appels = 0, jauge = 0, plafond = PLAFOND_APPELS; const journal = [], dire = (...x) => journal.push(x.join(" "));
++  let appels = 0, jauge = 0, plafond = PLAFOND_APPELS; const journal = [], dire = (...x) => journal.push(x.join(" ").trim());
+   const G = R.guides(donnees, new Date(maintenant + H).toISOString().slice(0, 10));
+   async function meta(chemin, params, post = false) {
+     if (++appels > plafond) throw new Plein("suite au prochain passage");
+@@ -22,12 +22,14 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
+     const c = d?.error?.code || 0;
+     if (LIMITE(c) || r.status === 429) throw new Arret(`code ${c}`);
+     if (r.status >= 500 || c === 1 || c === 2) throw new Incertain(`code ${c}`);
+-    throw new Refuse(`code ${c}`);
++    throw new Refuse(c);
+   }
+   const message = (dest, m) => meta(`${R.COMPTE}/messages`, { recipient: JSON.stringify(dest), message: JSON.stringify(m) }, true);
++  // true, false, "muet" (Instagram refuse de le dire, code 230) ou null (panne). Decision du proprietaire, 27/12/2026, 21 h 08 : « Envoyer quand même le guide quand Instagram ne répond pas. »
++  const donne = ab => ab === true || ab === "muet";
+   const abonne = async id => {
+     try { const v = (await meta(id, { fields: "is_user_follow_business" })).is_user_follow_business; return typeof v === "boolean" ? v : null; }
+-    catch (x) { if (x instanceof Arret || x instanceof Plein) throw x; return null; }
++    catch (x) { if (x instanceof Arret || x instanceof Plein) throw x; return x.code === 230 ? "muet" : null; }
+   };
+   const phrase = (g, id) => g.phrase ? `${g.phrase} ${choix(R.T.emojis, id)}` : g.reponse;
+   // Reponse publique : jamais une des 20 dernieres sous cette publication, jamais deux fois de suite le meme emoji.
+@@ -76,10 +78,10 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
+         if (R.robot(c.text)) { if (!await memoire.lit(`fait:l${c.id}`)) { await memoire.ecrit(`fait:l${c.id}`, maintenant); dire("À LIRE commentaire", ": une personne doit répondre"); } continue; }
+         const d = R.demande(c.text, g, G); if (!d || double(c, d)) continue;
+         await place(4); servis.push(c);
+-        const ab = c.from?.id ? await abonne(c.from.id) : null, ok = ab === true, dest = { comment_id: c.id };
++        const ab = c.from?.id ? await abonne(c.from.id) : null, ok = donne(ab), dest = { comment_id: c.id };
+         if (!actif) { dire("SIMULATION commentaire", d.mot, ok ? "guide" : "invitation"); simule = true; continue; }
+         let L = ok ? R.T.envoye : R.T.ecrit; await memoire.ecrit(`fait:c${c.id}`, maintenant);
+-        try { if (ok) await message(dest, { text: `${phrase(d, c.id)}\n\n${R.TON_PDF}${d.url}` }); else await inviter(dest, choix(ab === null ? R.T.confirmer : R.T.inviter, c.id), d); dire("ENVOYÉ commentaire", d.mot, ok ? "guide" : "invitation"); }
++        try { if (ok) await message(dest, { text: `${phrase(d, c.id)}\n\n${R.TON_PDF}${d.url}` }); else await inviter(dest, choix(ab === null ? R.T.confirmer : R.T.inviter, c.id), d); dire("ENVOYÉ commentaire", d.mot, ok ? "guide" : "invitation", ab === "muet" ? "(abonnement non dit)" : ""); }
+         catch (x) {
+           if (x instanceof Arret) { await memoire.oublie(`fait:c${c.id}`); throw x; }
+           L = R.T.rate; dire(x instanceof Refuse ? "REFUSÉ" : "INCERTAIN", "commentaire", d.mot, x.message);
+@@ -91,21 +93,20 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
+     }
+   }
+   async function livrer(C, g, retour) {
+-    const der = C.at(-1), id = der.from.id, cle = `fait:${retour ? "r" : "d"}${der.id}`, essai = `fait:e${der.id}`; if (await memoire.lit(cle) || maintenant - (await memoire.lit(essai) || 0) < H / 6) return;
++    const der = C.at(-1), id = der.from.id, cle = `fait:${retour ? "r" : "d"}${der.id}`, essai = `fait:g${der.id}`; if (await memoire.lit(cle) || maintenant - (await memoire.lit(essai) || 0) < H / 6) return;
+     await place(4); const ab = await abonne(id), prec = C.findLast(R.nous)?.message || "";
+-    // Instagram ne repond pas sur l'abonnement : jamais le guide, mais jamais le silence. On ecrit une fois, tout de suite, puis on relit toutes les 10 minutes pendant 23 h.
+-    // Constate le 27/12/2026 : 28 personnes sur 40 (code 230), et cela dure encore des heures apres leur message.
++    // Panne pendant la lecture de l'abonnement (ni oui, ni non, ni refus de le dire) : jamais le guide, mais jamais le silence. On ecrit une fois, tout de suite, puis on relit toutes les 10 minutes pendant 23 h.
+     const patiente = ab === null && (retour || R.parmi(prec, g, "patienter")), attend = ab === null && !patiente;
+     if (patiente) { await memoire.ecrit(essai, maintenant); return; }
+-    if (!actif) { dire("SIMULATION message", g.mot, ab === true ? "guide" : "invitation"); return; }
++    if (!actif) { dire("SIMULATION message", g.mot, donne(ab) ? "guide" : "invitation"); return; }
+     await memoire.ecrit(cle, maintenant);
+     try {
+       if (attend) { await memoire.ecrit(essai, maintenant); await message({ id }, { text: R.dit(choix(R.T.patienter, der.id), g) }); dire("ABONNEMENT INVÉRIFIABLE", g.mot, ": réponse envoyée, sans le guide ; le propriétaire peut vérifier le profil"); return; }
+-      if (ab !== true) {
++      if (!donne(ab)) {
+         await inviter({ id }, choix((R.parmi(prec, g, "inviter", "toujours_pas") ? R.T.toujours_pas : R.T.inviter).filter(t => R.dit(t, g) !== prec), der.id), g); dire("INVITATION", g.mot); return;
+       }
+       await donner({ id }, phrase(g, der.id), g);
+-      dire("ENVOYÉ message", g.mot);
++      dire("ENVOYÉ message", g.mot, ab === "muet" ? "(abonnement non dit)" : "");
+     } catch (x) {
+       if (x instanceof Arret) await memoire.oublie(cle);
+       dire("PAS PARTI", g.mot, x.constructor.name, x.message); if (x instanceof Arret) throw x;
+diff --git a/instagram/automate/test_passage.mjs b/instagram/automate/test_passage.mjs
+index 0267934..e2943f3 100644
+--- a/instagram/automate/test_passage.mjs
++++ b/instagram/automate/test_passage.mjs
+@@ -27,20 +27,20 @@ function monde(o = {}) {
+ }
+ const secret = w => { const x = JSON.stringify(w.prives()); for (const s of [".pdf", "jour 1", "attachment", "cdn"]) assert.ok(!x.includes(s), s); };
+ test("abonné : texte et bouton en un message, une seule fois", async () => { const w = monde({ conv: [[msg(1, "semaine stp")]] }); await w.go(); await w.go(); const P = w.prives(); assert.equal(P.length, 1); const p = P[0].attachment.payload; pdf(p.text); assert.deepEqual(p.buttons, [{ type: "web_url", url: D[0].url, title: "Ouvrir mon guide" }]); });
+-test("jamais rien sans un oui clair d'Instagram", async () => {
+-  for (const suit of [false, null, "true", 1, [403, 230], [500, 2]]) { const w = monde({ suit, conv: [[msg(1, "SEMAINE")]], C: [com(1, "SEMAINE", "7")] }); await w.go(); assert.equal(w.prives().length, 2, String(suit)); secret(w); assert.equal(w.prives()[1].quick_replies[0].title, "SEMAINE"); if (suit === false) assert.equal(w.prives()[0].quick_replies[0].title, "SEMAINE"); else dans(R.T.patienter, w.prives()[0].text); dans(R.T.ecrit, w.publics()[0]); }
++test("pas abonné ou panne : jamais le guide", async () => {
++  for (const suit of [false, null, "true", 1, [500, 2], [400, 100]]) { const w = monde({ suit, conv: [[msg(1, "SEMAINE")]], C: [com(1, "SEMAINE", "7")] }); await w.go(); assert.equal(w.prives().length, 2, String(suit)); secret(w); assert.equal(w.prives()[1].quick_replies[0].title, "SEMAINE"); if (suit === false) assert.equal(w.prives()[0].quick_replies[0].title, "SEMAINE"); else dans(R.T.patienter, w.prives()[0].text); dans(R.T.ecrit, w.publics()[0]); }
+ });
+ test("clic après abonnement", async () => { for (const x of ["SEMAINE", "c’est fait", "ok"]) { const w = monde({ conv: [[msg(1, "SEMAINE"), msg(2, R.dit(R.PAS_ABONNE, D[0]), NOUS), msg(3, x)]] }); await w.go(); assert.equal(w.prives()[0]?.attachment?.payload.buttons[0].url, D[0].url, x); } });
+ test("clic sans s'abonner", async () => { const w = monde({ suit: false, conv: [[msg(1, "SEMAINE"), msg(2, R.dit(R.PAS_ABONNE, D[0]), NOUS), msg(3, "SEMAINE")]] }); await w.go(); await w.go(); assert.equal(w.prives().length, 1); dans(R.T.toujours_pas, w.prives()[0].text); });
+-test("abonnement invérifiable : une réponse tout de suite, puis on relit en silence ; le guide seulement sur un oui", async () => {
++test("panne de vérification : une réponse tout de suite, puis on relit en silence ; le guide seulement sur un oui", async () => {
+   const MIN = 60e3; for (const debut of [[], [msg(1, "SEMAINE", U(), .5), msg(2, R.dit(R.T.confirmer[0], D[0]), NOUS, .2)]]) {
+-    const w = monde({ suit: [403, 230], conv: [[...debut, msg(3, "SEMAINE", U(), 0)]] }), go = m => w.go({ maintenant: N + m * MIN });
++    const w = monde({ suit: [500, 2], conv: [[...debut, msg(3, "SEMAINE", U(), 0)]] }), go = m => w.go({ maintenant: N + m * MIN });
+     await go(1); await go(2); assert.equal(w.prives().length, 1); dans(R.T.patienter, w.prives()[0].text); secret(w);
+     w.conv[0].push({ ...msg(4, w.prives()[0].text, NOUS), created_time: t(-.03) }); for (const m of [3, 8, 14, 26, 40]) await go(m); assert.equal(w.posts.length, 1);
+     w.suit = true; await go(52); await go(64); assert.equal(w.prives().length, 2); assert.equal(w.prives()[1].attachment.payload.buttons[0].url, D[0].url);
+   }
+ });
+-test("invérifiable puis pas abonné : l'invitation, jamais le guide", async () => { const w = monde({ suit: false, conv: [[msg(1, "SEMAINE"), msg(2, R.T.patienter[0], NOUS)]] }); await w.go(); await w.go(); assert.equal(w.prives().length, 1); secret(w); });
++test("panne puis pas abonné : l'invitation, jamais le guide", async () => { const w = monde({ suit: false, conv: [[msg(1, "SEMAINE"), msg(2, R.T.patienter[0], NOUS)]] }); await w.go(); await w.go(); assert.equal(w.prives().length, 1); secret(w); });
+ test("commentaire d'un abonné : guide et réponse publique, une fois par personne", async () => { const w = monde({ C: [com(1, "Semaine svp !", "9", 2), com(2, "semaine", "9", 1.95)] }); await w.go(); await w.go(); assert.equal(w.prives().length, 1); assert.ok(w.prives()[0].text.endsWith("Ton PDF : " + D[0].url)); dans(R.T.envoye, w.publics()[0]); });
+ test("commentaires ignorés", async () => { for (const o of [{ C: [com(1, "Magnifique !")] }, { C: [com(1, "SEMAINE", "9", 1, [{ id: "r", from: NOUS }])] }, { C: [com(1, "SEMAINE", R.COMPTE)] }, { C: [com(1, "SEMAINE", "9", 24 * 8)] }, { C: [com(1, "SEMAINE")], legende: "Une semaine à Djerba" }, { C: [com(1, "SEMAINE")], vieux: 24 * 31 }]) { const w = monde(o); await w.go(); assert.equal(w.posts.length, 0, JSON.stringify(o)); } });
+ test("messages laissés à une personne", async () => { for (const c of [[msg(1, "On a passé une semaine")], [msg(1, "Le bac marche ?"), msg(2, "SEMAINE")], [msg(1, "SEMAINE"), msg(2, "", U(), .5, { attachments: { data: [1] } })], [msg(1, "SEMAINE"), msg(2, "Oui", NOUS)], [msg(1, "SEMAINE", U(), 23.8)]]) { const w = monde({ conv: [c] }); await w.go(); assert.equal(w.posts.length, 0, JSON.stringify(c)); } });
+@@ -77,3 +77,6 @@ test("publication sans nouveauté : plus relue après 2 minutes", async () => {
+ test("foule en message : les commentaires passent quand même", async () => { const w = monde({ conv: Array.from({ length: 24 }, (_, i) => [msg(i + 1, "SEMAINE", U(String(300 + i)), .5)]), C: [com(900, "SEMAINE", "7")] }); await w.go(); assert.ok(w.publics().length === 1 && w.n <= PLAFOND_APPELS); for (let i = 0; i < 3; i++) { w.n = 0; await w.go(); } assert.equal(w.prives().length, 25); });
+ test("question « robot ? » signalée une seule fois", async () => { const w = monde({ C: [com(1, "SEMAINE, un robot ?")] }); const a = await w.go(), b = await w.go({ maintenant: N + 20e3 }); assert.equal(a.journal.length, 1); assert.equal(b.journal.length, 0); });
+ test("guide perdu, redemandé en message : renvoyé une fois par demande", async () => { for (const recu of [D[0].phrase + " 🌴\n\nTon PDF : u", D[0].reponse]) { const c = [msg(1, recu, NOUS), msg(2, "", NOUS, .5, { attachments: { data: [1] } }), msg(3, "SEMAINE", U(), .4)], w = monde({ conv: [c] }); await w.go(); await w.go(); assert.equal(w.prives().length, 1); assert.ok(w.prives()[0].attachment); } });
++test("Instagram refuse de dire l'abonnement (230) : le guide part, une fois, en message et en commentaire", async () => { const w = monde({ suit: [403, 230], conv: [[msg(1, "SEMAINE")]], C: [com(1, "SEMAINE", "7")] }); await w.go(); await w.go(); assert.equal(w.prives().length, 2); assert.ok(w.prives()[0].attachment); assert.ok(w.prives()[1].text.includes(D[0].url)); dans(R.T.envoye, w.publics()[0]); });
++test("230 après notre réponse d'attente : le guide part tout de suite, une fois", async () => { const w = monde({ suit: [403, 230], conv: [[msg(1, "SEMAINE"), msg(2, R.T.patienter[1], NOUS)]] }); await w.go(); await w.go(); assert.equal(w.prives().length, 1); assert.ok(w.prives()[0].attachment); });
++test("limite pendant la vérification : on attend, rien de perdu", async () => { const w = monde({ suit: [403, 4], conv: [[msg(1, "SEMAINE")]] }); assert.ok((await w.go()).limite); assert.equal(w.posts.length, 0); w.suit = [403, 230]; await w.go(); assert.equal(w.prives().length, 1); });
+diff --git a/instagram/envois.py b/instagram/envois.py
+index dc16baf..af17972 100644
+--- a/instagram/envois.py
++++ b/instagram/envois.py
+@@ -3,7 +3,7 @@
+   python3 envois.py guide ID_MESSAGE MOT [--apply]    envoie un guide a la main, a quelqu'un qui l'a demande dans une phrase
+ Guides : guides/guides.json (mot, reponse, pdf, lien) et guides/pdf/. Ce depot est public : aucun nom, message ou identifiant n'y est ecrit, et rien de tel n'est affiche.
+ Regles d'Instagram : une seule reponse privee par commentaire, dans les 7 jours, en texte (le lien du PDF y est) ; le PDF en piece jointe part quand la personne a ecrit, dans les 24 h.
+-Abonnes seulement (proprietaire, 27/12/2026) : ni PDF, ni lien, ni resume du guide sans un « oui » clair d'Instagram. Sinon une invitation avec un bouton « MOT », et tout est reverifie au clic. Pas de reponse claire = pas d'envoi.
++Abonnes seulement (proprietaire, 27/12/2026) : jamais le guide a une personne qu'Instagram dit non abonnee, elle recoit une invitation avec un bouton « MOT ». Decision du meme jour, 21 h 08 : si Instagram refuse de dire l'abonnement (code 230), le guide part quand meme. Une panne n'est pas un refus : pas de guide.
+ Memoire : notre reponse publique sous le commentaire. Un commentaire qui en a une n'est plus jamais traite."""
+ import argparse, fcntl, json, re, subprocess, sys, time, unicodedata, urllib.error, urllib.request, zlib
+ from collections import namedtuple
+@@ -136,13 +136,14 @@ def lien_pdf(g):
+         if v or v is None and g.get("lien_verifie"): return l
+     return adresse(g) if lisible(adresse(g)) else ""
+ def message(dest, **m): return ordre(f"{ACCOUNT}/messages", recipient=json.dumps(dest), message=json.dumps(m, ensure_ascii=False))
++def donne(a): return a is True or a == "muet"
+ def abonne(qui):
+-    """True seulement si Instagram le dit clairement. False : pas abonne. None : on ne sait pas (jamais ecrit, panne), donc pas d'envoi."""
++    """True : abonne. False : pas abonne. "muet" : Instagram refuse de le dire (code 230). None : panne, donc pas d'envoi."""
+     try: v = call(qui, fields="is_user_follow_business").get("is_user_follow_business")
+     except RuntimeError as x:
+         c = re.search(r'"code"\s*:\s*(\d+)', str(x)); c = int(c[1]) if c else 0
+         if c in (4, 17, 32, 190, 613) or 80000 <= c < 80100: raise Arret(f"code {c}") from None
+-        return None
++        return "muet" if c == 230 else None
+     except Exception: return None
+     return v if v is True or v is False else None
+ def inviter(dest, texte, g):
+@@ -184,7 +185,7 @@ def commentaires(G, apply, now, vus=None):
+             if n >= PLAFOND: attente += 1; continue
+             if not (l := lien_pdf(d)): print("PDF PAS EN LIGNE, commentaire gardé pour plus tard :", d["mot"]); attente += 1; continue
+             n += 1; servis.append(c)
+-            i = (c.get("from") or {}).get("id"); ok = bool(i) and abonne(i) is True
++            i = (c.get("from") or {}).get("id"); ok = bool(i) and donne(abonne(i))
+             if not apply: print("SIMULATION : commentaire →", d["mot"], "" if ok else "(abonnement pas confirmé : invitation, sans le guide)"); continue
+             P = MERCI if ok else ECRIT; public = choix(P, c["id"]); dest = {"comment_id": c["id"]}
+             try: message(dest, text=avec(phrase(d, c["id"]), l)) if ok else inviter(dest, choix(TEXTES["confirmer"], c["id"]), d); print("ENVOYÉ : commentaire →", d["mot"], "" if ok else "(invitation)")
+@@ -211,7 +212,7 @@ def analyse(C, G):
+ def livrer(C, g, avec_texte, apply):
+     if not lien_pdf(g): print("PDF PAS EN LIGNE :", g["mot"], ": message laissé à une personne"); return False
+     qui = C[-1]["from"]["id"]; a = abonne(qui)
+-    if a is not True:
++    if not donne(a):
+         d = next((m for m in reversed(C) if nous(m)), {})
+         if a is None and parmi(d, g, [A_CONFIRMER], TEXTES["confirmer"], TEXTES["patienter"]): print("ABONNEMENT INVÉRIFIABLE :", g["mot"], ": message laissé à une personne, ne pas envoyer le guide"); return False
+         if not apply: print("SIMULATION : message →", g["mot"], "pas abonné : invitation" if a is False else "pas abonné ou inconnu : invitation"); return True
+diff --git a/instagram/test_envois.py b/instagram/test_envois.py
+index 35fcc2c..c4a5c8b 100644
+--- a/instagram/test_envois.py
++++ b/instagram/test_envois.py
+@@ -118,9 +118,12 @@ class Abonnes(Base):
+     def rien_de_secret(s): x = json.dumps(s.prives(), ensure_ascii=False); s.assertNotIn(".pdf", x); s.assertNotIn("drive.google", x); s.assertNotIn("jour 1", x); s.assertNotIn("attachment", x)
+     def bouton(s, m): return [q["title"] for q in m.get("quick_replies", [])]
+     def test_message_pas_abonne(s):
+-        for x in (False, None, "true", 1, CONSENTEMENT, TimeoutError(), RuntimeError("Meta 500 : ")):
++        for x in (False, None, "true", 1, TimeoutError(), RuntimeError("Meta 500 : ")):
+             s.posts.clear(); E.TENTES.unlink(missing_ok=True); s.suit = x; s.conv = [[msg("1", "SEMAINE")]]; E.messages(s.G, True)
+             s.assertEqual(len(s.prives()), 1, x); s.rien_de_secret(); s.assertEqual(s.bouton(s.prives()[0]), ["SEMAINE"])
++    def test_instagram_ne_dit_rien(s):
++        """Decision du proprietaire, 27/12/2026 : code 230, le guide part, en message comme en commentaire."""
++        s.suit = CONSENTEMENT; s.conv = [[msg("1", "SEMAINE")]]; s.C = [com("7", "SEMAINE", "7")]; E.passage(True, N); s.assertEqual(len(s.prives()), 3); s.assertTrue(s.prives()[0]["text"].endswith(SUITE)); s.assertIn("attachment", s.prives()[2]); s.assertIn(s.publics()[0], E.MERCI)
+     def test_message_abonne(s): s.conv = [[msg("1", "SEMAINE")]]; E.messages(s.G, True); s.assertIn("attachment", s.prives()[1])
+     def test_bouton_apres_abonnement(s):
+         i = msg("2", E.PAS_ABONNE.format(mot="SEMAINE"), "nous")
+@@ -130,7 +133,7 @@ class Abonnes(Base):
+         s.suit = False; s.conv = [[msg("1", "SEMAINE"), msg("2", E.PAS_ABONNE.format(mot="SEMAINE"), "nous"), msg("3", "Envoyer SEMAINE")]]; E.messages(s.G, True); s.assertIn(s.prives()[0]["text"], [x.format(mot="SEMAINE") for x in E.TEXTES["toujours_pas"]]); s.rien_de_secret()
+         E.messages(s.G, True); s.assertEqual(len(s.posts), 1)
+     def test_inconnu_deux_fois(s):
+-        s.suit = CONSENTEMENT; s.conv = [[msg("1", "SEMAINE"), msg("2", E.A_CONFIRMER.format(mot="SEMAINE"), "nous"), msg("3", "Envoyer SEMAINE")]]; s.assertEqual(E.messages(s.G, True), 0); s.assertEqual(s.posts, []); s.assertIn("une personne", s.sortie.getvalue())
++        s.suit = TimeoutError(); s.conv = [[msg("1", "SEMAINE"), msg("2", E.A_CONFIRMER.format(mot="SEMAINE"), "nous"), msg("3", "Envoyer SEMAINE")]]; s.assertEqual(E.messages(s.G, True), 0); s.assertEqual(s.posts, []); s.assertIn("une personne", s.sortie.getvalue())
+     def test_limite_reprise(s):
+         """Limite d'Instagram au premier envoi : rien n'est parti, la demande est reprise au passage suivant."""
+         for suit in (True, False):
+@@ -140,7 +143,7 @@ class Abonnes(Base):
+     def test_limite(s): s.suit = RuntimeError('Meta 400 : {"error":{"code":613}}'); s.conv = [[msg("1", "SEMAINE")]]; s.assertRaises(E.Arret, E.messages, s.G, True); s.assertEqual(s.posts, [])
+     def test_a_la_main(s): s.suit = False; s.conv = [[msg("1", "tu as un truc pour des enfants ?")]]; E.main(["guide", "1", "FAMILLE", "--apply"]); s.assertEqual(len(s.prives()), 1); s.rien_de_secret()
+     def test_commentaire(s):
+-        for x in (False, CONSENTEMENT):
++        for x in (False, TimeoutError()):
+             s.posts.clear(); E.TENTES.unlink(missing_ok=True); s.suit = x; s.C = [com("1", "SEMAINE")]; s.assertEqual(E.commentaires(s.G, True, N).envoyes, 1)
+             s.assertEqual(len(s.prives()), 1); s.rien_de_secret(); s.assertEqual(s.bouton(s.prives()[0]), ["SEMAINE"]); s.assertIn(s.publics()[0], E.ECRIT)
+     def test_commentaire_bouton_refuse(s):
