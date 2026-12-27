@@ -70,7 +70,8 @@ class Commentaires(Base):
     def test_une_fois_par_personne(s): s.C = [com("1", "SEMAINE", h=1.05), com("2", "semaine")]; s.assertEqual(s.go().envoyes, 1); s.go(); s.assertEqual(len(s.prives()), 1)
     def test_deux_commentaires_espaces(s): s.C = [com("1", "SEMAINE", h=3, rep=[NOUS]), com("2", "semaine")]; s.assertEqual(s.go().envoyes, 1); s.assertEqual([c for c, _ in s.posts if c.endswith("replies")], ["2/replies"])
     def test_emoji(s):
-        s.P[0]["caption"] = "Commente SEMAINE ou un emoji"; s.C = [com("1", "😍", "1"), com("2", "👍🏽❤️", "2"), com("3", "😡", "3"), com("4", "😍 combien ?", "4")]; s.go(); s.assertEqual(len(s.publics()), 2)
+        s.P[0]["caption"] = "Commente SEMAINE ou un emoji"; s.C = [com("1", "😍", "1"), com("2", "👍🏽❤️", "2"), com("3", "😡", "3"), com("4", "😍 combien ?", "4")]; s.go(); s.assertEqual(len(s.publics()), 3)
+        s.C.append(com("5", "On arrive en mai", "1")); s.go(); s.assertEqual(len(s.publics()), 3)
     def test_emoji_ancienne_publication(s): s.C = [com("1", "😍")]; s.go(); s.assertEqual(s.posts, [])
     def test_autre_publication(s): s.P[0]["caption"] = "Une semaine à Djerba"; s.C = [com("1", "SEMAINE")]; s.go(); s.assertEqual(s.posts, [])
     def test_publication_ancienne(s): s.P[0]["timestamp"] = T(24 * 31); s.C = [com("1", "SEMAINE")]; s.go(); s.assertEqual(s.posts, [])

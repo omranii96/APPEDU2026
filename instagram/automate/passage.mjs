@@ -76,17 +76,18 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
     const vieux = 30 * 24 * H, delai = (6 * 24 + 20) * H, qui = c => c.from?.id || c.username;
     const P = await pages(`${R.COMPTE}/media`, D => maintenant - quand(D.at(-1).timestamp) < vieux, 3, { fields: "id,caption,timestamp,comments_count", limit: 50 });
     for (const p of P) {
-      const g = R.annonce(p.caption, G), emojis = R.emojiAccepte(p.caption);
+      const g = R.annonce(p.caption, G), libre = R.ouvert(p.caption);
       if (!g || maintenant - quand(p.timestamp) > vieux || !p.comments_count) continue;
       const vu = await memoire.lit(`lus:${p.id}`); if (vu?.n === p.comments_count && vu.fini && !(vu.reprendre <= maintenant)) continue;
       const C = await pages(`${p.id}/comments`, D => D.some(c => maintenant - quand(c.timestamp) < delai), 6, { fields: "id,text,timestamp,from,username,replies.limit(50){id,username,from}", limit: 50 });
       const repondu = c => (c.replies?.data || []).some(R.nous), servis = []; let simule = false, reprendre;
       for (const c of C) if (repondu(c) || await memoire.lit(`fait:c${c.id}`)) servis.push(c);
-      const double = (c, d) => servis.some(s => s.id === c.id || qui(s) === qui(c) && Math.abs(quand(s.timestamp) - quand(c.timestamp)) < DOUBLON && R.demande(s.text, g, G, emojis)?.cle === d.cle);
+      // Un commentaire libre (sans le mot) ne compte qu'une fois par personne et par publication : elle peut ensuite discuter sans recevoir le guide a chaque phrase.
+      const double = (c, d) => servis.some(s => s.id === c.id || qui(s) === qui(c) && !R.demande(c.text, g, G) || qui(s) === qui(c) && Math.abs(quand(s.timestamp) - quand(c.timestamp)) < DOUBLON && R.demande(s.text, g, G, libre)?.cle === d.cle);
       for (const c of C.sort((x, y) => quand(x.timestamp) - quand(y.timestamp))) {
         if (R.nous(c) || !qui(c) || servis.some(s => s.id === c.id) || maintenant - quand(c.timestamp) > delai) continue;
-        if (R.robot(c.text) || emojis && R.fache(c.text)) { if (!await memoire.lit(`fait:l${c.id}`)) { await memoire.ecrit(`fait:l${c.id}`, maintenant); dire("À LIRE commentaire", ": une personne doit répondre"); } continue; }
-        const d = R.demande(c.text, g, G, emojis); if (!d || double(c, d)) continue;
+        if (R.robot(c.text) || libre && R.fache(c.text)) { if (!await memoire.lit(`fait:l${c.id}`)) { await memoire.ecrit(`fait:l${c.id}`, maintenant); dire("À LIRE commentaire", ": une personne doit répondre"); } continue; }
+        const d = R.demande(c.text, g, G, libre); if (!d || double(c, d)) continue;
         servis.push(c); const cree = quand(c.timestamp), revoir = () => { const q = maintenant + pause(maintenant - cree); reprendre = Math.min(reprendre ?? q, q); };
         if (await enPause("c" + c.id, cree)) { revoir(); continue; }
         await place(4); const ab = c.from?.id ? await abonne(c.from.id) : null;
@@ -101,6 +102,7 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
         }
         await compter("c" + c.id, ab, parti);
         try { await meta(`${c.id}/replies`, { message: await tirer(L, d, p.id, c.id) }, true); } catch (x) { dire("réponse publique non posée", x.message); if (x instanceof Arret) throw x; }
+        if (libre && /\?/.test(c.text || "")) dire("À LIRE commentaire", ": une question sous un guide, une personne peut compléter");
       }
       // Instagram compte parfois un commentaire avant de le montrer : on relit pendant 2 minutes avant de tenir la publication pour lue
       if (!simule) { const depuis = vu?.n === p.comments_count ? vu.depuis : maintenant; await memoire.ecrit(`lus:${p.id}`, { n: p.comments_count, depuis, fini: maintenant - depuis >= 120e3, reprendre }); }

@@ -51,11 +51,12 @@ export function seul(texte, G) {
   const L = colle(mots(texte), G), reste = L.filter(m => !POLI.has(m) || a(G, m));
   return L.length > 9 || new Set(reste).size !== 1 ? null : cherche(reste, G);
 }
-// « Commente FAMILLE ou un emoji » : sous ces publications seulement, un commentaire fait d'emojis vaut le mot. Jamais en message prive.
-export const emojiAccepte = legende => /\bou (?:un|n importe quel) emoji\b/.test(mots(legende).join(" "));
+// « Commente FAMILLE, un emoji ou ce que tu veux » : sous ces publications seulement, tout commentaire vaut le mot (proprietaire, 27/12/2026). Sauf : question « robot ? » et emoji fache, qu'une personne lit.
+const OUVERT = /\b(?:(?:un|n importe quel|l) emojis?|n importe quels? (?:emojis?|mots?|commentaires?)|n importe quoi|(?:tu|vous) (?:veux|voulez))\b/;
+export const ouvert = legende => { const L = mots(legende); return L.some((m, i) => (m === "commente" || m === "commentez") && OUVERT.test(L.slice(i + 1, i + 14).join(" "))); };
 export const queEmojis = t => /\p{So}/u.test(t || "") && !/[\p{L}\p{N}]/u.test(t);
 export const fache = t => queEmojis(t) && /[😠😡🤬👎🤮🤢💩🖕]/u.test(t);   // une personne lit, rien ne part
-export const demande = (texte, g, G, emojis = false) => emojis && queEmojis(texte) && !fache(texte) ? g : robot(texte) ? null : colle(mots(texte), G).some(m => proche(m, g.cle) && (m === g.cle || !a(G, m))) ? g : seul(texte, G);
+export const demande = (texte, g, G, libre = false) => robot(texte) || fache(texte) ? null : (colle(mots(texte), G).some(m => proche(m, g.cle) && (m === g.cle || !a(G, m))) ? g : seul(texte, G)) || (libre ? g : null);
 export const ditOui = t => { const L = mots(t); return L.length > 0 && L.length <= 6 && L.some(m => OUI.has(m)) && L.every(m => AVEC_OUI.has(m)); };
 export const nous = o => (o.from || {}).id === COMPTE || o.username === NOM || (o.from || {}).username === NOM;
 export function invitation(m, G) {

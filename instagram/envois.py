@@ -83,15 +83,16 @@ def colle(L, G):
         if R and R[-1] + m in G: R[-1] += m
         else: R.append(m)
     return R
-def emoji_accepte(legende): return bool(re.search(r"\bou (?:un|n importe quel) emoji\b", " ".join(mots(legende))))   # « Commente FAMILLE ou un emoji »
+def ouvert(legende):
+    """« Commente FAMILLE, un emoji ou ce que tu veux » : sous cette publication, tout commentaire vaut le mot."""
+    L = mots(legende); return any(m in ("commente", "commentez") and re.search(r"\b(?:(?:un|n importe quel|l) emojis?|n importe quels? (?:emojis?|mots?|commentaires?)|n importe quoi|(?:tu|vous) (?:veux|voulez))\b", " ".join(L[i + 1:i + 14])) for i, m in enumerate(L))
 def que_emojis(t): K = [unicodedata.category(x) for x in t or ""]; return "So" in K and not any(k[0] in "LN" for k in K)
 def fache(t): return que_emojis(t) and bool(set(t) & set("😠😡🤬👎🤮🤢💩🖕"))
-def demande_commentaire(texte, g, G, emojis=False):
-    if emojis and que_emojis(texte) and not fache(texte): return g
+def demande_commentaire(texte, g, G, libre=False):
     L = colle(mots(texte), G)
-    if ROBOT & set(L): return None
+    if ROBOT & set(L) or fache(texte): return None
     if any(proche(m, g["cle"]) and (m == g["cle"] or m not in G) for m in L): return g
-    return seul(texte, G)   # « FAMILLE » ecrit sous la publication SEMAINE
+    return seul(texte, G) or (g if libre else None)   # « FAMILLE » ecrit sous la publication SEMAINE
 def seul(texte, G):
     """Le mot du guide, avec au plus des mots de politesse : « SEMAINE svp ». Une vraie phrase (« on a passe une semaine ») revient None : a une personne d'y repondre."""
     L = colle(mots(texte), G); reste = [m for m in L if m not in POLI or m in G]
@@ -177,14 +178,14 @@ def commentaires(G, apply, now, vus=None):
     n = reste = 0; deja = tentes(); vus = {} if vus is None else vus
     P = pages(f"{ACCOUNT}/media", lambda D: now - M.quand(D[-1]["timestamp"]) < AGE_PUB, 4, fields="id,caption,timestamp,comments_count", limit=50)
     for p in P:
-        g = annonce(p.get("caption"), G); emojis = emoji_accepte(p.get("caption"))
+        g = annonce(p.get("caption"), G); libre = ouvert(p.get("caption"))
         if not g or now - M.quand(p["timestamp"]) > AGE_PUB or not p.get("comments_count") or vus.get(p["id"]) == p["comments_count"]: continue
         C = pages(f"{p['id']}/comments", lambda D: any(now - M.quand(c["timestamp"]) < AGE_COM for c in D), 20, fields="id,text,timestamp,from,username,replies.limit(50){id,username,from}", limit=50)
         qui = lambda c: (c.get("from") or {}).get("id") or c.get("username"); servis = [c for c in C if c["id"] in deja or any(nous(r) for r in c.get("replies", {}).get("data", []))]; attente = 0
-        double = lambda c, d: any(qui(s) == qui(c) and abs(M.quand(s["timestamp"]) - M.quand(c["timestamp"])) < DOUBLON and (demande_commentaire(s.get("text"), g, G, emojis) or {}).get("cle") == d["cle"] for s in servis)   # meme personne, meme mot, dans les 5 minutes
+        double = lambda c, d: any(qui(s) == qui(c) and (not demande_commentaire(c.get("text"), g, G) or abs(M.quand(s["timestamp"]) - M.quand(c["timestamp"])) < DOUBLON and (demande_commentaire(s.get("text"), g, G, libre) or {}).get("cle") == d["cle"]) for s in servis)   # meme personne, meme mot, dans les 5 minutes
         for c in sorted(C, key=lambda c: c["timestamp"]):
             if nous(c) or any(nous(r) for r in c.get("replies", {}).get("data", [])) or c["id"] in deja or now - M.quand(c["timestamp"]) > AGE_COM: continue
-            if not (d := demande_commentaire(c.get("text"), g, G, emojis)) or double(c, d): continue
+            if not (d := demande_commentaire(c.get("text"), g, G, libre)) or double(c, d): continue
             if n >= PLAFOND: attente += 1; continue
             if not (l := lien_pdf(d)): print("PDF PAS EN LIGNE, commentaire gardé pour plus tard :", d["mot"]); attente += 1; continue
             n += 1; servis.append(c)
