@@ -3,7 +3,7 @@
   python3 envois.py guide ID_MESSAGE MOT [--apply]    envoie un guide a la main, a quelqu'un qui l'a demande dans une phrase
 Guides : guides/guides.json (mot, reponse, pdf, lien) et guides/pdf/. Ce depot est public : aucun nom, message ou identifiant n'y est ecrit, et rien de tel n'est affiche.
 Regles d'Instagram : une seule reponse privee par commentaire, dans les 7 jours, en texte (le lien du PDF y est) ; le PDF en piece jointe part quand la personne a ecrit, dans les 24 h.
-Abonnes seulement (proprietaire, 27/12/2026) : ni PDF, ni lien, ni resume du guide sans un « oui » clair d'Instagram. Sinon une invitation avec un bouton « Envoyer MOT », et tout est reverifie au clic. Pas de reponse claire = pas d'envoi.
+Abonnes seulement (proprietaire, 27/12/2026) : ni PDF, ni lien, ni resume du guide sans un « oui » clair d'Instagram. Sinon une invitation avec un bouton « MOT », et tout est reverifie au clic. Pas de reponse claire = pas d'envoi.
 Memoire : notre reponse publique sous le commentaire. Un commentaire qui en a une n'est plus jamais traite."""
 import argparse, fcntl, json, re, sys, time, unicodedata, urllib.error, urllib.request, zlib
 from collections import namedtuple
@@ -19,7 +19,7 @@ PLAFOND = 40; PAUSE = 1.0; AGE_PUB = timedelta(days=30); AGE_COM = timedelta(day
 TON_PDF = "Ton PDF : "
 MERCI = ("C'est envoyé, regarde tes messages 📩", "C'est parti, regarde tes messages 🌴", "Voilà, c'est dans tes messages ☀️")
 ECRIT = ("On t'a écrit, regarde tes messages 📩", "Regarde tes messages, on t'explique 🌴", "C'est dans tes messages ☀️")
-BOUTON = "Envoyer {mot}"   # 20 caracteres au plus (Instagram) ; le clic arrive comme un message ordinaire
+BOUTON = "{mot}"   # 20 caracteres au plus (Instagram) ; le clic envoie exactement ce texte, comme un message ordinaire
 A_CONFIRMER = "Ton guide {mot} est prêt, il est réservé aux abonnés de @visitedjerba 😊 Pour le recevoir, touche le bouton ou écris-nous {mot}"
 PAS_ABONNE = "Ce guide est réservé aux abonnés 😊 Abonne-toi à @visitedjerba, puis touche le bouton ou écris-nous {mot}, et on te l'envoie"
 TOUJOURS_PAS = "On ne voit pas encore ton abonnement. Ouvre le profil @visitedjerba, touche Suivre, puis le bouton ici ou écris-nous {mot}"

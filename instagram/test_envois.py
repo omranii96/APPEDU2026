@@ -114,7 +114,7 @@ class Abonnes(Base):
     def test_message_pas_abonne(s):
         for x in (False, None, "true", 1, CONSENTEMENT, TimeoutError(), RuntimeError("Meta 500 : ")):
             s.posts.clear(); E.TENTES.unlink(missing_ok=True); s.suit = x; s.conv = [[msg("1", "SEMAINE")]]; E.messages(s.G, True)
-            s.assertEqual(len(s.prives()), 1, x); s.rien_de_secret(); s.assertEqual(s.bouton(s.prives()[0]), ["Envoyer SEMAINE"])
+            s.assertEqual(len(s.prives()), 1, x); s.rien_de_secret(); s.assertEqual(s.bouton(s.prives()[0]), ["SEMAINE"])
     def test_message_abonne(s): s.conv = [[msg("1", "SEMAINE")]]; E.messages(s.G, True); s.assertIn("attachment", s.prives()[1])
     def test_bouton_apres_abonnement(s):
         i = msg("2", E.PAS_ABONNE.format(mot="SEMAINE"), "nous")
@@ -130,7 +130,7 @@ class Abonnes(Base):
     def test_commentaire(s):
         for x in (False, CONSENTEMENT):
             s.posts.clear(); E.TENTES.unlink(missing_ok=True); s.suit = x; s.C = [com("1", "SEMAINE")]; s.assertEqual(E.commentaires(s.G, True, N).envoyes, 1)
-            s.assertEqual(len(s.prives()), 1); s.rien_de_secret(); s.assertEqual(s.bouton(s.prives()[0]), ["Envoyer SEMAINE"]); s.assertIn(s.publics()[0], E.ECRIT)
+            s.assertEqual(len(s.prives()), 1); s.rien_de_secret(); s.assertEqual(s.bouton(s.prives()[0]), ["SEMAINE"]); s.assertIn(s.publics()[0], E.ECRIT)
     def test_commentaire_bouton_refuse(s):
         s.suit = False; s.C = [com("1", "SEMAINE")]; s.err = {"quick_replies": RuntimeError('Meta 400 : {"error":{"code":100}}')}; E.commentaires(s.G, True, N); s.assertEqual(s.prives()[-1], {"text": E.A_CONFIRMER.format(mot="SEMAINE")}); s.assertEqual(len(s.prives()), 2); s.assertIn(s.publics()[0], E.ECRIT)
     def test_simulation(s): s.suit = False; s.conv = [[msg("1", "SEMAINE")]]; E.messages(s.G, False); s.assertEqual(s.posts, []); s.assertIn("pas abonn", s.sortie.getvalue())
