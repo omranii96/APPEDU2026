@@ -68,5 +68,5 @@ def main(ph, pdfs, sortie, cles):
             for i, x in enumerate(ouvre(m, M, v), 1): Path(h, f"{m}-envie-{i}.html").write_text(x, "utf-8")
         subprocess.run(["node", str(I_ / "quotidien/rendu.js"), h, str(out), "1350"], check=True)
         for f in Path(h).glob("*.html"): i = out / (f.stem + ".jpg"); im = Image.open(i).convert("RGB"); c = im.getpixel((8, 60)); assert im.size == (1080, 1350) and not (c[0] > 230 and c[1] < 40 and c[2] > 230), i.name; im.save(i, quality=88, optimize=True)
-    L = "".join(f"\n== {m}\n\nLégende\n{g['l']}\n\n{g['t']}\n\nCommentaire à épingler\n{g['e']}\n" for m, g in C.items()); assert "—" not in L; (ICI / "conversion.txt").write_text("Publications qui donnent envie de commenter. À valider avant toute mise en ligne.\n" + L, "utf-8")
+    L = "".join(f"\n== {m}\n\nLégende\n{g['l']}\n\n{g['t']}\n\nCommentaire à épingler\n{g['e']}\n" for m, g in C.items()); assert "—" not in L; (ICI / "conversion.txt").write_text("Publications qui donnent envie de commenter. Validées par le propriétaire le 27/12/2026. À publier seulement après un essai réel de commentaire réussi.\n" + L, "utf-8")
 main(a_[1], a_[2], a_[3], a_[4:])
