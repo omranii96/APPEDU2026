@@ -1,0 +1,36 @@
+"""L'automate (JavaScript) et envois.py (Python) doivent prendre les memes decisions, et donnees.json suivre les guides."""
+import json, random, subprocess, sys, unittest
+from pathlib import Path
+ICI = Path(__file__).resolve().parent; sys.path[:0] = [str(ICI), str(ICI.parent)]
+import envois as E, preparer
+JS = """import * as R from "./regles.mjs"; import fs from "node:fs"; const {D,jour,T,C}=JSON.parse(fs.readFileSync(0)); const G=R.guides(D,jour), k=g=>g?g.cle:null;
+console.log(JSON.stringify({G:Object.fromEntries(Object.entries(G).map(([c,g])=>[c,[g.mot,g.reponse]])),T:T.map(t=>[R.mots(t),k(R.annonce(t,G)),k(R.seul(t,G)),k(R.demande(t,G.semaine,G)),R.ditOui(t)]),C:C.map(c=>{const r=R.analyse(c,G);return r?[r.g.cle,r.avecTexte]:null})}))"""
+class Parite(unittest.TestCase):
+    def test_donnees_a_jour(s): s.assertEqual(json.loads((ICI / "donnees.json").read_text("utf-8")), preparer.donnees())
+    def test_textes(s):
+        t = (ICI / "regles.mjs").read_text("utf-8")
+        for x in (*E.MERCI, *E.ECRIT, E.A_CONFIRMER, E.PAS_ABONNE, E.TOUJOURS_PAS, E.DOUTE, E.REFUS, E.PERIME, E.TON_PDF): s.assertIn(json.dumps(x, ensure_ascii=False), t)
+    def test_memes_decisions(s):
+        from datetime import datetime, timedelta, timezone
+        G = E.guides(); r = random.Random(7); L = list(G); g0 = [g["mot"] for g in G.values()]
+        V = sorted(E.FAIT) + g0 * 3 + ["Désert", "houmt souk", "trois jours", "c’est", "pas", "non", "combien", "Commente", "commentez le mot", "🙏", "!", "œuf", "une", "passé", "ENFANT", "Été"]
+        def faute(m): i = r.randrange(len(m)); return r.choice((m[:i] + m[i + 1:], m[:i] + "x" + m[i:], m[:i] + "z" + m[i + 1:], m[:i] + m[i + 1:i + 2] + m[i:i + 1] + m[i + 2:]))
+        phrase = lambda: " ".join(faute(m) if r.random() < .15 else m for m in r.choices(V, k=r.randint(0, 6)))
+        T = ["", "on a passé une semaine", "SEMAINE svp 🙏", "Commente le mot DÉSERT"] + g0 + [phrase() for _ in range(4000)]
+        nous = {"id": E.ACCOUNT}; eux = {"id": "9"}
+        def conv():
+            C = []
+            for _ in range(r.randint(1, 5)):
+                g = G[r.choice(L[:4])]
+                if r.random() < .45: C.append({"from": nous, "message": r.choice((g["reponse"], E.avec(g["reponse"], "u"), E.TON_PDF + "u", "", "Bonjour !", *(t.format(mot=g["mot"]) for t in (E.PAS_ABONNE, E.TOUJOURS_PAS, E.A_CONFIRMER))))}); r.random() < .2 and C[-1].update(attachments={"data": [1]})
+                else: C.append({"from": eux, "message": r.choice((g["mot"], g["mot"], "oui", "ok merci", "c'est fait", "je suis abonnée", "je ne suis pas abonné", "", phrase()))})
+            return C
+        C = [conv() for _ in range(6000)]; k = lambda g: g["cle"] if g else None
+        D = preparer.donnees(); jour = str((datetime.now(timezone.utc) + timedelta(hours=1)).date())
+        q = subprocess.run(["node", "--input-type=module", "-e", JS], cwd=ICI, input=json.dumps(dict(D=D, jour=jour, T=T, C=C)), capture_output=True, text=True); s.assertEqual(q.returncode, 0, q.stderr[-800:]); J = json.loads(q.stdout)
+        s.assertEqual(J["G"], {c: [g["mot"], g["reponse"]] for c, g in G.items()})
+        for t, j in zip(T, J["T"], strict=True): s.assertEqual(j, [E.mots(t), k(E.annonce(t, G)), k(E.seul(t, G)), k(E.demande_commentaire(t, G["semaine"], G)), E.dit_oui(t)], t)
+        P = [(a := E.analyse(c, G)) and [a[0]["cle"], a[1]] for c in C]
+        for c, j, p in zip(C, J["C"], P, strict=True): s.assertEqual(j, p, c)
+        s.assertGreater(sum(p is not None for p in P), 800)
+if __name__ == "__main__": unittest.main()

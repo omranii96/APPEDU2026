@@ -1,0 +1,100 @@
+// Un passage : lit les commentaires et les messages, envoie les guides demandes. Abonnes confirmes seulement.
+// memoire : { lit(k), ecrit(k, v), oublie(k) } ; appel : fetch ; rien de personnel n'est affiche ni garde (identifiants de messages seulement).
+import * as R from "./regles.mjs";
+const API = "https://graph.facebook.com/v26.0", H = 3600e3;
+export const PLAFOND_APPELS = 40;   // offre gratuite : 50 appels par passage
+class Arret extends Error {} class Refuse extends Error {} class Incertain extends Error {} class Plein extends Error {}
+const LIMITE = c => [4, 17, 32, 190, 341, 368, 613].includes(c) || (c >= 80000 && c < 80100);
+const quand = s => Date.parse(s.replace(/\+0000$/, "Z")), choix = (L, id) => L[[...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % L.length];
+export async function passage({ jeton, donnees, memoire, appel, actif, maintenant = Date.now(), pause = 1000 }) {
+  let appels = 0; const journal = [], dire = (...x) => journal.push(x.join(" "));
+  const G = R.guides(donnees, new Date(maintenant + H).toISOString().slice(0, 10));
+  async function meta(chemin, params, post = false) {
+    if (++appels > PLAFOND_APPELS) throw new Plein("suite au prochain passage");
+    const p = new URLSearchParams(params); let r, d;
+    try { r = await appel(`${API}/${chemin}${post ? "" : "?" + p}`, { method: post ? "POST" : "GET", headers: { Authorization: `Bearer ${jeton}` }, ...(post ? { body: p } : {}) }); d = await r.json(); }
+    catch (x) { throw new Incertain(x.name || "reseau"); }
+    if (r.ok) return d;
+    const c = d?.error?.code || 0;
+    if (LIMITE(c) || r.status === 429) throw new Arret(`code ${c}`);
+    if (r.status >= 500 || c === 1 || c === 2) throw new Incertain(`code ${c}`);
+    throw new Refuse(`code ${c}`);
+  }
+  const message = (dest, m) => meta(`${R.COMPTE}/messages`, { recipient: JSON.stringify(dest), message: JSON.stringify(m) }, true);
+  const abonne = async id => {
+    try { const v = (await meta(id, { fields: "is_user_follow_business" })).is_user_follow_business; return typeof v === "boolean" ? v : null; }
+    catch (x) { if (x instanceof Arret || x instanceof Plein) throw x; return null; }
+  };
+  const place = n => { if (appels + n > PLAFOND_APPELS) throw new Plein("suite au prochain passage"); };   // jamais un envoi coupe en deux
+  async function inviter(dest, texte, g) {
+    const text = R.dit(texte, g);
+    try { return await message(dest, { text, quick_replies: [{ content_type: "text", title: g.mot, payload: g.mot }] }); }
+    catch (x) { if (!(x instanceof Refuse)) throw x; return message(dest, { text }); }
+  }
+  async function pages(chemin, garder, maxi, params) {
+    let L = [], p = params;
+    for (let n = 0; n < maxi; n++) {
+      const r = await meta(chemin, p), D = r.data || [], after = r.paging?.cursors?.after; L = L.concat(D);
+      if (!D.length || !after || !r.paging.next || !garder(D)) break;
+      p = { ...params, after };
+    }
+    return L;
+  }
+  async function commentaires() {
+    const vieux = 30 * 24 * H, delai = (6 * 24 + 20) * H, qui = c => c.from?.id || c.username;
+    const P = await pages(`${R.COMPTE}/media`, D => maintenant - quand(D.at(-1).timestamp) < vieux, 3, { fields: "id,caption,timestamp,comments_count", limit: 50 });
+    for (const p of P) {
+      const g = R.annonce(p.caption, G);
+      if (!g || maintenant - quand(p.timestamp) > vieux || !p.comments_count || await memoire.lit(`vus:${p.id}`) === p.comments_count) continue;
+      const C = await pages(`${p.id}/comments`, D => D.some(c => maintenant - quand(c.timestamp) < delai), 6, { fields: "id,text,timestamp,from,username,replies.limit(50){id,username,from}", limit: 50 });
+      const repondu = c => (c.replies?.data || []).some(R.nous), faits = new Set(); let simule = false;
+      for (const c of C) if (repondu(c) || await memoire.lit(`fait:c${c.id}`)) faits.add(qui(c));
+      for (const c of C.sort((x, y) => quand(x.timestamp) - quand(y.timestamp))) {
+        if (R.nous(c) || !qui(c) || faits.has(qui(c)) || maintenant - quand(c.timestamp) > delai) continue;
+        const d = R.demande(c.text, g, G); if (!d) continue;
+        faits.add(qui(c)); place(4);
+        const ok = !!c.from?.id && await abonne(c.from.id) === true, dest = { comment_id: c.id };
+        if (!actif) { dire("SIMULATION commentaire", d.mot, ok ? "guide" : "invitation"); simule = true; continue; }
+        let mot = choix(ok ? R.MERCI : R.ECRIT, c.id); await memoire.ecrit(`fait:c${c.id}`, maintenant);
+        try { if (ok) await message(dest, { text: `${d.reponse}\n\n${R.TON_PDF}${d.url}` }); else await inviter(dest, R.A_CONFIRMER, d); dire("ENVOYÉ commentaire", d.mot, ok ? "guide" : "invitation"); }
+        catch (x) {
+          if (x instanceof Arret) { await memoire.oublie(`fait:c${c.id}`); throw x; }
+          mot = R.dit(x instanceof Refuse ? R.REFUS : R.DOUTE, d); dire(x instanceof Refuse ? "REFUSÉ" : "INCERTAIN", "commentaire", d.mot, x.message);
+        }
+        try { await meta(`${c.id}/replies`, { message: mot }, true); } catch (x) { dire("réponse publique non posée", x.message); if (x instanceof Arret) throw x; }
+      }
+      if (!simule) await memoire.ecrit(`vus:${p.id}`, p.comments_count);
+    }
+  }
+  async function livrer(C, g, avecTexte) {
+    const der = C.at(-1), id = der.from.id, cle = `fait:m${der.id}`; if (await memoire.lit(cle)) return;
+    place(4); const ab = await abonne(id), prec = C.findLast(R.nous)?.message || "";
+    if (ab !== true && ab === null && prec === R.dit(R.A_CONFIRMER, g)) { await memoire.ecrit(cle, maintenant); dire("ABONNEMENT INVÉRIFIABLE", g.mot, ": laissé à une personne"); return; }
+    if (!actif) { dire("SIMULATION message", g.mot, ab === true ? "guide" : "invitation"); return; }
+    await memoire.ecrit(cle, maintenant); let parti = false;
+    try {
+      if (ab !== true) {
+        await inviter({ id }, ab === null ? R.A_CONFIRMER : [R.PAS_ABONNE, R.TOUJOURS_PAS].some(t => prec === R.dit(t, g)) ? R.TOUJOURS_PAS : R.PAS_ABONNE, g); dire("INVITATION", g.mot); return;
+      }
+      if (avecTexte) { await message({ id }, { text: g.reponse }); parti = true; await new Promise(r => setTimeout(r, pause)); }
+      try { await message({ id }, { attachment: { type: "file", payload: { url: g.url } } }); }
+      catch (x) { if (!(x instanceof Refuse)) throw x; await message({ id }, { text: R.TON_PDF + g.url }); }
+      dire("ENVOYÉ message", g.mot);
+    } catch (x) {
+      if (x instanceof Arret && !parti) await memoire.oublie(cle);
+      dire("PAS PARTI EN ENTIER", g.mot, x.constructor.name, x.message); if (x instanceof Arret) throw x;
+    }
+  }
+  async function messages() {
+    const L = await pages(`${R.COMPTE}/conversations`, D => D.at(-1).updated_time && maintenant - quand(D.at(-1).updated_time) < 24 * H, 4, { platform: "instagram", fields: "id,updated_time,messages.limit(12){id,created_time,from,message,attachments}", limit: 25 });
+    for (const c of L) {
+      const C = (c.messages?.data || []).sort((x, y) => quand(x.created_time) - quand(y.created_time)), der = C.at(-1);
+      if (!der || R.nous(der) || maintenant - quand(der.created_time) > 23.5 * H) continue;
+      const r = R.analyse(C, G); if (r) await livrer(C, r.g, r.avecTexte);
+    }
+  }
+  let erreur = "";
+  try { await messages(); if (Math.floor(maintenant / 60e3) % 3 === 0) await commentaires(); }   // messages chaque minute, commentaires toutes les trois : environ 100 appels par heure
+  catch (x) { erreur = `${x.constructor.name} ${x instanceof Arret || x instanceof Refuse || x instanceof Incertain || x instanceof Plein ? x.message : ""}`.trim(); dire("ARRÊT DU PASSAGE", erreur); }
+  return { journal, erreur, limite: erreur.startsWith("Arret"), appels };
+}

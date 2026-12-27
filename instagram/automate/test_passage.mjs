@@ -1,0 +1,48 @@
+// node --test automate/   (aucun appel reel : Instagram est simule)
+import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
+import * as R from "./regles.mjs"; import { passage, PLAFOND_APPELS } from "./passage.mjs";
+const D = ["SEMAINE", "FAMILLE", "FAQ"].map(m => ({ cle: m.toLowerCase(), mot: m, reponse: `Voici ${m} : un texte de guide assez long pour être reconnu dans la conversation, jour 1, jour 2.`, url: `https://cdn/${m}.pdf` }));
+const N = 3 * 60e3 * 9900000, t = h => new Date(N - h * 3600e3).toISOString().slice(0, 19) + "+0000";
+const NOUS = { id: R.COMPTE, username: R.NOM }, U = (id = "9") => ({ id, username: "u" + id });
+const msg = (id, message, from = U(), h = 1 - id / 100, x = {}) => ({ id: String(id), message, from, created_time: t(h), ...x });
+const com = (id, text, u = "9", h = 1, rep) => ({ id: String(id), text, from: U(u), timestamp: t(h), ...(rep ? { replies: { data: rep } } : {}) });
+function monde(o = {}) {
+  const w = { suit: true, conv: [], C: [], err: () => null, posts: [], M: new Map(), n: 0, legende: "Commente SEMAINE et on t'envoie le programme", vieux: 5, actif: true, ...o };
+  const rep = (status, d) => ({ ok: status < 400, status, json: async () => d });
+  w.appel = async (u, q) => {
+    w.n++; const c = new URL(u).pathname.replace("/v26.0/", ""); assert.equal(q.headers.Authorization, "Bearer J"); assert.ok(!u.includes("Bearer") && !u.includes("access_token"));
+    if (q.method === "POST") { const b = Object.fromEntries(q.body); w.posts.push([c, b]); const e = w.err(JSON.stringify(b)); if (e === "coupure") throw new TypeError("x"); return e ? rep(e[0], { error: { code: e[1] } }) : rep(200, { id: "1" }); }
+    if (c.endsWith("/media")) return rep(200, { data: [{ id: "p", caption: w.legende, timestamp: t(w.vieux), comments_count: w.C.length }] });
+    if (c.endsWith("/comments")) return rep(200, { data: w.C });
+    if (c.endsWith("/conversations")) return rep(200, { data: w.conv.map((m, i) => ({ id: "c" + i, updated_time: t(0), messages: { data: [...m].reverse() } })) });
+    if (Array.isArray(w.suit)) return rep(w.suit[0], { error: { code: w.suit[1] } });
+    return rep(200, { id: c, ...(w.suit === null ? {} : { is_user_follow_business: w.suit }) });
+  };
+  w.go = (x = {}) => passage({ jeton: "J", donnees: D, memoire: { lit: async k => w.M.get(k), ecrit: async (k, v) => void w.M.set(k, v), oublie: async k => void w.M.delete(k) }, appel: w.appel, actif: w.actif, maintenant: N, pause: 0, ...x });
+  w.prives = () => w.posts.filter(p => p[0].endsWith("/messages")).map(p => JSON.parse(p[1].message)); w.publics = () => w.posts.filter(p => p[0].endsWith("/replies")).map(p => p[1].message);
+  return w;
+}
+const secret = w => { const x = JSON.stringify(w.prives()); for (const s of [".pdf", "jour 1", "attachment", "cdn"]) assert.ok(!x.includes(s), s); };
+test("abonné : texte puis PDF, une seule fois", async () => { const w = monde({ conv: [[msg(1, "semaine stp")]] }); await w.go(); await w.go(); const P = w.prives(); assert.equal(P.length, 2); assert.equal(P[0].text, D[0].reponse); assert.equal(P[1].attachment.payload.url, D[0].url); });
+test("jamais rien sans un oui clair d'Instagram", async () => {
+  for (const suit of [false, null, "true", 1, [403, 230], [500, 2]]) { const w = monde({ suit, conv: [[msg(1, "SEMAINE")]], C: [com(1, "SEMAINE", "7")] }); await w.go(); assert.equal(w.prives().length, 2, String(suit)); secret(w); for (const p of w.prives()) assert.equal(p.quick_replies[0].title, "SEMAINE"); assert.ok(R.ECRIT.includes(w.publics()[0])); }
+});
+test("clic après abonnement", async () => { for (const x of ["SEMAINE", "c’est fait", "ok"]) { const w = monde({ conv: [[msg(1, "SEMAINE"), msg(2, R.dit(R.PAS_ABONNE, D[0]), NOUS), msg(3, x)]] }); await w.go(); assert.ok(w.prives()[1]?.attachment, x); } });
+test("clic sans s'abonner", async () => { const w = monde({ suit: false, conv: [[msg(1, "SEMAINE"), msg(2, R.dit(R.PAS_ABONNE, D[0]), NOUS), msg(3, "SEMAINE")]] }); await w.go(); await w.go(); assert.deepEqual(w.prives().map(p => p.text), [R.dit(R.TOUJOURS_PAS, D[0])]); });
+test("abonnement invérifiable deux fois : à une personne", async () => { const w = monde({ suit: [403, 230], conv: [[msg(1, "SEMAINE"), msg(2, R.dit(R.A_CONFIRMER, D[0]), NOUS), msg(3, "SEMAINE")]] }); await w.go(); assert.equal(w.posts.length, 0); });
+test("commentaire d'un abonné : guide et réponse publique, une fois par personne", async () => { const w = monde({ C: [com(1, "Semaine svp !", "9", 2), com(2, "semaine")] }); await w.go(); await w.go(); assert.equal(w.prives().length, 1); assert.ok(w.prives()[0].text.endsWith("Ton PDF : " + D[0].url)); assert.ok(R.MERCI.includes(w.publics()[0])); });
+test("commentaires ignorés", async () => { for (const o of [{ C: [com(1, "Magnifique !")] }, { C: [com(1, "SEMAINE", "9", 1, [{ id: "r", from: NOUS }])] }, { C: [com(1, "SEMAINE", R.COMPTE)] }, { C: [com(1, "SEMAINE", "9", 24 * 8)] }, { C: [com(1, "SEMAINE")], legende: "Une semaine à Djerba" }, { C: [com(1, "SEMAINE")], vieux: 24 * 31 }]) { const w = monde(o); await w.go(); assert.equal(w.posts.length, 0, JSON.stringify(o)); } });
+test("messages laissés à une personne", async () => { for (const c of [[msg(1, "On a passé une semaine")], [msg(1, "Le bac marche ?"), msg(2, "SEMAINE")], [msg(1, "SEMAINE"), msg(2, "", U(), .5, { attachments: { data: [1] } })], [msg(1, "SEMAINE"), msg(2, "Oui", NOUS)], [msg(1, "SEMAINE", U(), 23.8)], [msg(1, D[0].reponse, NOUS), msg(2, "", NOUS, .5, { attachments: { data: [1] } }), msg(3, "SEMAINE", U(), .4)]]) { const w = monde({ conv: [c] }); await w.go(); assert.equal(w.posts.length, 0, JSON.stringify(c)); } });
+test("limite avant tout envoi : rien de perdu", async () => { for (const suit of [true, false]) { const w = monde({ suit, conv: [[msg(1, "SEMAINE")]], C: [com(1, "SEMAINE", "7")], err: () => [403, 4] }); const r = await w.go(); assert.ok(r.limite); w.err = () => null; w.posts = []; await w.go(); assert.equal(w.prives().length, suit ? 3 : 2); assert.equal(w.publics().length, 1); } });
+test("limite après le texte : pas de second envoi", async () => { const w = monde({ conv: [[msg(1, "SEMAINE")]], err: b => b.includes("attachment") && [403, 4] }); assert.ok((await w.go()).limite); w.err = () => null; await w.go(); assert.equal(w.prives().length, 2); });
+test("coupure ou panne : jamais relancé", async () => { for (const e of ["coupure", [500, 2]]) { const w = monde({ C: [com(1, "SEMAINE")], err: b => b.includes("comment_id") && e }); await w.go(); await w.go(); assert.equal(w.prives().length, 1); assert.deepEqual(w.publics(), [R.dit(R.DOUTE, D[0])]); } });
+test("PDF ou bouton refusé : le lien, ou le texte seul", async () => { let w = monde({ conv: [[msg(1, "SEMAINE")]], err: b => b.includes("attachment") && [400, 100] }); await w.go(); assert.equal(w.prives().at(-1).text, "Ton PDF : " + D[0].url); w = monde({ suit: false, conv: [[msg(1, "SEMAINE")]], err: b => b.includes("quick_replies") && [400, 100] }); await w.go(); assert.deepEqual(w.prives().at(-1), { text: R.dit(R.PAS_ABONNE, D[0]) }); secret(w); });
+test("simulation : rien ne part, rien n'est retenu", async () => { const w = monde({ actif: false, conv: [[msg(1, "SEMAINE")]], C: [com(1, "SEMAINE", "7")] }); const r = await w.go(); assert.equal(w.posts.length, 0); assert.equal(w.M.size, 0); assert.equal(r.journal.length, 2); });
+test("affluence : jamais plus de 40 appels, tout le monde servi une fois", async () => {
+  const w = monde({ C: Array.from({ length: 45 }, (_, i) => com(100 + i, "SEMAINE", String(200 + i))) });
+  for (let i = 0; i < 6; i++) { w.n = 0; const r = await w.go(); assert.ok(w.n <= PLAFOND_APPELS); assert.ok(!r.limite); }
+  const Q = w.posts.filter(p => p[0].endsWith("/messages")).map(p => p[1].recipient); assert.equal(Q.length, 45); assert.equal(new Set(Q).size, 45);
+});
+test("rien de personnel dans le journal", async () => { const w = monde({ conv: [[msg(1, "SEMAINE", U("777"))]], C: [com(1, "SEMAINE", "888")] }); const x = JSON.stringify(await w.go()); for (const s of ["777", "888", "u9"]) assert.ok(!x.includes(s)); });
+test("programme périmé remplacé", () => { const G = R.guides([{ ...D[0], fin: "2026-01-01" }, D[2]], "2026-12-27"); assert.equal(G.semaine.url, D[2].url); assert.equal(G.semaine.reponse, R.PERIME); });
+test("données réelles", () => { const L = JSON.parse(fs.readFileSync(new URL("./donnees.json", import.meta.url))); const G = R.guides(L, "2026-12-27"); for (const g of L) { assert.match(g.url, /^https:\/\/cdn\.jsdelivr\.net\/gh\/omranii96\/APPEDU2026@[0-9a-f]{40}\//); assert.ok(g.mot.length <= 20); assert.equal(R.seul(g.mot, G).cle, g.cle); assert.ok(new TextEncoder().encode(`${g.reponse}\n\n${R.TON_PDF}${g.url}`).length <= 1000, g.mot); } });
