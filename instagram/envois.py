@@ -5,7 +5,7 @@ Guides : guides/guides.json (mot, reponse, pdf, lien) et guides/pdf/. Ce depot e
 Regles d'Instagram : une seule reponse privee par commentaire, dans les 7 jours, en texte (le lien du PDF y est) ; le PDF en piece jointe part quand la personne a ecrit, dans les 24 h.
 Abonnes seulement (proprietaire, 27/12/2026) : ni PDF, ni lien, ni resume du guide sans un « oui » clair d'Instagram. Sinon une invitation avec un bouton « MOT », et tout est reverifie au clic. Pas de reponse claire = pas d'envoi.
 Memoire : notre reponse publique sous le commentaire. Un commentaire qui en a une n'est plus jamais traite."""
-import argparse, fcntl, json, re, sys, time, unicodedata, urllib.error, urllib.request, zlib
+import argparse, fcntl, json, re, subprocess, sys, time, unicodedata, urllib.error, urllib.request, zlib
 from collections import namedtuple
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -116,6 +116,10 @@ def lisible(url):
     except Exception: return None
     _VU[url] = d[:5] == b"%PDF-" and 1000 < len(d) <= TAILLE; return _VU[url]
 def adresse(g): return PDFS + g["pdf"]
+def piece(g):
+    """Adresse pour la piece jointe : GitHub sert les PDF comme des fichiers quelconques et Instagram les refuse ; jsDelivr (gratuit) sert le meme fichier comme un PDF. Version figee par son commit, donc jamais une ancienne copie."""
+    r = subprocess.run(["git", "log", "-1", "--format=%H", "--", f"guides/pdf/{g['pdf']}"], cwd=ICI, capture_output=True, text=True); h = r.stdout.strip()
+    return f"https://cdn.jsdelivr.net/gh/omranii96/APPEDU2026@{h}/instagram/guides/pdf/{g['pdf']}" if re.fullmatch(r"[0-9a-f]{40}", h) else adresse(g)
 def lien_pdf(g):
     """Le lien du guide s'il s'ouvre pour tout le monde, sinon l'adresse du PDF dans notre depot, sinon rien. Google injoignable d'ici : « lien_verifie » de guides.json fait foi."""
     if l := g.get("lien"):
@@ -144,7 +148,7 @@ def invitation(m, G):
 def donner_pdf(qui, g):
     """Le PDF en piece jointe, toujours depuis le depot (un lien Drive /view n'est pas un fichier) ; s'il manque ou si Instagram le refuse nettement, son lien, une seule fois."""
     if lisible(adresse(g)):
-        try: return message({"id": qui}, attachment=dict(type="file", payload=dict(url=adresse(g))))
+        try: return message({"id": qui}, attachment=dict(type="file", payload=dict(url=piece(g))))
         except Refuse as x: print("Pièce jointe refusée, on envoie le lien :", g["mot"], x)
     return message({"id": qui}, text=TON_PDF + lien_pdf(g))
 def pages(chemin, garder, maxi, **k):

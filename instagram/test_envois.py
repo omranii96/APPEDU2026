@@ -24,7 +24,7 @@ class Fin(unittest.TestCase):
 class Base(unittest.TestCase):
     def setUp(s):
         d = tempfile.TemporaryDirectory(); s.addCleanup(d.cleanup); d = Path(d.name); (d / "g.json").write_text(json.dumps(JEU)); s.absents = {}; s.posts = []; s.err = {}; s.suit = True; s.P = [dict(id="p", caption="Une semaine ici ?\nCommente SEMAINE et on t'envoie le programme.", timestamp=T(5), comments_count=3)]; s.C = []; s.conv = []; E._VU.clear()
-        for o, n, v in ((E, "GUIDES", d / "g.json"), (E, "TENTES", d / "t"), (E, "VERROU", d / "v"), (E, "PAUSE", 0), (E, "call", s.faux), (E, "lisible", lambda u: s.absents.get(u, True)), (M, "lire", lambda: s.conv)):
+        for o, n, v in ((E, "GUIDES", d / "g.json"), (E, "TENTES", d / "t"), (E, "VERROU", d / "v"), (E, "PAUSE", 0), (E, "call", s.faux), (E, "piece", E.adresse), (E, "lisible", lambda u: s.absents.get(u, True)), (M, "lire", lambda: s.conv)):
             p = mock.patch.object(o, n, v); p.start(); s.addCleanup(p.stop)
         s.G = E.guides(); s.sortie = io.StringIO(); c = contextlib.redirect_stdout(s.sortie); c.__enter__(); s.addCleanup(c.__exit__, None, None, None)
     def faux(s, chemin, post=False, **k):
@@ -140,6 +140,8 @@ class Abonnes(Base):
             s.assertLessEqual(len(E.BOUTON.format(mot=g["mot"])), 20); s.assertEqual(E.seul(E.BOUTON.format(mot=g["mot"]), G)["cle"], k)
             for t in (E.A_CONFIRMER, E.PAS_ABONNE, E.TOUJOURS_PAS): s.assertEqual(E.invitation(dict(message=t.format(mot=g["mot"])), G)["cle"], k)
 class Pdf(unittest.TestCase):
+    def test_piece(s):
+        s.assertRegex(E.piece({"pdf": "Visit-Djerba-SEMAINE.pdf"}), r"^https://cdn\.jsdelivr\.net/gh/omranii96/APPEDU2026@[0-9a-f]{40}/instagram/guides/pdf/Visit-Djerba-SEMAINE\.pdf$"); s.assertEqual(E.piece({"pdf": "absent.pdf"}), E.PDFS + "absent.pdf")
     def test_adresse_de_controle(s):
         for a, b in ((LIEN, "https://drive.google.com/uc?export=download&id=AbC-1"), ("https://drive.google.com/open?id=Z9", "https://drive.google.com/uc?export=download&id=Z9"), ("https://docs.google.com/document/d/Q_1/edit", "https://docs.google.com/document/d/Q_1/export?format=pdf"), ("https://x.y/a.pdf", None)): s.assertEqual(E.telechargement(a), b)
     def test_controle(s):
