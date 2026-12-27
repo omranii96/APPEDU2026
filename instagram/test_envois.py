@@ -23,12 +23,15 @@ class Fin(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d: f = Path(d) / "g.json"; f.write_text(json.dumps([dict(mot="A", reponse="ok", pdf="A.pdf", aussi=["B"]), dict(mot="B", reponse="ok", pdf="B.pdf")])); s.assertRaises(ValueError, E.guides, f)
 class Base(unittest.TestCase):
     def setUp(s):
-        d = tempfile.TemporaryDirectory(); s.addCleanup(d.cleanup); d = Path(d.name); (d / "g.json").write_text(json.dumps(JEU)); s.absents = {}; s.posts = []; s.err = {}; s.P = [dict(id="p", caption="Une semaine ici ?\nCommente SEMAINE et on t'envoie le programme.", timestamp=T(5), comments_count=3)]; s.C = []; s.conv = []; E._VU.clear()
+        d = tempfile.TemporaryDirectory(); s.addCleanup(d.cleanup); d = Path(d.name); (d / "g.json").write_text(json.dumps(JEU)); s.absents = {}; s.posts = []; s.err = {}; s.suit = True; s.P = [dict(id="p", caption="Une semaine ici ?\nCommente SEMAINE et on t'envoie le programme.", timestamp=T(5), comments_count=3)]; s.C = []; s.conv = []; E._VU.clear()
         for o, n, v in ((E, "GUIDES", d / "g.json"), (E, "TENTES", d / "t"), (E, "VERROU", d / "v"), (E, "PAUSE", 0), (E, "call", s.faux), (E, "lisible", lambda u: s.absents.get(u, True)), (M, "lire", lambda: s.conv)):
             p = mock.patch.object(o, n, v); p.start(); s.addCleanup(p.stop)
         s.G = E.guides(); s.sortie = io.StringIO(); c = contextlib.redirect_stdout(s.sortie); c.__enter__(); s.addCleanup(c.__exit__, None, None, None)
     def faux(s, chemin, post=False, **k):
         if not post:
+            if k.get("fields") == "is_user_follow_business":
+                if isinstance(s.suit, Exception): raise s.suit
+                return dict(id=chemin) if s.suit is None else dict(id=chemin, is_user_follow_business=s.suit)
             if chemin.endswith("/media"): return dict(data=s.P)
             D = s.C if isinstance(s.C, list) else s.C[k.get("after", "")]; r = dict(data=D)
             if not isinstance(s.C, list) and "after" not in k: r["paging"] = dict(cursors=dict(after="2"), next="u")
@@ -103,6 +106,39 @@ class Messages(Base):
     def test_a_la_main(s):
         s.conv = [[msg("1", "On vient avec trois enfants, tu conseilles quoi ?")]]; s.assertEqual(E.main(["guide", "1", "famille"]), 0); s.assertEqual(s.posts, []); s.assertEqual(E.main(["guide", "1", "FAMILLE", "--apply"]), 0); s.assertEqual(len(s.posts), 2)
         s.assertEqual(E.main(["guide", "1", "FAMILLE", "--apply"]), 1); s.assertEqual(E.main(["guide", "8", "FAMILLE", "--apply"]), 1); s.assertEqual(E.main(["guide", "1", "ZZZ", "--apply"]), 1); s.assertEqual(len(s.posts), 2)
+CONSENTEMENT = RuntimeError('Meta 403 : {"error":{"message":"(#230) User consent is required","code":230}}')
+class Abonnes(Base):
+    """Regle du proprietaire, 27/12/2026 : « si pas abonne jamais rien envoyer »."""
+    def rien_de_secret(s): x = json.dumps(s.prives(), ensure_ascii=False); s.assertNotIn(".pdf", x); s.assertNotIn("drive.google", x); s.assertNotIn("jour 1", x); s.assertNotIn("attachment", x)
+    def bouton(s, m): return [q["title"] for q in m.get("quick_replies", [])]
+    def test_message_pas_abonne(s):
+        for x in (False, None, "true", 1, CONSENTEMENT, TimeoutError(), RuntimeError("Meta 500 : ")):
+            s.posts.clear(); E.TENTES.unlink(missing_ok=True); s.suit = x; s.conv = [[msg("1", "SEMAINE")]]; E.messages(s.G, True)
+            s.assertEqual(len(s.prives()), 1, x); s.rien_de_secret(); s.assertEqual(s.bouton(s.prives()[0]), ["Envoyer SEMAINE"])
+    def test_message_abonne(s): s.conv = [[msg("1", "SEMAINE")]]; E.messages(s.G, True); s.assertIn("attachment", s.prives()[1])
+    def test_bouton_apres_abonnement(s):
+        i = msg("2", E.PAS_ABONNE.format(mot="SEMAINE"), "nous")
+        for t in ("Envoyer SEMAINE", "c'est fait", "C'est bon je suis abonnée", "ok", "SEMAINE"):
+            s.posts.clear(); E.TENTES.unlink(missing_ok=True); s.conv = [[msg("1", "SEMAINE"), i, msg("3", t)]]; s.assertEqual(E.messages(s.G, True), 1, t); s.assertEqual(s.prives()[0]["text"], JEU[0]["reponse"], t); s.assertIn("attachment", s.prives()[1])
+    def test_clique_sans_s_abonner(s):
+        s.suit = False; s.conv = [[msg("1", "SEMAINE"), msg("2", E.PAS_ABONNE.format(mot="SEMAINE"), "nous"), msg("3", "Envoyer SEMAINE")]]; E.messages(s.G, True); s.assertEqual([p["text"] for p in s.prives()], [E.TOUJOURS_PAS.format(mot="SEMAINE")]); s.rien_de_secret()
+        E.messages(s.G, True); s.assertEqual(len(s.posts), 1)
+    def test_inconnu_deux_fois(s):
+        s.suit = CONSENTEMENT; s.conv = [[msg("1", "SEMAINE"), msg("2", E.A_CONFIRMER.format(mot="SEMAINE"), "nous"), msg("3", "Envoyer SEMAINE")]]; s.assertEqual(E.messages(s.G, True), 0); s.assertEqual(s.posts, []); s.assertIn("une personne", s.sortie.getvalue())
+    def test_limite(s): s.suit = RuntimeError('Meta 400 : {"error":{"code":613}}'); s.conv = [[msg("1", "SEMAINE")]]; s.assertRaises(E.Arret, E.messages, s.G, True); s.assertEqual(s.posts, [])
+    def test_a_la_main(s): s.suit = False; s.conv = [[msg("1", "tu as un truc pour des enfants ?")]]; E.main(["guide", "1", "FAMILLE", "--apply"]); s.assertEqual(len(s.prives()), 1); s.rien_de_secret()
+    def test_commentaire(s):
+        for x in (False, CONSENTEMENT):
+            s.posts.clear(); E.TENTES.unlink(missing_ok=True); s.suit = x; s.C = [com("1", "SEMAINE")]; s.assertEqual(E.commentaires(s.G, True, N).envoyes, 1)
+            s.assertEqual(len(s.prives()), 1); s.rien_de_secret(); s.assertEqual(s.bouton(s.prives()[0]), ["Envoyer SEMAINE"]); s.assertIn(s.publics()[0], E.ECRIT)
+    def test_commentaire_bouton_refuse(s):
+        s.suit = False; s.C = [com("1", "SEMAINE")]; s.err = {"quick_replies": RuntimeError('Meta 400 : {"error":{"code":100}}')}; E.commentaires(s.G, True, N); s.assertEqual(s.prives()[-1], {"text": E.A_CONFIRMER.format(mot="SEMAINE")}); s.assertEqual(len(s.prives()), 2); s.assertIn(s.publics()[0], E.ECRIT)
+    def test_simulation(s): s.suit = False; s.conv = [[msg("1", "SEMAINE")]]; E.messages(s.G, False); s.assertEqual(s.posts, []); s.assertIn("pas abonn", s.sortie.getvalue())
+    def test_vrais_guides(s):
+        with mock.patch.object(E, "GUIDES", Path(E.__file__).parent / "guides/guides.json"): G = E.guides()
+        for k, g in G.items():
+            s.assertLessEqual(len(E.BOUTON.format(mot=g["mot"])), 20); s.assertEqual(E.seul(E.BOUTON.format(mot=g["mot"]), G)["cle"], k)
+            for t in (E.A_CONFIRMER, E.PAS_ABONNE, E.TOUJOURS_PAS): s.assertEqual(E.invitation(dict(message=t.format(mot=g["mot"])), G)["cle"], k)
 class Pdf(unittest.TestCase):
     def test_adresse_de_controle(s):
         for a, b in ((LIEN, "https://drive.google.com/uc?export=download&id=AbC-1"), ("https://drive.google.com/open?id=Z9", "https://drive.google.com/uc?export=download&id=Z9"), ("https://docs.google.com/document/d/Q_1/edit", "https://docs.google.com/document/d/Q_1/export?format=pdf"), ("https://x.y/a.pdf", None)): s.assertEqual(E.telechargement(a), b)

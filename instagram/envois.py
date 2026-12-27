@@ -3,6 +3,7 @@
   python3 envois.py guide ID_MESSAGE MOT [--apply]    envoie un guide a la main, a quelqu'un qui l'a demande dans une phrase
 Guides : guides/guides.json (mot, reponse, pdf, lien) et guides/pdf/. Ce depot est public : aucun nom, message ou identifiant n'y est ecrit, et rien de tel n'est affiche.
 Regles d'Instagram : une seule reponse privee par commentaire, dans les 7 jours, en texte (le lien du PDF y est) ; le PDF en piece jointe part quand la personne a ecrit, dans les 24 h.
+Abonnes seulement (proprietaire, 27/12/2026) : ni PDF, ni lien, ni resume du guide sans un « oui » clair d'Instagram. Sinon une invitation avec un bouton « Envoyer MOT », et tout est reverifie au clic. Pas de reponse claire = pas d'envoi.
 Memoire : notre reponse publique sous le commentaire. Un commentaire qui en a une n'est plus jamais traite."""
 import argparse, fcntl, json, re, sys, time, unicodedata, urllib.error, urllib.request, zlib
 from collections import namedtuple
@@ -17,10 +18,16 @@ TENTES = Path.home() / ".visitdjerba-envois-tentes"; VERROU = Path.home() / ".vi
 PLAFOND = 40; PAUSE = 1.0; AGE_PUB = timedelta(days=30); AGE_COM = timedelta(days=6, hours=20)
 TON_PDF = "Ton PDF : "
 MERCI = ("C'est envoyé, regarde tes messages 📩", "C'est parti, regarde tes messages 🌴", "Voilà, c'est dans tes messages ☀️")
+ECRIT = ("On t'a écrit, regarde tes messages 📩", "Regarde tes messages, on t'explique 🌴", "C'est dans tes messages ☀️")
+BOUTON = "Envoyer {mot}"   # 20 caracteres au plus (Instagram) ; le clic arrive comme un message ordinaire
+A_CONFIRMER = "Ton guide {mot} est prêt, il est réservé aux abonnés de @visitedjerba 😊 Pour le recevoir, touche le bouton ou écris-nous {mot}"
+PAS_ABONNE = "Ce guide est réservé aux abonnés 😊 Abonne-toi à @visitedjerba, puis touche le bouton ou écris-nous {mot}, et on te l'envoie"
+TOUJOURS_PAS = "On ne voit pas encore ton abonnement. Ouvre le profil @visitedjerba, touche Suivre, puis le bouton ici ou écris-nous {mot}"
 DOUTE = "Regarde tes messages. Si tu n'as rien reçu, envoie-nous {mot} en message privé."
 REFUS = "On n'arrive pas à t'écrire. Envoie-nous {mot} en message privé et tu le reçois."
 POLI = set("bonjour bonsoir salut hello coucou slt bjr bsr svp stp s il te vous plait merci beaucoup oui ok moi je veux voudrais j aimerais le la les l votre ton guide programme pdf envoie envoyez envoyer mot please visit djerba visitedjerba".split())
 OUI = set("oui ouii ouiii ouiiii yes ouais ok okay volontiers daccord".split()); AVEC_OUI = POLI | OUI | set("d accord avec plaisir bien sur en pdf".split()) - {"guide"}
+FAIT = AVEC_OUI | set("c est fait bon abonne abonnee suis viens de m deja maintenant y voila".split())   # « c'est fait », apres une invitation seulement
 class Arret(Exception): "Limite ou acces : on arrete ce passage, tout reste a faire au suivant."
 class Refuse(Exception): "Instagram a dit non : rien n'est parti."
 class Incertain(Exception): "Pas de reponse claire : c'est peut-etre parti, on ne relance pas."
@@ -116,6 +123,24 @@ def lien_pdf(g):
         if v or v is None and g.get("lien_verifie"): return l
     return adresse(g) if lisible(adresse(g)) else ""
 def message(dest, **m): return ordre(f"{ACCOUNT}/messages", recipient=json.dumps(dest), message=json.dumps(m, ensure_ascii=False))
+def abonne(qui):
+    """True seulement si Instagram le dit clairement. False : pas abonne. None : on ne sait pas (jamais ecrit, panne), donc pas d'envoi."""
+    try: v = call(qui, fields="is_user_follow_business").get("is_user_follow_business")
+    except RuntimeError as x:
+        c = re.search(r'"code"\s*:\s*(\d+)', str(x)); c = int(c[1]) if c else 0
+        if c in (4, 17, 32, 190, 613) or 80000 <= c < 80100: raise Arret(f"code {c}") from None
+        return None
+    except Exception: return None
+    return v if v is True or v is False else None
+def inviter(dest, texte, g):
+    """Texte et bouton ; si Instagram refuse nettement le bouton, le texte seul (il dit aussi quel mot ecrire)."""
+    t = texte.format(mot=g["mot"]); b = BOUTON.format(mot=g["mot"])
+    try: return message(dest, text=t, quick_replies=[dict(content_type="text", title=b, payload=b)])
+    except Refuse as x: print("Bouton refusé, on envoie le texte seul :", g["mot"], x); return message(dest, text=t)
+def invitation(m, G):
+    """Le guide propose par une de nos invitations, sinon None."""
+    t = m.get("message") or ""; x = re.search(r"écris-nous ([^\s,]+)", t)
+    return G.get("".join(mots(x[1]))) if x and "@visitedjerba" in t else None
 def donner_pdf(qui, g):
     """Le PDF en piece jointe, toujours depuis le depot (un lien Drive /view n'est pas un fichier) ; s'il manque ou si Instagram le refuse nettement, son lien, une seule fois."""
     if lisible(adresse(g)):
@@ -145,9 +170,10 @@ def commentaires(G, apply, now, vus=None):
             if n >= PLAFOND: attente += 1; continue
             if not (l := lien_pdf(d)): print("PDF PAS EN LIGNE, commentaire gardé pour plus tard :", d["mot"]); attente += 1; continue
             n += 1; faits.add(qui(c)); faits.discard(None)
-            if not apply: print("SIMULATION : commentaire →", d["mot"]); continue
-            texte = avec(d["reponse"], l); public = MERCI[zlib.crc32(c["id"].encode()) % len(MERCI)]
-            try: message({"comment_id": c["id"]}, text=texte); print("ENVOYÉ : commentaire →", d["mot"])
+            i = (c.get("from") or {}).get("id"); ok = bool(i) and abonne(i) is True
+            if not apply: print("SIMULATION : commentaire →", d["mot"], "" if ok else "(abonnement pas confirmé : invitation, sans le guide)"); continue
+            P = MERCI if ok else ECRIT; public = P[zlib.crc32(c["id"].encode()) % len(P)]; dest = {"comment_id": c["id"]}
+            try: message(dest, text=avec(d["reponse"], l)) if ok else inviter(dest, A_CONFIRMER, d); print("ENVOYÉ : commentaire →", d["mot"], "" if ok else "(invitation)")
             except Refuse as x: public = REFUS.format(mot=d["mot"]); print("REFUSÉ par Instagram :", d["mot"], x)
             except Incertain as x: public = DOUTE.format(mot=d["mot"]); print("INCERTAIN, pas relancé :", d["mot"], x)
             note(c["id"])   # apres Arret, rien n'est note : le commentaire sera repris
@@ -164,6 +190,7 @@ def analyse(C, G):
     if not eux or any(not (m.get("message") or "").strip() for m in eux): return None   # vocal, photo, reaction : a une personne
     t = " ".join(m["message"] for m in eux)
     debut = lambda m, g: nous(m) and " ".join(mots(m.get("message"))).startswith(" ".join(mots(g["reponse"]))[:80])
+    if i >= 0 and (g := invitation(C[i], G)) and (L := mots(t)) and len(L) <= 9 and all(m in FAIT for m in L) and not {"pas", "non"} & set(L) and set(L) & (OUI | {"fait", "bon", "abonne", "abonnee", "voila"}): return g, True
     if dit_oui(t) and not seul(t, G): return next(((g, False) for g in G.values() if i >= 0 and debut(C[i], g)), None)
     if not (g := seul(t, G)): return None
     j = next((j for j in range(len(C) - 1, -1, -1) if debut(C[j], g)), None)
@@ -171,8 +198,19 @@ def analyse(C, G):
     return None if any(nous(m) and (m.get("attachments") or (m.get("message") or "").startswith(TON_PDF)) for m in C[j:]) else (g, False)   # deja recu en entier : a une personne
 def livrer(C, g, avec_texte, apply):
     if not lien_pdf(g): print("PDF PAS EN LIGNE :", g["mot"], ": message laissé à une personne"); return False
+    qui = C[-1]["from"]["id"]; a = abonne(qui)
+    if a is not True:
+        d = next((m for m in reversed(C) if nous(m)), {}); d = d.get("message") or ""
+        if a is None and d == A_CONFIRMER.format(mot=g["mot"]): print("ABONNEMENT INVÉRIFIABLE :", g["mot"], ": message laissé à une personne, ne pas envoyer le guide"); return False
+        if not apply: print("SIMULATION : message →", g["mot"], "pas abonné : invitation" if a is False else "pas abonné ou inconnu : invitation"); return True
+        t = A_CONFIRMER if a is None else TOUJOURS_PAS if d and d in (PAS_ABONNE.format(mot=g["mot"]), TOUJOURS_PAS.format(mot=g["mot"])) else PAS_ABONNE; note(C[-1]["id"])
+        try: inviter({"id": qui}, t, g); print("INVITATION envoyée, pas le guide :", g["mot"]); return True
+        except (Refuse, Incertain, Arret) as x:
+            print("INVITATION pas partie, pas relancée :", g["mot"], type(x).__name__, x)
+            if isinstance(x, Arret): raise
+            return False
     if not apply: print("SIMULATION : message →", g["mot"], "texte et PDF" if avec_texte else "PDF"); return True
-    qui = C[-1]["from"]["id"]; note(C[-1]["id"])
+    note(C[-1]["id"])
     try:
         if avec_texte: message({"id": qui}, text=g["reponse"]); time.sleep(PAUSE)
         donner_pdf(qui, g); print("ENVOYÉ : message →", g["mot"]); return True
