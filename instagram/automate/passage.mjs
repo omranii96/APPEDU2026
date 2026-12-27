@@ -6,7 +6,7 @@ export const PLAFOND_APPELS = 40;   // offre gratuite : 50 appels par passage
 class Arret extends Error {} class Refuse extends Error {} class Incertain extends Error {} class Plein extends Error {}
 const LIMITE = c => [4, 17, 32, 190, 341, 368, 613].includes(c) || (c >= 80000 && c < 80100);
 const quand = s => Date.parse(s.replace(/\+0000$/, "Z")), choix = (L, id) => L[[...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % L.length];
-export async function passage({ jeton, donnees, memoire, appel, actif, maintenant = Date.now(), pause = 1000 }) {
+export async function passage({ jeton, donnees, memoire, appel, actif, maintenant = Date.now() }) {
   let appels = 0; const journal = [], dire = (...x) => journal.push(x.join(" "));
   const G = R.guides(donnees, new Date(maintenant + H).toISOString().slice(0, 10));
   async function meta(chemin, params, post = false) {
@@ -30,6 +30,11 @@ export async function passage({ jeton, donnees, memoire, appel, actif, maintenan
     const text = R.dit(texte, g);
     try { return await message(dest, { text, quick_replies: [{ content_type: "text", title: g.mot, payload: g.mot }] }); }
     catch (x) { if (!(x instanceof Refuse)) throw x; return message(dest, { text }); }
+  }
+  // Un seul message, texte et bouton : un PDF joint epuise vite le temps qu'Instagram accorde par heure (27 controles = 125 %, le 27/12/2026).
+  async function donner(dest, text, g) {
+    try { return await message(dest, { attachment: { type: "template", payload: { template_type: "button", text, buttons: [{ type: "web_url", url: g.url, title: R.OUVRIR }] } } }); }
+    catch (x) { if (!(x instanceof Refuse)) throw x; dire("bouton refusé, lien à la place", g.mot, x.message); return message(dest, { text: `${text}\n\n${R.TON_PDF}${g.url}` }); }
   }
   async function pages(chemin, garder, maxi, params) {
     let L = [], p = params;
@@ -71,18 +76,16 @@ export async function passage({ jeton, donnees, memoire, appel, actif, maintenan
     place(4); const ab = await abonne(id), prec = C.findLast(R.nous)?.message || "";
     if (ab !== true && ab === null && prec === R.dit(R.A_CONFIRMER, g)) { await memoire.ecrit(cle, maintenant); dire("ABONNEMENT INVÉRIFIABLE", g.mot, ": laissé à une personne"); return; }
     if (!actif) { dire("SIMULATION message", g.mot, ab === true ? "guide" : "invitation"); return; }
-    await memoire.ecrit(cle, maintenant); let parti = false;
+    await memoire.ecrit(cle, maintenant);
     try {
       if (ab !== true) {
         await inviter({ id }, ab === null ? R.A_CONFIRMER : [R.PAS_ABONNE, R.TOUJOURS_PAS].some(t => prec === R.dit(t, g)) ? R.TOUJOURS_PAS : R.PAS_ABONNE, g); dire("INVITATION", g.mot); return;
       }
-      if (avecTexte) { await message({ id }, { text: g.reponse }); parti = true; await new Promise(r => setTimeout(r, pause)); }
-      try { await message({ id }, { attachment: { type: "file", payload: { url: g.url } } }); }
-      catch (x) { if (!(x instanceof Refuse)) throw x; await message({ id }, { text: R.TON_PDF + g.url }); }
+      await donner({ id }, avecTexte ? g.reponse : R.dit(R.LE_VOICI, g), g);
       dire("ENVOYÉ message", g.mot);
     } catch (x) {
-      if (x instanceof Arret && !parti) await memoire.oublie(cle);
-      dire("PAS PARTI EN ENTIER", g.mot, x.constructor.name, x.message); if (x instanceof Arret) throw x;
+      if (x instanceof Arret) await memoire.oublie(cle);
+      dire("PAS PARTI", g.mot, x.constructor.name, x.message); if (x instanceof Arret) throw x;
     }
   }
   async function messages() {
