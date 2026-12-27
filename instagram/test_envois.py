@@ -118,12 +118,16 @@ class Abonnes(Base):
     def rien_de_secret(s): x = json.dumps(s.prives(), ensure_ascii=False); s.assertNotIn(".pdf", x); s.assertNotIn("drive.google", x); s.assertNotIn("jour 1", x); s.assertNotIn("attachment", x)
     def bouton(s, m): return [q["title"] for q in m.get("quick_replies", [])]
     def test_message_pas_abonne(s):
-        for x in (False, None, "true", 1, TimeoutError(), RuntimeError("Meta 500 : ")):
-            s.posts.clear(); E.TENTES.unlink(missing_ok=True); s.suit = x; s.conv = [[msg("1", "SEMAINE")]]; E.messages(s.G, True)
-            s.assertEqual(len(s.prives()), 1, x); s.rien_de_secret(); s.assertEqual(s.bouton(s.prives()[0]), ["SEMAINE"])
+        s.suit = False; s.conv = [[msg("1", "SEMAINE")]]; E.messages(s.G, True); s.assertEqual(len(s.prives()), 1); s.rien_de_secret(); s.assertEqual(s.bouton(s.prives()[0]), ["SEMAINE"])
+    def test_panne_silencieuse(s):
+        """Verification silencieuse : une panne n'ecrit rien, et la demande est servie au passage suivant."""
+        for x in (None, "true", 1, TimeoutError(), RuntimeError("Meta 500 : ")):
+            s.posts.clear(); E.TENTES.unlink(missing_ok=True); s.conv = [[msg("1", "SEMAINE")]]; s.C = [com("7", "SEMAINE", "7")]; s.suit = x; E.passage(True, N); s.assertEqual(s.posts, [], x)
+            s.suit = True; E.passage(True, N); s.assertEqual(len(s.prives()), 3, x); s.assertEqual(len(s.publics()), 1, x)
     def test_instagram_ne_dit_rien(s):
-        """Decision du proprietaire, 27/12/2026 : code 230, le guide part, en message comme en commentaire."""
-        s.suit = CONSENTEMENT; s.conv = [[msg("1", "SEMAINE")]]; s.C = [com("7", "SEMAINE", "7")]; E.passage(True, N); s.assertEqual(len(s.prives()), 3); s.assertTrue(s.prives()[0]["text"].endswith(SUITE)); s.assertIn("attachment", s.prives()[2]); s.assertIn(s.publics()[0], E.MERCI)
+        """« Abonnés sûrs seulement » (proprietaire, 27/12/2026, 21 h 21) : code 230, une proposition sous un commentaire, rien en message, jamais le guide."""
+        s.suit = CONSENTEMENT; s.conv = [[msg("1", "SEMAINE")]]; s.C = [com("7", "SEMAINE", "7")]; E.passage(True, N); s.assertEqual(len(s.prives()), 1); s.rien_de_secret(); s.assertIn(s.prives()[0]["text"], [x.format(mot="SEMAINE") for x in E.TEXTES["confirmer"]]); s.assertIn(s.publics()[0], E.ECRIT)
+        s.suit = True; E.passage(True, N); s.assertEqual(len(s.prives()), 3)
     def test_message_abonne(s): s.conv = [[msg("1", "SEMAINE")]]; E.messages(s.G, True); s.assertIn("attachment", s.prives()[1])
     def test_bouton_apres_abonnement(s):
         i = msg("2", E.PAS_ABONNE.format(mot="SEMAINE"), "nous")
@@ -133,7 +137,7 @@ class Abonnes(Base):
         s.suit = False; s.conv = [[msg("1", "SEMAINE"), msg("2", E.PAS_ABONNE.format(mot="SEMAINE"), "nous"), msg("3", "Envoyer SEMAINE")]]; E.messages(s.G, True); s.assertIn(s.prives()[0]["text"], [x.format(mot="SEMAINE") for x in E.TEXTES["toujours_pas"]]); s.rien_de_secret()
         E.messages(s.G, True); s.assertEqual(len(s.posts), 1)
     def test_inconnu_deux_fois(s):
-        s.suit = TimeoutError(); s.conv = [[msg("1", "SEMAINE"), msg("2", E.A_CONFIRMER.format(mot="SEMAINE"), "nous"), msg("3", "Envoyer SEMAINE")]]; s.assertEqual(E.messages(s.G, True), 0); s.assertEqual(s.posts, []); s.assertIn("une personne", s.sortie.getvalue())
+        s.suit = TimeoutError(); s.conv = [[msg("1", "SEMAINE"), msg("2", E.A_CONFIRMER.format(mot="SEMAINE"), "nous"), msg("3", "Envoyer SEMAINE")]]; s.assertEqual(E.messages(s.G, True), 0); s.assertEqual(s.posts, []); s.assertIn("PANNE", s.sortie.getvalue())
     def test_limite_reprise(s):
         """Limite d'Instagram au premier envoi : rien n'est parti, la demande est reprise au passage suivant."""
         for suit in (True, False):
@@ -143,11 +147,11 @@ class Abonnes(Base):
     def test_limite(s): s.suit = RuntimeError('Meta 400 : {"error":{"code":613}}'); s.conv = [[msg("1", "SEMAINE")]]; s.assertRaises(E.Arret, E.messages, s.G, True); s.assertEqual(s.posts, [])
     def test_a_la_main(s): s.suit = False; s.conv = [[msg("1", "tu as un truc pour des enfants ?")]]; E.main(["guide", "1", "FAMILLE", "--apply"]); s.assertEqual(len(s.prives()), 1); s.rien_de_secret()
     def test_commentaire(s):
-        for x in (False, TimeoutError()):
+        for x in (False,):
             s.posts.clear(); E.TENTES.unlink(missing_ok=True); s.suit = x; s.C = [com("1", "SEMAINE")]; s.assertEqual(E.commentaires(s.G, True, N).envoyes, 1)
             s.assertEqual(len(s.prives()), 1); s.rien_de_secret(); s.assertEqual(s.bouton(s.prives()[0]), ["SEMAINE"]); s.assertIn(s.publics()[0], E.ECRIT)
     def test_commentaire_bouton_refuse(s):
-        s.suit = False; s.C = [com("1", "SEMAINE")]; s.err = {"quick_replies": RuntimeError('Meta 400 : {"error":{"code":100}}')}; E.commentaires(s.G, True, N); s.assertIn(s.prives()[-1], [{"text": x.format(mot="SEMAINE")} for x in E.TEXTES["confirmer"]]); s.assertEqual(len(s.prives()), 2); s.assertIn(s.publics()[0], E.ECRIT)
+        s.suit = False; s.C = [com("1", "SEMAINE")]; s.err = {"quick_replies": RuntimeError('Meta 400 : {"error":{"code":100}}')}; E.commentaires(s.G, True, N); s.assertIn(s.prives()[-1], [{"text": x.format(mot="SEMAINE")} for x in E.TEXTES["inviter"]]); s.assertEqual(len(s.prives()), 2); s.assertIn(s.publics()[0], E.ECRIT)
     def test_simulation(s): s.suit = False; s.conv = [[msg("1", "SEMAINE")]]; E.messages(s.G, False); s.assertEqual(s.posts, []); s.assertIn("pas abonn", s.sortie.getvalue())
     def test_vrais_guides(s):
         with mock.patch.object(E, "GUIDES", Path(E.__file__).parent / "guides/guides.json"): G = E.guides()

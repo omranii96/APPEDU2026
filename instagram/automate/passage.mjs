@@ -11,6 +11,7 @@ const LIMITE = c => [4, 17, 32, 190, 341, 368, 613].includes(c) || (c >= 80000 &
 const quand = s => Date.parse(s.replace(/\+0000$/, "Z")), choix = (L, id) => L[[...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % L.length];
 export async function passage({ jeton, donnees, memoire, appel, actif, mesurer = false, maintenant = Date.now() }) {
   let appels = 0, jauge = 0, plafond = PLAFOND_APPELS; const journal = [], dire = (...x) => journal.push(x.join(" ").trim());
+  const compte = { demandes: 0, guides: 0, invitations: 0, refus230: 0, pannes: 0 };   // une demande y entre une seule fois, meme si elle est relue
   const G = R.guides(donnees, new Date(maintenant + H).toISOString().slice(0, 10));
   async function meta(chemin, params, post = false) {
     if (++appels > plafond) throw new Plein("suite au prochain passage");
@@ -25,12 +26,21 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
     throw new Refuse(c);
   }
   const message = (dest, m) => meta(`${R.COMPTE}/messages`, { recipient: JSON.stringify(dest), message: JSON.stringify(m) }, true);
-  // true, false, "muet" (Instagram refuse de le dire, code 230) ou null (panne). Decision du proprietaire, 27/12/2026, 21 h 08 : « Envoyer quand même le guide quand Instagram ne répond pas. »
-  const donne = ab => ab === true || ab === "muet";
+  // true, false, "muet" (Instagram refuse de le dire, code 230) ou null (panne). Decision du proprietaire, 27/12/2026, 21 h 21 : « Abonnés sûrs seulement » (elle annule celle de 21 h 08). Seul un oui clair donne le guide.
   const abonne = async id => {
     try { const v = (await meta(id, { fields: "is_user_follow_business" })).is_user_follow_business; return typeof v === "boolean" ? v : null; }
     catch (x) { if (x instanceof Arret || x instanceof Plein) throw x; return x.code === 230 ? "muet" : null; }
   };
+  // Panne (null) ou, en message, abonnement non dit (« muet ») : verification silencieuse, rien n'est ecrit a la personne (proprietaire, 27/12/2026, 21 h 18). On relit de moins en moins souvent : 20 s au debut, 1 h au plus.
+  const pause = age => Math.min(H, Math.max(15e3, age / 3));
+  const enPause = async (id, cree) => maintenant - (await memoire.lit(`fait:g${id}`) || 0) < pause(maintenant - cree);
+  async function garder(id, cree, ou, mot, ab) {
+    if (!actif) return dire("SIMULATION", ou, mot, "en attente");
+    if (!await memoire.lit(`fait:g${id}`)) { compte.demandes++; compte[ab === "muet" ? "refus230" : "pannes"]++; dire(ab === "muet" ? "ABONNEMENT NON DIT" : "PANNE", ou, mot, ": rien d'écrit, on relit en silence"); }
+    await memoire.ecrit(`fait:g${id}`, maintenant);
+    if (maintenant - cree > H / 6 && !await memoire.lit(`fait:a${id}`)) { await memoire.ecrit(`fait:a${id}`, maintenant); dire("ALERTE", ou, mot, ": abonnement toujours illisible, le propriétaire peut vérifier le profil et répondre lui-même"); }
+  }
+  async function compter(id, ab, parti) { if (!await memoire.lit(`fait:g${id}`)) { compte.demandes++; if (ab === "muet") compte.refus230++; } if (parti) compte[ab === true ? "guides" : "invitations"]++; }
   const phrase = (g, id) => g.phrase ? `${g.phrase} ${choix(R.T.emojis, id)}` : g.reponse;
   // Reponse publique : jamais une des 20 dernieres sous cette publication, jamais deux fois de suite le meme emoji.
   async function tirer(L, g, pub, id) {
@@ -68,47 +78,48 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
     for (const p of P) {
       const g = R.annonce(p.caption, G);
       if (!g || maintenant - quand(p.timestamp) > vieux || !p.comments_count) continue;
-      const vu = await memoire.lit(`lus:${p.id}`); if (vu?.n === p.comments_count && vu.fini) continue;
+      const vu = await memoire.lit(`lus:${p.id}`); if (vu?.n === p.comments_count && vu.fini && !(vu.reprendre <= maintenant)) continue;
       const C = await pages(`${p.id}/comments`, D => D.some(c => maintenant - quand(c.timestamp) < delai), 6, { fields: "id,text,timestamp,from,username,replies.limit(50){id,username,from}", limit: 50 });
-      const repondu = c => (c.replies?.data || []).some(R.nous), servis = []; let simule = false;
+      const repondu = c => (c.replies?.data || []).some(R.nous), servis = []; let simule = false, reprendre;
       for (const c of C) if (repondu(c) || await memoire.lit(`fait:c${c.id}`)) servis.push(c);
       const double = (c, d) => servis.some(s => s.id === c.id || qui(s) === qui(c) && Math.abs(quand(s.timestamp) - quand(c.timestamp)) < DOUBLON && R.demande(s.text, g, G)?.cle === d.cle);
       for (const c of C.sort((x, y) => quand(x.timestamp) - quand(y.timestamp))) {
         if (R.nous(c) || !qui(c) || servis.some(s => s.id === c.id) || maintenant - quand(c.timestamp) > delai) continue;
         if (R.robot(c.text)) { if (!await memoire.lit(`fait:l${c.id}`)) { await memoire.ecrit(`fait:l${c.id}`, maintenant); dire("À LIRE commentaire", ": une personne doit répondre"); } continue; }
         const d = R.demande(c.text, g, G); if (!d || double(c, d)) continue;
-        await place(4); servis.push(c);
-        const ab = c.from?.id ? await abonne(c.from.id) : null, ok = donne(ab), dest = { comment_id: c.id };
+        servis.push(c); const cree = quand(c.timestamp), revoir = () => { const q = maintenant + pause(maintenant - cree); reprendre = Math.min(reprendre ?? q, q); };
+        if (await enPause("c" + c.id, cree)) { revoir(); continue; }
+        await place(4); const ab = c.from?.id ? await abonne(c.from.id) : null;
+        if (ab === null) { await garder("c" + c.id, cree, "commentaire", d.mot, ab); revoir(); if (!actif) simule = true; continue; }
+        const ok = ab === true, dest = { comment_id: c.id };
         if (!actif) { dire("SIMULATION commentaire", d.mot, ok ? "guide" : "invitation"); simule = true; continue; }
-        let L = ok ? R.T.envoye : R.T.ecrit; await memoire.ecrit(`fait:c${c.id}`, maintenant);
-        try { if (ok) await message(dest, { text: `${phrase(d, c.id)}\n\n${R.TON_PDF}${d.url}` }); else await inviter(dest, choix(ab === null ? R.T.confirmer : R.T.inviter, c.id), d); dire("ENVOYÉ commentaire", d.mot, ok ? "guide" : "invitation", ab === "muet" ? "(abonnement non dit)" : ""); }
+        let L = ok ? R.T.envoye : R.T.ecrit, parti = true; await memoire.ecrit(`fait:c${c.id}`, maintenant);
+        try { if (ok) await message(dest, { text: `${phrase(d, c.id)}\n\n${R.TON_PDF}${d.url}` }); else await inviter(dest, choix(ab === "muet" ? R.T.confirmer : R.T.inviter, c.id), d); dire("ENVOYÉ commentaire", d.mot, ok ? "guide" : "invitation", ab === "muet" ? "(abonnement non dit)" : ""); }
         catch (x) {
           if (x instanceof Arret) { await memoire.oublie(`fait:c${c.id}`); throw x; }
-          L = R.T.rate; dire(x instanceof Refuse ? "REFUSÉ" : "INCERTAIN", "commentaire", d.mot, x.message);
+          L = R.T.rate; parti = false; dire(x instanceof Refuse ? "REFUSÉ" : "INCERTAIN", "commentaire", d.mot, x.message);
         }
+        await compter("c" + c.id, ab, parti);
         try { await meta(`${c.id}/replies`, { message: await tirer(L, d, p.id, c.id) }, true); } catch (x) { dire("réponse publique non posée", x.message); if (x instanceof Arret) throw x; }
       }
       // Instagram compte parfois un commentaire avant de le montrer : on relit pendant 2 minutes avant de tenir la publication pour lue
-      if (!simule) { const depuis = vu?.n === p.comments_count ? vu.depuis : maintenant; await memoire.ecrit(`lus:${p.id}`, { n: p.comments_count, depuis, fini: maintenant - depuis >= 120e3 }); }
+      if (!simule) { const depuis = vu?.n === p.comments_count ? vu.depuis : maintenant; await memoire.ecrit(`lus:${p.id}`, { n: p.comments_count, depuis, fini: maintenant - depuis >= 120e3, reprendre }); }
     }
   }
   async function livrer(C, g, retour) {
-    const der = C.at(-1), id = der.from.id, cle = `fait:${retour ? "r" : "d"}${der.id}`, essai = `fait:g${der.id}`; if (await memoire.lit(cle) || maintenant - (await memoire.lit(essai) || 0) < H / 6) return;
+    const der = C.at(-1), id = der.from.id, cle = `fait:${retour ? "r" : "d"}${der.id}`, cree = quand(der.created_time); if (await memoire.lit(cle) || await enPause("d" + der.id, cree)) return;
     await place(4); const ab = await abonne(id), prec = C.findLast(R.nous)?.message || "";
-    // Panne pendant la lecture de l'abonnement (ni oui, ni non, ni refus de le dire) : jamais le guide, mais jamais le silence. On ecrit une fois, tout de suite, puis on relit toutes les 10 minutes pendant 23 h.
-    const patiente = ab === null && (retour || R.parmi(prec, g, "patienter")), attend = ab === null && !patiente;
-    if (patiente) { await memoire.ecrit(essai, maintenant); return; }
-    if (!actif) { dire("SIMULATION message", g.mot, donne(ab) ? "guide" : "invitation"); return; }
+    if (ab !== true && ab !== false) return garder("d" + der.id, cree, "message", g.mot, ab);
+    if (!actif) { dire("SIMULATION message", g.mot, ab ? "guide" : "invitation"); return; }
     await memoire.ecrit(cle, maintenant);
     try {
-      if (attend) { await memoire.ecrit(essai, maintenant); await message({ id }, { text: R.dit(choix(R.T.patienter, der.id), g) }); dire("ABONNEMENT INVÉRIFIABLE", g.mot, ": réponse envoyée, sans le guide ; le propriétaire peut vérifier le profil"); return; }
-      if (!donne(ab)) {
-        await inviter({ id }, choix((R.parmi(prec, g, "inviter", "toujours_pas") ? R.T.toujours_pas : R.T.inviter).filter(t => R.dit(t, g) !== prec), der.id), g); dire("INVITATION", g.mot); return;
+      if (ab !== true) {
+        await inviter({ id }, choix((R.parmi(prec, g, "inviter", "toujours_pas") ? R.T.toujours_pas : R.T.inviter).filter(t => R.dit(t, g) !== prec), der.id), g); await compter("d" + der.id, ab, true); dire("INVITATION", g.mot); return;
       }
-      await donner({ id }, phrase(g, der.id), g);
-      dire("ENVOYÉ message", g.mot, ab === "muet" ? "(abonnement non dit)" : "");
+      await donner({ id }, phrase(g, der.id), g); await compter("d" + der.id, ab, true);
+      dire("ENVOYÉ message", g.mot);
     } catch (x) {
-      if (x instanceof Arret) await memoire.oublie(cle);
+      if (x instanceof Arret) await memoire.oublie(cle); else await compter("d" + der.id, ab, false);
       dire("PAS PARTI", g.mot, x.constructor.name, x.message); if (x instanceof Arret) throw x;
     }
   }
@@ -124,5 +135,5 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
   async function etape(f) { try { await f(); } catch (x) { if (!(x instanceof Plein) || jauge >= JAUGE_MAX) throw x; dire("SUITE au prochain passage"); } }
   try { if (mesurer) await compteur(); plafond = PLAFOND_APPELS - RESERVE; await etape(messages); plafond = PLAFOND_APPELS; appels = Math.min(appels, plafond - RESERVE); await etape(commentaires); }
   catch (x) { erreur = `${x.constructor.name} ${x instanceof Arret || x instanceof Refuse || x instanceof Incertain || x instanceof Plein ? x.message : ""}`.trim(); dire("ARRÊT DU PASSAGE", erreur); }
-  return { journal, erreur, limite: erreur.startsWith("Arret"), ralentir: jauge >= JAUGE_MAX, jauge, appels };
+  return { journal, erreur, limite: erreur.startsWith("Arret"), ralentir: jauge >= JAUGE_MAX, jauge, appels, compte };
 }

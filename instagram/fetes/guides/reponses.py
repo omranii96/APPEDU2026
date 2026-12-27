@@ -68,13 +68,15 @@ Viens en privé, écris juste {mot} 😉""".split("\n")
 # Message prive a une personne qui n'est pas abonnee (garder « ecris-nous MOT » et « @visitedjerba » : l'envoi s'en sert pour reconnaitre l'invitation)
 INVITER = """On garde ce guide pour les abonnés 😊 Abonne-toi à @visitedjerba et écris-nous {mot}
 Abonne-toi à @visitedjerba, écris-nous {mot} et il est à toi 🌴
-Il est réservé à ceux qui suivent @visitedjerba 😉 Rejoins-nous et écris-nous {mot}""".split("\n")
-CONFIRMER = """Tu suis déjà @visitedjerba ? Écris-nous {mot} et on te l’envoie 😊
-Si tu suis @visitedjerba, écris-nous {mot} et c’est à toi 🌴""".split("\n")
+Il est réservé à ceux qui suivent @visitedjerba 😉 Rejoins-nous et écris-nous {mot}
+Le guide est réservé aux abonnés 😊 Suis @visitedjerba, reviens juste ici et écris-nous {mot}""".split("\n")
+# Instagram refuse de dire l'abonnement (code 230), apres un commentaire : une proposition avec le bouton du mot, jamais « tu n'es pas abonne », jamais « on verifie »
+CONFIRMER = """Tu veux le guide {mot} ? 😊 Il est gratuit pour ceux qui suivent @visitedjerba, écris-nous {mot}
+Envie du guide {mot} ? 🌴 Il est offert à ceux qui suivent @visitedjerba, écris-nous {mot}""".split("\n")
 TOUJOURS_PAS = """On ne te voit pas encore parmi nos abonnés 🙈 Suis @visitedjerba, puis écris-nous {mot}
 Il manque juste l’abonnement à @visitedjerba 😉 Ensuite, écris-nous {mot}""".split("\n")
 PATIENTER = """Ce guide est pour ceux qui suivent @visitedjerba, on regarde ça et on revient vers toi 😊
-On vérifie que tu suis bien @visitedjerba et on te répond ici 🌴""".split("\n")   # l'abonnement reste invisible pour nous
+On vérifie que tu suis bien @visitedjerba et on te répond ici 🌴""".split("\n")   # plus jamais envoyes (proprietaire, 27/12/2026 : verification silencieuse) : gardes pour reconnaitre les anciens messages
 PERIME = "Ces dates sont passées, alors voici nos réponses utiles pour Djerba"
 EMOJIS = "😊 🌴 ☀️ 🌊 💛 😉 🧡 🙌 ✨ 🤗".split()   # a la fin du message prive, un seul, jamais deux fois de suite le meme
 # Avec le PDF : UNE phrase par guide, sans emoji ici

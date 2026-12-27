@@ -69,11 +69,12 @@ export default {
  "inviter": [
   "On garde ce guide pour les abonnés 😊 Abonne-toi à @visitedjerba et écris-nous {mot}",
   "Abonne-toi à @visitedjerba, écris-nous {mot} et il est à toi 🌴",
-  "Il est réservé à ceux qui suivent @visitedjerba 😉 Rejoins-nous et écris-nous {mot}"
+  "Il est réservé à ceux qui suivent @visitedjerba 😉 Rejoins-nous et écris-nous {mot}",
+  "Le guide est réservé aux abonnés 😊 Suis @visitedjerba, reviens juste ici et écris-nous {mot}"
  ],
  "confirmer": [
-  "Tu suis déjà @visitedjerba ? Écris-nous {mot} et on te l’envoie 😊",
-  "Si tu suis @visitedjerba, écris-nous {mot} et c’est à toi 🌴"
+  "Tu veux le guide {mot} ? 😊 Il est gratuit pour ceux qui suivent @visitedjerba, écris-nous {mot}",
+  "Envie du guide {mot} ? 🌴 Il est offert à ceux qui suivent @visitedjerba, écris-nous {mot}"
  ],
  "toujours_pas": [
   "On ne te voit pas encore parmi nos abonnés 🙈 Suis @visitedjerba, puis écris-nous {mot}",

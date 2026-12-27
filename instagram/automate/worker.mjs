@@ -19,6 +19,7 @@ export class Automate extends DurableObject {
       const r = await passage({ jeton: this.env.JETON_META, donnees: this.donnees, memoire, appel: (u, o) => fetch(u, o), actif: this.env.ACTIF === "oui", mesurer: maintenant - (etat.mesure || 0) > 300e3 });
       if (maintenant - (etat.mesure || 0) > 300e3) { etat.mesure = maintenant; etat.jauge = 0; }   // le vrai compteur est relu toutes les 5 minutes
       etat.erreur = r.erreur; etat.attendre = r.limite ? maintenant + 900e3 : r.ralentir ? maintenant + 600e3 : 0; etat.jauge = Math.max(r.jauge, etat.jauge || 0); etat.appels = r.appels;
+      etat.compte ||= { depuis: new Date(maintenant).toISOString() }; for (const k in r.compte) etat.compte[k] = (etat.compte[k] || 0) + r.compte[k];
       for (const l of r.journal) { const k = l.split(" ").slice(0, 2).join(" "); etat.total[k] = (etat.total[k] || 0) + 1; }
       etat.journal = [...r.journal.map(l => new Date(maintenant).toISOString().slice(0, 16) + " " + l), ...etat.journal].slice(0, 30);
       etat.cadence = etat.jauge < 30 ? 20 : etat.jauge < 45 ? 60 : 120; return etat.attendre ? etat.attendre - maintenant + 1e3 : etat.cadence * 1e3;

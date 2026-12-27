@@ -3,7 +3,7 @@
   python3 envois.py guide ID_MESSAGE MOT [--apply]    envoie un guide a la main, a quelqu'un qui l'a demande dans une phrase
 Guides : guides/guides.json (mot, reponse, pdf, lien) et guides/pdf/. Ce depot est public : aucun nom, message ou identifiant n'y est ecrit, et rien de tel n'est affiche.
 Regles d'Instagram : une seule reponse privee par commentaire, dans les 7 jours, en texte (le lien du PDF y est) ; le PDF en piece jointe part quand la personne a ecrit, dans les 24 h.
-Abonnes seulement (proprietaire, 27/12/2026) : jamais le guide a une personne qu'Instagram dit non abonnee, elle recoit une invitation avec un bouton « MOT ». Decision du meme jour, 21 h 08 : si Instagram refuse de dire l'abonnement (code 230), le guide part quand meme. Une panne n'est pas un refus : pas de guide.
+Abonnes seulement (proprietaire, 27/12/2026) : jamais le guide a une personne qu'Instagram dit non abonnee, elle recoit une invitation avec un bouton « MOT ». Decision du meme jour, 21 h 21 : « Abonnés sûrs seulement ». Si Instagram refuse de dire l'abonnement (code 230) : une proposition avec le bouton sous un commentaire, rien en message, jamais le guide. Une panne n'est pas un refus : rien n'est ecrit, la demande est relue au passage suivant (verification silencieuse, 21 h 18).
 Memoire : notre reponse publique sous le commentaire. Un commentaire qui en a une n'est plus jamais traite."""
 import argparse, fcntl, json, re, subprocess, sys, time, unicodedata, urllib.error, urllib.request, zlib
 from collections import namedtuple
@@ -136,7 +136,6 @@ def lien_pdf(g):
         if v or v is None and g.get("lien_verifie"): return l
     return adresse(g) if lisible(adresse(g)) else ""
 def message(dest, **m): return ordre(f"{ACCOUNT}/messages", recipient=json.dumps(dest), message=json.dumps(m, ensure_ascii=False))
-def donne(a): return a is True or a == "muet"
 def abonne(qui):
     """True : abonne. False : pas abonne. "muet" : Instagram refuse de le dire (code 230). None : panne, donc pas d'envoi."""
     try: v = call(qui, fields="is_user_follow_business").get("is_user_follow_business")
@@ -185,10 +184,11 @@ def commentaires(G, apply, now, vus=None):
             if n >= PLAFOND: attente += 1; continue
             if not (l := lien_pdf(d)): print("PDF PAS EN LIGNE, commentaire gardé pour plus tard :", d["mot"]); attente += 1; continue
             n += 1; servis.append(c)
-            i = (c.get("from") or {}).get("id"); ok = bool(i) and donne(abonne(i))
+            i = (c.get("from") or {}).get("id"); a = abonne(i) if i else None; ok = a is True
+            if a is None: print("PANNE : commentaire gardé, rien n'est écrit :", d["mot"]); attente += 1; continue
             if not apply: print("SIMULATION : commentaire →", d["mot"], "" if ok else "(abonnement pas confirmé : invitation, sans le guide)"); continue
             P = MERCI if ok else ECRIT; public = choix(P, c["id"]); dest = {"comment_id": c["id"]}
-            try: message(dest, text=avec(phrase(d, c["id"]), l)) if ok else inviter(dest, choix(TEXTES["confirmer"], c["id"]), d); print("ENVOYÉ : commentaire →", d["mot"], "" if ok else "(invitation)")
+            try: message(dest, text=avec(phrase(d, c["id"]), l)) if ok else inviter(dest, choix(TEXTES["confirmer" if a == "muet" else "inviter"], c["id"]), d); print("ENVOYÉ : commentaire →", d["mot"], "" if ok else "(invitation)")
             except Refuse as x: public = choix(TEXTES["rate"], c["id"]).format(mot=d["mot"]); print("REFUSÉ par Instagram :", d["mot"], x)
             except Incertain as x: public = choix(TEXTES["rate"], c["id"]).format(mot=d["mot"]); print("INCERTAIN, pas relancé :", d["mot"], x)
             note(c["id"])   # apres Arret, rien n'est note : le commentaire sera repris
@@ -212,11 +212,11 @@ def analyse(C, G):
 def livrer(C, g, avec_texte, apply):
     if not lien_pdf(g): print("PDF PAS EN LIGNE :", g["mot"], ": message laissé à une personne"); return False
     qui = C[-1]["from"]["id"]; a = abonne(qui)
-    if not donne(a):
+    if a is not True:
         d = next((m for m in reversed(C) if nous(m)), {})
-        if a is None and parmi(d, g, [A_CONFIRMER], TEXTES["confirmer"], TEXTES["patienter"]): print("ABONNEMENT INVÉRIFIABLE :", g["mot"], ": message laissé à une personne, ne pas envoyer le guide"); return False
-        if not apply: print("SIMULATION : message →", g["mot"], "pas abonné : invitation" if a is False else "pas abonné ou inconnu : invitation"); return True
-        deja = parmi(d, g, [PAS_ABONNE, TOUJOURS_PAS], TEXTES["inviter"], TEXTES["toujours_pas"]); t = choix(TEXTES["confirmer" if a is None else "toujours_pas" if deja else "inviter"], C[-1]["id"], next((x for x in TEXTES["toujours_pas"] if parmi(d, g, [x])), "")); note(C[-1]["id"])
+        if a is not False: print("ABONNEMENT NON DIT" if a == "muet" else "PANNE", ": message gardé, rien n'est écrit :", g["mot"]); return False
+        if not apply: print("SIMULATION : message →", g["mot"], "pas abonné : invitation"); return True
+        deja = parmi(d, g, [PAS_ABONNE, TOUJOURS_PAS], TEXTES["inviter"], TEXTES["toujours_pas"]); t = choix(TEXTES["toujours_pas" if deja else "inviter"], C[-1]["id"], next((x for x in TEXTES["toujours_pas"] if parmi(d, g, [x])), "")); note(C[-1]["id"])
         try: inviter({"id": qui}, t, g); print("INVITATION envoyée, pas le guide :", g["mot"]); return True
         except (Refuse, Incertain, Arret) as x:
             print("INVITATION pas partie, pas relancée :", g["mot"], type(x).__name__, x)
