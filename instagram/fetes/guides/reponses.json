@@ -74,10 +74,10 @@
   "Viens en privé, écris juste {mot} 😉"
  ],
  "inviter": [
-  "On garde ce guide pour les abonnés 😊 Abonne-toi à @visitedjerba et écris-nous {mot}",
-  "Abonne-toi à @visitedjerba, écris-nous {mot} et il est à toi 🌴",
-  "Il est réservé à ceux qui suivent @visitedjerba 😉 Rejoins-nous et écris-nous {mot}",
-  "Le guide est réservé aux abonnés 😊 Suis @visitedjerba, reviens juste ici et écris-nous {mot}"
+  "Ton guide {mot} est prêt 😊 Abonne-toi à @visitedjerba, puis touche le bouton ou écris-nous {mot}",
+  "Il est gratuit pour nos abonnés 🌴 Suis @visitedjerba, puis touche le bouton ou écris-nous {mot}",
+  "Une seule chose : suis @visitedjerba 😉 Ensuite, touche le bouton ou écris-nous {mot}",
+  "Tu nous suis déjà ? Parfait 🙌 Sinon, abonne-toi à @visitedjerba, puis touche le bouton ou écris-nous {mot}"
  ],
  "confirmer": [
   "Tu veux le guide {mot} ? 😊 Il est gratuit pour ceux qui suivent @visitedjerba, écris-nous {mot}",

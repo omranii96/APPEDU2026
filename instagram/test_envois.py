@@ -22,16 +22,15 @@ class Fin(unittest.TestCase):
     def test_autre_mot_libre(s):
         with tempfile.TemporaryDirectory() as d: f = Path(d) / "g.json"; f.write_text(json.dumps([dict(mot="A", reponse="ok", pdf="A.pdf", aussi=["B"]), dict(mot="B", reponse="ok", pdf="B.pdf")])); s.assertRaises(ValueError, E.guides, f)
 class Base(unittest.TestCase):
+    neuf = False   # vrai : la personne ecrit pour la premiere fois
     def setUp(s):
-        d = tempfile.TemporaryDirectory(); s.addCleanup(d.cleanup); d = Path(d.name); (d / "g.json").write_text(json.dumps(JEU)); s.absents = {}; s.posts = []; s.err = {}; s.suit = True; s.P = [dict(id="p", caption="Une semaine ici ?\nCommente SEMAINE et on t'envoie le programme.", timestamp=T(5), comments_count=3)]; s.C = []; s.conv = []; E._VU.clear()
-        for o, n, v in ((E, "GUIDES", d / "g.json"), (E, "TENTES", d / "t"), (E, "VERROU", d / "v"), (E, "PAUSE", 0), (E, "AUTOMATE", d / "ACTIF"), (E, "call", s.faux), (E, "piece", E.adresse), (E, "lisible", lambda u: s.absents.get(u, True)), (M, "lire", lambda: s.conv)):
+        d = tempfile.TemporaryDirectory(); s.addCleanup(d.cleanup); d = Path(d.name); (d / "g.json").write_text(json.dumps(JEU)); s.absents = {}; s.posts = []; s.err = {}; s.P = [dict(id="p", caption="Une semaine ici ?\nCommente SEMAINE et on t'envoie le programme.", timestamp=T(5), comments_count=3)]; s.C = []; s.conv = []; E._VU.clear()
+        for o, n, v in ((E, "GUIDES", d / "g.json"), (E, "TENTES", d / "t"), (E, "VERROU", d / "v"), (E, "PAUSE", 0), (E, "AUTOMATE", d / "ACTIF"), (E, "call", s.faux), (E, "piece", E.adresse), (E, "lisible", lambda u: s.absents.get(u, True)), (M, "lire", lambda: [C if s.neuf else [msg("0", E.TEXTES["inviter"][0].format(mot="SEMAINE"), "nous"), *C] for C in s.conv])):
             p = mock.patch.object(o, n, v); p.start(); s.addCleanup(p.stop)
         s.G = E.guides(); s.sortie = io.StringIO(); c = contextlib.redirect_stdout(s.sortie); c.__enter__(); s.addCleanup(c.__exit__, None, None, None)
     def faux(s, chemin, post=False, **k):
         if not post:
-            if k.get("fields") == "is_user_follow_business":
-                if isinstance(s.suit, Exception): raise s.suit
-                return dict(id=chemin) if s.suit is None else dict(id=chemin, is_user_follow_business=s.suit)
+            s.assertNotIn("is_user_follow", str(k))
             if chemin.endswith("/media"): return dict(data=s.P)
             D = s.C if isinstance(s.C, list) else s.C[k.get("after", "")]; r = dict(data=D)
             if not isinstance(s.C, list) and "after" not in k: r["paging"] = dict(cursors=dict(after="2"), next="u")
@@ -58,7 +57,7 @@ class Mots(Base):
 class Commentaires(Base):
     def go(s, apply=True, **k): return E.commentaires(s.G, apply, N, **k)
     def test_envoi(s):
-        s.C = [com("1", "Semaine svp !")]; s.assertEqual(s.go().envoyes, 1); c, k = s.posts[0]; s.assertEqual(json.loads(k["recipient"]), {"comment_id": "1"}); s.assertEqual(s.prives(), [{"text": E.phrase(s.G["semaine"], "1") + SUITE}]); s.assertIn(s.publics()[0], E.MERCI); s.assertNotIn("u9", s.sortie.getvalue())
+        s.C = [com("1", "Semaine svp !")]; s.assertEqual(s.go().envoyes, 1); c, k = s.posts[0]; s.assertEqual(json.loads(k["recipient"]), {"comment_id": "1"}); s.assertIn(s.prives()[0]["text"], [x.format(mot="SEMAINE") for x in E.TEXTES["inviter"]]); s.assertIn(s.publics()[0], E.ECRIT); s.assertNotIn("u9", s.sortie.getvalue())
     def rate(s): s.assertEqual(len(s.publics()), 1); s.assertIn(s.publics()[0], [x.format(mot="SEMAINE") for x in E.TEXTES["rate"]])
     def test_robot(s): s.C = [com("1", "SEMAINE, c'est un robot ?")]; s.go(); s.assertEqual(s.posts, [])
     def test_simulation(s): s.C = [com("1", "SEMAINE")]; s.go(False); s.assertEqual(s.posts, []); s.assertFalse(E.TENTES.exists())
@@ -66,7 +65,7 @@ class Commentaires(Base):
         s.C = [com("1", "Magnifique !"), com("2", "SEMAINE", "2", rep=[NOUS]), com("3", "SEMAINE", "2"), com("4", "SEMAINE", E.ACCOUNT), com("5", "SEMAINE", "5", h=24 * 8)]; s.go(); s.assertEqual(s.posts, [])
     def test_reponse_d_un_autre(s): s.C = [com("1", "SEMAINE", rep=[dict(id="4", username="x")])]; s.assertEqual(s.go().envoyes, 1)
     def test_phrase_sous_la_publication(s): s.C = [com("1", "Je veux bien le programme d'une semaine pour mes parents en mars")]; s.assertEqual(s.go().envoyes, 1)
-    def test_autre_guide(s): s.C = [com("1", "FAMILLE")]; s.go(); s.assertTrue(s.prives()[0]["text"].startswith(s.G["famille"]["phrase"]))
+    def test_autre_guide(s): s.C = [com("1", "FAMILLE")]; s.go(); s.assertIn("FAMILLE", s.prives()[0]["text"])
     def test_une_fois_par_personne(s): s.C = [com("1", "SEMAINE", h=1.05), com("2", "semaine")]; s.assertEqual(s.go().envoyes, 1); s.go(); s.assertEqual(len(s.prives()), 1)
     def test_deux_commentaires_espaces(s): s.C = [com("1", "SEMAINE", h=3, rep=[NOUS]), com("2", "semaine")]; s.assertEqual(s.go().envoyes, 1); s.assertEqual([c for c, _ in s.posts if c.endswith("replies")], ["2/replies"])
     def test_emoji(s):
@@ -75,7 +74,7 @@ class Commentaires(Base):
     def test_emoji_ancienne_publication(s): s.C = [com("1", "😍")]; s.go(); s.assertEqual(s.posts, [])
     def test_autre_publication(s): s.P[0]["caption"] = "Une semaine à Djerba"; s.C = [com("1", "SEMAINE")]; s.go(); s.assertEqual(s.posts, [])
     def test_publication_ancienne(s): s.P[0]["timestamp"] = T(24 * 31); s.C = [com("1", "SEMAINE")]; s.go(); s.assertEqual(s.posts, [])
-    def test_refus(s): s.C = [com("1", "SEMAINE")]; s.err = {"comment_id": RuntimeError('Meta 400 : {"error":{"code":551}}')}; s.go(); s.rate(); s.go(); s.assertEqual(len(s.prives()), 1)
+    def test_refus(s): s.C = [com("1", "SEMAINE")]; s.err = {"comment_id": RuntimeError('Meta 400 : {"error":{"code":551}}')}; s.go(); s.rate(); s.go(); s.assertEqual(len(s.prives()), 2)   # avec puis sans bouton
     def test_incertain(s):
         for x in (TimeoutError(), RuntimeError('Meta 500 : {"error":{"code":2}}')): s.setUp(); s.C = [com("1", "SEMAINE")]; s.err = {"comment_id": x}; s.go(); s.rate(); s.go(); s.assertEqual(len(s.prives()), 1)
     def test_limite(s): s.C = [com("1", "SEMAINE"), com("2", "SEMAINE", "2")]; s.err = {"comment_id": RuntimeError('Meta 400 : {"error":{"code":613}}')}; s.assertEqual(E.passage(True, N), 1); s.assertEqual(len(s.posts), 1); s.assertFalse(E.TENTES.exists())
@@ -85,7 +84,6 @@ class Commentaires(Base):
         s.assertEqual(len(s.prives()), 5)
     def test_pagination(s): s.C = {"": [com("1", "SEMAINE", "1")], "2": [com("2", "SEMAINE", "2")]}; s.assertEqual(s.go().envoyes, 2)
     def test_rien_de_nouveau(s): s.C = [com("1", "SEMAINE")]; s.assertEqual(s.go(vus={"p": 3}).envoyes, 0)
-    def test_sans_lien(s): s.C = [com("1", "FAMILLE")]; s.go(); s.assertEqual(s.prives()[0]["text"], E.phrase(s.G["famille"], "1") + "\n\nTon PDF : " + DEP.format("FAMILLE"))
     def test_lien_prive_ou_invérifiable(s):
         for v in (False, None): s.absents = {E.telechargement(LIEN): v}; s.assertEqual(E.lien_pdf(s.G["semaine"]), DEP.format("SEMAINE"))
         s.assertEqual(E.lien_pdf({**s.G["semaine"], "lien_verifie": True}), LIEN); s.absents = {E.telechargement(LIEN): False}; s.assertEqual(E.lien_pdf({**s.G["semaine"], "lien_verifie": True}), DEP.format("SEMAINE"))
@@ -95,7 +93,7 @@ class Commentaires(Base):
 class Messages(Base):
     def test_mot(s): s.conv = [[msg("1", "semaine stp", story={"id": "x"})]]; s.assertEqual(E.messages(s.G, True), 1); P = s.prives(); s.assertEqual(P[0], {"text": E.phrase(s.G["semaine"], "1")}); s.assertEqual([p["attachment"] for p in P[1:]], [dict(type="file", payload=dict(url=DEP.format("SEMAINE")))]); s.assertEqual(json.loads(s.posts[0][1]["recipient"]), {"id": "9"})
     def test_oui(s): s.conv = [[msg("1", E.avec(JEU[1]["reponse"], DEP.format("FAMILLE")), "nous"), msg("2", "Oui stp")]]; E.messages(s.G, True); s.assertEqual([p["attachment"]["payload"]["url"] for p in s.prives()], [DEP.format("FAMILLE")])
-    def test_oui_sans_guide(s): s.conv = [[msg("1", "Tu arrives demain ?", "nous"), msg("2", "oui")], [msg("1", "oui")]]; s.assertEqual(E.messages(s.G, True), 0); s.assertEqual(s.posts, [])
+    def test_oui_sans_guide(s): s.neuf = True; s.conv = [[msg("1", "Tu arrives demain ?", "nous"), msg("2", "oui")], [msg("1", "oui")]]; s.assertEqual(E.messages(s.G, True), 0); s.assertEqual(s.posts, [])
     def test_question_dans_la_rafale(s): s.conv = [[msg("1", "Le bac d'Ajim marche ce soir ?"), msg("2", "SEMAINE")]]; E.messages(s.G, True); s.assertEqual(s.posts, [])
     def test_rafale_polie(s): s.conv = [[msg("1", "Bonjour"), msg("2", "SEMAINE"), msg("3", "merci")]]; s.assertEqual(E.messages(s.G, True), 1)
     def test_photo_ou_vocal(s): s.conv = [[msg("1", "SEMAINE"), msg("2", "", attachments={"data": [1]})]]; E.messages(s.G, True); s.assertEqual(s.posts, [])
@@ -113,54 +111,34 @@ class Messages(Base):
     def test_a_la_main(s):
         s.conv = [[msg("1", "On vient avec trois enfants, tu conseilles quoi ?")]]; s.assertEqual(E.main(["guide", "1", "famille"]), 0); s.assertEqual(s.posts, []); s.assertEqual(E.main(["guide", "1", "FAMILLE", "--apply"]), 0); s.assertEqual(len(s.posts), 2)
         s.assertEqual(E.main(["guide", "1", "FAMILLE", "--apply"]), 1); s.assertEqual(E.main(["guide", "8", "FAMILLE", "--apply"]), 1); s.assertEqual(E.main(["guide", "1", "ZZZ", "--apply"]), 1); s.assertEqual(len(s.posts), 2)
-CONSENTEMENT = RuntimeError('Meta 403 : {"error":{"message":"(#230) User consent is required","code":230}}')
 class Automate(Base):
     def test_jamais_deux_envois(s):
         s.conv = [[msg("1", "SEMAINE")]]; s.C = [com("1", "SEMAINE")]; E.AUTOMATE.write_text("oui"); s.assertEqual(E.passage(True, N), 0); s.assertEqual(s.posts, []); E.AUTOMATE.unlink(); E.passage(True, N); s.assertTrue(s.posts)
 class Abonnes(Base):
-    """Regle du proprietaire, 27/12/2026 : « si pas abonne jamais rien envoyer »."""
+    """Proprietaire, 28/12/2026 : « faire confiance toujours », « sans verification ». L'invitation d'abord, le guide au clic."""
+    neuf = True
     def rien_de_secret(s): x = json.dumps(s.prives(), ensure_ascii=False); s.assertNotIn(".pdf", x); s.assertNotIn("drive.google", x); s.assertNotIn("jour 1", x); s.assertNotIn("attachment", x)
     def bouton(s, m): return [q["title"] for q in m.get("quick_replies", [])]
-    def test_message_pas_abonne(s):
-        s.suit = False; s.conv = [[msg("1", "SEMAINE")]]; E.messages(s.G, True); s.assertEqual(len(s.prives()), 1); s.rien_de_secret(); s.assertEqual(s.bouton(s.prives()[0]), ["SEMAINE"])
-    def test_panne_silencieuse(s):
-        """Verification silencieuse : une panne n'ecrit rien, et la demande est servie au passage suivant."""
-        for x in (None, "true", 1, TimeoutError(), RuntimeError("Meta 500 : ")):
-            s.posts.clear(); E.TENTES.unlink(missing_ok=True); s.conv = [[msg("1", "SEMAINE")]]; s.C = [com("7", "SEMAINE", "7")]; s.suit = x; E.passage(True, N); s.assertEqual(s.posts, [], x)
-            s.suit = True; E.passage(True, N); s.assertEqual(len(s.prives()), 3, x); s.assertEqual(len(s.publics()), 1, x)
-    def test_instagram_ne_dit_rien(s):
-        """« Abonnés sûrs seulement » (proprietaire, 27/12/2026, 21 h 21) : code 230, une proposition sous un commentaire, rien en message, jamais le guide."""
-        s.suit = CONSENTEMENT; s.conv = [[msg("1", "SEMAINE")]]; s.C = [com("7", "SEMAINE", "7")]; E.passage(True, N); s.assertEqual(len(s.prives()), 1); s.rien_de_secret(); s.assertIn(s.prives()[0]["text"], [x.format(mot="SEMAINE") for x in E.TEXTES["confirmer"]]); s.assertIn(s.publics()[0], E.ECRIT)
-        s.suit = True; E.passage(True, N); s.assertEqual(len(s.prives()), 3)
-    def test_message_abonne(s): s.conv = [[msg("1", "SEMAINE")]]; E.messages(s.G, True); s.assertIn("attachment", s.prives()[1])
+    def test_premiere_demande(s):
+        s.conv = [[msg("1", "SEMAINE")]]; s.C = [com("7", "SEMAINE", "7")]; E.passage(True, N); s.assertEqual(len(s.prives()), 2); s.rien_de_secret(); [s.assertEqual(s.bouton(m), ["C'est fait ✅"]) for m in s.prives()]; [s.assertIn(m["text"], [x.format(mot="SEMAINE") for x in E.TEXTES["inviter"]]) for m in s.prives()]; s.assertIn(s.publics()[0], E.ECRIT)
     def test_bouton_apres_abonnement(s):
         i = msg("2", E.PAS_ABONNE.format(mot="SEMAINE"), "nous")
-        for t in ("Envoyer SEMAINE", "c'est fait", "C'est bon je suis abonnée", "ok", "SEMAINE"):
+        for t in ("C'est fait ✅", "Envoyer SEMAINE", "c'est fait", "C'est bon je suis abonnée", "ok", "SEMAINE"):
             s.posts.clear(); E.TENTES.unlink(missing_ok=True); s.conv = [[msg("1", "SEMAINE"), i, msg("3", t)]]; s.assertEqual(E.messages(s.G, True), 1, t); s.assertEqual(s.prives()[0]["text"], E.phrase(s.G["semaine"], "3"), t); s.assertIn("attachment", s.prives()[1])
-    def test_clique_sans_s_abonner(s):
-        s.suit = False; s.conv = [[msg("1", "SEMAINE"), msg("2", E.PAS_ABONNE.format(mot="SEMAINE"), "nous"), msg("3", "Envoyer SEMAINE")]]; E.messages(s.G, True); s.assertIn(s.prives()[0]["text"], [x.format(mot="SEMAINE") for x in E.TEXTES["toujours_pas"]]); s.rien_de_secret()
-        E.messages(s.G, True); s.assertEqual(len(s.posts), 1)
-    def test_inconnu_deux_fois(s):
-        s.suit = TimeoutError(); s.conv = [[msg("1", "SEMAINE"), msg("2", E.A_CONFIRMER.format(mot="SEMAINE"), "nous"), msg("3", "Envoyer SEMAINE")]]; s.assertEqual(E.messages(s.G, True), 0); s.assertEqual(s.posts, []); s.assertIn("PANNE", s.sortie.getvalue())
     def test_limite_reprise(s):
         """Limite d'Instagram au premier envoi : rien n'est parti, la demande est reprise au passage suivant."""
-        for suit in (True, False):
-            s.posts.clear(); E.TENTES.unlink(missing_ok=True); s.suit = suit; s.conv = [[msg("1", "SEMAINE")]]; s.err = {"message": RuntimeError('Meta 403 : {"error":{"code":4}}')}; s.assertRaises(E.Arret, E.messages, s.G, True)
+        for neuf in (True, False):
+            s.posts.clear(); E.TENTES.unlink(missing_ok=True); s.neuf = neuf; s.conv = [[msg("1", "SEMAINE")]]; s.err = {"message": RuntimeError('Meta 403 : {"error":{"code":4}}')}; s.assertRaises(E.Arret, E.messages, s.G, True)
             s.err = {}; s.posts.clear(); s.assertEqual(E.messages(s.G, True), 1); s.assertTrue(s.posts)
-    def test_limite_apres_le_texte(s): s.conv = [[msg("1", "SEMAINE")]]; s.err = {"attachment": RuntimeError('Meta 403 : {"error":{"code":4}}')}; s.assertRaises(E.Arret, E.messages, s.G, True); s.assertIn("1", E.tentes())
-    def test_limite(s): s.suit = RuntimeError('Meta 400 : {"error":{"code":613}}'); s.conv = [[msg("1", "SEMAINE")]]; s.assertRaises(E.Arret, E.messages, s.G, True); s.assertEqual(s.posts, [])
-    def test_a_la_main(s): s.suit = False; s.conv = [[msg("1", "tu as un truc pour des enfants ?")]]; E.main(["guide", "1", "FAMILLE", "--apply"]); s.assertEqual(len(s.prives()), 1); s.rien_de_secret()
-    def test_commentaire(s):
-        for x in (False,):
-            s.posts.clear(); E.TENTES.unlink(missing_ok=True); s.suit = x; s.C = [com("1", "SEMAINE")]; s.assertEqual(E.commentaires(s.G, True, N).envoyes, 1)
-            s.assertEqual(len(s.prives()), 1); s.rien_de_secret(); s.assertEqual(s.bouton(s.prives()[0]), ["SEMAINE"]); s.assertIn(s.publics()[0], E.ECRIT)
+    def test_limite_apres_le_texte(s): s.neuf = False; s.conv = [[msg("1", "SEMAINE")]]; s.err = {"attachment": RuntimeError('Meta 403 : {"error":{"code":4}}')}; s.assertRaises(E.Arret, E.messages, s.G, True); s.assertIn("1", E.tentes())
+    def test_a_la_main(s): s.conv = [[msg("1", "tu as un truc pour des enfants ?")]]; E.main(["guide", "1", "FAMILLE", "--apply"]); s.assertEqual(len(s.prives()), 2)   # une personne a choisi : le guide part
     def test_commentaire_bouton_refuse(s):
-        s.suit = False; s.C = [com("1", "SEMAINE")]; s.err = {"quick_replies": RuntimeError('Meta 400 : {"error":{"code":100}}')}; E.commentaires(s.G, True, N); s.assertIn(s.prives()[-1], [{"text": x.format(mot="SEMAINE")} for x in E.TEXTES["inviter"]]); s.assertEqual(len(s.prives()), 2); s.assertIn(s.publics()[0], E.ECRIT)
-    def test_simulation(s): s.suit = False; s.conv = [[msg("1", "SEMAINE")]]; E.messages(s.G, False); s.assertEqual(s.posts, []); s.assertIn("pas abonn", s.sortie.getvalue())
+        s.C = [com("1", "SEMAINE")]; s.err = {"quick_replies": RuntimeError('Meta 400 : {"error":{"code":100}}')}; E.commentaires(s.G, True, N); s.assertIn(s.prives()[-1], [{"text": x.format(mot="SEMAINE")} for x in E.TEXTES["inviter"]]); s.assertEqual(len(s.prives()), 2); s.assertIn(s.publics()[0], E.ECRIT)
+    def test_simulation(s): s.conv = [[msg("1", "SEMAINE")]]; E.messages(s.G, False); s.assertEqual(s.posts, []); s.assertIn("invitation", s.sortie.getvalue())
     def test_vrais_guides(s):
         with mock.patch.object(E, "GUIDES", Path(E.__file__).parent / "guides/guides.json"): G = E.guides()
         for k, g in G.items():
-            s.assertLessEqual(len(E.BOUTON.format(mot=g["mot"])), 20); s.assertEqual(E.seul(E.BOUTON.format(mot=g["mot"]), G)["cle"], k)
+            s.assertLessEqual(len(E.BOUTON), 20); s.assertEqual(E.analyse([dict(message=E.TEXTES["inviter"][0].format(mot=g["mot"]), **{"from": {"id": E.ACCOUNT}}), dict(message=E.BOUTON, **{"from": {"id": "9"}})], G)[0]["cle"], k)
             for t in (E.A_CONFIRMER, E.PAS_ABONNE, E.TOUJOURS_PAS, *E.TEXTES["inviter"], *E.TEXTES["confirmer"], *E.TEXTES["toujours_pas"]): s.assertEqual(E.invitation(dict(message=t.format(mot=g["mot"])), G)["cle"], k)
 class Pdf(unittest.TestCase):
     def test_piece(s):

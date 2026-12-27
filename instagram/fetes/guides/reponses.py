@@ -65,12 +65,12 @@ Passe en message avec le mot {mot} 📩
 On t’attend en privé, écris {mot} ☀️
 Un petit {mot} en message et c’est à toi 💛
 Viens en privé, écris juste {mot} 😉""".split("\n")
-# Message prive a une personne qui n'est pas abonnee (garder « ecris-nous MOT » et « @visitedjerba » : l'envoi s'en sert pour reconnaitre l'invitation)
-INVITER = """On garde ce guide pour les abonnés 😊 Abonne-toi à @visitedjerba et écris-nous {mot}
-Abonne-toi à @visitedjerba, écris-nous {mot} et il est à toi 🌴
-Il est réservé à ceux qui suivent @visitedjerba 😉 Rejoins-nous et écris-nous {mot}
-Le guide est réservé aux abonnés 😊 Suis @visitedjerba, reviens juste ici et écris-nous {mot}""".split("\n")
-# Instagram refuse de dire l'abonnement (code 230), apres un commentaire : une proposition avec le bouton du mot, jamais « tu n'es pas abonne », jamais « on verifie »
+# Message prive a toute personne qui demande un guide : s'abonner, puis « C'est fait » (proprietaire, 28/12/2026 : confiance toujours, sans verification). Garder « ecris-nous MOT » et « @visitedjerba » : l'envoi s'en sert pour reconnaitre l'invitation
+INVITER = """Ton guide {mot} est prêt 😊 Abonne-toi à @visitedjerba, puis touche le bouton ou écris-nous {mot}
+Il est gratuit pour nos abonnés 🌴 Suis @visitedjerba, puis touche le bouton ou écris-nous {mot}
+Une seule chose : suis @visitedjerba 😉 Ensuite, touche le bouton ou écris-nous {mot}
+Tu nous suis déjà ? Parfait 🙌 Sinon, abonne-toi à @visitedjerba, puis touche le bouton ou écris-nous {mot}""".split("\n")
+# CONFIRMER, TOUJOURS_PAS et PATIENTER : plus jamais envoyes, gardes pour reconnaitre les anciens messages. Ancien usage : une proposition avec le bouton du mot, jamais « tu n'es pas abonne », jamais « on verifie »
 CONFIRMER = """Tu veux le guide {mot} ? 😊 Il est gratuit pour ceux qui suivent @visitedjerba, écris-nous {mot}
 Envie du guide {mot} ? 🌴 Il est offert à ceux qui suivent @visitedjerba, écris-nous {mot}""".split("\n")
 TOUJOURS_PAS = """On ne te voit pas encore parmi nos abonnés 🙈 Suis @visitedjerba, puis écris-nous {mot}

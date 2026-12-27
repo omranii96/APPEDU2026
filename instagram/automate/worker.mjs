@@ -2,7 +2,6 @@
 // Secret : JETON_META. Variable : ACTIF ("oui" pour envoyer, sinon simulation). Page d'accueil : etat, sans rien de personnel.
 import { DurableObject } from "cloudflare:workers";
 import { passage } from "./passage.mjs";
-import { essai } from "./essai.mjs";
 const DONNEES = "https://raw.githubusercontent.com/omranii96/APPEDU2026/claude/optimistic-goodall-tpvlyd/instagram/automate/donnees.json";
 export class Automate extends DurableObject {
   async alarm() { let d = 120e3; try { d = await this.tour() || d; } finally { await this.ctx.storage.setAlarm(Date.now() + d); } }
@@ -14,7 +13,7 @@ export class Automate extends DurableObject {
     try {
       if ((etat.attendre || 0) > maintenant) return etat.attendre - maintenant + 1e3;
       if (!this.env.JETON_META) { etat.erreur = "clé Meta absente"; return; }
-      if (this.env.JETON_ESSAI && !etat.essai) { etat.essayee = maintenant; etat.essai = await essai({ ancien: this.env.JETON_META, nouveau: this.env.JETON_ESSAI, appel: (u, o) => fetch(u, o) }); return 5e3; }
+      delete etat.essai; delete etat.essayee; if (etat.compte && "refus230" in etat.compte) delete etat.compte;   // anciens compteurs
       if (!this.donnees || maintenant - this.lues > 600e3) { const r = await fetch(DONNEES); if (r.ok) { this.donnees = await r.json(); this.lues = maintenant; await S.put("donnees", this.donnees); } else this.donnees ||= await S.get("donnees"); }
       if (!this.donnees) { etat.erreur = "guides illisibles"; return; }
       try { if (this.env.DB) { this.liens = Object.fromEntries((await this.env.DB.prepare("SELECT publication, guide FROM publications").all()).results.map(r => [r.publication, r.guide])); await S.put("liens", this.liens); etat.d1 = Object.keys(this.liens).length; } }
