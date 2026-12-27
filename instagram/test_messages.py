@@ -23,6 +23,20 @@ class T(unittest.TestCase):
         P = [dict(data=[dict(updated_time=maintenant, messages=c((maintenant, M.ACCOUNT))["messages"])], paging=dict(cursors=dict(after="s"), next="u")), dict(data=[dict(updated_time=maintenant, **d)])]
         with mock.patch.object(M, "call", side_effect=P) as q: s.assertEqual(len(M.lire()), 1); s.assertEqual(q.call_args.kwargs["after"], "s")
     def test_refus(s): [s.assertTrue(M.refus(t)) for t in ("", "va sur https://x.y", "Prix : [prix]", "a" * 901)]; s.assertIsNone(M.refus("Lundi, 18° ☀️"))
+class Mentions(unittest.TestCase):
+    def m(s, q, t="", quand="2026-12-27T10:00:00+0000", story=None): return dict(id=f"{q}{t}{quand}", created_time=quand, message=t, story=story, **{"from": dict(id=q)})
+    def men(s, h="10"): return s.m("9", quand=f"2026-12-27T{h}:00:00+0000", story={"mention": {}})
+    def test_textes(s):
+        for T in M.MERCI.values():
+            for t in T: s.assertEqual(M.ton(t), []); s.assertIsNone(M.refus(t)); s.assertIn("@visitedjerba", t)
+    def test_premiere(s): s.assertIn("@visitedjerba", M.merci([s.men()], N))
+    def test_anglais(s): s.assertIn(M.merci([s.m("9", "hello I love the island", "2026-12-20T10:00:00+0000"), s.m(M.ACCOUNT, "Thanks", "2026-12-20T11:00:00+0000"), s.men()], N), M.MERCI["en"])
+    def test_deja_rappele(s):
+        r = lambda j: s.m(M.ACCOUNT, M.MERCI["fr"][0], f"2026-12-{j}T09:00:00+0000"); s.assertEqual(M.merci([r(27), s.men()], N), ""); s.assertIn(M.merci([r(20), s.men()], N), M.ENCORE)
+    def test_autre_chose(s): s.assertIsNone(M.merci([s.men("09"), s.m("9", "Bonjour, une question")], N)); s.assertIsNone(M.merci([s.m("9", story={"reply_to": {}})], N))
+    def test_un_seul_envoi(s):
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(M, "VUS", Path(t) / "v"), mock.patch.object(M, "MENTIONS", Path(t) / "m"), mock.patch.object(M, "call", side_effect=[OSError("panne")]) as q:
+            s.assertRaises(OSError, M.mentions, [[s.men()]], True, N); s.assertEqual(M.mentions([[s.men()]], True, N), 0); s.assertEqual(q.call_count, 1)
 class Ton(unittest.TestCase):
     def nous(s, *T): return [dict(message=t, **{"from": dict(id=M.ACCOUNT)}) for t in T]
     def test_exemples_du_proprietaire(s):
