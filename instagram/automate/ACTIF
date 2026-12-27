@@ -1,0 +1,1 @@
+L'automate Cloudflare envoie les guides. Tant que ce fichier est là, envois.py n'envoie rien tout seul (seule la commande « guide » reste possible).

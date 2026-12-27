@@ -15,6 +15,7 @@ ICI = Path(__file__).resolve().parent; GUIDES = ICI / "guides/guides.json"
 DEPOT = "https://raw.githubusercontent.com/omranii96/APPEDU2026/"; PDFS = DEPOT + "claude/optimistic-goodall-tpvlyd/instagram/guides/pdf/"
 LIENS = ("https://drive.google.com/", "https://docs.google.com/", DEPOT); TAILLE = 25_000_000   # 25 Mo : maximum d'Instagram pour un PDF
 TENTES = Path.home() / ".visitdjerba-envois-tentes"; VERROU = Path.home() / ".visitdjerba-envois-verrou"   # hors du depot
+AUTOMATE = ICI / "automate/ACTIF"   # present : l'automate Cloudflare envoie les guides, ce programme n'envoie plus rien tout seul
 PLAFOND = 40; PAUSE = 1.0; AGE_PUB = timedelta(days=30); AGE_COM = timedelta(days=6, hours=20)
 TON_PDF = "Ton PDF : "
 MERCI = ("C'est envoyé, regarde tes messages 📩", "C'est parti, regarde tes messages 🌴", "Voilà, c'est dans tes messages ☀️")
@@ -241,6 +242,7 @@ def verrou():
 def passage(apply, now=None, vus=None, quoi=("commentaires", "messages")):
     """Un passage complet. Deux programmes ne peuvent pas envoyer en meme temps."""
     if not GUIDES.exists(): return 0
+    if apply and AUTOMATE.exists(): print("Guides envoyés par l'automate Cloudflare : rien à faire ici."); return 0
     now = now or datetime.now(timezone.utc); G = guides()
     if not (v := verrou()): print("Un autre passage est en cours."); return 0
     try:

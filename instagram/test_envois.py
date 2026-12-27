@@ -24,7 +24,7 @@ class Fin(unittest.TestCase):
 class Base(unittest.TestCase):
     def setUp(s):
         d = tempfile.TemporaryDirectory(); s.addCleanup(d.cleanup); d = Path(d.name); (d / "g.json").write_text(json.dumps(JEU)); s.absents = {}; s.posts = []; s.err = {}; s.suit = True; s.P = [dict(id="p", caption="Une semaine ici ?\nCommente SEMAINE et on t'envoie le programme.", timestamp=T(5), comments_count=3)]; s.C = []; s.conv = []; E._VU.clear()
-        for o, n, v in ((E, "GUIDES", d / "g.json"), (E, "TENTES", d / "t"), (E, "VERROU", d / "v"), (E, "PAUSE", 0), (E, "call", s.faux), (E, "piece", E.adresse), (E, "lisible", lambda u: s.absents.get(u, True)), (M, "lire", lambda: s.conv)):
+        for o, n, v in ((E, "GUIDES", d / "g.json"), (E, "TENTES", d / "t"), (E, "VERROU", d / "v"), (E, "PAUSE", 0), (E, "AUTOMATE", d / "ACTIF"), (E, "call", s.faux), (E, "piece", E.adresse), (E, "lisible", lambda u: s.absents.get(u, True)), (M, "lire", lambda: s.conv)):
             p = mock.patch.object(o, n, v); p.start(); s.addCleanup(p.stop)
         s.G = E.guides(); s.sortie = io.StringIO(); c = contextlib.redirect_stdout(s.sortie); c.__enter__(); s.addCleanup(c.__exit__, None, None, None)
     def faux(s, chemin, post=False, **k):
@@ -107,6 +107,9 @@ class Messages(Base):
         s.conv = [[msg("1", "On vient avec trois enfants, tu conseilles quoi ?")]]; s.assertEqual(E.main(["guide", "1", "famille"]), 0); s.assertEqual(s.posts, []); s.assertEqual(E.main(["guide", "1", "FAMILLE", "--apply"]), 0); s.assertEqual(len(s.posts), 2)
         s.assertEqual(E.main(["guide", "1", "FAMILLE", "--apply"]), 1); s.assertEqual(E.main(["guide", "8", "FAMILLE", "--apply"]), 1); s.assertEqual(E.main(["guide", "1", "ZZZ", "--apply"]), 1); s.assertEqual(len(s.posts), 2)
 CONSENTEMENT = RuntimeError('Meta 403 : {"error":{"message":"(#230) User consent is required","code":230}}')
+class Automate(Base):
+    def test_jamais_deux_envois(s):
+        s.conv = [[msg("1", "SEMAINE")]]; s.C = [com("1", "SEMAINE")]; E.AUTOMATE.write_text("oui"); s.assertEqual(E.passage(True, N), 0); s.assertEqual(s.posts, []); E.AUTOMATE.unlink(); E.passage(True, N); s.assertTrue(s.posts)
 class Abonnes(Base):
     """Regle du proprietaire, 27/12/2026 : « si pas abonne jamais rien envoyer »."""
     def rien_de_secret(s): x = json.dumps(s.prives(), ensure_ascii=False); s.assertNotIn(".pdf", x); s.assertNotIn("drive.google", x); s.assertNotIn("jour 1", x); s.assertNotIn("attachment", x)
