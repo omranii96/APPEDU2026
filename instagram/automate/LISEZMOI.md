@@ -1,6 +1,6 @@
 # Automate des guides (Cloudflare, gratuit)
 
-Un passage toutes les 2 minutes, jour et nuit, sans IA : commentaire ou message avec le mot d'un guide, contrôle de l'abonnement, puis le PDF. Pas d'abonnement confirmé, pas de guide. Les vraies questions restent à la session « Publication Visit Djerba ».
+Un passage toutes les 20 à 120 secondes selon le quota, jour et nuit, sans IA : commentaire ou message avec le mot d'un guide, contrôle de l'abonnement, puis le PDF. Personne non abonnée : une invitation, jamais le guide. Instagram refuse de dire l'abonnement (code 230) : le guide part quand même (décision du propriétaire, 27/12/2026, 21 h 08). Panne : pas de guide, on relit. Les vraies questions restent à la session « Publication Visit Djerba ».
 
 - `regles.mjs`, `passage.mjs`, `worker.mjs` : le programme. `donnees.json` : mots, textes et PDF, relus toutes les 10 minutes.
 - Guide ou PDF changé : commiter et pousser, puis `python3 automate/preparer.py`, commiter et pousser `donnees.json`.
