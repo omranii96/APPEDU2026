@@ -58,11 +58,11 @@
 "url": "https://cdn.jsdelivr.net/gh/omranii96/APPEDU2026@1dd98a0843d4c7027c7d99ad7fe69b8797952349/instagram/guides/pdf/Visit-Djerba-FLAMANTS.pdf"
 },
 {
-"cle": "troisjours",
-"mot": "TROISJOURS",
-"reponse": "Voilà tes trois jours à Djerba. Jour 1 : la criée, le fort et la plage de Sidi Mahrez. Jour 2 : la Ghriba avant midi, les fresques d’Erriadh, les potiers de Guellala et le coucher du soleil à Sidi Jmour. Jour 3 : la mer ou Midoun. Dans le guide : l’ordre à changer selon ton jour d’arrivée.\n\nLe guide complet est en PDF. Une activité, une table ou le désert ? Contacte-nous ici pour réserver",
-"phrase": "Voilà tes trois jours, bon voyage",
-"url": "https://cdn.jsdelivr.net/gh/omranii96/APPEDU2026@1dd98a0843d4c7027c7d99ad7fe69b8797952349/instagram/guides/pdf/Visit-Djerba-TROISJOURS.pdf"
+"cle": "bebe",
+"mot": "BEBE",
+"reponse": "Djerba avec un bébé : une journée type, les plages faciles, les sorties courtes, où dormir, quoi demander à l’hôtel et la valise à cocher. En cas de fièvre ou de doute, appelle un médecin.\n\nLe guide complet est en PDF. Une activité, une table ou le désert ? Contacte-nous ici pour réserver",
+"phrase": "Tiens, profitez bien de votre petit bout",
+"url": "https://cdn.jsdelivr.net/gh/omranii96/APPEDU2026@d743865aced865ea6811d14a3af87a0a237749ff/instagram/guides/pdf/Visit-Djerba-BEBE.pdf"
 },
 {
 "cle": "eclipse",
@@ -86,11 +86,11 @@
 "url": "https://cdn.jsdelivr.net/gh/omranii96/APPEDU2026@1dd98a0843d4c7027c7d99ad7fe69b8797952349/instagram/guides/pdf/Visit-Djerba-HIVER.pdf"
 },
 {
-"cle": "dormir",
-"mot": "DORMIR",
-"reponse": "Où dormir à Djerba : près de Sidi Mahrez pour la plage, à Houmt Souk pour tout faire à pied, à Erriadh pour le calme. Pense à la taxe de séjour : 4, 8 ou 12 dinars par nuit et par personne dès 12 ans. Dans le guide : les questions à poser avant de payer.\n\nLe guide complet est en PDF. Une activité, une table ou le désert ? Contacte-nous ici pour réserver",
-"phrase": "Tiens, pour choisir ton coin sans te tromper",
-"url": "https://cdn.jsdelivr.net/gh/omranii96/APPEDU2026@1dd98a0843d4c7027c7d99ad7fe69b8797952349/instagram/guides/pdf/Visit-Djerba-DORMIR.pdf"
+"cle": "ados",
+"mot": "ADOS",
+"reponse": "Djerba avec tes ados : quoi faire dès quel âge, un défi photo, où manger, où sortir et trois journées prêtes. Donne-leur le téléphone page 2 : c’est eux qui choisissent.\n\nLe guide complet est en PDF. Une activité, une table ou le désert ? Contacte-nous ici pour réserver",
+"phrase": "Tiens, donne-lui le téléphone et laisse-le choisir",
+"url": "https://cdn.jsdelivr.net/gh/omranii96/APPEDU2026@d743865aced865ea6811d14a3af87a0a237749ff/instagram/guides/pdf/Visit-Djerba-ADOS.pdf"
 },
 {
 "cle": "soir",
@@ -294,6 +294,20 @@
 "reponse": "Quand partir à Djerba : juin, septembre et octobre pour la mer, avril, mai et octobre pour les visites, d’octobre à avril pour le désert, l’hiver pour le calme et les flamants. Dans le guide : la température de l’air et de la mer, mois par mois.\n\nLe guide complet est en PDF. Une activité, une table ou le désert ? Contacte-nous ici pour réserver",
 "phrase": "Tiens, alors tu viens quand ?",
 "url": "https://cdn.jsdelivr.net/gh/omranii96/APPEDU2026@1dd98a0843d4c7027c7d99ad7fe69b8797952349/instagram/guides/pdf/Visit-Djerba-SAISON.pdf"
+},
+{
+"cle": "troisjours",
+"mot": "TROISJOURS",
+"reponse": "Voilà tes trois jours à Djerba. Jour 1 : la criée, le fort et la plage de Sidi Mahrez. Jour 2 : la Ghriba avant midi, les fresques d’Erriadh, les potiers de Guellala et le coucher du soleil à Sidi Jmour. Jour 3 : la mer ou Midoun. Dans le guide : l’ordre à changer selon ton jour d’arrivée.\n\nLe guide complet est en PDF. Une activité, une table ou le désert ? Contacte-nous ici pour réserver",
+"phrase": "Voilà tes trois jours, bon voyage",
+"url": "https://cdn.jsdelivr.net/gh/omranii96/APPEDU2026@1dd98a0843d4c7027c7d99ad7fe69b8797952349/instagram/guides/pdf/Visit-Djerba-TROISJOURS.pdf"
+},
+{
+"cle": "dormir",
+"mot": "DORMIR",
+"reponse": "Où dormir à Djerba : près de Sidi Mahrez pour la plage, à Houmt Souk pour tout faire à pied, à Erriadh pour le calme. Pense à la taxe de séjour : 4, 8 ou 12 dinars par nuit et par personne dès 12 ans. Dans le guide : les questions à poser avant de payer.\n\nLe guide complet est en PDF. Une activité, une table ou le désert ? Contacte-nous ici pour réserver",
+"phrase": "Tiens, pour choisir ton coin sans te tromper",
+"url": "https://cdn.jsdelivr.net/gh/omranii96/APPEDU2026@1dd98a0843d4c7027c7d99ad7fe69b8797952349/instagram/guides/pdf/Visit-Djerba-DORMIR.pdf"
 },
 {
 "cle": "enfants",
