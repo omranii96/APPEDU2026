@@ -89,6 +89,23 @@ Désert : guide et véhicule adaptés. La Belgique signale une autorisation du g
 - « Star Wars tourné à Ksar Ouled Soltane » : affirmé par une page d'agence, non confirmé. Ne pas l'écrire. Ajim, Ksar Hadada, l'hôtel Sidi Driss et Mos Espa figurent sur plusieurs pages des sites.
 - Une page d'agence appelle « Bienvenue à Tunis » le premier jour d'un circuit qui commence à Djerba. À corriger sur le site.
 
+## Passage à 35 guides
+
+Contrôle du 27 décembre 2026, version `1389690`. Lus en entier : les 16 nouveaux guides, SEMAINE et BUDGET (refaits). Pour les 17 autres, seulement ce qui a changé. Images de publication vues : celles des 18 premiers.
+
+**33 guides sur 35 sont bons. Deux petites corrections à faire :**
+
+| Guide | Où | Problème | Proposition | Publication |
+|---|---|---|---|---|
+| MER | PDF, page 5 | « Une école à appeler : Global Kite, à Sidi Zaid :. » : le numéro a été retiré, la phrase est cassée | « Une école : Global Kite, à Sidi Zaid. » | 13 février |
+| ARTISAN | message envoyé (`reponse`) | « Dans le guide : les adresses et les numéros. » : le PDF n'a plus de numéros | « Dans le guide : les adresses, avec la carte. » | 4 mars |
+
+- Les 35 PDF s'ouvrent sans compte et sont identiques à ceux du dépôt. Tests envois, publication et messages : passés.
+- Simulations correctes : AGENDA (27 décembre), SEMAINE (29 décembre), SORTIES (31 décembre).
+- Passeport obligatoire pour les Français depuis le 1er janvier 2025, valable au moins 3 mois : confirmé par des extraits de France Diplomatie.
+- Calculs justes : 122 dinars pour Djerba Explore, 61 dinars la journée, 168 dinars de taxe de séjour. Jours de la semaine et jours de fermeture cohérents.
+- Non revérifiés à la source cette fois : séances de cinéma, soirées du 31 et adresses. Le contrôle porte sur la cohérence.
+
 ## Relecture des PDF corrigés
 
 Faite le 26 décembre 2026, commits `911e8b7` et `7089a8a` : textes des 19 PDF, messages, légendes et les 57 images de publication.
