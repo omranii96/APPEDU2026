@@ -390,19 +390,14 @@ complet()
 
 # Le soir : lieux verifies le 27/12/2026. Sunset, La Tavla, Muja, Bolero et Vega : ouverts, confirme par le proprietaire. Flamingo : bar du Radisson Blu, nom confirme par le proprietaire.
 S |= {"bars": "https://toumana.com/bars-djerba", "cas": "https://www.sortiradjerba.com/shop-page/events/aux-rythmes-de-la-nuit/le-reveillon-de-la-saint-sylvestre-2027-au-grand-casino-djerba/", "moo": "https://www.sortiradjerba.com/shop-page/events/aux-rythmes-de-la-nuit/le-reveillon-de-la-saint-sylvestre-2027-a-the-moon-club-djerba/", "gyg": "https://www.getyourguide.com/djerba-l302/nightlife-bars-tc109/"}
-CARTE |= {"tavla": "Jardins de Toumana, Midoun, Djerba", "casino": "Grand Casino de Djerba"}
-G("SOIR", "Le soir, / à Djerba", "Où se promener, manger et sortir", "203@50,50", [
- ("112@50,60", "D’abord,", "Le coucher du soleil", [("Où", "Sidi Jmour, sur la côte ouest. La zone des hôtels, elle, regarde le lever du soleil. [[jmour]]"), ("Mi-janvier", "Vers 17 h 30."), ("Mi-février", "Vers 18 h."), ("L’été", "Vers 19 h 30.")], "Arrive une demi-heure avant, avec une veste : le vent se lève vite sur cette côte."),
- ("063@50,55", "Ensuite,", "Où se promener", [("Houmt Souk", "Les places de la vieille ville, avec leurs cafés. C’est là qu’il y a du monde le soir."), ("Erriadh", "Un thé au village des fresques, qui compte plusieurs cafés. [[erriadh]]"), ("Djerba Explore", "Le village et son café restent ouverts jusqu’à 22 h. Le musée ferme à 17 h. [[explore]]"), ("Un film", "Les séances de L’Agora sont sur lagoradjerba.tn. [[agora]]")]),
- ("D043@50,60", "À table,", "Vers 20 h", [("À goûter", "Rouz jerbi, poisson grillé, brik à l’œuf."), ("El Fondouk", "Houmt Souk, dans une ancienne auberge de marchands. [[fondouk]]"), ("Haroun", "Houmt Souk, près du port. [[haroun]]"), ("Le prix", "10 à 20 dinars dans un restaurant local. Le poisson coûte plus cher.")], "Réserve ta table avant de partir, ou contacte-nous : l’hiver, des restaurants ferment tôt."),
- ("D104@50,55", "Un verre,", "Ce qu’il faut savoir", [("L’alcool", "Il est autorisé dès 18 ans, dans les hôtels, les bars et certains restaurants. Dans la rue et sur la plage, c’est interdit."), ("Sans alcool", "Thé à la menthe ou chicha, au café.")]),
- ("093@50,78", "Où aller,", "Cinq adresses", [("La Tavla", "Le toit-terrasse des Jardins de Toumana, ouvert aussi si tu dors ailleurs. [[tavla]]"), ("Sunset Beach", "Côté plage, à Sidi Mahrez."), ("Mùja", "Un beach club, à Sidi Mahrez."), ("Vega", "Un lounge bar, à Midoun."), ("Flamingo", "Le bar du Radisson Blu, à Sidi Mahrez.")], "Avant d’y aller|L’hiver, les horaires changent. Demande-les, ou contacte-nous."),
- ("P01@50,45", "Danser,", "Zone touristique de Midoun", [("The Moon", "Un club. Des soirées y étaient annoncées en décembre 2026."), ("Osiris", "Un club aussi, avec une soirée annoncée fin décembre 2026."), ("Boléro", "Un cabaret. Demande le programme."), ("Grand Casino", "Le casino de l’île. Demande le programme du soir. [[casino]]")], "Avant d’y aller|Vérifie que c’est ouvert ce soir-là. Demande l’heure, l’entrée et la tenue."),
- ("026@50,62", "Rentrer,", "Le taxi de nuit", [("Le tarif", "50 % de plus de 21 h à 5 h, au compteur."), ("Un exemple", "Houmt Souk à Midoun : environ 10 dinars le jour, 15 la nuit."), ("Le retour", "Garde le numéro d’un chauffeur, ou demande au restaurant de t’en appeler un."), ("La plage", "La nuit, évite les plages désertes.")])],
- "", ["Prévois une veste : les nuits descendent vers 10° en hiver.", "Garde du liquide pour le taxi et le café.", "Pendant le ramadan, attendu autour du 8 février 2027, la plupart des bars ferment et les cafés vivent surtout après le coucher du soleil.", "Si tu bois, tu ne conduis pas."],
- "Le soir à Djerba : coucher du soleil à Sidi Jmour, promenade et thé sur les places de Houmt Souk, dîner vers 20 h. Pour danser, c’est la zone touristique de Midoun. L’hiver, vérifie que c’est ouvert. Taxi : 50 % de plus de 21 h à 5 h.",
- """Où se promener le soir à Djerba ? Où dîner, boire un verre ou danser ?
+from importlib.util import spec_from_file_location as _s, module_from_spec as _m   # SOIR : textes dans soir.py, mise en page dans magazine.py
+from pathlib import Path as _P
+_f = _s("soir", _P(__file__).with_name("soir.py")); _v = _m(_f); _f.loader.exec_module(_v)
+G("SOIR", "Ce soir, / on fait quoi ?", "Dîner, boire un verre, danser ou marcher", "l:toumana@50,80", _v.PAGES, "", [],
+ "Sortir le soir à Djerba : 24 pages, plus de 40 adresses, chacune avec sa carte. Choisis ton envie page 2, puis touche le numéro. Hors saison, regarde la story du lieu avant de partir.",
+ """Ce soir, tu as envie de quoi ? Un coucher de soleil, un dîner à deux, un thé, un verre en hauteur ou une piste de danse ?
 
 Commente SOIR et on t’envoie le guide en PDF, en message.
 
-Dedans : l’heure du coucher du soleil, les places où il y a du monde, des adresses avec leur carte, ce qu’on peut boire et où, et le prix du taxi pour rentrer.""", "#Djerba #DjerbaLeSoir #SortirADjerba #HoumtSouk #QueFaireADjerba", "soir bars man arg exp ago fon har cas moo gyg dips quand")
+Dedans : plus de 40 adresses à Djerba avec, pour chacune, la raison d’y aller et sa carte. Et six soirées déjà prêtes, en amoureux, entre amis, avec les enfants ou sans alcool.""", "#Djerba #DjerbaLeSoir #SortirADjerba #HoumtSouk #QueFaireADjerba", "soir bars")
+L[-1] |= dict(magazine=True, gros=True, chapitres=_v.CHAPITRES, Q=_v.Q, envies=_v.ENVIES, **_v.ENV)

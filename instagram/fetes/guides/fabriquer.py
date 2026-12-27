@@ -34,6 +34,11 @@ def appel(M, g):
     if not g.get("chapitres"): return _appel(M, g)
     F_ = B.F[g["mot"]]; B.F[g["mot"]] = ""; h = _appel(M, g | dict(pages=[("", a, b) for _, a, b in g["chapitres"]])); B.F[g["mot"]] = F_; return h
 B.appel = appel
+Z = charge("magazine", ICI / "magazine.py"); Z.B, Z.Y = B, B.Y   # guides « magazine » : fiches de lieux, carte, programmes
+_etape, _pratique, _ap = B.etape, B.pratique, B.apercu
+B.etape = lambda M, g, x, i, n, *a, **k: Z.page(M, g, x, i, n) if g.get("magazine") else _etape(M, g, x, i, n, *a, **k)
+B.apercu = lambda g, n: Z.envies(g) if g.get("magazine") else _ap(g, n)
+B.pratique = lambda M, g, n: Z.contact(g, n) if g.get("magazine") else _pratique(M, g, n)
 _page = B.page; B.page = lambda c, f: _page(lie(c), f)
 def main(photos, sortie, mots):
     M = Photos(photos); out = Path(sortie).resolve(); out.mkdir(parents=True, exist_ok=True); B.FICHES.update(F); L = [g for g in T.L if not mots or g["mot"] in mots]; J = []
@@ -49,7 +54,7 @@ def main(photos, sortie, mots):
         for g in L:
             m = g["mot"]
             B.page = lambda c, f: _page(lie(re.sub(r" ?\[\[[^\]]*\]\]", "", c)), f)   # image : on ne peut pas toucher, donc pas de lien
-            for i, c in enumerate((B.couverture(M, g, True), B.etape(M, g, g["pages"][0], 2, 3), B.appel(M, g)), 1): Path(h, f"{m}-post-{i}.html").write_text(c, "utf-8")
+            for i, c in enumerate((B.couverture(M, g, True), Z.envies(g, False) if g.get("magazine") else B.etape(M, g, g["pages"][0], 2, 3), B.appel(M, g)), 1): Path(h, f"{m}-post-{i}.html").write_text(c, "utf-8")
         subprocess.run(["node", str(I_ / "quotidien/rendu.js"), h, str(out), "1350"], check=True)
         for f in Path(h).glob("*.html"):
             i = out / (f.stem + ".jpg"); im = Image.open(i).convert("RGB"); assert im.getpixel((8, 1342)) != (255, 0, 255), i.name; im.save(i, quality=88, optimize=True)
