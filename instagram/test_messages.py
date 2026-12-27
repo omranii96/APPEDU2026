@@ -9,6 +9,13 @@ class T(unittest.TestCase):
     def test_nouveau(s): s.assertEqual(len(M.attente([c(("2026-12-27T10:00:00+0000", "9"))], N)), 1)
     def test_deja_repondu(s): s.assertEqual(M.attente([c(("2026-12-27T10:00:00+0000", "9"), ("2026-12-27T10:05:00+0000", M.ACCOUNT))], N), [])
     def test_anciens(s): s.assertEqual(M.attente([c(("2026-12-02T10:00:00+0000", "9")), c(("2026-12-26T12:30:00+0000", "9")), c(("2026-12-26T12:29:00+0000", "9"))], N), [])
+    def test_pour_automate(s):
+        m = lambda x, t="2026-12-27T11:55:00+0000", q="9", **k: dict(id="1", created_time=t, message=x, **{"from": dict(id=q, username="a")}, **k); G = {"agenda": 1}
+        with tempfile.TemporaryDirectory() as t, mock.patch("envois.AUTOMATE", Path(t) / "ACTIF"):
+            s.assertFalse(M.pour_automate([m("AGENDA")], G, N)); (Path(t) / "ACTIF").touch()
+            s.assertTrue(M.pour_automate([m("AGENDA")], G, N)); s.assertTrue(M.pour_automate([m("ça coûte ?"), m("x", q=M.ACCOUNT), m("Agenda !")], G, N))
+            s.assertFalse(M.pour_automate([m("AGENDA", "2026-12-27T11:49:00+0000")], G, N))   # l'automate a manque la demande
+            for F in ([m("agenda et le prix ?")], [m("C'est quel hôtel ?"), m("AGENDA")], [m("AGENDA"), m("Merci")], [m("AGENDA", attachments={"data": [1]})], [m("AGENDA", q=M.ACCOUNT)]): s.assertFalse(M.pour_automate(F, G, N))
     def test_veille(s):
         L = [[dict(id="7", created_time="2026-12-27T10:00:00+0000", message="x", **{"from": dict(id="9", username="a")})]]
         with tempfile.TemporaryDirectory() as t, mock.patch("envois.passage", return_value=0), mock.patch.object(M, "VUS", Path(t) / "v"), mock.patch.object(M, "lire", return_value=L), mock.patch.object(M.time, "sleep") as q:

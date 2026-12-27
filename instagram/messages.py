@@ -85,19 +85,27 @@ def mentions(L, apply, now=None):
         if t: call(f"{ACCOUNT}/messages", post=True, recipient=json.dumps({"id": M[-1]["from"]["id"]}), message=json.dumps({"text": t})); print("ENVOYÉ, mention :", t); n += 1
     return n
 def neufs(L, vus): return [M for M in L if M[-1]["id"] not in vus]
+def pour_automate(M, G, now):
+    """Rien que le mot d'un guide, depuis moins de 10 minutes : l'automate Cloudflare s'en charge. Au-dela, il a manque la demande : on la montre."""
+    import envois
+    F = []
+    for m in reversed(M):
+        if m["from"].get("id") == ACCOUNT or m["from"].get("username") == "visitedjerba": break
+        F.append(m)
+    return bool(F) and envois.AUTOMATE.exists() and now - quand(F[0]["created_time"]) < timedelta(minutes=10) and all(not m.get("attachments") and envois.mots(m.get("message")) in [[k] for k in G] for m in F)
 def veiller(minutes=115, pause=40):
     import envois
-    fin = time.monotonic() + minutes * 60; pannes = tour = 0; vus = {}
+    fin = time.monotonic() + minutes * 60; pannes = tour = 0; vus = {}; G = envois.guides()
     while time.monotonic() < fin:
         try:
             if tour % 3 == 0 and envois.passage(True, vus=vus, quoi=("commentaires",)): print("VEILLE ARRÊTÉE : limite ou accès Instagram"); return 1   # les commentaires toutes les 2 min
             deja = VUS.read_text().split() if VUS.exists() else []
-            L = lire()
+            L = [M for M in lire() if not pour_automate(M, G, datetime.now(timezone.utc))]
             if neufs(L, deja): mentions(L, True); deja = VUS.read_text().split() if VUS.exists() else []
             if neufs(L, deja):
                 time.sleep(15)   # laisse finir une rafale de messages
                 if envois.passage(True, quoi=("messages",)): print("VEILLE ARRÊTÉE : limite ou accès Instagram"); return 1
-                if neufs(L := lire(), deja): montrer(L); return 0
+                if neufs(L := [M for M in lire() if not pour_automate(M, G, datetime.now(timezone.utc))], deja): montrer(L); return 0
             pannes = 0
         except Exception as x:
             pannes += 1
