@@ -32,10 +32,10 @@ Colonne « Déjà » : mot du guide existant à refaire, au lieu d'en créer un 
 | 24 | Erreurs à éviter | ERREURS | PREMIER en partie | à créer |
 | 25 | Endroits secrets | SECRET | aucun | à créer, avec les adresses du propriétaire |
 | 26 | Entre amis | AMIS | AMIS | à refaire |
-| 27 | Avec un bébé | BEBE | FAMILLE en partie | prêt, 13 pages, attend l’accord du propriétaire |
+| 27 | Avec un bébé | BEBE | FAMILLE en partie | prêt, 13 pages, validé le 27/12/2026, date proposée dans `calendrier-propose.csv` |
 | 28 | Djerba et le Sahara | DESERT | SUD | à réunir avec le 7 |
 | 29 | En hiver | HIVER | HIVER | à refaire |
-| 31 | Avec des ados | ADOS | aucun | prêt, 13 pages, attend l’accord du propriétaire |
+| 31 | Avec des ados | ADOS | aucun | prêt, 13 pages, validé le 27/12/2026, date proposée dans `calendrier-propose.csv` |
 | 30 | Guide ultime | DJERBA | voir contenu.py | en dernier |
 
 Relecture des 18 textes courts : le ton est bon, mais ils disent surtout quoi demander, rarement où aller et pourquoi. Pour chacun : ajouter des adresses avec leur raison, une carte, des journées prêtes, et vérifier chaque lieu.

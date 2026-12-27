@@ -3,7 +3,7 @@ titre: "Que faire à Djerba ? Nos idées, au-delà de la plage"
 description: "Que faire à Djerba ? Villages, sorties en mer, ateliers, plages, soirées et journées dans le désert : nos idées avec la durée, l’âge et le bon moment."
 adresse: que-faire-a-djerba
 mot-cle: que faire à Djerba
-etat: à valider, non publié
+etat: validé, non publié
 ---
 
 # Que faire à Djerba quand tu quittes l’hôtel ?

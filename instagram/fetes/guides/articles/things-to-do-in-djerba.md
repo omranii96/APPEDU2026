@@ -3,7 +3,7 @@ title: "Things to Do in Djerba: Beyond the Beach"
 description: "Things to do in Djerba, Tunisia: a painted village, a fish auction, boat trips, pottery, sunsets and desert days, with timings, ages and honest tips."
 slug: things-to-do-in-djerba
 keyword: things to do in Djerba
-status: to be approved, not published
+status: approved, not published
 ---
 
 # Things to do in Djerba once you leave the hotel
