@@ -1,0 +1,17 @@
+"""Ajoute les guides de ../fetes/guides a ceux de ce dossier. Ne publie rien, n'envoie rien.
+python3 ../fetes/guides/fabriquer.py PHOTOS SORTIE   puis   python3 fusion.py SORTIE     copie les PDF et les images, met guides.json a jour avec les dates de programme.csv"""
+import importlib.util, json, shutil, sys
+from pathlib import Path
+from PIL import Image
+from fabrique import ICI, ecrire
+def leger(a, b):   # moins de 350 Ko, comme les autres
+    im = Image.open(a); q = 88
+    while q == 88 or b.stat().st_size >= 350_000: im.save(b, quality=q, optimize=True); q -= 4
+def main(sortie):
+    s = Path(sortie); f = ICI.parent / "fetes/guides"; sp = importlib.util.spec_from_file_location("contenu_fetes", f / "contenu.py"); T = importlib.util.module_from_spec(sp); sp.loader.exec_module(T)
+    X = {g["mot"]: g for g in T.L}; N = json.loads((f / "guides.json").read_text("utf-8")); assert {g["mot"] for g in N} == set(X)
+    for g in N:
+        x = X[g["mot"]]; g |= dict(public=x["sous"], lien="", pages=[], origine="fetes", alt=f'{g["titre"]}. {x["sous"]}. Guide Visit Djerba à recevoir en commentant {g["mot"]}.')
+        shutil.copy(s / g["pdf"], ICI / "pdf" / g["pdf"]); [leger(s / i, ICI / "images" / i) for i in g["post"]]
+    A = [g for g in json.loads((ICI / "guides.json").read_text("utf-8")) if g["mot"] not in X]; print(len(ecrire(A + N)), "guides")
+if __name__ == "__main__": main(sys.argv[1]) if len(sys.argv) == 2 else sys.exit(__doc__)

@@ -1,7 +1,7 @@
 """Messages prives de @visitedjerba. Ce depot est public : aucun message, nom ou identifiant n'y est jamais enregistre.
   python3 messages.py                                     les nouveaux messages qui attendent une reponse
   python3 messages.py veiller [MINUTES]                   envoie les guides demandes (voir envois.py), et s'arrete des qu'un autre message pas encore vu arrive (115 min au plus)
-  python3 messages.py repondre ID_MESSAGE "texte" [--apply]   repond a ce message precis (sans --apply : simulation)
+  python3 messages.py repondre ID_MESSAGE "texte" [--apply]   repond a ce message precis (sans --apply : simulation) ; --long seulement si la question demande vraiment une reponse detaillee
 Garde-fous : seulement les messages recus depuis DEBUT et il y a moins de 24 h (regle d'Instagram), seulement si personne n'a repondu depuis, un seul envoi, jamais de lien."""
 import json, re, sys, time
 from datetime import datetime, timedelta, timezone
@@ -32,10 +32,26 @@ def refus(texte):
     if not texte.strip(): return "texte vide"
     if len(texte.encode()) > 900: return "texte trop long"
     if re.search(r"https?://|www\.|\[[^\]]*\]", texte): return "lien ou passage à compléter"
-def repondre(mid, texte, apply):
+EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
+CLICHES = ("n'hésite", "bon séjour", "bon voyage", "belle journée", "bonne journée", "je reste à ta disposition", "à votre disposition", "ravi de", "excellente question", "si tu as d'autres questions", "autre chose")
+def ton(texte, M=(), long=False):
+    """Ce qui fait robot (regles du proprietaire, 27/12/2026) : trop long, formule toute faite, emoji a chaque fois, repetition de ce qu'on a deja ecrit."""
+    t = texte.lower().replace("’", "'"); nous = [(m.get("message") or "").lower().replace("’", "'") for m in M if m["from"]["id"] == ACCOUNT or m["from"].get("username") == "visitedjerba"]; R = []
+    if not long and (len(texte) > 220 or len(re.findall(r"[.!?…]+(?=\s|$)", texte)) > 3): R.append("trop long, 1 à 3 phrases courtes")
+    if texte.count("!") > 1 or re.search(r"[—;]|!!|\*|\n\s*[-•]", texte): R.append("ponctuation trop soignée")
+    if len(EMOJI.findall(texte)) > 1: R.append("un seul emoji au plus")
+    R += [f"formule toute faite : {c}" for c in CLICHES if c in t]
+    if re.search(r"\b(source|selon|d'après|site officiel|trouvé sur)\b", t): R.append("ne cite pas les sources")
+    seul = not EMOJI.sub("", texte).strip("\ufe0f \u200d")
+    if not seul and len(nous) > 1 and EMOJI.search(texte) and all(EMOJI.search(x) for x in nous[-2:]): R.append("pas d'emoji cette fois, les deux derniers messages en ont déjà")
+    if nous and (d := re.findall(r"\w+", t)[:2]) and len(d) == 2 and any(re.findall(r"\w+", x)[:2] == d for x in nous[-4:]): R.append("même début qu'un message déjà envoyé")
+    if any(x.startswith(("salut", "bonjour", "coucou", "hello", "aslema")) for x in nous) and t.startswith(("salut", "bonjour", "coucou", "hello", "aslema")): R.append("déjà salué dans cette conversation")
+    return R
+def repondre(mid, texte, apply, long=False):
     if x := refus(texte): print("ARRÊT :", x); return 1
     M = next((M for M in lire() if M[-1]["id"] == mid), None)
     if not M: print("ARRÊT : ce message n'est plus le dernier, a déjà une réponse, ou n'est pas nouveau"); return 1
+    if R := ton(texte, M, long): print("ARRÊT, à réécrire plus simplement :", " / ".join(R)); return 1
     if not apply: print("SIMULATION :", texte); return 0
     call(f"{ACCOUNT}/messages", post=True, recipient=json.dumps({"id": M[-1]["from"]["id"]}), message=json.dumps({"text": texte})); print("ENVOYÉ :", texte); return 0
 def neufs(L, vus): return [M for M in L if M[-1]["id"] not in vus]
@@ -63,7 +79,7 @@ def montrer(L):
         for m in M[-8:]: print("  ", m["created_time"][:16], "nous" if m["from"].get("username") == "visitedjerba" else "eux ", "|", m.get("message") or "(sans texte)", "| pièce jointe" if m.get("attachments") else "", "| répond à une story" if m.get("story") else "")
     with VUS.open("a") as f: f.writelines(M[-1]["id"] + "\n" for M in L)
 def main(a):
-    if a and a[0] == "repondre": return repondre(a[1], a[2], "--apply" in a[3:])
+    if a and a[0] == "repondre": return repondre(a[1], a[2], "--apply" in a[3:], "--long" in a[3:])
     if a and a[0] == "veiller": return veiller(float(a[1]) if len(a) > 1 else 115)
     montrer(lire()); return 0
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))
