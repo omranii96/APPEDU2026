@@ -88,9 +88,11 @@ def ouvert(legende):
     L = mots(legende); return any(m in ("commente", "commentez") and re.search(r"\b(?:(?:un|n importe quel|l) emojis?|n importe quels? (?:emojis?|mots?|commentaires?)|n importe quoi|(?:tu|vous) (?:veux|voulez))\b", " ".join(L[i + 1:i + 14])) for i, m in enumerate(L))
 def que_emojis(t): K = [unicodedata.category(x) for x in t or ""]; return "So" in K and not any(k[0] in "LN" for k in K)
 def fache(t): return que_emojis(t) and bool(set(t) & set("😠😡🤬👎🤮🤢💩🖕"))
+PLAINTE = re.compile(r"\b(?:arnaques?|arnaqueurs?|escrocs?|escroqueries?|scam|spam|menteurs?|mensonges?|voleurs?|rembours\w*|plaintes?|reclamations?|honte|honteux|(?<!pas )decue?s?|(?:pas|rien|jamais)(?: \w+)? recu|(?:marche|fonctionne|ouvre|repond\w*) (?:pas|plus|jamais)|est nul)\b")
+def plainte(t): return bool(PLAINTE.search(" ".join(mots(t))))   # une personne repond
 def demande_commentaire(texte, g, G, libre=False):
     L = colle(mots(texte), G)
-    if ROBOT & set(L) or fache(texte): return None
+    if ROBOT & set(L) or fache(texte) or libre and plainte(texte): return None
     if any(proche(m, g["cle"]) and (m == g["cle"] or m not in G) for m in L): return g
     return seul(texte, G) or (g if libre else None)   # « FAMILLE » ecrit sous la publication SEMAINE
 def seul(texte, G):

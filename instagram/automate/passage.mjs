@@ -9,9 +9,9 @@ export const DOUBLON = 5 * 60e3;   // meme personne, meme mot, dans les 5 minute
 class Arret extends Error {} class Refuse extends Error { constructor(c) { super(`code ${c}`); this.code = c; } } class Incertain extends Error {} class Plein extends Error {}
 const LIMITE = c => [4, 17, 32, 190, 341, 368, 613].includes(c) || (c >= 80000 && c < 80100);
 const quand = s => Date.parse(s.replace(/\+0000$/, "Z")), choix = (L, id) => L[[...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % L.length];
-export async function passage({ jeton, donnees, memoire, appel, actif, mesurer = false, maintenant = Date.now() }) {
+export async function passage({ jeton, donnees, memoire, appel, actif, associations = {}, mesurer = false, maintenant = Date.now() }) {
   let appels = 0, jauge = 0, plafond = PLAFOND_APPELS; const journal = [], dire = (...x) => journal.push(x.join(" ").trim());
-  const compte = { demandes: 0, guides: 0, invitations: 0, refus230: 0, pannes: 0 };   // une demande y entre une seule fois, meme si elle est relue
+  const compte = { demandes: 0, guides: 0, invitations: 0, refus230: 0, pannes: 0, clics: 0, clics_lus: 0, clics_230: 0 };   // une demande y entre une seule fois, meme si elle est relue
   const G = R.guides(donnees, new Date(maintenant + H).toISOString().slice(0, 10));
   async function meta(chemin, params, post = false) {
     if (++appels > plafond) throw new Plein("suite au prochain passage");
@@ -56,7 +56,7 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
   async function inviter(dest, texte, g) {
     const text = R.dit(texte, g);
     try { return await message(dest, { text, quick_replies: [{ content_type: "text", title: g.mot, payload: g.mot }] }); }
-    catch (x) { if (!(x instanceof Refuse)) throw x; return message(dest, { text }); }
+    catch (x) { if (!(x instanceof Refuse)) throw x; dire("BOUTON REFUSÉ", dest.comment_id ? "en réponse à un commentaire" : "en message", x.message); return message(dest, { text }); }
   }
   // Un seul message, texte et bouton : un PDF joint epuise vite le temps qu'Instagram accorde par heure (27 controles = 125 %, le 27/12/2026).
   async function donner(dest, text, g) {
@@ -76,7 +76,8 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
     const vieux = 30 * 24 * H, delai = (6 * 24 + 20) * H, qui = c => c.from?.id || c.username;
     const P = await pages(`${R.COMPTE}/media`, D => maintenant - quand(D.at(-1).timestamp) < vieux, 3, { fields: "id,caption,timestamp,comments_count", limit: 50 });
     for (const p of P) {
-      const g = R.annonce(p.caption, G), libre = R.ouvert(p.caption);
+      const lie = associations[p.id], g = lie ? Object.hasOwn(G, lie) ? G[lie] : null : R.annonce(p.caption, G), libre = !!lie || R.ouvert(p.caption);   // D1 d'abord ; la legende ne sert plus qu'aux anciennes publications
+      if (lie && !g) dire("ALERTE publication associée à un guide inconnu :", lie);
       if (!g || maintenant - quand(p.timestamp) > vieux || !p.comments_count) continue;
       const vu = await memoire.lit(`lus:${p.id}`); if (vu?.n === p.comments_count && vu.fini && !(vu.reprendre <= maintenant)) continue;
       const C = await pages(`${p.id}/comments`, D => D.some(c => maintenant - quand(c.timestamp) < delai), 6, { fields: "id,text,timestamp,from,username,replies.limit(50){id,username,from}", limit: 50 });
@@ -86,7 +87,7 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
       const double = (c, d) => servis.some(s => s.id === c.id || qui(s) === qui(c) && !R.demande(c.text, g, G) || qui(s) === qui(c) && Math.abs(quand(s.timestamp) - quand(c.timestamp)) < DOUBLON && R.demande(s.text, g, G, libre)?.cle === d.cle);
       for (const c of C.sort((x, y) => quand(x.timestamp) - quand(y.timestamp))) {
         if (R.nous(c) || !qui(c) || servis.some(s => s.id === c.id) || maintenant - quand(c.timestamp) > delai) continue;
-        if (R.robot(c.text) || libre && R.fache(c.text)) { if (!await memoire.lit(`fait:l${c.id}`)) { await memoire.ecrit(`fait:l${c.id}`, maintenant); dire("À LIRE commentaire", ": une personne doit répondre"); } continue; }
+        if (R.robot(c.text) || libre && (R.fache(c.text) || R.plainte(c.text))) { if (!await memoire.lit(`fait:l${c.id}`)) { await memoire.ecrit(`fait:l${c.id}`, maintenant); dire("À LIRE commentaire", ": une personne doit répondre"); } continue; }
         const d = R.demande(c.text, g, G, libre); if (!d || double(c, d)) continue;
         servis.push(c); const cree = quand(c.timestamp), revoir = () => { const q = maintenant + pause(maintenant - cree); reprendre = Math.min(reprendre ?? q, q); };
         if (await enPause("c" + c.id, cree)) { revoir(); continue; }
@@ -111,6 +112,8 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
   async function livrer(C, g, retour) {
     const der = C.at(-1), id = der.from.id, cle = `fait:${retour ? "r" : "d"}${der.id}`, cree = quand(der.created_time); if (await memoire.lit(cle) || await enPause("d" + der.id, cree)) return;
     await place(4); const ab = await abonne(id), prec = C.findLast(R.nous)?.message || "";
+    // Mesure : apres un clic sur la reponse rapide (ou le mot tape juste apres l'invitation), l'abonnement devient-il lisible ?
+    if (ab !== null && R.parmi(prec, g, "inviter", "toujours_pas", "confirmer") && !await memoire.lit(`fait:k${der.id}`)) { await memoire.ecrit(`fait:k${der.id}`, maintenant); compte.clics++; compte[ab === "muet" ? "clics_230" : "clics_lus"]++; dire("APRÈS CLIC", g.mot, ": abonnement", ab === "muet" ? "toujours non dit (230)" : "lisible"); }
     if (ab !== true && ab !== false) return garder("d" + der.id, cree, "message", g.mot, ab);
     if (!actif) { dire("SIMULATION message", g.mot, ab ? "guide" : "invitation"); return; }
     await memoire.ecrit(cle, maintenant);

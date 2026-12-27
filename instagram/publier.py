@@ -92,6 +92,19 @@ def annee(now, stock=None, retires=()):
         if abs_ := [f.name for f in F if not f.exists()]: raise Stop(f"{r['id']} : fichiers absents {abs_}")
         L.append(dict(id=r["id"], format=r["format"], legende=contact(r["legende"]), fichiers=F, alt=(r.get("texte_alternatif") or "Djerba. " + r["mots_a_l_image"]).strip()[:900]))
     return L
+def associer_ou_stop(mot, media=None):
+    """Sans media : D1 repond et le guide existe. Avec : ecrit l'association et la relit."""
+    sys.path.insert(0, str(ICI / "automate")); import associer
+    try: k = associer.cle(mot); associer.associer(media, k) if media else associer.lire()
+    except (associer.Indisponible, ValueError) as x: raise Stop(f"guide {mot} : association impossible, {x}")
+def associer_en_attente():
+    """Chaque publication de guide du journal est associee ; un echec est repris au passage suivant."""
+    J, code = journal(), 0
+    for i, v in J.items():
+        if not v.get("guide") or v.get("associe"): continue
+        try: associer_ou_stop(v["guide"], v["media"]); v["associe"] = True; JOURNAL.write_text(json.dumps(J, ensure_ascii=False, indent=1), "utf-8"); print("ASSOCIÉ ", i, v["guide"])
+        except Stop as e: print("À ASSOCIER ", i, ":", e); code = code or int(bool(v.get("libre")))   # avec le mot dans la legende, l'automate repond deja
+    return code
 def guides(now, dossier=None):
     """Une publication « Commente MOT » ne part que si le guide promis est complet : le texte et son PDF."""
     d = Path(dossier) if dossier else ICI / "guides"; L = []
@@ -101,8 +114,10 @@ def guides(now, dossier=None):
         F = [d / "images" / n for n in g["post"]]
         if abs_ := [n for n in g["post"] if not (d / "images" / n).exists()]: raise Stop(f"guide {g['mot']} : images absentes {abs_}")
         if not g.get("pdf") or not (d / "pdf" / g["pdf"]).is_file() or (d / "pdf" / g["pdf"]).read_bytes()[:5] != b"%PDF-" or not 0 < len(g["reponse"].encode()) <= 700: raise Stop(f"guide {g['mot']} : rien de complet a envoyer")
-        if f"Commente {g['mot']}" not in g["legende"]: raise Stop(f"guide {g['mot']} : le mot n'est pas dans la legende")
-        L.append(dict(id=f"guide-{g['mot']}", format="Carrousel" if len(F) > 1 else "Photo", legende=g["legende"], fichiers=F, alt=g["alt"][:900]))
+        if f"Commente {g['mot']}" not in g["legende"]:   # accroche libre : D1 dit quel guide envoyer, la legende dit ce que le commentaire declenche
+            if manque := [m for m in ("comment", "guide", "gratuit", "abonn") if m not in g["legende"].lower()]: raise Stop(f"guide {g['mot']} : la legende doit dire que commenter envoie le guide gratuit aux abonnes, il manque {manque}")
+            associer_ou_stop(g["mot"])
+        L.append(dict(id=f"guide-{g['mot']}", format="Carrousel" if len(F) > 1 else "Photo", legende=g["legende"], fichiers=F, alt=g["alt"][:900], guide=g["mot"]))
     return L
 def fetes(now, stock=None):
     """Seulement les dates fixes : Ramadan, Aid, Hegire et Mouled attendent l'annonce officielle et ne sont pas dans la liste."""
@@ -130,9 +145,10 @@ def publier(p, now):
             if not any(url_exists(u) or time.sleep(3) for _ in range(6)): raise Stop("fichier pas encore lisible : " + u)
         c = conteneur(p, U); wait_ready(c, tries=60, pause=8)
         mid = call(f"{ACCOUNT}/media_publish", post=True, creation_id=c)["id"]   # jamais relance ici : le passage suivant verifie d'abord le compte
-        J = journal(); J[p["id"]] = dict(media=mid, a=datetime.now(TUNIS).isoformat(timespec="minutes")); JOURNAL.write_text(json.dumps(J, ensure_ascii=False, indent=1), "utf-8")
+        J = journal(); J[p["id"]] = dict(media=mid, a=datetime.now(TUNIS).isoformat(timespec="minutes"), **({"guide": p["guide"], "libre": f"Commente {p['guide']}" not in p["legende"]} if p.get("guide") else {})); JOURNAL.write_text(json.dumps(J, ensure_ascii=False, indent=1), "utf-8")
         try: J[p["id"]]["lien"] = call(mid, fields="permalink")["permalink"]; JOURNAL.write_text(json.dumps(J, ensure_ascii=False, indent=1), "utf-8")
         except RuntimeError: pass
+        if p.get("guide"): associer_en_attente()
         return J[p["id"]].get("lien", mid)
     finally: shutil.rmtree(d, ignore_errors=True); pousser(f"Journal {p['id']}")
 def suivi(now):
@@ -141,7 +157,8 @@ def suivi(now):
     if f"{now.date()};" not in t: r = call(ACCOUNT, fields="followers_count,media_count"); f.write_text(t + f"{now.date()};{r['followers_count']};{r['media_count']}\n", "utf-8")
 def lancer(L, now, apply):
     J, code = journal(), 0
-    if not L: print("Rien à publier maintenant."); return 0
+    if apply and associer_en_attente(): code = 1
+    if not L: print("Rien à publier maintenant."); return code
     ligne = {norm(m.get("caption")) for m in call(f"{ACCOUNT}/media", fields="caption", limit=50)["data"]}
     for p in L:
         if p["id"] in J or p["legende"] and norm(p["legende"]) in ligne: print("DÉJÀ PUBLIÉ ", p["id"]); continue
