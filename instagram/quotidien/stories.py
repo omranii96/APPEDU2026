@@ -10,9 +10,8 @@ from modeles import bloc, date_fr, e
 import style as Y
 ICI = Path(__file__).resolve().parent
 PHOTO = (ICI / "photos-libres/c041.jpg", "50% 62%"); PHOTO2 = (ICI / "photos-libres/c145.jpg", "50% 60%")   # port d'Ajim et marabout de Sidi Ali a Aghir, CC0 : aucun credit a afficher
-CREDIT = "MET Norway, CC BY 4.0"   # credit impose par la licence, une story n'a pas de legende
 MIDI = ("meteo", "meteo-demain", "meteo-semaine")
-def credit(c): return bloc(CREDIT, f"left:20px;bottom:12px;color:{c};font-size:14px")
+def credit(c): return ""   # regle du proprietaire, 27/12/2026 : aucun credit sur les images
 def meteo(d, jour, titre="Aujourd’hui", photo=None):
     I = dict(d["infos"]); cases = [(m["nom"], f'{m["temp"]}°') for m in d["moments"]] + [("Vent", I["Vent"].split(",")[0]), ("Coucher", I["Coucher du soleil"])]
     ligne = "".join(f'<div style="flex:1 1 auto"><div style="font-size:33px">{e(a)}</div><div style="font-size:48px;font-weight:700;margin-top:4px;white-space:nowrap">{e(b)}</div></div>' for a, b in cases)

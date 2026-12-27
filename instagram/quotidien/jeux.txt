@@ -19,7 +19,7 @@
 2026-12-29 8 nom 1003@50,50 | Bonne fête, / David | Envoie ce mur d’Erriadh à ton David préféré.
 2026-12-29 9 q w116 | Regarde / ce geste | Tu lui mets combien sur 10 ?
 2026-12-29 12 info pratique 461@50,70 | Vendredi, / c’est férié | 1er janvier | Le jour de l’An est férié en Tunisie, comme en France.; Un papier à faire, de l’argent à changer ? Passe avant. | Vendredi 1er janvier 2027 | En Tunisie
-# 29/12, 13 h et 16 h : images refaites avec des photos du pack (accord du propriétaire, 27/12). Ne pas les refaire avec 708 et 347 : houmt-souk-09@50,12,620 ; barques-et-peche-23@62,50,420 (Hommi2020, CC BY-SA 4.0).
+# 29/12, 13 h et 16 h : images refaites avec des photos du pack (accord du propriétaire, 27/12). Ne pas les refaire avec 708 et 347 : houmt-souk-09@50,12,620 ; barques-et-peche-23@62,50,420.
 2026-12-29 13 q 708@50,50,640 | Le fil / de l’île | Tu as un tissage de Djerba chez toi ? Montre-le-nous.
 2026-12-29 16 ph 347@50,60,420 | Cap / sur le large
 2026-12-29 20 q 966@55,50 | La prochaine fois, / on filme quoi ? | Un lieu, une activité, un métier : dis-nous.

@@ -105,3 +105,6 @@ Demande du propriétaire : penser toujours au référencement, aux questions que
 - Un texte déjà incrusté dans une photo ou une vidéo est accepté. Aucun autre compte, page, agence ou marque de voyage ne doit apparaître : on recadre, on coupe ou on écarte. Contrôle : lecture automatique du texte sur chaque vidéo, puis vérification à l'œil des cas signalés.
 - Série « Léa et Sami » : personnages et dialogues inventés, lieux, dates et chiffres réels, avec une fiche de sources par épisode. Phrases de tous les jours, pas de métaphore, pas de titre poétique, pas de voix de documentaire. La première phrase est une réplique.
 - Aucune image, musique, logo ou personnage tiré d'un film. Les voix de synthèse sont signalées en légende.
+
+## 27 décembre 2026 : aucun crédit sur les images
+Le propriétaire : « AUCUN crédit sur les images, j'ai l'accord pour tout. » Plus aucun nom de photographe, licence ou source sur une image, une story, une vidéo ou un guide PDF. Les images déjà prêtes ont été nettoyées et les fonctions `credit()` de `jeux.py`, `stories.py`, `fetes.py` et `guides/fabrique.py` n'écrivent plus rien. Cette règle remplace les consignes plus anciennes. Les légendes ne changent pas.
