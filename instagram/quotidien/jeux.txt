@@ -59,7 +59,7 @@
 2027-01-03 21 carte 1348@60,50 | « L’an prochain », / c’est quand ? | Envoie-la à la personne qui te répond ça depuis trois étés.
 2027-01-04 8 nom 53@30,50 | Bonne fête, / Angèle | Envoie-lui cette eau, elle va comprendre.
 2027-01-04 9 duo 1291 1006 | On se retrouve où ? | Erriadh | Midoun
-2027-01-04 12 mot 1230@60,50 | Avec les enfants, / on fait quoi ? | FAMILLE | On t’envoie huit jours en famille, étape par étape.
+2027-01-04 12 mot 1230@60,50 | Avec les enfants, / on fait quoi ? | FAMILLE | On t’envoie le guide : quoi faire à chaque âge.
 2027-01-04 13 quiz 1233 | Un menzel, / c’est quoi ? | Un domaine familial | Un bateau
 2027-01-04 16 vid 8:0.2:6.2:50 | On pose les valises, / ici ?
 2027-01-04 20 sol 1233 | Un domaine familial | À Djerba, plusieurs menzels forment une houma, un quartier.

@@ -46,6 +46,11 @@ def guides(f=None):
         if l and (not l.startswith(LIENS) or not telechargement(l) or re.search(r"\s", l)): raise ValueError(f"{g['mot']} : lien non permis")
         if any(len(avec(t, x).encode()) > 1000 for x in (l, adresse(g))): raise ValueError(f"{g['mot']} : texte et lien trop longs pour Instagram")
         G[k] = {**g, "cle": k}
+    for g in L:   # un autre mot pour le meme guide : ENFANTS recoit FAMILLE
+        for a in g.get("aussi", []):
+            k = "".join(mots(a))
+            if not k or k in G: raise ValueError(f"mot invalide ou en double : {a}")
+            G[k] = {**g, "cle": k, "mot": a}
     jour = str((datetime.now(timezone.utc) + timedelta(hours=1)).date())
     for k, g in G.items():   # un programme date, passe sa fin : on envoie les reponses utiles a la place, jamais un agenda perime
         if (g.get("fin") or "9999") < jour: G[k] = {**G["faq"], "cle": k, "mot": g["mot"], "reponse": PERIME}

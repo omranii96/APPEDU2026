@@ -181,6 +181,8 @@ Message et légende : bons.
 
 ### 2. FAMILLE : à corriger avant envoi
 
+**Corrigé.** Ce guide s'appelle PARENTS depuis le 27/12/2026 (publication le 6 février). FAMILLE est maintenant le guide « Djerba, en famille ».
+
 | Page | Texte actuel | Texte juste | Source | Gravité |
 |---|---|---|---|---|
 | 5 | « Jour 6 : Route vers Tataouine, environ 2 h. Visite du village de Chenini, dormir dans le coin. » | « Jour 6 : Route vers Matmata, environ 2 h 45, avec une pause toutes les heures. Visite des maisons creusées, nuit sur place. » | `routes.csv`, `grille.csv` | **Haute** |

@@ -25,14 +25,14 @@ Quel itinéraire à Djerba en 7 jours ? Par où commencer ? Faut-il une voiture 
 
 Garde cette publication, et envoie-la à la personne qui part avec toi.""", "#Djerba #QueFaireADjerba #ItineraireDjerba #VoyageTunisie #VacancesDjerba", ["FA-017", "FA-018", "FA-019", "FA-021", "FA-022", "FA-023", "FA-026", "FA-028", "FA-029", "FA-030", "FA-035", "FB-007", "FB-027"] + S["sud"][:2])
 
-G("FAMILLE", "La Tunisie, / en famille", "8 jours avec des enfants", "Parents avec enfants", "1224", [
+G("PARENTS", "La Tunisie, / en famille", "8 jours avec des enfants", "Parents avec enfants", "1224", [
  ("373@50,60", "Jours 1 à 3,", "Djerba tranquille", [("Jour 1", "Plage de Sidi Mahrez : sable et eau peu profonde."), ("Jour 2", "Les crocodiles de Djerba Explore, à Midoun. Le parc ouvre de 9 h à 17 h, fermé le lundi."), ("Jour 3", "Matin plage, après-midi repos. Une seule sortie par jour, c’est assez.")]),
  ("472@50,30", "Jours 4 et 5,", "On touche à tout", [("Jour 4", "Les potiers de Guellala. Regarder est gratuit, compte 1 h 30. Tiens les petits loin des fours."), ("Jour 5", "La criée au poisson de Houmt Souk vers 9 h, puis une balade en calèche au bord de l’eau.")]),
  ("357", "Jours 6 à 8,", "Le Sud, et la plage", [("Jour 6", "Route vers Matmata, environ 2 h 45, avec une pause toutes les heures. Les maisons creusées, puis la nuit sur place."), ("Jour 7", "Matinée calme à Matmata, puis retour à Djerba, environ 2 h 45."), ("Jour 8", "Plage, valises, et les derniers cadeaux à Houmt Souk.")])],
- ["Billet Djerba Explore : 37 dinars dès 12 ans, 24 dinars de 4 à 12 ans, gratuit avant. Prix relevé en décembre 2026.", "À la plage : un adulte reste tout près, même en eau peu profonde. Drapeau rouge : pas de baignade.", "L’été, pas de soleil entre 11 h et 16 h, de l’eau toutes les heures. Ne laisse jamais un enfant dans une voiture garée.", "Le Sud avec des enfants : pas de juin à août. Regarde la carte officielle de ton pays avant de partir.", "Urgence médicale : 190. Protection civile : 198."],
+ ["À la plage : un adulte reste tout près, même en eau peu profonde. Drapeau rouge : pas de baignade.", "L’été, pas de soleil entre 11 h et 16 h, de l’eau toutes les heures. Ne laisse jamais un enfant dans une voiture garée.", "Le Sud avec des enfants : pas de juin à août. Regarde la carte officielle de ton pays avant de partir.", "Urgence médicale : 190. Protection civile : 198."],
  """Où partir en Tunisie avec des enfants ? Voilà 8 jours qui tiennent la route, avec une seule sortie par jour.
 
-Commente FAMILLE et on t’envoie le programme complet en message.
+Commente PARENTS et on t’envoie le programme complet en message.
 
 Dedans : les plages où l’eau est peu profonde, les crocodiles de Djerba, l’atelier de poterie, la calèche, et deux jours dans le Sud avec les maisons creusées de Matmata.
 

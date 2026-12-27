@@ -18,6 +18,9 @@ class Fin(unittest.TestCase):
         G = E.guides()
         for x in ("Bonne journée", "ça marche merci", "merci beaucoup", "votre réponse svp", "bonne journée à vous", "la mer est belle", "super merci"): s.assertIsNone(E.seul(x, G), x)
         for x, m in (("FAQ", "FAQ"), ("enfant svp", "ENFANTS"), ("Ramadan", "RAMADAN"), ("le guide dormir svp", "DORMIR")): s.assertEqual(E.seul(x, G)["mot"], m)
+    def test_enfants_recoit_famille(s): G = E.guides(); s.assertEqual((G["enfants"]["pdf"], G["enfants"]["reponse"]), (G["famille"]["pdf"], G["famille"]["reponse"])); s.assertNotEqual(G["parents"]["pdf"], G["famille"]["pdf"])
+    def test_autre_mot_libre(s):
+        with tempfile.TemporaryDirectory() as d: f = Path(d) / "g.json"; f.write_text(json.dumps([dict(mot="A", reponse="ok", pdf="A.pdf", aussi=["B"]), dict(mot="B", reponse="ok", pdf="B.pdf")])); s.assertRaises(ValueError, E.guides, f)
 class Base(unittest.TestCase):
     def setUp(s):
         d = tempfile.TemporaryDirectory(); s.addCleanup(d.cleanup); d = Path(d.name); (d / "g.json").write_text(json.dumps(JEU)); s.absents = {}; s.posts = []; s.err = {}; s.P = [dict(id="p", caption="Une semaine ici ?\nCommente SEMAINE et on t'envoie le programme.", timestamp=T(5), comments_count=3)]; s.C = []; s.conv = []; E._VU.clear()
