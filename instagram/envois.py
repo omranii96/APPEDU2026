@@ -17,7 +17,7 @@ LIENS = ("https://drive.google.com/", "https://docs.google.com/", DEPOT); TAILLE
 TENTES = Path.home() / ".visitdjerba-envois-tentes"; VERROU = Path.home() / ".visitdjerba-envois-verrou"   # hors du depot
 AUTOMATE = ICI / "automate/ACTIF"   # present : l'automate Cloudflare envoie les guides, ce programme n'envoie plus rien tout seul
 TEXTES = json.loads((ICI / "fetes/guides/reponses.json").read_text("utf-8"))   # phrases courtes et variees, ecrites par fetes/guides/reponses.py
-PLAFOND = 40; PAUSE = 1.0; AGE_PUB = timedelta(days=30); AGE_COM = timedelta(days=6, hours=20)
+PLAFOND = 40; PAUSE = 1.0; DOUBLON = timedelta(minutes=5); AGE_PUB = timedelta(days=30); AGE_COM = timedelta(days=6, hours=20)
 TON_PDF = "Ton PDF : "
 MERCI = TEXTES["envoye"]; ECRIT = TEXTES["ecrit"]
 # Trois anciennes invitations, encore reconnues dans les conversations, plus jamais envoyees
@@ -176,13 +176,14 @@ def commentaires(G, apply, now, vus=None):
         g = annonce(p.get("caption"), G)
         if not g or now - M.quand(p["timestamp"]) > AGE_PUB or not p.get("comments_count") or vus.get(p["id"]) == p["comments_count"]: continue
         C = pages(f"{p['id']}/comments", lambda D: any(now - M.quand(c["timestamp"]) < AGE_COM for c in D), 20, fields="id,text,timestamp,from,username,replies.limit(50){id,username,from}", limit=50)
-        qui = lambda c: (c.get("from") or {}).get("id") or c.get("username"); faits = {qui(c) for c in C if c["id"] in deja or any(nous(r) for r in c.get("replies", {}).get("data", []))} - {None}; attente = 0
+        qui = lambda c: (c.get("from") or {}).get("id") or c.get("username"); servis = [c for c in C if c["id"] in deja or any(nous(r) for r in c.get("replies", {}).get("data", []))]; attente = 0
+        double = lambda c, d: any(qui(s) == qui(c) and abs(M.quand(s["timestamp"]) - M.quand(c["timestamp"])) < DOUBLON and (demande_commentaire(s.get("text"), g, G) or {}).get("cle") == d["cle"] for s in servis)   # meme personne, meme mot, dans les 5 minutes
         for c in sorted(C, key=lambda c: c["timestamp"]):
-            if nous(c) or any(nous(r) for r in c.get("replies", {}).get("data", [])) or qui(c) in faits or c["id"] in deja or now - M.quand(c["timestamp"]) > AGE_COM: continue
-            if not (d := demande_commentaire(c.get("text"), g, G)): continue
+            if nous(c) or any(nous(r) for r in c.get("replies", {}).get("data", [])) or c["id"] in deja or now - M.quand(c["timestamp"]) > AGE_COM: continue
+            if not (d := demande_commentaire(c.get("text"), g, G)) or double(c, d): continue
             if n >= PLAFOND: attente += 1; continue
             if not (l := lien_pdf(d)): print("PDF PAS EN LIGNE, commentaire gardé pour plus tard :", d["mot"]); attente += 1; continue
-            n += 1; faits.add(qui(c)); faits.discard(None)
+            n += 1; servis.append(c)
             i = (c.get("from") or {}).get("id"); ok = bool(i) and abonne(i) is True
             if not apply: print("SIMULATION : commentaire →", d["mot"], "" if ok else "(abonnement pas confirmé : invitation, sans le guide)"); continue
             P = MERCI if ok else ECRIT; public = choix(P, c["id"]); dest = {"comment_id": c["id"]}

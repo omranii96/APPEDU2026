@@ -4,14 +4,16 @@ import * as R from "./regles.mjs";
 const API = "https://graph.facebook.com/v26.0", H = 3600e3;
 export const JAUGE_MAX = 60;   // % du quota horaire de l'application : au-dela, plus d'envoi ici, le reste est garde pour les publications (meme quota)
 export const PLAFOND_APPELS = 40;   // offre gratuite : 50 appels par passage
+export const RESERVE = 14;   // appels gardes aux commentaires quand une foule ecrit en message
+export const DOUBLON = 5 * 60e3;   // meme personne, meme mot, dans les 5 minutes : une seule reponse. Ensuite, chaque nouveau commentaire a la sienne
 class Arret extends Error {} class Refuse extends Error {} class Incertain extends Error {} class Plein extends Error {}
 const LIMITE = c => [4, 17, 32, 190, 341, 368, 613].includes(c) || (c >= 80000 && c < 80100);
 const quand = s => Date.parse(s.replace(/\+0000$/, "Z")), choix = (L, id) => L[[...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % L.length];
-export async function passage({ jeton, donnees, memoire, appel, actif, maintenant = Date.now() }) {
-  let appels = 0, jauge = 0; const journal = [], dire = (...x) => journal.push(x.join(" "));
+export async function passage({ jeton, donnees, memoire, appel, actif, mesurer = false, maintenant = Date.now() }) {
+  let appels = 0, jauge = 0, plafond = PLAFOND_APPELS; const journal = [], dire = (...x) => journal.push(x.join(" "));
   const G = R.guides(donnees, new Date(maintenant + H).toISOString().slice(0, 10));
   async function meta(chemin, params, post = false) {
-    if (++appels > PLAFOND_APPELS) throw new Plein("suite au prochain passage");
+    if (++appels > plafond) throw new Plein("suite au prochain passage");
     const p = new URLSearchParams(params); let r, d;
     try { r = await appel(`${API}/${chemin}${post ? "" : "?" + p}`, { method: post ? "POST" : "GET", headers: { Authorization: `Bearer ${jeton}` }, ...(post ? { body: p } : {}) }); d = await r.json(); }
     catch (x) { throw new Incertain(x.name || "reseau"); }
@@ -35,9 +37,10 @@ export async function passage({ jeton, donnees, memoire, appel, actif, maintenan
     await memoire.ecrit(cle, [...V, t].slice(-20)); return R.dit(t, g);
   }
   let verifiee = false;
+  const compteur = async () => { verifiee = true; await meta("app", { fields: "id" }); };
   const place = async n => {
-    if (!verifiee && actif) { verifiee = true; await meta("app", { fields: "id" }); }   // seul appel de lecture qui rend X-App-Usage ; bloque, il arrete le passage avant tout envoi
-    if (jauge >= JAUGE_MAX) throw new Plein(`quota à ${jauge} %, on ralentit`); if (appels + n > PLAFOND_APPELS) throw new Plein("suite au prochain passage"); };   // jamais un envoi coupe en deux
+    if (!verifiee && actif) await compteur();   // seul appel de lecture qui rend X-App-Usage ; bloque, il arrete le passage avant tout envoi
+    if (jauge >= JAUGE_MAX) throw new Plein(`quota à ${jauge} %, on ralentit`); if (appels + n > plafond) throw new Plein("suite au prochain passage"); };   // jamais un envoi coupe en deux
   async function inviter(dest, texte, g) {
     const text = R.dit(texte, g);
     try { return await message(dest, { text, quick_replies: [{ content_type: "text", title: g.mot, payload: g.mot }] }); }
@@ -62,15 +65,17 @@ export async function passage({ jeton, donnees, memoire, appel, actif, maintenan
     const P = await pages(`${R.COMPTE}/media`, D => maintenant - quand(D.at(-1).timestamp) < vieux, 3, { fields: "id,caption,timestamp,comments_count", limit: 50 });
     for (const p of P) {
       const g = R.annonce(p.caption, G);
-      if (!g || maintenant - quand(p.timestamp) > vieux || !p.comments_count || await memoire.lit(`vus:${p.id}`) === p.comments_count) continue;
+      if (!g || maintenant - quand(p.timestamp) > vieux || !p.comments_count) continue;
+      const vu = await memoire.lit(`lus:${p.id}`); if (vu?.n === p.comments_count && vu.fini) continue;
       const C = await pages(`${p.id}/comments`, D => D.some(c => maintenant - quand(c.timestamp) < delai), 6, { fields: "id,text,timestamp,from,username,replies.limit(50){id,username,from}", limit: 50 });
-      const repondu = c => (c.replies?.data || []).some(R.nous), faits = new Set(); let simule = false;
-      for (const c of C) if (repondu(c) || await memoire.lit(`fait:c${c.id}`)) faits.add(qui(c));
+      const repondu = c => (c.replies?.data || []).some(R.nous), servis = []; let simule = false;
+      for (const c of C) if (repondu(c) || await memoire.lit(`fait:c${c.id}`)) servis.push(c);
+      const double = (c, d) => servis.some(s => s.id === c.id || qui(s) === qui(c) && Math.abs(quand(s.timestamp) - quand(c.timestamp)) < DOUBLON && R.demande(s.text, g, G)?.cle === d.cle);
       for (const c of C.sort((x, y) => quand(x.timestamp) - quand(y.timestamp))) {
-        if (R.nous(c) || !qui(c) || faits.has(qui(c)) || maintenant - quand(c.timestamp) > delai) continue;
-        if (R.robot(c.text)) { dire("À LIRE commentaire", ": une personne doit répondre"); continue; }
-        const d = R.demande(c.text, g, G); if (!d) continue;
-        faits.add(qui(c)); await place(4);
+        if (R.nous(c) || !qui(c) || servis.some(s => s.id === c.id) || maintenant - quand(c.timestamp) > delai) continue;
+        if (R.robot(c.text)) { if (!await memoire.lit(`fait:l${c.id}`)) { await memoire.ecrit(`fait:l${c.id}`, maintenant); dire("À LIRE commentaire", ": une personne doit répondre"); } continue; }
+        const d = R.demande(c.text, g, G); if (!d || double(c, d)) continue;
+        await place(4); servis.push(c);
         const ab = c.from?.id ? await abonne(c.from.id) : null, ok = ab === true, dest = { comment_id: c.id };
         if (!actif) { dire("SIMULATION commentaire", d.mot, ok ? "guide" : "invitation"); simule = true; continue; }
         let L = ok ? R.T.envoye : R.T.ecrit; await memoire.ecrit(`fait:c${c.id}`, maintenant);
@@ -81,7 +86,8 @@ export async function passage({ jeton, donnees, memoire, appel, actif, maintenan
         }
         try { await meta(`${c.id}/replies`, { message: await tirer(L, d, p.id, c.id) }, true); } catch (x) { dire("réponse publique non posée", x.message); if (x instanceof Arret) throw x; }
       }
-      if (!simule) await memoire.ecrit(`vus:${p.id}`, p.comments_count);
+      // Instagram compte parfois un commentaire avant de le montrer : on relit pendant 2 minutes avant de tenir la publication pour lue
+      if (!simule) { const depuis = vu?.n === p.comments_count ? vu.depuis : maintenant; await memoire.ecrit(`lus:${p.id}`, { n: p.comments_count, depuis, fini: maintenant - depuis >= 120e3 }); }
     }
   }
   async function livrer(C, g, avecTexte) {
@@ -114,7 +120,8 @@ export async function passage({ jeton, donnees, memoire, appel, actif, maintenan
     }
   }
   let erreur = "";
-  try { await messages(); if (Math.floor(maintenant / 60e3) % 6 === 0) await commentaires(); }   // messages toutes les 2 minutes, commentaires toutes les 6
+  async function etape(f) { try { await f(); } catch (x) { if (!(x instanceof Plein) || jauge >= JAUGE_MAX) throw x; dire("SUITE au prochain passage"); } }
+  try { if (mesurer) await compteur(); plafond = PLAFOND_APPELS - RESERVE; await etape(messages); plafond = PLAFOND_APPELS; appels = Math.min(appels, plafond - RESERVE); await etape(commentaires); }
   catch (x) { erreur = `${x.constructor.name} ${x instanceof Arret || x instanceof Refuse || x instanceof Incertain || x instanceof Plein ? x.message : ""}`.trim(); dire("ARRÊT DU PASSAGE", erreur); }
   return { journal, erreur, limite: erreur.startsWith("Arret"), ralentir: jauge >= JAUGE_MAX, jauge, appels };
 }
