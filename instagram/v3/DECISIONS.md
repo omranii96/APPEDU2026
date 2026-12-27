@@ -110,7 +110,7 @@ Demande du propriétaire : penser toujours au référencement, aux questions que
 Le propriétaire : « AUCUN crédit sur les images, j'ai l'accord pour tout. » Plus aucun nom de photographe, licence ou source sur une image, une story, une vidéo ou un guide PDF. Les images déjà prêtes ont été nettoyées et les fonctions `credit()` de `jeux.py`, `stories.py`, `fetes.py` et `guides/fabrique.py` n'écrivent plus rien. Cette règle remplace les consignes plus anciennes. Les légendes ne changent pas.
 
 ## 27 décembre 2026 : Nouvel An et pharmacies
-- Nouvel An : le propriétaire garde la version A. La version B (fetes/festif, dépôt privé) n'est pas publiée.
+- Nouvel An : le propriétaire a d'abord gardé la version A, puis a choisi « Remplacer par la festive » le 27/12 à 12 h 02. La version festive est programmée ; la version A reste dans fetes/version-a (dépôt privé).
 - Pharmacies : la story de 18 h et le carrousel de midi portent « Mis à jour tous les jours à 18 h ».
 
 - 27/12/2026 : Cyclone n'existe plus, ne jamais le citer. La base de 374 fiches du proprietaire est dans le depot prive (sources-2027/base-lieux). « La pepite » : mardi un lieu, vendredi une activite (« Contacte-nous pour reserver »), sans prix. Catamaran et cueillette des olives : hors saison, ne pas publier.
