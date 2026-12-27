@@ -96,13 +96,13 @@ class Messages(Base):
     def test_rafale_polie(s): s.conv = [[msg("1", "Bonjour"), msg("2", "SEMAINE"), msg("3", "merci")]]; s.assertEqual(E.messages(s.G, True), 1)
     def test_photo_ou_vocal(s): s.conv = [[msg("1", "SEMAINE"), msg("2", "", attachments={"data": [1]})]]; E.messages(s.G, True); s.assertEqual(s.posts, [])
     def test_mot_apres_reponse_privee(s): s.conv = [[msg("1", JEU[0]["reponse"] + SUITE, "nous"), msg("2", "SEMAINE")]]; E.messages(s.G, True); s.assertEqual([("attachment" in p) for p in s.prives()], [True])
-    def test_deja_tout_recu(s): s.conv = [[msg("1", JEU[0]["reponse"], "nous"), msg("2", "", "nous", attachments={"data": [1]}), msg("3", "SEMAINE")]]; E.messages(s.G, True); s.assertEqual(s.posts, [])
+    def test_redemande_deja_tout_recu(s): s.conv = [[msg("1", JEU[0]["reponse"], "nous"), msg("2", "", "nous", attachments={"data": [1]}), msg("3", "SEMAINE")]]; E.messages(s.G, True); s.assertEqual([("attachment" in p) for p in s.prives()], [True])
     def test_echec_pas_relance(s): s.conv = [[msg("1", "SEMAINE")]]; s.err = {"attachment": TimeoutError()}; E.messages(s.G, True); E.messages(s.G, True); s.assertEqual(len(s.posts), 2); s.assertIn("INCOMPLET", s.sortie.getvalue())
     def test_piece_jointe_refusee(s):
         for n, mot, l in (("1", "SEMAINE", LIEN), ("2", "FAMILLE", DEP.format("FAMILLE"))):
             s.posts.clear(); s.conv = [[msg(n, mot)]]; s.err = {"attachment": RuntimeError('Meta 400 : {"error":{"code":100}}')}
             s.assertEqual(E.messages(s.G, True), 1); s.assertEqual(len(s.posts), 3); s.assertEqual(s.prives()[-1], {"text": "Ton PDF : " + l})
-    def test_lien_deja_donne_a_la_place(s): s.conv = [[msg("1", JEU[0]["reponse"], "nous"), msg("2", "Ton PDF : " + LIEN, "nous"), msg("3", "SEMAINE")]]; E.messages(s.G, True); s.assertEqual(s.posts, [])
+    def test_lien_redemande_deja_donne_a_la_place(s): s.conv = [[msg("1", JEU[0]["reponse"], "nous"), msg("2", "Ton PDF : " + LIEN, "nous"), msg("3", "SEMAINE")]]; E.messages(s.G, True); s.assertEqual([("attachment" in p) for p in s.prives()], [True])
     def test_pdf_absent_du_depot(s): s.absents = {DEP.format("SEMAINE"): False}; s.conv = [[msg("1", "SEMAINE")]]; E.messages(s.G, True); s.assertEqual(s.prives()[1:], [{"text": "Ton PDF : " + LIEN}])
     def test_rien_en_ligne(s): s.absents = {DEP.format("FAMILLE"): False}; s.conv = [[msg("1", "FAMILLE")]]; s.assertEqual(E.messages(s.G, True), 0); s.assertEqual(s.posts, [])
     def test_simulation(s): s.conv = [[msg("1", "SEMAINE")]]; E.messages(s.G, False); s.assertEqual(s.posts, [])

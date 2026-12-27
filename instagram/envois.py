@@ -207,9 +207,7 @@ def analyse(C, G):
     if i >= 0 and (g := invitation(C[i], G)) and (L := mots(t)) and len(L) <= 9 and all(m in FAIT for m in L) and not {"pas", "non"} & set(L) and set(L) & (OUI | {"fait", "bon", "abonne", "abonnee", "voila"}): return g, True
     if dit_oui(t) and not seul(t, G): return next(((g, False) for g in G.values() if i >= 0 and debut(C[i], g)), None)
     if not (g := seul(t, G)): return None
-    j = next((j for j in range(len(C) - 1, -1, -1) if debut(C[j], g)), None)
-    if j is None: return g, True
-    return None if any(nous(m) and (m.get("attachments") or (m.get("message") or "").startswith(TON_PDF)) for m in C[j:]) else (g, False)   # deja recu en entier : a une personne
+    return g, not any(debut(m, g) for m in C)   # deja recu ou non : un abonne qui a perdu son guide peut le redemander
 def livrer(C, g, avec_texte, apply):
     if not lien_pdf(g): print("PDF PAS EN LIGNE :", g["mot"], ": message laissé à une personne"); return False
     qui = C[-1]["from"]["id"]; a = abonne(qui)

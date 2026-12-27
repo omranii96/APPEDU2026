@@ -71,7 +71,5 @@ export function analyse(C, G) {
   const s = seul(t, G);
   if (ditOui(t) && !s) { const g = i >= 0 && Object.values(G).find(g => debut(C[i], g)); return g ? { g, avecTexte: false } : null; }
   if (!s) return null;
-  const j = C.findLastIndex(m => debut(m, s));
-  if (j < 0) return { g: s, avecTexte: true };
-  return C.slice(j).some(m => nous(m) && (m.attachments || (m.message || "").startsWith(TON_PDF))) ? null : { g: s, avecTexte: false };
+  return { g: s, avecTexte: !C.some(m => debut(m, s)) };   // deja recu ou non : un abonne qui a perdu son guide peut le redemander
 }
