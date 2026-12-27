@@ -69,7 +69,7 @@ Dates lues sur les pages de sortiradjerba.com, une seule source. Une annonce ne 
 |---|---|---|
 | The Moon Club | 26 décembre 2026, puis réveillon | actif cet hiver |
 | Osiris Club | 26 décembre 2026 (aussi vu sur Tunis Events) | actif cet hiver |
-| Sunset Beach | 2 décembre 2026 (matchs diffusés) | ouvert (propriétaire) |
+| Sunset Beach | 2 décembre 2026 (matchs diffusés) | ouvert (propriétaire) ; ferme à 2 h en été, normalement à minuit en hiver (propriétaire, 27/12/2026) |
 | La Tavla, aux Jardins de Toumana | 15 août 2026 | ouvert (propriétaire) ; programme d'hiver non trouvé |
 | Mùja | 30 août 2026 | ouvert (propriétaire) ; programme d'hiver non trouvé |
 | Boléro | 27 septembre 2025 | ouvert (propriétaire) ; programme récent non trouvé |
