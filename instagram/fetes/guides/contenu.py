@@ -401,3 +401,14 @@ Commente SOIR et on t’envoie le guide en PDF, en message.
 
 Dedans : plus de 40 adresses à Djerba avec, pour chacune, la raison d’y aller et sa carte. Et six soirées déjà prêtes, en amoureux, entre amis, avec les enfants ou sans alcool.""", "#Djerba #DjerbaLeSoir #SortirADjerba #HoumtSouk #QueFaireADjerba", "soir bars")
 L[-1] |= dict(magazine=True, gros=True, chapitres=_v.CHAPITRES, Q=_v.Q, envies=_v.ENVIES, **_v.ENV)
+_f = _s("famille", _P(__file__).with_name("famille.py")); _v = _m(_f); _f.loader.exec_module(_v)   # FAMILLE : meme mise en page
+G("FAMILLE", "Djerba, / en famille", "Quoi faire à chaque âge, où manger, où sortir", "k:bateau-pirate-07@50,60", _v.PAGES, "", [],
+ "Djerba avec tes enfants : quoi faire à chaque âge, où manger, où dormir, et une semaine déjà organisée. Choisis leur envie page 2, puis touche le numéro. Les fermes et les ateliers se réservent avant.",
+ """Tu viens à Djerba avec tes enfants ? Garde ça !
+
+Commente FAMILLE et on t’envoie le guide en PDF, en message.
+
+Dedans : des idées pour chaque âge, du bébé à l’ado, les crocodiles, les fermes, une chasse au trésor prête à jouer, où manger et où dormir, quoi faire quand il pleut, et une semaine déjà organisée.
+
+Tu connais des parents qui partent bientôt ? Envoie-leur.""", "#Djerba #DjerbaEnFamille #VacancesEnFamille #VoyageAvecEnfants #QueFaireADjerba", "enf exp art")
+L[-1] |= dict(magazine=True, gros=True, chapitres=_v.CHAPITRES, Q=_v.Q, envies=_v.ENVIES, **_v.ENV)

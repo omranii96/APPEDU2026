@@ -15,6 +15,7 @@ class Photos:
     def photo(s, t):
         k, _, pos = t.partition("@"); x, y = (pos or "50,50").split(",")
         if k[:2] == "l:": f = s.r / "lieux" / f"{k[2:]}.jpg"; assert f.exists(), t; return str(f), f"{x}% {y}%", ""   # photos des lieux, accord du proprietaire
+        if k[:2] == "k:": f = s.r.parent / "packs/photos/djerba" / k[2:-3] / f"{k[2:]}.jpg"; assert f.exists(), t; return str(f), f"{x}% {y}%", ""   # packs : seulement les photos notees « a vous » dans le catalogue
         f = s.r / ("photosV3" if re.fullmatch(r"P\d\d", k) else "photos/p") / f"{k}.jpg"
         if not f.exists(): raise SystemExit(f"photo absente : {t}")
         c = R.get(k) or W.get(k); a = re.sub(r"https?:\S*|User:|Ceci est un travail de l'", "", c["auteur"]).strip()[:44] if c else ""

@@ -17,7 +17,7 @@ def boite(c, g):
     a, _, b = c.rpartition("|"); return B.fit(f'<b style="font-weight:800">{B.e(a or "Le conseil")} : </b>{balises(B.e(b), g["Q"])}', f"left:64px;width:830px;bottom:40px;background:{J};color:{N};padding:18px 28px;font-weight:600;line-height:1.28;border-radius:6px", 134, 30, 24)
 def colonne(k, y, h, z, m): return B.fit("".join(k), f"left:64px;right:64px;top:{y}px;height:{h}px;display:flex;flex-direction:column;justify-content:space-between;gap:.5em", h, z, m)
 def lieux(M, g, x, i, n, web):
-    d = x[3]; nuit = d["nuit"]; k = d["cartes"]; f, p, _ = M.photo(x[0]) if x[0] else ("", "", ""); hp = {3: 400, 4: 290, 5: 200}[len(k)] if f else 44; co = I if nuit else N; h = 1350 - hp - 210 - (176 if d["conseil"] else 70)
+    d = x[3]; nuit = d["nuit"]; k = d["cartes"]; f, p, _ = M.photo(x[0]) if x[0] else ("", "", ""); hp = {2: 520, 3: 400, 4: 290, 5: 200}[len(k)] if f else 44; co = I if nuit else N; h = 1350 - hp - 210 - (176 if d["conseil"] else 70)
     def une(c):
         li = (f'<span style="margin-left:auto;display:flex;gap:.5em;font-size:.92em">' + (lien(f'https://www.instagram.com/{c["insta"]}/', pilule("Instagram", 0, nuit)) if c["insta"] else "") + (lien(carte(g["Q"], c["carte"]), pilule("Carte", 1, nuit)) if c["carte"] else "") + "</span>") if web else ""
         return f'<div style="border-top:2px solid {co}33;padding-top:.45em"><div style="display:flex;align-items:center;gap:.7em"><b style="font-weight:800;font-size:1.3em;line-height:1.15;color:{J if nuit else RO}">{B.e(c["nom"])}</b>{li}</div><div style="font-weight:500;line-height:1.3;margin-top:.2em"><b style="font-weight:800">{B.e(c["ou"])}{", en saison" if c["saison"] else ""}.</b> {balises(B.e(c["texte"]), g["Q"])}</div></div>'
@@ -46,11 +46,17 @@ def reponses(M, g, x, i, n, web):
     d = x[3]; nuit = d.get("nuit"); co = I if nuit else N
     k = [f'<div style="border-top:2px solid {co}33;padding-top:.55em"><b style="font-weight:800;font-size:1.12em;color:{J if nuit else RO}">{B.e(a)}</b><div style="font-weight:500;line-height:1.3;margin-top:.15em">{B.e(t)}</div></div>' for a, t in d["lignes"]]
     return B.page(tete(x, i, n, nuit) + f'<div style="color:{co}">' + colonne(k, 300, 960, 40, 28) + "</div>" + pied(i, n, nuit), N if nuit else I)
-def page(M, g, x, i, n, web=True): return dict(carte=ile, mosaique=mosaique, programmes=programmes, reponses=reponses).get(x[3].get("modele"), lieux)(M, g, x, i, n, web)
+def chasse(M, g, x, i, n, web):
+    d = x[3]; f, p, _ = M.photo(x[0]); a, z = d["liste"], len(d["liste"])
+    k = "".join(f'<div style="display:flex;gap:22px;align-items:center;border-top:2px solid {N}2E;height:{100/(z/2):.2f}%"><span style="flex:none;width:46px;height:46px;border:4px solid {RO};border-radius:10px"></span><b style="font-weight:700;line-height:1.15">{B.e(t)}</b></div>' for t in a)
+    li = lien(carte(g["Q"], d["carte"]), pilule("Carte", 1, False)) if web else ""
+    return B.page(Y.photo(f, p, "left:0;right:0;top:0;height:470px") + tete(x, i, n, False, 498, 840, 180, 84) + B.fit(f'{B.e(d["intro"])} {li}', f"left:64px;right:64px;top:690px;color:{N};font-weight:600;line-height:1.35", 100, 34, 28)
+        + B.fit(f'<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:40px;height:100%;grid-auto-rows:{100/(z/2):.2f}%">{k.replace(f"height:{100/(z/2):.2f}%", "height:100%")}</div>', f"left:64px;right:64px;top:812px;height:350px;color:{N}", 352, 36, 28) + boite(d["conseil"], g) + pied(i, n, False), I)
+def page(M, g, x, i, n, web=True): return dict(chasse=chasse, carte=ile, mosaique=mosaique, programmes=programmes, reponses=reponses).get(x[3].get("modele"), lieux)(M, g, x, i, n, web)
 def envies(g, web=True):
     num = {x[3]["cle"]: j + 3 for j, x in enumerate(g["pages"])}
     k = "".join((f'<a href="#p{num[c]}" ' if web else "<div ") + f'style="color:{N};text-decoration:none;display:grid;grid-template-columns:1fr 1fr {90 if web else 0}px;gap:18px;align-items:center;border-top:2px solid {N}2E;height:{1/len(g["envies"])*100:.3f}%"><b style="font-weight:800;line-height:1.1">{B.e(a)}</b><span style="font-weight:500;line-height:1.1">{B.e(b)}</span>' + (f'<span style="justify-self:end;background:{J};border-radius:99px;padding:.2em .7em;font-weight:800;font-size:.86em;white-space:nowrap">p. {num[c]}</span></a>' if web else "</div>") for a, b, c in g["envies"])
-    return B.page(B.titre("Ce soir,", "Tu as envie de quoi ?", "left:64px;top:60px", 200, 840, 92, N, N, PL) + Y.logo("right:56px;top:66px", 112, False) + B.fit(k, f"left:64px;right:64px;top:268px;height:1010px", 1012, 32, 26) + '<div class=a id="p2" style="left:0;top:0"></div>', I)
+    return B.page(B.titre(*g.get("envies_titre", ("Ce soir,", "Tu as envie de quoi ?")), "left:64px;top:60px", 200, 840, 92, N, N, PL) + Y.logo("right:56px;top:66px", 112, False) + B.fit(k, f"left:64px;right:64px;top:268px;height:1010px", 1012, 32, 26) + '<div class=a id="p2" style="left:0;top:0"></div>', I)
 def contact(g, n):
     a, b, t, l = g["contact"]; ig = "https://www.instagram.com/visitedjerba/"
     return B.page(B.titre(a, b, "left:64px;top:90px", 260, 780, 116, N, N, PL) + Y.logo("right:60px;top:96px", 140, False) + B.fit(B.e(t), f"left:64px;width:900px;top:400px;color:{N};font-weight:600;line-height:1.3", 200, 42, 34) + Y.bloc(lien(ig, "Écris à @visitedjerba"), f"left:64px;top:610px;background:{N};color:{J};padding:26px 44px;border-radius:99px;font-size:44px;font-weight:800")
