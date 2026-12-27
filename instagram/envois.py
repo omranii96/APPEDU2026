@@ -33,6 +33,7 @@ def proche(a, b):
     i = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b))); x, y = a[i:], b[i:]
     return x[1:] == y[1:] or x[1:] == y or x == y[1:] or x[2:] == y[2:] and x[:2] == y[:2][::-1]
 def avec(texte, lien): return f"{texte}\n\n{TON_PDF}{lien}"
+PERIME = "Ce programme est terminé, les dates sont passées. À la place, voici Djerba en 24 réponses : taxi, plage, budget, météo, papiers. Et pour les sorties du moment, regarde nos stories."
 def guides(f=None):
     L = json.loads(Path(f or GUIDES).read_text("utf-8")); G = {}
     for g in L:
@@ -45,6 +46,9 @@ def guides(f=None):
         if l and (not l.startswith(LIENS) or not telechargement(l) or re.search(r"\s", l)): raise ValueError(f"{g['mot']} : lien non permis")
         if any(len(avec(t, x).encode()) > 1000 for x in (l, adresse(g))): raise ValueError(f"{g['mot']} : texte et lien trop longs pour Instagram")
         G[k] = {**g, "cle": k}
+    jour = str((datetime.now(timezone.utc) + timedelta(hours=1)).date())
+    for k, g in G.items():   # un programme date, passe sa fin : on envoie les reponses utiles a la place, jamais un agenda perime
+        if (g.get("fin") or "9999") < jour: G[k] = {**G["faq"], "cle": k, "mot": g["mot"], "reponse": PERIME}
     return G
 def cherche(L, G):
     """Le guide nomme dans une liste de mots : le mot exact d'abord, puis une faute legere (jamais si le mot est celui d'un autre guide)."""

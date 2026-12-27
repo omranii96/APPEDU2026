@@ -9,6 +9,15 @@ JEU = [dict(mot=m, titre=m, reponse=f"Voici {m} : un texte de guide assez long p
 NOUS = {"id": E.ACCOUNT, "username": "visitedjerba"}
 def com(i, t, u="9", h=1, rep=()): return dict(id=i, text=t, timestamp=T(h), **{"from": dict(id=u, username="u" + u)}, **({"replies": {"data": [dict(id="r", **{"from": q}) for q in rep]}} if rep else {}))
 def msg(i, t, u="9", **k): return dict(id=i, created_time=T(1 - int(i) / 100), message=t, **{"from": NOUS if u == "nous" else dict(id=u, username="u" + u)}, **k)
+class Fin(unittest.TestCase):
+    def test_programme_perime(s):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "g.json"; g = lambda m, **k: dict(mot=m, reponse=f"Voici {m}, le programme complet.", pdf=f"{m}.pdf", **k); f.write_text(json.dumps([g("AGENDA", fin="2020-01-01"), g("SORTIES", fin="2999-01-01"), g("FAQ")]))
+            G = E.guides(f); s.assertEqual((G["agenda"]["pdf"], G["agenda"]["mot"], G["agenda"]["reponse"]), ("FAQ.pdf", "AGENDA", E.PERIME)); s.assertEqual(G["sorties"]["pdf"], "SORTIES.pdf")
+    def test_phrases_courantes(s):
+        G = E.guides()
+        for x in ("Bonne journée", "ça marche merci", "merci beaucoup", "votre réponse svp", "bonne journée à vous", "la mer est belle", "super merci"): s.assertIsNone(E.seul(x, G), x)
+        for x, m in (("FAQ", "FAQ"), ("enfant svp", "ENFANTS"), ("Ramadan", "RAMADAN"), ("le guide dormir svp", "DORMIR")): s.assertEqual(E.seul(x, G)["mot"], m)
 class Base(unittest.TestCase):
     def setUp(s):
         d = tempfile.TemporaryDirectory(); s.addCleanup(d.cleanup); d = Path(d.name); (d / "g.json").write_text(json.dumps(JEU)); s.absents = {}; s.posts = []; s.err = {}; s.P = [dict(id="p", caption="Une semaine ici ?\nCommente SEMAINE et on t'envoie le programme.", timestamp=T(5), comments_count=3)]; s.C = []; s.conv = []; E._VU.clear()

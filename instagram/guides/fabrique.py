@@ -1,7 +1,7 @@
 """Guides PDF a envoyer en message, et leurs publications. Ne publie rien, n'envoie rien.
-python3 fabrique.py MEDIATHEQUE [MOT ...]     cree pdf/Visit-Djerba-MOT.pdf, images/MOT-post-1..3.jpg (1080x1350) et guides.json. MEDIATHEQUE : work/final.json et src/ (jamais dans ce depot public)"""
-import base64, io, json, re, subprocess, sys, tempfile
-from datetime import date, timedelta
+python3 fabrique.py MEDIATHEQUE [MOT ...]     cree pdf/Visit-Djerba-MOT.pdf, images/MOT-post-1..3.jpg (1080x1350) et guides.json. MEDIATHEQUE : work/final.json et src/ (jamais dans ce depot public)
+Les dates sont dans programme.csv. Les guides ecrits dans ../fetes/guides arrivent par fusion.py (origine « fetes ») : ils remplacent ceux du meme mot et ne sont jamais effaces ici."""
+import base64, csv, io, json, re, subprocess, sys, tempfile
 from pathlib import Path
 from PIL import Image, ImageOps
 ICI = Path(__file__).resolve().parent; sys.path[:0] = [str(ICI), str(ICI.parent / "quotidien")]
@@ -63,16 +63,20 @@ def pdf(M, g, sortie, tmp):
     r = subprocess.run(["node", "-e", "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1350}});await p.goto('file://'+process.argv[1]);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(200);console.log(await p.title());await p.pdf({path:process.argv[2],preferCSSPageSize:true,printBackground:true,tagged:true});await b.close()})()", str(f), str(sortie)], capture_output=True, text=True, check=True)
     if "DEPASSE" in r.stdout: print(g["mot"], ":", r.stdout.strip()); return 0
     return n
+def programme():
+    """guides/programme.csv : la date de chaque guide, et « fin » pour ceux qui perdent leur sens apres un jour precis."""
+    return {r["mot"]: {k: r[k] for k in ("date", "heure", "fin") if r[k]} for r in csv.DictReader((ICI / "programme.csv").open(encoding="utf-8"), delimiter=";")}
+def ecrire(S):
+    P_ = programme(); assert {g["mot"] for g in S} == set(P_) and len(S) == len(P_), {g["mot"] for g in S} ^ set(P_)
+    S = sorted(({k: v for k, v in g.items() if k != "fin"} | P_[g["mot"]] for g in S), key=lambda g: (g["date"], g["heure"])); (ICI / "guides.json").write_text(json.dumps(S, ensure_ascii=False, indent=1), "utf-8"); return S
 def main(racine, mots=()):
-    M = Medias(racine); out = ICI / "images"; out.mkdir(exist_ok=True); (ICI / "pdf").mkdir(exist_ok=True); S = []; ko = []; j = date(2026, 12, 29); D = []
-    while len(D) < len(L):
-        if j.weekday() in (1, 3, 5): D.append(j)
-        j += timedelta(days=1)
+    M = Medias(racine); out = ICI / "images"; out.mkdir(exist_ok=True); (ICI / "pdf").mkdir(exist_ok=True); S = []; ko = []
+    P_ = programme(); AUTRES = [g for g in json.loads((ICI / "guides.json").read_text("utf-8")) if g.get("origine") == "fetes"]; pris = {g["mot"] for g in AUTRES}; A = [g for g in L if g["mot"] not in pris]
     with tempfile.TemporaryDirectory() as t:
-        for g, d in zip(L, D):
+        for g in A:
             m = g["mot"]; g["legende"] = g["legende"].replace(" en message.", " en PDF, en message."); rep = C[m] + "\n\n" + FIN; assert len(rep.encode()) < 700, (m, len(rep.encode())); assert "en PDF" in g["legende"], m; assert f"Commente {m} et on t’envoie" in g["legende"] and g["tags"].count("#") == 5, m
             S.append(dict(mot=m, titre=g["titre"].replace(" /", ""), public=g["public"], reponse=rep, pdf=f"Visit-Djerba-{m}.pdf", lien="", pages=[], post=[f"{m}-post-{i}.jpg" for i in (1, 2, 3)], legende=g["legende"] + "\n\n" + g["tags"],
-                alt=f'{g["titre"].replace(" /", "")}. {g["sous"]}. Guide Visit Djerba à recevoir en commentant {m}.', sources=g["sources"], date=str(d), heure="19:00"))
+                alt=f'{g["titre"].replace(" /", "")}. {g["sous"]}. Guide Visit Djerba à recevoir en commentant {m}.', sources=g["sources"], **P_[m]))
             if mots and m not in mots: continue
             P = {f"{m}-post-1": couverture(M, g, True), f"{m}-post-2": etape(M, g, g["pages"][0], 2, 3, K[m][0] if "|" in K[m][0] else ""), f"{m}-post-3": appel(M, g)}
             n = pdf(M, g, ICI / "pdf" / f"Visit-Djerba-{m}.pdf", t); (Path(t) / f"{m}.html").unlink(); ko += [m] * (not 5 <= n <= 10)
@@ -86,7 +90,7 @@ def main(racine, mots=()):
                 im.save(i, quality=q, optimize=True, progressive=False)
                 if i.stat().st_size < 350_000: break
                 q -= 4
-    (ICI / "guides.json").write_text(json.dumps(S, ensure_ascii=False, indent=1), "utf-8"); print(len(S), "guides,", len(list(out.glob("*.jpg"))), "images")
+    S = ecrire(S + AUTRES); print(len(S), "guides,", len(list(out.glob("*.jpg"))), "images")
 if __name__ == "__main__":
     if len(sys.argv) < 2: sys.exit(__doc__)
     main(sys.argv[1], sys.argv[2:])
