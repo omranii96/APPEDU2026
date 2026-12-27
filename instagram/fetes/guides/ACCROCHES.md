@@ -10,7 +10,7 @@ But : la personne commente le mot du guide et suit le compte. Une seule action d
 - Jamais de fausse urgence, de chiffre non vérifié, ni « like, partage et identifie trois amis ».
 - Le nombre de pages est contrôlé par `conversion.py` : la fabrication s'arrête s'il est faux.
 - « Ou un emoji » se publie seulement quand le programme sait y répondre.
-- On ne promet pas l'envoi à une personne qui ne peut pas le recevoir : tant que l'abonnement reste illisible pour une partie des gens, ces publications attendent.
+- Règle du propriétaire (28 décembre 2026) : on fait confiance. Un commentaire reçoit un message privé avec le bouton « C'est fait ✅ » ; au clic, le guide part, sans lire l'abonnement.
 
 ## Une accroche par guide
 | Mot | Accroche | État |
