@@ -108,3 +108,7 @@ Demande du propriétaire : penser toujours au référencement, aux questions que
 
 ## 27 décembre 2026 : aucun crédit sur les images
 Le propriétaire : « AUCUN crédit sur les images, j'ai l'accord pour tout. » Plus aucun nom de photographe, licence ou source sur une image, une story, une vidéo ou un guide PDF. Les images déjà prêtes ont été nettoyées et les fonctions `credit()` de `jeux.py`, `stories.py`, `fetes.py` et `guides/fabrique.py` n'écrivent plus rien. Cette règle remplace les consignes plus anciennes. Les légendes ne changent pas.
+
+## 27 décembre 2026 : Nouvel An et pharmacies
+- Nouvel An : le propriétaire garde la version A. La version B (fetes/festif, dépôt privé) n'est pas publiée.
+- Pharmacies : la story de 18 h et le carrousel de midi portent « Mis à jour tous les jours à 18 h ».
