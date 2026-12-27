@@ -48,6 +48,7 @@ def main(photos, sortie, mots):
         if not all(5 <= x <= (45 if g.get("gros") else 10) for g, x in zip(L, n)): raise SystemExit("a corriger")
         for g in L:
             m = g["mot"]
+            B.page = lambda c, f: _page(lie(re.sub(r" ?\[\[[^\]]*\]\]", "", c)), f)   # image : on ne peut pas toucher, donc pas de lien
             for i, c in enumerate((B.couverture(M, g, True), B.etape(M, g, g["pages"][0], 2, 3), B.appel(M, g)), 1): Path(h, f"{m}-post-{i}.html").write_text(c, "utf-8")
         subprocess.run(["node", str(I_ / "quotidien/rendu.js"), h, str(out), "1350"], check=True)
         for f in Path(h).glob("*.html"):
