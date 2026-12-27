@@ -12,7 +12,7 @@ Aucun jeton ici : le proxy de l'environnement l'ajoute vers graph.facebook.com.
 Meta lit les fichiers par une adresse publique : ils passent dans diffusion/ (depot public) au moment de la publication, puis en sont retires.
 Jamais deux fois : journal.json, puis la liste des legendes deja sur le compte. Une image manquante, un visuel perime ou un retard trop grand = rien ne part.
 Codes : 0 rien a signaler, 1 un echec a signaler."""
-import argparse, csv, hashlib, json, shutil, subprocess, sys, tempfile, time
+import argparse, csv, hashlib, json, re, shutil, subprocess, sys, tempfile, time
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -74,6 +74,13 @@ def jeux(now, stock=None):
 def reponse_seule(i):
     T = {f"{d}-{int(h):02d}10": t for d, h, t, *_ in (l.split() for l in (ICI / "quotidien/jeux.txt").read_text("utf-8").splitlines() if l[:2] == "20")}
     return T.get(i) == "sol" and not any(k[:10] == i[:10] and v == "quiz" and f"jeu-{k}" in journal() for k, v in T.items())
+ACTIVITE = (("quad|buggy", "ta sortie en quad"), ("dromadaire|chameau", "ta balade à dromadaire"), ("à cheval", "ta balade à cheval"), ("jet.?ski|parachute ascensionnel|kitesurf|plongée", "ton activité sur l'eau"), ("catamaran|bateau pirate|sortie en mer|excursion en bateau", "ta sortie en bateau"))
+def contact(l):
+    """Demande du proprietaire, 27/12/2026 : des qu'une legende parle d'activite ou de desert, elle dit « contacte-nous pour... ». Sauf les voeux de fete."""
+    A = [n for m, n in ACTIVITE if re.search("(?i)" + m, l)]; quoi = "ton activité" if len(A) > 2 else " ou ".join(A)
+    if re.search("(?i)désert", l) and len(A) < 2: quoi = " ou ".join(filter(None, [quoi, "ton excursion dans le désert"]))
+    if not quoi or "Contacte-nous" in l or "Aïd mabrouk" in l: return l
+    P = l.split("\n\n"); i = next((k for k, p in enumerate(P) if p.startswith("Djerba en ")), len(P)); return "\n\n".join(P[:max(1, i - 1)] + [f"Contacte-nous en message privé pour réserver {quoi}."] + P[max(1, i - 1):])
 def annee(now, stock=None, retires=()):
     L = []; av = ICI / "v3/annee/avances.csv"   # avances.csv : publications avancees, leur date d'origine reste vide
     A = {x["id"]: x for x in csv.DictReader(av.read_text("utf-8").splitlines(), delimiter=";")} if av.exists() else {}
@@ -83,7 +90,7 @@ def annee(now, stock=None, retires=()):
         N = [f"{r['id']}.mp4"] if r["format"] == "Reel" else [f"{r['id']}-{i+1}.jpg" for i in range(int(r["images"]))]
         s = Path(stock) if stock else rapatrier(N); F = [s / n for n in N]
         if abs_ := [f.name for f in F if not f.exists()]: raise Stop(f"{r['id']} : fichiers absents {abs_}")
-        L.append(dict(id=r["id"], format=r["format"], legende=r["legende"], fichiers=F, alt=(r.get("texte_alternatif") or "Djerba. " + r["mots_a_l_image"]).strip()[:900]))
+        L.append(dict(id=r["id"], format=r["format"], legende=contact(r["legende"]), fichiers=F, alt=(r.get("texte_alternatif") or "Djerba. " + r["mots_a_l_image"]).strip()[:900]))
     return L
 def guides(now, dossier=None):
     """Une publication « Commente MOT » ne part que si le guide promis est complet : le texte et son PDF."""

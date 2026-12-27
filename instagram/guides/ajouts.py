@@ -1,5 +1,5 @@
 """Pour les PDF : message court (moins de 700 octets), conseil par page, et fiches communes. Memes regles de preuve que contenu.py."""
-FIN = "Le guide complet est en PDF, avec les détails, le plan B et les infos pratiques. Bon voyage !"
+FIN = "Le guide complet est en PDF. Une activité, une table ou le désert ? Contacte-nous ici pour réserver. Bon voyage !"
 C = {
 "SEMAINE": "Voilà ton programme d’une semaine à Djerba : plage de Sidi Mahrez, Houmt Souk et sa criée, Erriadh avec la Ghriba et Djerbahood, les potiers de Guellala, Midoun, une sortie en mer, puis Ajim et la côte ouest. Dernier jour : le Sud (pas de juin à août) ou la plage. À savoir : marché de Houmt Souk lundi et jeudi, Ghriba fermée le samedi.",
 "FAMILLE": "Voilà 8 jours en Tunisie avec des enfants : une base à Djerba (plage peu profonde, crocodiles, poterie, calèche), puis deux jours dans le Sud, avec une nuit à Matmata et ses maisons creusées. Une seule sortie par jour. De juin à août, reste sur l’île, à l’ombre entre 11 h et 16 h.",

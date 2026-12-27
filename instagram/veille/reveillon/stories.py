@@ -14,7 +14,7 @@ L = [("1-radisson-blu-palace", 1, "Radisson<br>Blu Palace", 140, [("20 h", "Dîn
  ("6-dar-el-bhar", 6, "Dar<br>El Bhar", 186, [("19 h", "Dîner et animations")], "« Cap sur 2027 »"),  # complet, lu sur le site de l'hotel le 26/12 : ne pas publier
  ("7-villa-azur", 7, "Villa<br>Azur", 170, [("Dîner et DJ", "")], "Soirée animée par DJ Karim.<br>Sur réservation, avant le 30 décembre"),
  ("8-grand-bowling", 8, "Le Grand<br>Bowling", 146, [("Cabaret", "")], "Bassem Salem, Samar Ettayeb, Cheba Mariem,<br>Cheb Ridha, Cheb Abdou, Mohamed Hajji<br>et Aymen Lahmedi"),
- ("9-desert-sabria", 9, "Une nuit<br>à Sabria", 158, [("14 h", "Rendez-vous à Sabria")], "Dromadaires, feu de bois, dîner et musique<br>sous les étoiles, puis nuit sous la tente", "Réveillon dans le désert", "Réserve ta place directement auprès du camp"),
+ ("9-desert-sabria", 9, "Une nuit<br>à Sabria", 158, [("14 h", "Rendez-vous à Sabria")], "Dromadaires, feu de bois, dîner et musique<br>sous les étoiles, puis nuit sous la tente", "Réveillon dans le désert", "Contacte-nous pour réserver ta place"),
  ("10-la-taverne", 10, "La<br>Taverne", 188, [("Dîner", "")], "Le menu du Nouvel An, dans la zone touristique"),
  ("11-the-moon-club", 11, "The Moon<br>Club", 144, [("DJ et spectacles", "")], "DJ Bench et DJ Amine-K, cabaret,<br>acrobaties aériennes et spectacle de feu"),
  ("12-jardins-de-toumana", 12, "Les Jardins<br>de Toumana", 104, [("19 h 30", "Cocktail"), ("20 h 30", "Dîner de gala")], "Et un DJ pour finir la soirée"),
@@ -31,7 +31,7 @@ def photo(k):
     if k[0] == "l": n, _, pos = k[1:].partition("@"); x, y = (pos or "50,50").split(","); return MEDIA / f"prive/sources-2027/lieux/{n}.jpg", f"{x}% {y}%", ""   # la vraie photo du lieu, envoyee par le proprietaire ou prise sur la page officielle du lieu
     if k[0] != "p": import jeux; return jeux.Medias(MEDIA).photo(k)
     n, _, pos = k[1:].partition("@"); import json; x, y = (pos or "50,50").split(","); return json.loads((MEDIA / "pool.json").read_text())[n], f"{x}% {y}%", ""
-def story(fond, nom, t, prog, inv, haut="Réveillon, le 31", action="Réserve ta table directement auprès du lieu"):
+def story(fond, nom, t, prog, inv, haut="Réveillon, le 31", action="Réserve ta table ou contacte-nous"):
     p = "".join(f'<div style="margin-right:54px"><div class=k style="font-size:{92 if len(prog) == 1 and len(h) < 14 else 74}px;color:{Y.J}">{h}</div><div style="font-size:42px;font-weight:600;margin-top:8px">{q}</div></div>' for h, q in prog)
     f, cadre, cred = photo(fond); H = 1920
     from PIL import Image; w, h = Image.open(str(f).replace("%20", " ").replace("%28", "(").replace("%29", ")").replace("%27", "'")).size
@@ -49,7 +49,7 @@ def affiche(fond, nom, t, tete, suite, mention):
     f, cadre, cred = photo(fond); s = min(150, int(940 / (.70 * max(map(len, tete)))))
     return Y.page(Y.photo(f, cadre) + f'<div class=a style="inset:0;background:linear-gradient({Y.N}E6,{Y.N}99 24%,{Y.N}00 44%),linear-gradient({Y.N}00 42%,{Y.N}B8 60%,{Y.N}F2 82%)"></div>' + Y.logo("left:484px;top:252px", 112)
         + f'<div class=a style="left:60px;right:60px;top:396px;text-align:center;color:{Y.I}"><div class=k style="font-size:{int(t * .74)}px;line-height:.92">{nom}</div><div style="display:flex;align-items:center;justify-content:center;gap:26px;margin-top:26px;font-size:44px;font-weight:700"><i style="width:90px;height:3px;background:{Y.J}"></i>Jeudi 31 décembre<i style="width:90px;height:3px;background:{Y.J}"></i></div></div>'
-        + f'<div class=a style="left:60px;right:60px;bottom:312px;text-align:center;color:{Y.I}"><div class=g style="font-size:{60 if len(mention) < 30 else 44}px;white-space:nowrap">{mention}</div><div class=k style="font-size:{s}px;color:{Y.J};line-height:.98;margin-top:20px;white-space:nowrap">{"<br>".join(tete)}</div><div style="font-size:42px;line-height:1.28;margin-top:24px;font-weight:600">{suite}</div></div>' + (bloc(cred, f"left:20px;bottom:12px;color:{Y.I};font-size:24px") if cred else ""), Y.N)
+        + f'<div class=a style="left:60px;right:60px;bottom:312px;text-align:center;color:{Y.I}"><div class=g style="font-size:{60 if len(mention) < 30 else 44}px;white-space:nowrap">{mention}</div><div class=k style="font-size:{s}px;color:{Y.J};line-height:.98;margin-top:20px;white-space:nowrap">{"<br>".join(tete)}</div><div style="font-size:42px;line-height:1.28;margin-top:24px;font-weight:600">{suite}</div><div style="font-size:42px;font-weight:700;margin-top:26px;padding-top:24px;border-top:2px solid {Y.I}55">Réserve ta table ou contacte-nous</div></div>' + (bloc(cred, f"left:20px;bottom:12px;color:{Y.I};font-size:24px") if cred else ""), Y.N)
 if __name__ == "__main__":
     if sys.argv[2:3] and sys.argv[2].endswith(".json"):  # la veille du jour : memes champs que L, dans une liste JSON ; le numero est remplace par la photo de fond (« w119@50,40 », « losiris »...)
         import json; AFFICHE.clear(); L = [tuple(x) for x in json.loads(Path(sys.argv.pop(2)).read_text("utf-8"))]
