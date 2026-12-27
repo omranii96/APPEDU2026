@@ -13,14 +13,18 @@ def c(nom, ou, texte, carte="", insta="", saison=False): return dict(nom=nom, ou
 def p(cle, photo, a, b, cartes, conseil="", nuit=False, legende=""): return (photo, a, b, dict(cle=cle, cartes=cartes, conseil=conseil, nuit=nuit, legende=legende))
 ENVIES = [
  ("Voir des crocodiles", "Djerba Explore", "explore"), ("Voir des animaux", "Lotos ou Valera Farm", "fermes"), ("Sauter, courir", "Twin Park ou Jump Zone", "jeux"), ("Faire des toboggans", "Aqua Park Le Pirate", "mer"),
- ("Regarder un film", "L’Agora", "jeux"), ("Faire du sport", "Bourgo Arena", "jeux"), ("Fabriquer un bol", "Un potier de Guellala", "guellala"), ("Une chasse au trésor", "Djerbahood", "chasse"),
+ ("Regarder un film", "L’Agora", "jeux"), ("Faire du sport", "Bourgo Arena", "jeux"), ("Fabriquer un bol", "Un potier de Guellala", "guellala"), ("Une chasse au trésor", "Djerbahood ou Houmt Souk", "chasse"),
  ("Jouer aux pirates", "Le bateau pour Ras Rmel", "mer"), ("Chercher les dauphins", "Une sortie en mer", "mer"), ("Monter à cheval", "Aghir ou Sidi Jmour", "balades"), ("Aller à la plage", "Sidi Mehrez ou Aghir", "plages"),
- ("Manger un burger", "Baba Slim ou Chicky’s", "manger"), ("Manger une glace", "Fresco ou ZigZag", "manger"), ("Sortir après le dîner", "Houmt Souk ou Midoun", "soir"), ("Rester à l’abri de la pluie", "Bourgo Mall", "pluie"), ("Se mettre au frais", "L’huilerie sous terre", "chaud")]
+ ("Manger un burger", "Baba Slim ou Chicky’s", "manger"), ("Manger une glace", "Fresco ou ZigZag", "manger"), ("Sortir après le dîner", "Houmt Souk ou Midoun", "soir"), ("Gagner un diplôme", "Le passeport", "passeport"), ("Rester à l’abri de la pluie", "Bourgo Mall", "pluie"), ("Se mettre au frais", "L’huilerie sous terre", "chaud")]
 PAGES = [
  ("", "On va où ?", "La carte des sorties", dict(cle="carte", modele="carte", zones=[
   ("Houmt Souk", 235, 42, "hsouk", "Fort, port, glaces", "o"), ("Sidi Mehrez", 414, 42, "mahrez", "Grande plage", "n"), ("Djerba Explore", 521, 150, "explore", "Crocodiles", "e"),
   ("Bourgo Mall", 428, 134, "bourgo", "Jeux, sport, cinéma", "s"), ("Midoun", 455, 205, "midoun", "Trampolines, goûter", "s"), ("Aghir", 505, 283, "aghir", "Plage et chevaux", "e"),
   ("Erriadh", 235, 157, "erriadh", "Chasse au trésor", "s"), ("Guellala", 247, 345, "guellala", "Potiers et musée", "s"), ("Sidi Jmour", 46, 134, "jmour", "Coucher de soleil", "e")])),
+ ("", "À partir de quel âge ?", "La réponse, activité par activité", dict(cle="ages", modele="tableau", cols="1.2fr 1fr 1.5fr", tete=["Activité", "Âge", "Bon à savoir"], rangs=[
+  ["Bateau pirate", "Tous", "Bruyant pour un bébé", "mer"], ["Dauphins", "Tous", "Gilet enfant à demander", "mer"], ["Dromadaire", "Tous", "Les petits avec un adulte", "balades"], ["Calèche", "Tous", "Tout le monde est assis", "balades"], ["Poterie", "Tous", "Donne leur âge à l’atelier", "guellala"], ["Kayak à deux", "Avec un adulte", "Dans la lagune, eau plate"],
+  ["Poney", "4 ans", "Casque fourni", "balades"], ["Cheval", "6 ans", "Au pas, avec un guide", "balades"], ["Calligraphie", "7 ans", "Il écrit son prénom", "mains"], ["Cuisine", "7 ans", "Compter 5 heures", "mains"], ["Bouée tractée", "8 ans", "Avec un adulte"], ["Baptême de plongée", "8 à 10 ans", "À l’aise dans l’eau"], ["Kitesurf", "12 ans", "Avec l’accord des parents", "ados"], ["Quad, jet-ski", "Passager", "Seul un adulte conduit"]],
+  conseil="À confirmer|Ces âges changent d’une équipe à l’autre. Donne l’âge et la taille avant d’en parler aux enfants.")),
  p("bebe", "088@50,70", "Avec un bébé,", "De 0 à 2 ans", [
   c("Le matin, la plage", "Avant 10 h", "Une demi-heure les pieds dans l’eau suffit. Prends une plage devant ton hôtel : tu rentres vite pour la sieste.", "mahrez"),
   c("Une petite place de Houmt Souk", "En fin de matinée", "Un jus à l’ombre, un tour devant les boutiques, et tu repars quand il en a assez.", "hsouk"),
@@ -46,7 +50,7 @@ PAGES = [
   c("Un padel ou un foot", "Bourgo Arena", "Des terrains couverts et climatisés, ouverts jusqu’au soir. Le cinéma et les burgers sont dans le même centre.", "arena", "bourgo_arena_djerba"),
   c("Un concours photo", "Djerbahood", "Trois photos chacun : un détail, une fresque entière, un endroit où revenir. Le soir, vous votez. On demande avant de photographier les gens.", "erriadh"),
   c("Un goûter entre eux", "Gaïa, à Midoun", "Tiramisu, burgers, et des Djerbiens de leur âge. Installe-toi à une autre table, ils apprécieront.", "gaia", "gaia_stylish_fd")]),
- ("", "Deux enfants,", "Deux âges", dict(cle="rythmes", modele="reponses", lignes=[
+ ("k:djerba-explore-04@50,40", "Deux enfants,", "Deux âges", dict(cle="rythmes", modele="reponses", lignes=[
   ("Un petit de 4 ans et une grande de 12 ans", "À Djerbahood, le petit cherche les animaux sur les murs, la grande fait les photos. Une seule promenade pour les deux."),
   ("L’un veut jouer, l’autre veut un film", "Au Bourgo Mall, un parent va à Twin Park, l’autre au cinéma. Rendez-vous au goûter."),
   ("Tu es seul avec eux", "Djerba Explore ou l’atelier de poterie : tout le monde fait la même chose, au même endroit."),
@@ -57,6 +61,9 @@ PAGES = [
   c("La maison djerbienne", "Djerba Heritage", "Une maison d’autrefois, une huilerie, un métier à tisser. Les enfants voient comment on vivait ici sans frigo ni robinet."),
   c("Le musée Lalla Hadria", "Pour les plus grands", "Des bijoux, des costumes, des céramiques. Garde-le pour la fin, s’ils ont encore envie.")],
   "Fermé le lundi. Visites de 9 h à 17 h. Le nourrissage n’a pas toujours lieu : ne le promets pas.", legende="Djerba Explore, à Midoun"),
+ ("", "Quatre animaux", "À chercher sur l’île", dict(cle="animaux", modele="mosaique", tuiles=[
+  ("k:djerba-explore-06@50,60", "La tortue", "À Djerba Explore, à l’ombre des palmiers. Qui a la plus grande carapace ?"), ("k:djerba-explore-12@50,50", "Le varan", "Un gros lézard, sur les rochers du même parc. Il ne bouge presque pas."),
+  ("k:dauphins-04@50,50", "Le dauphin", "Au large, le matin. On ouvre l’œil, on ne promet rien."), ("k:dromadaires-13@50,60", "Le dromadaire", "Sur la plage. Une bosse ou deux ? À eux de compter.")], conseil="Le jeu|Chacun choisit un animal le matin. Le premier qui voit le sien choisit le goûter.")),
  p("fermes", "251@50,60", "Deux fermes,", "Que peu de gens connaissent", [
   c("La Ferme de Lotos", "Temlel, route de Tezdaïne", "Des animaux, des oiseaux, de vieux objets, et une collection de voitures et de motos anciennes. Les enfants regardent les animaux, et toi les moteurs. Appelle avant de venir : +216 23 221 206.", "lotos"),
   c("Valera Farm", "Oued Zbib, près d’Ajim", "Une ferme en permaculture, c’est-à-dire cultivée en suivant la nature. Bien pour un enfant qui demande d’où vient ce qu’il mange. Demande si vous pouvez visiter et ce qu’ils pourront faire : +216 29 846 856.", "valera", "valera_farm")],
@@ -70,11 +77,18 @@ PAGES = [
  ("l:hood-fresque-phare@50,45", "La chasse au trésor", "De Djerbahood", dict(cle="chasse", modele="chasse", intro="Tu donnes le téléphone aux enfants. Ils ont une heure pour tout photographier.",
   liste=["Une porte bleue", "Un animal peint", "Un visage géant", "Une fresque autour d’une fenêtre", "Une fleur", "Un personnage inventé", "Un dessin qui fait rire", "Ta fresque préférée"], carte="erriadh",
   conseil="Pour finir|Chacun montre ses photos et on vote. Celui qui gagne choisit le goûter.")),
+ ("k:houmt-souk-04@50,50", "La chasse au trésor", "De Houmt Souk", dict(cle="chasse2", modele="chasse", intro="Dans les petites rues, chacun son tour est le guide.",
+  liste=["Une porte à clous", "Une enseigne en arabe", "Un panier tressé", "Une arcade blanche", "Un tapis suspendu", "Une barque bleue", "Un chat qui dort", "L’odeur des épices"], carte="hsouk", conseil="Pour gagner|Trouve une chose que les autres n’ont pas vue. Et on ne photographie pas les gens sans demander.")),
  p("guellala", "k:poterie-de-guellala-20@50,55", "Un matin,", "Chez les potiers de Guellala", [
   c("L’atelier", "Pour les mains", "Un potier prépare l’argile, montre le geste, puis c’est leur tour. Chez Mjahed Faouzi, les enfants sont acceptés. Réserve avant.", "mjahed"),
   c("Le musée", "Tout en haut du village", "Des scènes de mariage, de pêche et de cuisine, avec des personnages en costume. Chacun choisit un objet et invente à quoi il sert, puis on lit la réponse.", "musee"),
   c("Le café du musée", "En terrasse", "Une terrasse avec vue. Une bonne pause avant de repartir.", "musee")],
   "Demande quand la pièce sera prête. Si c’est après ton départ, garde une photo d’eux avec leur bol."),
+ p("mains", "k:djerba-explore-13@60,40", "Leur souvenir,", "Ils le fabriquent", [
+  c("Écrire son prénom en arabe", "Houmt Souk, dès 7 ans environ", "Le calligraphe taille un roseau, prépare l’encre, et l’enfant repart avec sa feuille. Deux heures au calme, à l’ombre.", "hsouk"),
+  c("Cuisiner un couscous", "Erriadh, dès 7 ans environ", "On achète les légumes au marché, on cuisine, on mange. Il pliera sa première brik. Préviens pour les allergies.", "erriadh"),
+  c("Le henné", "Un petit dessin sur la main", "Demande du henné naturel, brun. Refuse le « henné noir » : il peut brûler la peau.")],
+  "Réserve deux ou trois jours avant, et donne l’âge des enfants."),
  p("plages", "k:plages-16@50,60", "Quelle plage", "Avec des enfants ?", [
   c("Sidi Mehrez", "Nord-est", "La plus simple : large, en pente douce, avec des parasols à louer et de quoi manger.", "mahrez"),
   c("La Séguia et Sidi Yati", "Côte est", "Le même sable, un peu plus tranquille par endroits. Bien pour les châteaux et les longues marches.", "seguia"),
@@ -90,13 +104,12 @@ PAGES = [
   ("k:dromadaires-14@50,60", "À dromadaire", "Au pas, au bord de l’eau. Les plus petits montent avec un adulte."),
   ("D292@50,60", "En calèche", "Tout le monde est assis, même grand-père. Demande un trajet court."),
   ("039@50,50", "Voir les flamants", "L’hiver, vers Ras Rmel. On regarde de loin, avec des jumelles.")], conseil="Pour un premier cheval|Il existe une initiation avec poney dès 4 ans, casque fourni. Écris-nous : [[ig:visitedjerba]].")),
- p("manger", "", "On mange où ?", "Chacun son plat", [
+ p("manger", "k:table-djerbienne-02@50,60", "On mange où ?", "Chacun son plat", [
   c("Baba Slim Burger", "Corniche de Houmt Souk", "Le pain et les steaks sont faits sur place. Même les parents en reprennent.", "slim", "babaslim619"),
   c("Good Times et Chicky’s", "Bourgo Mall", "Pizza pour l’un, poulet croustillant pour l’autre, et les jeux à côté.", "bourgo", "bourgomall"),
   c("Pappagallo", "Houmt Souk et Midoun", "Des pâtes et des pizzas généreuses. Personne ne discute.", "pappa", "il_pappagallo_houmt_souk"),
   c("Essofra", "Houmt Souk", "Pour leur faire goûter le couscous et la brik dans une petite adresse de famille.", "essofra"),
-  c("Fresco Gelato et ZigZag", "Houmt Souk", "Des glaces maison d’un côté, la gaufre à bulles de l’autre.", "fresco"),
-  c("Finesse de l’île", "Midoun", "Des viennoiseries et des gâteaux. Prends une boîte pour la plage.", "finesse")],
+  c("Fresco, ZigZag ou Finesse", "Pour le goûter", "Des glaces maison chez Fresco, la gaufre à bulles chez ZigZag, et une boîte de gâteaux de Finesse pour la plage.", "fresco")],
   "Dis « sans harissa » en commandant. En tunisien : « mouch harr », pas piquant."),
  p("dormir", "179@50,60", "On dort où", "Avec des enfants ?", [
   c("Club Med La Douce", "Avec un bébé", "Des clubs dès 4 mois. Les plus grands ont aussi le leur.", "clubmed"),
@@ -105,7 +118,7 @@ PAGES = [
   c("Fiesta Beach", "Directement sur la plage", "Un toboggan, une piscine intérieure et des chambres familiales.", "fiesta"),
   c("Djerba Plaza", "Plus calme", "Un club enfants, des lits bébé, et la thalasso pour les parents.", "plaza", "djerbaplaza")],
   "Demande une chambre loin de la scène, et si la porte entre deux chambres est garantie."),
- p("pluie", "", "Il pleut,", "On fait quoi ?", [
+ p("pluie", "k:table-djerbienne-07@50,40", "Il pleut,", "On fait quoi ?", [
   c("Tout au même endroit", "Bourgo Mall", "Twin Park, un déjeuner et un film à L’Agora. Tu gares la voiture une seule fois.", "bourgo", "bourgomall"),
   c("Une heure de trampoline", "Jump Zone, à Midoun", "Pour ceux qui tournent en rond depuis le petit-déjeuner.", "jump"),
   c("Un atelier de poterie", "Guellala", "Demande un atelier couvert. Le musée est dans le même village.", "guellala"),
@@ -123,7 +136,7 @@ PAGES = [
   c("Dès 6 ans", "Matmata", "Des maisons creusées dans la terre, comme dans La Guerre des étoiles. C’est le plus facile à faire dans la journée."),
   c("Avec des grands", "Douz ou Ksar Ghilane", "Les dunes et une nuit sous la tente. Dors sur place : l’aller-retour dans la journée est trop long.")],
   "Demande le programme écrit : heures de route, pauses, et un siège auto pour chaque enfant.", nuit=True),
- ("", "Une semaine,", "À leur rythme", dict(cle="semaine", modele="reponses", lignes=[
+ ("k:plages-15@50,60", "Une semaine,", "À leur rythme", dict(cle="semaine", modele="reponses", lignes=[
   ("Jour 1 : on pose les valises", "La plage devant l’hôtel. Chacun choisit une envie page 2."), ("Jour 2 : Guellala", "L’atelier de poterie et le musée. La pièce a le temps de sécher."),
   ("Jour 3 : Djerba Explore", "Les crocodiles le matin, la piscine l’après-midi. Pas un lundi."), ("Jour 4 : la ville", "Le fort et le marché, puis la chasse au trésor à Djerbahood. Une glace pour finir."),
   ("Jour 5 : la mer", "Le bateau pirate, si le vent est d’accord. Rien d’autre ce jour-là."), ("Jour 6 : une ferme ou les jeux", "Lotos ou Valera si elles t’ont répondu. Sinon, Twin Park et un film."),
@@ -134,10 +147,13 @@ PAGES = [
   c("Le coucher du soleil", "Sidi Jmour", "Des rochers, de l’eau peu profonde et le soleil qui descend dans la mer. Prends un pique-nique et un pull.", "jmour"),
   c("Un film à L’Agora", "Bourgo Mall", "Burger d’abord, film ensuite.", "agora")],
   "Fais appeler ton taxi de retour avant la fin du dîner.", nuit=True),
- ("", "Avant de partir,", "À garder sous la main", dict(cle="pratique", modele="reponses", nuit=True, lignes=[
+ ("k:djerbahood-03@50,45", "Le passeport", "Du petit explorateur", dict(cle="passeport", modele="chasse", intro="À cocher pendant les vacances. Huit cases, et il gagne son diplôme.",
+  liste=["J’ai vu un crocodile", "J’ai trouvé un animal peint", "J’ai rencontré un potier", "J’ai goûté un plat tunisien", "J’ai dit trois mots en tunisien", "J’ai vu un bateau de pêche", "J’ai regardé le soleil se coucher", "J’ai fabriqué mon souvenir"], carte="", conseil="Trois mots|« Aslema » pour bonjour, « aychek » pour merci, « bislema » pour au revoir.")),
+ ("k:couchers-de-soleil-10@50,50", "Diplôme", "De petit explorateur", dict(cle="diplome", modele="diplome", texte="A rempli les huit missions de son passeport et connaît maintenant Djerba mieux que ses parents.", bas="Fais une capture d’écran, écris son prénom dessus et envoie-la à ses grands-parents.")),
+ ("k:aeroport-08@50,55", "Avant de partir,", "À garder sous la main", dict(cle="pratique", modele="reponses", nuit=True, lignes=[
   ("Le siège auto", "Les taxis n’en ont pas, en général. Apporte le tien, ou demande-le par écrit à ton chauffeur ou au loueur."), ("Le sac du matin", "De l’eau, un chapeau, de la crème solaire, un change, des chaussettes pour les trampolines."),
   ("La pharmacie", "Il y en a une de garde la nuit. Demande à la réception laquelle, et appelle avant d’y aller."), ("Les urgences", "SAMU : 190. Police : 197. Pompiers : 198."),
   ("Une photo utile", "L’entrée de ton hôtel, avec son nom. Si tu te perds, tu la montres au taxi."), ("Une allergie", "Fais-la écrire en arabe et montre-la en cuisine. On peut t’aider : écris-nous.")]))]
-ENV = dict(contact=("Vos enfants", "Ont aimé quoi ?", "Dis-nous leur âge et leur endroit préféré : ça aidera d’autres parents. Et pour réserver une sortie, on est là.", ["Ce soir, on fait quoi ?", "20 activités à Djerba", "Trois jours à Djerba", "Djerba quand il pleut", "Où dormir à Djerba", "Tout Djerba, dans un seul guide"]),
+ENV = dict(contact=("Vos enfants", "Ont aimé quoi ?", "Dis-nous leur âge et leur endroit préféré : ça aidera d’autres parents. Et pour réserver une sortie, on est là.", ["Ce soir, on fait quoi ?", "Toutes les activités à Djerba", "Djerba avec un bébé", "Djerba avec tes ados", "Trois jours à Djerba", "Tout Djerba, dans un seul guide"]),
  envies_titre=("Aujourd’hui,", "Ils ont envie de quoi ?"))
-CHAPITRES = [("", "De 0 à 17 ans,", "Quoi faire à chaque âge"), ("", "Crocodiles, fermes,", "Et chevaux"), ("", "Jeux, trampolines,", "Et cinéma"), ("", "Une chasse au trésor,", "Prête à jouer"), ("", "Les plages,", "Et le bateau pirate"), ("", "Où manger,", "Et où dormir"), ("", "Pluie ou chaleur,", "Les solutions"), ("", "Une semaine,", "Déjà organisée")]
+CHAPITRES = [("", "De 0 à 17 ans,", "Quoi faire à chaque âge"), ("", "Crocodiles, fermes,", "Et chevaux"), ("", "Jeux, trampolines,", "Et cinéma"), ("", "Deux chasses au trésor,", "Et un diplôme"), ("", "Les plages,", "Et le bateau pirate"), ("", "Où manger,", "Et où dormir"), ("", "Pluie ou chaleur,", "Les solutions"), ("", "Une semaine,", "Déjà organisée")]

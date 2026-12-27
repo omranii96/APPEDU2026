@@ -28,7 +28,7 @@ PAGES = [
   "La zone des hôtels regarde l’est : là-bas, la mer, c’est pour le lever du soleil."),
  ("", "Le coucher du soleil,", "À vivre autrement", dict(cle="autrement", modele="mosaique", tuiles=[
   ("l:holiday-cavaliere-coucher@50,60", "À cheval", "Au pas sur le sable, à Sidi Jmour. Possible si tu n’es jamais monté : dis ton niveau avant."),
-  ("l:holiday-catamaran-coucher@50,60", "En catamaran", "Le soleil descend et tu le regardes depuis le pont, au milieu de la mer. Prends un pull."),
+  ("l:holiday-catamaran-coucher@50,60", "En catamaran, en saison", "Le soleil descend et tu le regardes depuis le pont, au milieu de la mer. Prends un pull."),
   ("258@50,70", "En quad", "Des pistes entre les palmiers, puis une pause face au ciel orange. Le plus amusant entre amis."),
   ("l:holiday-bateau-coucher@50,45", "En bateau", "Une balade en mer sur un grand bateau en bois. Facile avec des enfants.")], conseil="On t’aide à réserver|Écris-nous sur [[ig:visitedjerba]] avec ta date et ton hôtel. Les sorties dépendent du vent.")),
  p("promenade", "204@50,2", "On marche un peu,", "Sans programme", [

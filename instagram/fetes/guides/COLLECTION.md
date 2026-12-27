@@ -6,9 +6,9 @@ Colonne « Déjà » : mot du guide existant à refaire, au lieu d'en créer un 
 
 | Ordre | Guide | Mot demandé | Déjà | État |
 |---|---|---|---|---|
-| 1 | Djerba en famille | FAMILLE | ENFANTS | validé le 27/12/2026, sortie le 02/01/2027 à 19 h, à la place d’ENFANTS |
+| 1 | Djerba en famille | FAMILLE | ENFANTS | validé le 27/12/2026, sortie le 02/01/2027 à 19 h, à la place d’ENFANTS. Version de 32 pages prête, attend l’accord |
 | 2 | Se déplacer | TRANSPORT | TAXI | à refaire |
-| 3 | Toutes les activités | ACTIVITES | ACTIVITES | à refaire |
+| 3 | Toutes les activités | ACTIVITES | ACTIVITES | refait, 26 pages, attend l’accord du propriétaire |
 | 4 | Quand partir | QUAND | SAISON | à refaire |
 | 5 | Djerba autrement | SIMPLE | ZERO, CALME | à regrouper |
 | 6 | Où manger | RESTO | GOURMAND | à refaire |
@@ -32,9 +32,12 @@ Colonne « Déjà » : mot du guide existant à refaire, au lieu d'en créer un 
 | 24 | Erreurs à éviter | ERREURS | PREMIER en partie | à créer |
 | 25 | Endroits secrets | SECRET | aucun | à créer, avec les adresses du propriétaire |
 | 26 | Entre amis | AMIS | AMIS | à refaire |
-| 27 | Avec un bébé | BEBE | FAMILLE en partie | à créer |
+| 27 | Avec un bébé | BEBE | FAMILLE en partie | prêt, 13 pages, attend l’accord du propriétaire |
 | 28 | Djerba et le Sahara | DESERT | SUD | à réunir avec le 7 |
 | 29 | En hiver | HIVER | HIVER | à refaire |
+| 31 | Avec des ados | ADOS | aucun | prêt, 13 pages, attend l’accord du propriétaire |
 | 30 | Guide ultime | DJERBA | voir contenu.py | en dernier |
 
 Relecture des 18 textes courts : le ton est bon, mais ils disent surtout quoi demander, rarement où aller et pourquoi. Pour chacun : ajouter des adresses avec leur raison, une carte, des journées prêtes, et vérifier chaque lieu.
+
+Séries, carrousels et articles : `SERIES.md`, `carrousels.py`, `articles/`, `titres.csv`.

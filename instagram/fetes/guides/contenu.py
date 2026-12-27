@@ -408,7 +408,36 @@ G("FAMILLE", "Djerba, / en famille", "Quoi faire à chaque âge, où manger, où
 
 Commente FAMILLE et on t’envoie le guide en PDF, en message.
 
-Dedans : des idées pour chaque âge, du bébé à l’ado, les crocodiles, les fermes, une chasse au trésor prête à jouer, où manger et où dormir, quoi faire quand il pleut, et une semaine déjà organisée.
+Dedans : des idées pour chaque âge, du bébé à l’ado, les crocodiles, les fermes, une chasse au trésor prête à jouer, où manger et où dormir, un passeport et un diplôme à gagner, et une semaine déjà organisée.
 
 Tu connais des parents qui partent bientôt ? Envoie-leur.""", "#Djerba #DjerbaEnFamille #VacancesEnFamille #VoyageAvecEnfants #QueFaireADjerba", "enf exp art")
 L[-1] |= dict(magazine=True, gros=True, chapitres=_v.CHAPITRES, Q=_v.Q, envies=_v.ENVIES, **_v.ENV)
+def _guide(f, *a): global _v; _s_ = _s(f, _P(__file__).with_name(f + ".py")); _v = _m(_s_); _s_.loader.exec_module(_v); G(a[0], a[1], a[2], a[3], _v.PAGES, "", [], *a[4:]); L[-1].update(magazine=True, gros=True, chapitres=_v.CHAPITRES, Q=_v.Q, envies=_v.ENVIES, **_v.ENV)
+L[:] = [g for g in L if g["mot"] != "ACTIVITES"]   # l'ancien ne sert plus qu'aux pages du guide VOYAGE
+_guide("activites", "ACTIVITES", "Qu’est-ce qu’on fait, / à Djerba ?", "17 activités, avec durée, âge et saison", "k:cheval-et-caleche-15@38,60",
+ "Les activités à Djerba : combien de temps ça dure, dès quel âge, et quand y aller. Choisis ton envie page 2, puis touche le numéro. Dis-nous laquelle te tente, on t’aide à réserver.",
+ """Tu crois qu’à Djerba on ne fait que bronzer ?
+
+Commente ACTIVITES et on t’envoie le guide en PDF, en message.
+
+Dedans : 17 activités, en mer, à cheval, chez un potier ou en cuisine. Pour chacune, la durée, l’âge, la saison et notre conseil. Plus un plan B quand le vent se lève, et les 6 questions à poser avant de réserver.
+
+Tu commencerais par laquelle ?""", "#Djerba #ActivitesDjerba #QueFaireADjerba #SortirADjerba #VacancesTunisie", "exp art fsi")
+_guide("ados", "ADOS", "Djerba, / avec tes ados", "Ils ont déjà dit qu’ils allaient s’ennuyer ?", "k:kitesurf-12@45,50",
+ "Djerba avec tes ados : quoi faire dès quel âge, un défi photo, où manger, où sortir et trois journées prêtes. Donne-leur le téléphone page 2 : c’est eux qui choisissent.",
+ """« On va s’ennuyer. » Ils l’ont déjà dit, non ?
+
+Commente ADOS et on t’envoie le guide en PDF, en message.
+
+Dedans : le kitesurf, la bouée, le padel, les décors de La Guerre des étoiles, un défi photo à Djerbahood, les endroits où manger entre eux, et trois journées déjà prêtes.
+
+Envoie-le à ton ado et laisse-le choisir.""", "#Djerba #DjerbaEnFamille #VacancesAvecAdos #QueFaireADjerba #VoyageEnFamille", "exp art")
+_guide("bebe", "BEBE", "Djerba, / avec un bébé", "La plage, les siestes, les trajets, la valise", "l:toumana-paillote@50,60",
+ "Djerba avec un bébé : une journée type, les plages faciles, les sorties courtes, où dormir, quoi demander à l’hôtel et la valise à cocher. En cas de fièvre ou de doute, appelle un médecin.",
+ """Tu viens à Djerba avec un bébé ? On t’aide à tout préparer.
+
+Commente BEBE et on t’envoie le guide en PDF, en message.
+
+Dedans : une journée organisée autour des siestes, les plages les plus simples, les sorties qu’on peut arrêter quand on veut, les questions à poser à l’hôtel, et la valise à cocher.
+
+Tu connais de jeunes parents qui n’osent pas partir ? Envoie-leur.""", "#Djerba #DjerbaAvecBebe #VoyagerAvecBebe #VacancesEnFamille #JeunesParents", "exp art")

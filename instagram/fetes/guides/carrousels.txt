@@ -1,0 +1,87 @@
+Carrousels et stories à valider. Rien n’est publié.
+
+== carrousel-AGES, 6 images
+
+Ton enfant demande déjà le quad ? 😅 Voilà la liste, âge par âge.
+
+Ce sont des repères : chaque équipe a ses règles. Donne l’âge et la taille avant de réserver.
+
+Il a quel âge, le tien ?
+
+#Djerba #DjerbaEnFamille #VoyageAvecEnfants #QueFaireADjerba #VacancesEnFamille
+
+== carrousel-ENNUI, 6 images
+
+« Je m’ennuiiiie. » Jour 2 des vacances. 😅
+
+Garde ces quatre idées sous la main. Et dis-nous ce que ton enfant a préféré à Djerba : un autre parent te dira merci.
+
+#Djerba #DjerbaEnFamille #VacancesEnFamille #ActivitesEnfants #QueFaireADjerba
+
+== carrousel-QUESTIONS, 6 images
+
+Il y en a toujours un dans le groupe qui réserve trop vite. 😅 Envoie-lui ça.
+
+Quatre questions, deux minutes, et tu sais vraiment ce que tu prends.
+
+Quelle question tu ajouterais ?
+
+#Djerba #ExcursionDjerba #ConseilsVoyage #VacancesTunisie #QueFaireADjerba
+
+== carrousel-SANSPLAGE, 6 images
+
+Tu as pris un coup de soleil hier ? Ça tombe bien. 😅
+
+Voilà une journée entière à Djerba sans poser ta serviette. Enregistre-la.
+
+Tu commencerais par quoi ?
+
+#Djerba #HoumtSouk #Guellala #QueFaireADjerba #VoyageTunisie
+
+== carrousel-PLUIE, 6 images
+
+Deux gouttes et tout l’hôtel est au bar. 😅
+
+Toi, tu as ces quatre idées. Garde-les, on ne sait jamais.
+
+Il pleut, tu vas où à Djerba ?
+
+#Djerba #QueFaireADjerba #HoumtSouk #VacancesTunisie #DjerbaEnHiver
+
+== carrousel-QUIZ, 6 images
+
+Tu connais Djerba par cœur ? On va voir. 😏
+
+Quatre photos, trois réponses possibles, et la solution à la fin. Ton score en commentaire, sans tricher.
+
+Et envoie-le à celui qui dit toujours « moi, je connais ».
+
+#Djerba #Djerbahood #Guellala #DjerbaTunisie #VoyageTunisie
+
+== carrousel-QUEFAIRE, 6 images
+
+Que faire à Djerba quand on n’a pas envie de rester à l’hôtel ?
+
+On commence par ces quatre-là : un village peint, une criée, un bol raté et un bateau.
+
+Tu es déjà venu ? Dis-nous ce qu’il manque. On garde les meilleures idées pour la suite de la série.
+
+#QueFaireADjerba #Djerba #Djerbahood #HoumtSouk #VoyageTunisie
+
+== carrousel-THINGSTODO, 6 images
+
+Things to do in Djerba when you want a break from the hotel pool.
+
+Start with these four: a painted village, a fish auction, a wonky bowl and a boat.
+
+Been before? Tell us what’s missing.
+
+#ThingsToDoInDjerba #Djerba #VisitTunisia #Djerbahood #TunisiaTravel
+
+== Stories, l’autocollant se pose au milieu
+story-vote-enfants : Sondage : Les crocodiles / La plage
+story-vote-mer : Sondage : Bateau tranquille / Bouée qui saute
+story-question-parents : Boîte à questions. Les réponses vont dans le guide BEBE.
+story-quiz-lieu : Quiz : Erriadh (bonne réponse) / Midoun / Guellala
+story-curseur-ado : Curseur avec un emoji vague
+story-debat-cheval : Sondage : Cheval / Dromadaire
