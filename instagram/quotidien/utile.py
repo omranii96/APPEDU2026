@@ -8,7 +8,7 @@ import collecte as C, sources as Q, style as Y
 from modeles import JOURS, MOIS, bloc, date_fr, e
 ICI = Path(__file__).resolve().parent; Absente = Q.Absente; PH = ICI / "photos-libres"; LIEUX = ICI.parents[2] / "media/prive/sources-2027/lieux"   # photos des lieux, depot prive
 PEREMPTION = dict(bac=timedelta(minutes=30), mer=timedelta(hours=24), euro=timedelta(days=5))   # age maximal de l'observation au moment du dessin
-HEURES = {8: ("alerte", "aujourdhui"), 10: ("bac",), 11: ("vols", "semaine", "idees", "question"), 16: ("alerte", "bac-soir"), 17: ("cesoir",)}
+HEURES = {8: ("alerte", "aujourdhui"), 10: ("bac",), 11: ("vols", "semaine", "idees", "question", "pepite"), 16: ("alerte", "bac-soir"), 17: ("cesoir",)}
 def h(x): return re.sub(r"^0?(\d+):(\d\d)$", lambda m: m[1] + " h" + ("" if m[2] == "00" else " " + m[2]), x)
 def texte(brut): return [x.strip() for x in html.unescape(re.sub("<[^>]+>", "\n", re.sub(r"(?s)<(script|style|head|svg).*?</\1>", " ", brut))).split("\n") if x.strip()]
 def lire(url):
@@ -160,8 +160,14 @@ def r_question(n):
     if str(j) > f.get("fin", "9999"): raise Absente("prix trop ancien, à revérifier")
     if not (LIEUX / f["photo"][2:]).exists(): raise Absente("photo du dépôt privé absente")
     return carte((f["photo"], "50% 50%"), f["petit"], f["grand"], [ligne(a, b, d, 40) for a, b, d in f["lignes"]], f["pied"])
-R = {"question": r_question, "bac": r_bac, "bac-soir": r_bac_soir, "aujourdhui": r_aujourdhui, "alerte": r_alerte, "vols": r_vols, "cesoir": r_cesoir, "semaine": r_semaine, "idees": r_idees}
-JOUR = {"semaine": (0,), "idees": (2, 5), "question": (3, 6)}   # rubriques hebdomadaires : seulement ces jours-la (lundi = 0)
+def r_pepite(n):
+    """Mardi et vendredi : un seul lieu, faits lus sur son site officiel. Les places paires sortent le mardi : le fort et Fadhloun ferment le vendredi."""
+    j = n.date(); L = json.loads((ICI / "donnees/idees.json").read_text("utf-8"))["pepites"]; f = L[(j.toordinal() // 7 * 2 + (j.weekday() == 4)) % len(L)]
+    if str(j) > f.get("fin", "9999"): raise Absente("horaires ou prix trop anciens, à revérifier")
+    if not (LIEUX / f["photo"][2:]).exists(): raise Absente("photo du dépôt privé absente")
+    return carte((f["photo"], f["cadre"]), f["petit"], f["grand"], [ligne(a, b, d, 40) for a, b, d in f["lignes"]], f["pied"])
+R = {"pepite": r_pepite, "question": r_question, "bac": r_bac, "bac-soir": r_bac_soir, "aujourdhui": r_aujourdhui, "alerte": r_alerte, "vols": r_vols, "cesoir": r_cesoir, "semaine": r_semaine, "idees": r_idees}
+JOUR = {"semaine": (0,), "idees": (2, 5), "question": (3, 6), "pepite": (1, 4)}   # rubriques hebdomadaires : seulement ces jours-la (lundi = 0)
 def main(voulues=()):
     n = datetime.now(Q.TUNIS); N = [x for x in (voulues or HEURES.get(n.hour, ())) if voulues or n.date().weekday() in JOUR.get(x, range(7))]
     out = ICI / "sortie" / f"{n.date()}-stories"; out.mkdir(parents=True, exist_ok=True)

@@ -26,4 +26,9 @@ class Essais(unittest.TestCase):
     def test_agenda(s): s.assertFalse([r for r in U.agenda(date(2026, 12, 28), date(2027, 1, 3)) if r["statut"] != "sûr"])
     def test_sans_numero(s):
         import re; s.assertFalse(re.search(r"\+216|\b[2-9]\d \d{3} \d{3}\b", (U.ICI / "donnees/idees.json").read_text() + (U.ICI.parent / "veille/reveillon/stories.py").read_text() + (U.ICI.parent / "fetes/guides/contenu.py").read_text()))
+    def test_pepites(s):
+        P = json.loads((U.ICI / "donnees/idees.json").read_text("utf-8"))["pepites"]; s.assertEqual(len(P) % 2, 0)   # sinon les lieux fermes le vendredi glissent sur un vendredi
+        for i, p in enumerate(P):
+            s.assertEqual(len(p["lignes"]), 3)
+            if i % 2: s.assertNotRegex(json.dumps(p, ensure_ascii=False), "fermée? le vendredi")
 if __name__ == "__main__": unittest.main()
