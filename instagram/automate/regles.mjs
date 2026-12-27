@@ -56,7 +56,10 @@ const OUVERT = /\b(?:(?:un|n importe quel|l) emojis?|n importe quels? (?:emojis?
 export const ouvert = legende => { const L = mots(legende); return L.some((m, i) => (m === "commente" || m === "commentez") && OUVERT.test(L.slice(i + 1, i + 14).join(" "))); };
 export const queEmojis = t => /\p{So}/u.test(t || "") && !/[\p{L}\p{N}]/u.test(t);
 export const fache = t => queEmojis(t) && /[😠😡🤬👎🤮🤢💩🖕]/u.test(t);   // une personne lit, rien ne part
-export const demande = (texte, g, G, libre = false) => robot(texte) || fache(texte) ? null : (colle(mots(texte), G).some(m => proche(m, g.cle) && (m === g.cle || !a(G, m))) ? g : seul(texte, G)) || (libre ? g : null);
+// Reclamation sous une publication ouverte a tout commentaire : une personne repond, jamais l'automate.
+const PLAINTE = /\b(?:arnaques?|arnaqueurs?|escrocs?|escroqueries?|scam|spam|menteurs?|mensonges?|voleurs?|rembours\w*|plaintes?|reclamations?|honte|honteux|(?<!pas )decue?s?|(?:pas|rien|jamais)(?: \w+)? recu|(?:marche|fonctionne|ouvre|repond\w*) (?:pas|plus|jamais)|est nul)\b/;
+export const plainte = t => PLAINTE.test(mots(t).join(" "));
+export const demande = (texte, g, G, libre = false) => robot(texte) || fache(texte) || libre && plainte(texte) ? null : (colle(mots(texte), G).some(m => proche(m, g.cle) && (m === g.cle || !a(G, m))) ? g : seul(texte, G)) || (libre ? g : null);
 export const ditOui = t => { const L = mots(t); return L.length > 0 && L.length <= 6 && L.some(m => OUI.has(m)) && L.every(m => AVEC_OUI.has(m)); };
 export const nous = o => (o.from || {}).id === COMPTE || o.username === NOM || (o.from || {}).username === NOM;
 export function invitation(m, G) {

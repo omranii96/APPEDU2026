@@ -4,7 +4,7 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent; sys.path[:0] = [str(ICI), str(ICI.parent)]
 import envois as E, preparer
 JS = """import * as R from "./regles.mjs"; import fs from "node:fs"; const {D,jour,T,C}=JSON.parse(fs.readFileSync(0)); const G=R.guides(D,jour), k=g=>g?g.cle:null;
-console.log(JSON.stringify({G:Object.fromEntries(Object.entries(G).map(([c,g])=>[c,[g.mot,g.reponse,g.phrase]])),T:T.map(t=>[R.mots(t),k(R.annonce(t,G)),k(R.seul(t,G)),k(R.demande(t,G.semaine,G)),R.ditOui(t),R.ouvert(t),R.queEmojis(t),R.fache(t),k(R.demande(t,G.semaine,G,true))]),C:C.map(c=>{const r=R.analyse(c,G);return r?[r.g.cle,r.avecTexte]:null})}))"""
+console.log(JSON.stringify({G:Object.fromEntries(Object.entries(G).map(([c,g])=>[c,[g.mot,g.reponse,g.phrase]])),T:T.map(t=>[R.mots(t),k(R.annonce(t,G)),k(R.seul(t,G)),k(R.demande(t,G.semaine,G)),R.ditOui(t),R.ouvert(t),R.queEmojis(t),R.fache(t),R.plainte(t),k(R.demande(t,G.semaine,G,true))]),C:C.map(c=>{const r=R.analyse(c,G);return r?[r.g.cle,r.avecTexte]:null})}))"""
 class Parite(unittest.TestCase):
     def test_donnees_a_jour(s): s.assertEqual(json.loads((ICI / "donnees.json").read_text("utf-8")), preparer.donnees())
     def test_textes(s):
@@ -17,7 +17,7 @@ class Parite(unittest.TestCase):
         V = sorted(E.FAIT) + g0 * 3 + ["Désert", "houmt souk", "trois jours", "c’est", "pas", "non", "robot", "humain", "combien", "Commente", "commentez le mot", "🙏", "!", "œuf", "une", "passé", "ENFANT", "Été"]
         def faute(m): i = r.randrange(len(m)); return r.choice((m[:i] + m[i + 1:], m[:i] + "x" + m[i:], m[:i] + "z" + m[i + 1:], m[:i] + m[i + 1:i + 2] + m[i:i + 1] + m[i + 2:]))
         phrase = lambda: " ".join(faute(m) if r.random() < .15 else m for m in r.choices(V, k=r.randint(0, 6)))
-        T = ["", "on a passé une semaine", "SEMAINE svp 🙏", "Commente le mot DÉSERT", "Commente FAMILLE ou un emoji 😍", "Commente FAMILLE, ou n’importe quel emoji", "Commentez FAMILLE, un emoji ou ce que vous voulez", "Commente FAMILLE ou écris ce que tu veux", "Mange ce que tu veux. Commente FAMILLE", "Commente SEMAINE ou n’importe quoi", "Commente SEMAINE", *"😍|🐊🏖️🍦|👍🏽|❤️|🇹🇳|👨‍👩‍👧|😍 !|1️⃣|😡|😍😡|👎🏾|🖕|?|...|😍 combien|☀️ ☀️|نعم 😍".split("|")] + g0 + [phrase() for _ in range(4000)]
+        T = ["", "on a passé une semaine", "SEMAINE svp 🙏", "Commente le mot DÉSERT", "Commente FAMILLE ou un emoji 😍", "Commente FAMILLE, ou n’importe quel emoji", "Commentez FAMILLE, un emoji ou ce que vous voulez", "Commente FAMILLE ou écris ce que tu veux", "Mange ce que tu veux. Commente FAMILLE", "Arnaque !", "Je n’ai jamais rien reçu", "j’ai bien reçu merci", "le lien ne marche pas", "remboursez-moi", "On n’est pas déçus du voyage", "Je pars à Djerba en mai", "Commente SEMAINE ou n’importe quoi", "Commente SEMAINE", *"😍|🐊🏖️🍦|👍🏽|❤️|🇹🇳|👨‍👩‍👧|😍 !|1️⃣|😡|😍😡|👎🏾|🖕|?|...|😍 combien|☀️ ☀️|نعم 😍".split("|")] + g0 + [phrase() for _ in range(4000)]
         nous = {"id": E.ACCOUNT}; eux = {"id": "9"}
         def conv():
             C = []
@@ -30,7 +30,7 @@ class Parite(unittest.TestCase):
         D = preparer.donnees(); jour = str((datetime.now(timezone.utc) + timedelta(hours=1)).date())
         q = subprocess.run(["node", "--input-type=module", "-e", JS], cwd=ICI, input=json.dumps(dict(D=D, jour=jour, T=T, C=C)), capture_output=True, text=True); s.assertEqual(q.returncode, 0, q.stderr[-800:]); J = json.loads(q.stdout)
         s.assertEqual(J["G"], {c: [g["mot"], g["reponse"], g["phrase"]] for c, g in G.items()})
-        for t, j in zip(T, J["T"], strict=True): s.assertEqual(j, [E.mots(t), k(E.annonce(t, G)), k(E.seul(t, G)), k(E.demande_commentaire(t, G["semaine"], G)), E.dit_oui(t), E.ouvert(t), E.que_emojis(t), E.fache(t), k(E.demande_commentaire(t, G["semaine"], G, True))], t)
+        for t, j in zip(T, J["T"], strict=True): s.assertEqual(j, [E.mots(t), k(E.annonce(t, G)), k(E.seul(t, G)), k(E.demande_commentaire(t, G["semaine"], G)), E.dit_oui(t), E.ouvert(t), E.que_emojis(t), E.fache(t), E.plainte(t), k(E.demande_commentaire(t, G["semaine"], G, True))], t)
         P = [(a := E.analyse(c, G)) and [a[0]["cle"], a[1]] for c in C]
         for c, j, p in zip(C, J["C"], P, strict=True): s.assertEqual(j, p, c)
         s.assertGreater(sum(p is not None for p in P), 800)

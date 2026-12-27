@@ -75,6 +75,20 @@ class Guides(unittest.TestCase):
     def test_incomplet(s):
         for x in (dict(post=["B-1.jpg"]), dict(pdf=""), dict(pdf="B.pdf"), dict(pdf="F.pdf"), dict(reponse=""), dict(reponse="é" * 351), dict(legende="Regarde")):
             with s.assertRaises(P.Stop): s.faire("2026-12-29T18:50", **x)
+    def test_accroche_libre(s):
+        from unittest import mock
+        L = "Tu pars avec combien d'enfants ? Ton commentaire déclenche l'envoi du guide gratuit à nos abonnés"
+        with mock.patch.object(P, "associer_ou_stop") as a: s.assertEqual(s.faire("2026-12-29T18:50", legende=L), ["guide-A"]); a.assert_called_once_with("A")
+        with mock.patch.object(P, "associer_ou_stop", side_effect=P.Stop("D1")), s.assertRaises(P.Stop): s.faire("2026-12-29T18:50", legende=L)
+        with mock.patch.object(P, "associer_ou_stop"), s.assertRaises(P.Stop): s.faire("2026-12-29T18:50", legende="Tu viens quand à Djerba ?")
+    def test_association_reprise(s):
+        import json
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as t:
+            j = Path(t) / "j.json"; j.write_text(json.dumps({"guide-A": dict(media="12", guide="A", libre=True), "x": dict(media="13")}))
+            with mock.patch.object(P, "JOURNAL", j):
+                with mock.patch.object(P, "associer_ou_stop", side_effect=P.Stop("panne")): s.assertEqual(P.associer_en_attente(), 1)
+                with mock.patch.object(P, "associer_ou_stop") as a: s.assertEqual(P.associer_en_attente(), 0); a.assert_called_once_with("A", "12"); s.assertEqual(P.associer_en_attente(), 0); a.assert_called_once()
 class Fetes(unittest.TestCase):
     def ids(s, now):
         with tempfile.TemporaryDirectory() as t:
