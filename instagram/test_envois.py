@@ -150,7 +150,7 @@ class Abonnes(Base):
         with mock.patch.object(E, "GUIDES", Path(E.__file__).parent / "guides/guides.json"): G = E.guides()
         for k, g in G.items():
             s.assertLessEqual(len(E.BOUTON.format(mot=g["mot"])), 20); s.assertEqual(E.seul(E.BOUTON.format(mot=g["mot"]), G)["cle"], k)
-            for t in (E.A_CONFIRMER, E.PAS_ABONNE, E.TOUJOURS_PAS, *E.TEXTES["inviter"], *E.TEXTES["confirmer"], *E.TEXTES["toujours_pas"], *E.TEXTES["patienter"]): s.assertEqual(E.invitation(dict(message=t.format(mot=g["mot"])), G)["cle"], k)
+            for t in (E.A_CONFIRMER, E.PAS_ABONNE, E.TOUJOURS_PAS, *E.TEXTES["inviter"], *E.TEXTES["confirmer"], *E.TEXTES["toujours_pas"]): s.assertEqual(E.invitation(dict(message=t.format(mot=g["mot"])), G)["cle"], k)
 class Pdf(unittest.TestCase):
     def test_piece(s):
         s.assertRegex(E.piece({"pdf": "Visit-Djerba-SEMAINE.pdf"}), r"^https://cdn\.jsdelivr\.net/gh/omranii96/APPEDU2026@[0-9a-f]{40}/instagram/guides/pdf/Visit-Djerba-SEMAINE\.pdf$"); s.assertEqual(E.piece({"pdf": "absent.pdf"}), E.PDFS + "absent.pdf")

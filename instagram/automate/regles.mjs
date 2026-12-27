@@ -18,7 +18,7 @@ const DIT_FAIT = new Set([...OUI, ...E("fait bon abonne abonnee voila")]);
 const ROBOT = E("robot robots bot bots ia automatique automatiques automatise automatisee humain humaine chatgpt");
 export const robot = t => mots(t).some(m => ROBOT.has(m));   // jamais de reponse automatique a cette question, jamais de dementi : une personne repond
 export const dit = (texte, g) => texte.replaceAll("{mot}", g.mot);
-const famille = { confirmer: [A_CONFIRMER], patienter: [PATIENTE], inviter: [PAS_ABONNE], toujours_pas: [TOUJOURS_PAS] };
+const famille = { confirmer: [A_CONFIRMER], patienter: [PATIENTE, "Regarde si tu suis bien @visitedjerba, puis écris-nous {mot} toi-même, sans le bouton 😊", "Vérifie que tu suis bien @visitedjerba et écris-nous {mot} à la main 🌴"], inviter: [PAS_ABONNE], toujours_pas: [TOUJOURS_PAS] };
 export const parmi = (message, g, ...noms) => noms.some(n => [...famille[n], ...T[n]].some(t => message === dit(t, g)));
 export const emoji = t => (t || "").match(/\p{Extended_Pictographic}/gu)?.at(-1) || "";
 export const mots = t => (t || "").toLowerCase().replaceAll("œ", "oe").replaceAll("’", "'").normalize("NFD").replace(/[^\x00-\x7f]/g, "").match(/[a-z0-9]+/g) || [];

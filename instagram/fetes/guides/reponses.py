@@ -73,8 +73,8 @@ CONFIRMER = """Tu suis déjà @visitedjerba ? Écris-nous {mot} et on te l’env
 Si tu suis @visitedjerba, écris-nous {mot} et c’est à toi 🌴""".split("\n")
 TOUJOURS_PAS = """On ne te voit pas encore parmi nos abonnés 🙈 Suis @visitedjerba, puis écris-nous {mot}
 Il manque juste l’abonnement à @visitedjerba 😉 Ensuite, écris-nous {mot}""".split("\n")
-PATIENTER = """Regarde si tu suis bien @visitedjerba, puis écris-nous {mot} toi-même, sans le bouton 😊
-Vérifie que tu suis bien @visitedjerba et écris-nous {mot} à la main 🌴""".split("\n")   # l'abonnement reste invisible pour nous
+PATIENTER = """Ce guide est pour ceux qui suivent @visitedjerba, on regarde ça et on revient vers toi 😊
+On vérifie que tu suis bien @visitedjerba et on te répond ici 🌴""".split("\n")   # l'abonnement reste invisible pour nous
 PERIME = "Ces dates sont passées, alors voici nos réponses utiles pour Djerba"
 EMOJIS = "😊 🌴 ☀️ 🌊 💛 😉 🧡 🙌 ✨ 🤗".split()   # a la fin du message prive, un seul, jamais deux fois de suite le meme
 # Avec le PDF : UNE phrase par guide, sans emoji ici
@@ -130,9 +130,9 @@ assert not mots - set(PDF), mots - set(PDF)
 T = ENVOYE + ECRIT + RATE + INVITER + CONFIRMER + TOUJOURS_PAS + PATIENTER + [PERIME] + list(PDF.values())
 assert len(set(ENVOYE)) == 30 and len({re.sub(r"[\w’ ,.!?{}@-]", "", x).strip() for x in ENVOYE}) >= 25
 for x in T: assert "—" not in x and len(x) <= 110 and not re.search(r"robot|automat|bot\b|erreur|bloqu|bug|système", x, re.I), x
-assert all("{mot}" in x for x in RATE + INVITER + CONFIRMER + TOUJOURS_PAS + PATIENTER) and not any("envoyé" in x.lower() for x in RATE + ECRIT)
+assert all("{mot}" in x for x in RATE + INVITER + CONFIRMER + TOUJOURS_PAS) and not any("envoyé" in x.lower() for x in RATE + ECRIT)
 assert len(set(ECRIT)) >= 24
-for x in INVITER + CONFIRMER + TOUJOURS_PAS + PATIENTER: assert re.search(r"[ÉéEe]cris-nous \{mot\}", x) and "@visitedjerba" in x, x
+for x in INVITER + CONFIRMER + TOUJOURS_PAS: assert re.search(r"[ÉéEe]cris-nous \{mot\}", x) and "@visitedjerba" in x, x
 REGLES = ["Sous une même publication, ne jamais reprendre une des 20 dernières réponses ni l’emoji de la précédente.", "« Envoyé » seulement après confirmation d’Instagram.", "Refus, doute ou limite : une phrase de « rate » ou rien, et une alerte au propriétaire en privé pour qu’une personne reprenne.",
  "Message privé : la phrase du guide, un emoji, le PDF. Rien d’autre.", "Une vraie question ou une phrase longue : une personne répond.", "Si quelqu’un demande si c’est un robot : ne jamais répondre automatiquement, ne jamais nier. Une personne répond."]
 (ICI / "reponses.json").write_text(json.dumps(dict(regles=REGLES, envoye=ENVOYE, ecrit=ECRIT, rate=RATE, inviter=INVITER, confirmer=CONFIRMER, toujours_pas=TOUJOURS_PAS, patienter=PATIENTER, perime=PERIME, emojis=EMOJIS, pdf=PDF), ensure_ascii=False, indent=1), "utf-8"); print(len(ENVOYE), len(ECRIT), len(RATE), len(PDF), "OK")

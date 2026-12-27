@@ -90,19 +90,19 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
       if (!simule) { const depuis = vu?.n === p.comments_count ? vu.depuis : maintenant; await memoire.ecrit(`lus:${p.id}`, { n: p.comments_count, depuis, fini: maintenant - depuis >= 120e3 }); }
     }
   }
-  async function livrer(C, g, avecTexte) {
-    const der = C.at(-1), id = der.from.id, cle = `fait:d${der.id}`, essai = `fait:e${der.id}`; if (await memoire.lit(cle) || maintenant - (await memoire.lit(essai) || 0) < H / 6) return;
-    await place(4); const ab = await abonne(id), prec = C.findLast(R.nous)?.message || "", age = maintenant - quand(der.created_time);
-    // Instagram ne repond pas sur l'abonnement : jamais le guide, mais jamais le silence. On relit 10 minutes, on ecrit une fois, puis on relit toutes les 10 minutes.
-    const attend = ab === null && R.parmi(prec, g, "confirmer"), patiente = ab === null && R.parmi(prec, g, "patienter");
-    if (attend && age < H / 6) return;
-    if (patiente) { if (!await memoire.lit(essai)) dire("ABONNEMENT INVÉRIFIABLE", g.mot, ": on relit"); await memoire.ecrit(essai, maintenant); return; }
+  async function livrer(C, g, retour) {
+    const der = C.at(-1), id = der.from.id, cle = `fait:${retour ? "r" : "d"}${der.id}`, essai = `fait:e${der.id}`; if (await memoire.lit(cle) || maintenant - (await memoire.lit(essai) || 0) < H / 6) return;
+    await place(4); const ab = await abonne(id), prec = C.findLast(R.nous)?.message || "";
+    // Instagram ne repond pas sur l'abonnement : jamais le guide, mais jamais le silence. On ecrit une fois, tout de suite, puis on relit toutes les 10 minutes pendant 23 h.
+    // Constate le 27/12/2026 : 28 personnes sur 40 (code 230), et cela dure encore des heures apres leur message.
+    const patiente = ab === null && (retour || R.parmi(prec, g, "patienter")), attend = ab === null && !patiente;
+    if (patiente) { await memoire.ecrit(essai, maintenant); return; }
     if (!actif) { dire("SIMULATION message", g.mot, ab === true ? "guide" : "invitation"); return; }
     await memoire.ecrit(cle, maintenant);
     try {
-      if (attend) { await message({ id }, { text: R.dit(choix(R.T.patienter, der.id), g) }); dire("ABONNEMENT INVÉRIFIABLE", g.mot, ": message envoyé, sans le guide"); return; }
+      if (attend) { await memoire.ecrit(essai, maintenant); await message({ id }, { text: R.dit(choix(R.T.patienter, der.id), g) }); dire("ABONNEMENT INVÉRIFIABLE", g.mot, ": réponse envoyée, sans le guide ; le propriétaire peut vérifier le profil"); return; }
       if (ab !== true) {
-        await inviter({ id }, choix((ab === null ? R.T.confirmer : R.parmi(prec, g, "inviter", "toujours_pas") ? R.T.toujours_pas : R.T.inviter).filter(t => R.dit(t, g) !== prec), der.id), g); dire("INVITATION", g.mot); return;
+        await inviter({ id }, choix((R.parmi(prec, g, "inviter", "toujours_pas") ? R.T.toujours_pas : R.T.inviter).filter(t => R.dit(t, g) !== prec), der.id), g); dire("INVITATION", g.mot); return;
       }
       await donner({ id }, phrase(g, der.id), g);
       dire("ENVOYÉ message", g.mot);
@@ -114,9 +114,9 @@ export async function passage({ jeton, donnees, memoire, appel, actif, mesurer =
   async function messages() {
     const L = await pages(`${R.COMPTE}/conversations`, D => D.at(-1).updated_time && maintenant - quand(D.at(-1).updated_time) < 24 * H, 4, { platform: "instagram", fields: "id,updated_time,messages.limit(12){id,created_time,from,message,attachments}", limit: 25 });
     for (const c of L) {
-      const C = (c.messages?.data || []).sort((x, y) => quand(x.created_time) - quand(y.created_time)), der = C.at(-1);
-      if (!der || R.nous(der) || maintenant - quand(der.created_time) > 23.5 * H) continue;
-      const r = R.analyse(C, G); if (r) await livrer(C, r.g, r.avecTexte);
+      const C = (c.messages?.data || []).sort((x, y) => quand(x.created_time) - quand(y.created_time)), retour = R.nous(C.at(-1) || {}) && Object.values(G).some(g => R.parmi(C.at(-1).message, g, "patienter")); if (retour) C.pop();
+      const der = C.at(-1); if (!der || R.nous(der) || maintenant - quand(der.created_time) > 23.5 * H) continue;
+      const r = R.analyse(C, G); if (r) await livrer(C, r.g, retour);
     }
   }
   let erreur = "";
