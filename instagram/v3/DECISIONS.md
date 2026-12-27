@@ -117,3 +117,4 @@ Le propriétaire : « AUCUN crédit sur les images, j'ai l'accord pour tout. » 
 
 - 27/12/2026, consignes du propriétaire rapportées par la session fêtes, pour les prochains guides : aucun montant, aucune année, aucun événement ponctuel, aucun artiste présenté comme résident sans confirmation. Pour chaque adresse : la raison d'y aller, l'ambiance, un lien Maps, le compte Instagram s'il est identifié. « En saison » seulement quand il le faut. Jamais de page pour faire du volume.
 - Guide SOIR : version de 24 pages en relecture chez le propriétaire. Ne remplacer la version de dix pages (instagram/guides) qu'après son accord ; sortie le 26/01/2027 à 19 h.
+- 27/12/2026, mentions en story : `messages.py` remercie dans la minute et rappelle, une seule fois par personne, de laisser @visitedjerba bien visible pour être partagée. Aucune promesse de partage. Ensuite, un petit merci par jour au plus. S'il y a aussi un texte, une vraie réponse est écrite.

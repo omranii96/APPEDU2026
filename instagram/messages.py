@@ -1,6 +1,7 @@
 """Messages prives de @visitedjerba. Ce depot est public : aucun message, nom ou identifiant n'y est jamais enregistre.
   python3 messages.py                                     les nouveaux messages qui attendent une reponse
   python3 messages.py veiller [MINUTES]                   envoie les guides demandes (voir envois.py), et s'arrete des qu'un autre message pas encore vu arrive (115 min au plus)
+  python3 messages.py mentions [--apply]                  remercie ceux qui nous mentionnent en story et rappelle, une seule fois par personne, de laisser @visitedjerba visible (veiller le fait aussi)
   python3 messages.py repondre ID_MESSAGE "texte" [--apply]   repond a ce message precis (sans --apply : simulation) ; --long seulement si la question demande vraiment une reponse detaillee
 Garde-fous : seulement les messages recus depuis DEBUT et il y a moins de 24 h (regle d'Instagram), seulement si personne n'a repondu depuis, un seul envoi, jamais de lien."""
 import json, re, sys, time
@@ -9,6 +10,7 @@ from pathlib import Path
 from publish import ACCOUNT, call
 DEBUT = datetime(2026, 12, 26, 12, 40, tzinfo=timezone.utc)   # « uniquement les nouveaux messages » (proprietaire, 26/12/2026)
 VUS = Path.home() / ".visitdjerba-messages-vus"   # hors du depot : identifiants deja montres, pour ne pas reveiller deux fois
+MENTIONS = Path.home() / ".visitdjerba-mentions-faites"
 CHAMPS = "id,updated_time,messages.limit(12){id,created_time,from,message,attachments,story,is_unsupported}"
 def quand(s): return datetime.strptime(s, "%Y-%m-%dT%H:%M:%S%z")
 def attente(C, now):
@@ -54,6 +56,34 @@ def repondre(mid, texte, apply, long=False):
     if R := ton(texte, M, long): print("ARRÊT, à réécrire plus simplement :", " / ".join(R)); return 1
     if not apply: print("SIMULATION :", texte); return 0
     call(f"{ACCOUNT}/messages", post=True, recipient=json.dumps({"id": M[-1]["from"]["id"]}), message=json.dumps({"text": texte})); print("ENVOYÉ :", texte); return 0
+# Demande du proprietaire, 27/12/2026 : remercier, et dire que le nom doit etre visible si la personne veut etre partagee. Jamais de promesse de partage.
+MERCI = {"fr": ("Heeey merci pour la mention, ça fait trop plaisir de voir Djerba à travers tes yeux 😍 Si tu veux qu’on partage ta story, laisse bien @visitedjerba visible dessus",
+                "Oh trop bien, merci d’avoir pensé à nous 🤍 Et si tu veux qu’on la partage, pense à laisser @visitedjerba bien visible sur ta story",
+                "Merci pour la story, ça nous fait super plaisir ☀️ Petit truc si tu veux qu’on la partage, il faut qu’on voie bien @visitedjerba dessus"),
+         "en": ("Heeey thanks for the mention, love seeing Djerba through your eyes 😍 If you’d like us to share your story, just keep @visitedjerba clearly visible on it",
+                "Aww thanks for thinking of us 🤍 If you want us to share it, make sure @visitedjerba is easy to see on your story")}
+ENCORE = ("❤️", "Merciii 😍", "Trop beau, merci 🤍")
+def a_nous(m): return m["from"]["id"] == ACCOUNT or m["from"].get("username") == "visitedjerba"
+def est_mention(m): return "mention" in (m.get("story") or {}) and not (m.get("message") or "").strip()
+def merci(M, now):
+    """Texte a envoyer, "" s'il n'y a rien a dire, None si une personne doit lire (il y a autre chose qu'une mention)."""
+    k = max((i for i, m in enumerate(M) if a_nous(m)), default=-1)
+    if not all(est_mention(m) for m in M[k + 1:]): return None
+    if any("@visitedjerba" in (m.get("message") or "") for m in M if a_nous(m)):   # rappel deja fait : un petit mot au plus par jour
+        return "" if now - quand(M[k]["created_time"]) < timedelta(hours=24) else next((t for t in ENCORE if t not in [m.get("message") for m in M]), "❤️")
+    eux = " ".join((m.get("message") or "").lower() for m in M if not a_nous(m)); en = len(re.findall(r"\b(the|you|your|thanks|thank|we|is|are|hello|love)\b", eux)) >= 2
+    T = MERCI["en" if en else "fr"]; d = sum(map(ord, M[-1]["from"]["id"])) % len(T); return next((t for t in T[d:] + T[:d] if not ton(t, M)), None)
+def mentions(L, apply, now=None):
+    """Une mention traitee est notee avant l'envoi : jamais deux envois, meme apres une erreur."""
+    now = now or datetime.now(timezone.utc); faits = MENTIONS.read_text().split() if MENTIONS.exists() else []; n = 0
+    for M in L:
+        t = merci(M, now); mid = M[-1]["id"]
+        if t is None or mid in faits: continue
+        if not apply: print("SIMULATION mention :", t or "(rien à redire)"); continue
+        with MENTIONS.open("a") as f: f.write(mid + "\n")
+        with VUS.open("a") as f: f.write(mid + "\n")
+        if t: call(f"{ACCOUNT}/messages", post=True, recipient=json.dumps({"id": M[-1]["from"]["id"]}), message=json.dumps({"text": t})); print("ENVOYÉ, mention :", t); n += 1
+    return n
 def neufs(L, vus): return [M for M in L if M[-1]["id"] not in vus]
 def veiller(minutes=115, pause=40):
     import envois
@@ -62,7 +92,9 @@ def veiller(minutes=115, pause=40):
         try:
             if tour % 3 == 0 and envois.passage(True, vus=vus, quoi=("commentaires",)): print("VEILLE ARRÊTÉE : limite ou accès Instagram"); return 1   # les commentaires toutes les 2 min
             deja = VUS.read_text().split() if VUS.exists() else []
-            if neufs(lire(), deja):
+            L = lire()
+            if neufs(L, deja): mentions(L, True); deja = VUS.read_text().split() if VUS.exists() else []
+            if neufs(L, deja):
                 time.sleep(15)   # laisse finir une rafale de messages
                 if envois.passage(True, quoi=("messages",)): print("VEILLE ARRÊTÉE : limite ou accès Instagram"); return 1
                 if neufs(L := lire(), deja): montrer(L); return 0
@@ -76,10 +108,12 @@ def montrer(L):
     print(f"{len(L)} message(s) à traiter")
     for M in L:
         print(f"\n== {M[-1]['from'].get('username')}   ID_MESSAGE {M[-1]['id']}")
-        for m in M[-8:]: print("  ", m["created_time"][:16], "nous" if m["from"].get("username") == "visitedjerba" else "eux ", "|", m.get("message") or "(sans texte)", "| pièce jointe" if m.get("attachments") else "", "| répond à une story" if m.get("story") else "")
+        for m in M[-8:]: print("  ", m["created_time"][:16], "nous" if m["from"].get("username") == "visitedjerba" else "eux ", "|", m.get("message") or "(sans texte)", "| pièce jointe" if m.get("attachments") else "", "| nous mentionne en story" if "mention" in (m.get("story") or {}) else "| répond à une story" if m.get("story") else "")
+    if any(merci(M, datetime.now(timezone.utc)) is not None for M in L): print("\nMentions sans texte : python3 messages.py mentions --apply (réponse déjà réglée avec le propriétaire, ne rien écrire à la main)")
     with VUS.open("a") as f: f.writelines(M[-1]["id"] + "\n" for M in L)
 def main(a):
     if a and a[0] == "repondre": return repondre(a[1], a[2], "--apply" in a[3:], "--long" in a[3:])
     if a and a[0] == "veiller": return veiller(float(a[1]) if len(a) > 1 else 115)
+    if a and a[0] == "mentions": mentions(lire(), "--apply" in a[1:]); return 0
     montrer(lire()); return 0
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))
