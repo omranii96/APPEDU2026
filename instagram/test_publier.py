@@ -22,6 +22,13 @@ class T_(unittest.TestCase):
         d = s.d / "quotidien/sortie" / f"{now.date()}-carrousel"; d.mkdir(parents=True, exist_ok=True); (d / "legende.txt").write_text("a")
         for i in range(n): f = d / f"0{i+1}.jpg"; f.write_bytes(b"x"); x = (now - timedelta(hours=age)).timestamp(); os.utime(f, (x, x))
         with mock.patch.object(P, "ICI", s.d): return P.midi(now)
+    def test_reel_toujours_a_l_essai(s):
+        with mock.patch.object(P, "call", return_value={"id": "1"}) as c:
+            P.conteneur(dict(format="Reel", legende="a"), ["https://x/a.mp4"]); s.assertEqual(c.call_args.kwargs["trial_params"], '{"graduation_strategy": "SS_PERFORMANCE"}')
+            P.conteneur(dict(format="Story", legende=""), ["https://x/a.mp4"]); s.assertNotIn("trial_params", c.call_args.kwargs)
+        with mock.patch.object(P, "call", side_effect=RuntimeError("refus")) as c:
+            with s.assertRaises(RuntimeError): P.conteneur(dict(format="Reel", legende="a"), ["https://x/a.mp4"])
+            s.assertEqual(c.call_count, 1)
     def test_video_seule_envoyee(s):
         import subprocess; g = lambda *c, d: subprocess.run(["git", "-C", str(d), *c], check=True, capture_output=True, text=True).stdout.strip()
         o, r = s.d / "origine", s.d / "copie"; o.mkdir(); g("init", "-q", "--bare", d=o); subprocess.run(["git", "clone", "-q", str(o), str(r)], check=True, capture_output=True)

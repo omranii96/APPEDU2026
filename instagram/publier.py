@@ -113,9 +113,10 @@ def fetes(now, stock=None):
         N = [n] + ([n.replace("-post.jpg", "-legende.txt")] if post else []); d = Path(stock) if stock else rapatrier(N, "fetes", "fetes/fetes.sha256")
         L.append(dict(id=f"fete-{Path(n).stem}", format="Photo" if post else "Story", legende=(d / N[1]).read_text("utf-8").strip() if post else "", fichiers=[d / n], alt=f"Visit Djerba, {r['fete']}" if post else ""))
     return L
+ESSAI = json.dumps({"graduation_strategy": "SS_PERFORMANCE"})   # Reel d'essai, toujours (proprietaire, 27/12/2026) : non-abonnes d'abord, puis Instagram le montre aux abonnes s'il marche. Refuse : echec, jamais de Reel ordinaire a la place
 def conteneur(p, U):
     m = f"{ACCOUNT}/media"
-    if p["format"] == "Reel": return call(m, post=True, media_type="REELS", video_url=U[0], caption=p["legende"], share_to_feed="true", thumb_offset="1200")["id"]
+    if p["format"] == "Reel": return call(m, post=True, media_type="REELS", video_url=U[0], caption=p["legende"], share_to_feed="true", thumb_offset="1200", trial_params=ESSAI)["id"]
     if p["format"] == "Story": return call(m, post=True, media_type="STORIES", **{"video_url" if U[0].endswith(".mp4") else "image_url": U[0]})["id"]
     if len(U) == 1: return call(m, post=True, image_url=U[0], caption=p["legende"], alt_text=p["alt"])["id"]
     K = [call(m, post=True, image_url=u, is_carousel_item="true", alt_text=p["alt"])["id"] for u in U]
