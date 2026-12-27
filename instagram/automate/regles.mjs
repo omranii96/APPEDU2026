@@ -8,7 +8,7 @@ export const TOUJOURS_PAS = "On ne voit pas encore ton abonnement. Ouvre le prof
 export const DOUTE = "Regarde tes messages. Si tu n'as rien reçu, envoie-nous {mot} en message privé.";
 export const REFUS = "On n'arrive pas à t'écrire. Envoie-nous {mot} en message privé et tu le reçois.";
 export const PERIME = "Ce programme est terminé, les dates sont passées. À la place, voici Djerba en 24 réponses : taxi, plage, budget, météo, papiers. Et pour les sorties du moment, regarde nos stories.";
-export const TON_PDF = "Ton PDF : ";
+export const TON_PDF = "Ton PDF : ", OUVRIR = "Ouvrir mon guide", LE_VOICI = "Voici ton guide {mot} 🌴";
 const E = s => new Set(s.split(" "));
 const POLI = E("bonjour bonsoir salut hello coucou slt bjr bsr svp stp s il te vous plait merci beaucoup oui ok moi je veux voudrais j aimerais le la les l votre ton guide programme pdf envoie envoyez envoyer mot please visit djerba visitedjerba");
 const OUI = E("oui ouii ouiii ouiiii yes ouais ok okay volontiers daccord");
