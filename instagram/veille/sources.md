@@ -75,3 +75,5 @@ Dates lues sur les pages de sortiradjerba.com, une seule source. Une annonce ne 
 | Boléro | 27 septembre 2025 | ouvert (propriétaire) ; programme récent non trouvé |
 | Vega Lounge | 4 août 2024 | ouvert (propriétaire) ; programme récent non trouvé |
 | Flamengo | aucune | bar du Radisson Blu (propriétaire). Les menus de l'hôtel écrivent « Flamingo », pour un restaurant : vérifier l'orthographe avant une story |
+
+À savoir (transmis par la discussion principale le 27 décembre 2026) : d'après le propriétaire, Cyclone n'existe plus, ne jamais le citer. Nouvelles adresses à suivre : Ferme de Lotos (Temlel), Valera Farm (Oued Zbib, Ajim), Dar Jilani, Dar Bibine. Le réveillon du Grand Bowling n'a qu'une source, l'affiche de l'agenda.
