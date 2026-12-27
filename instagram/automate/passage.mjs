@@ -27,6 +27,13 @@ export async function passage({ jeton, donnees, memoire, appel, actif, maintenan
     try { const v = (await meta(id, { fields: "is_user_follow_business" })).is_user_follow_business; return typeof v === "boolean" ? v : null; }
     catch (x) { if (x instanceof Arret || x instanceof Plein) throw x; return null; }
   };
+  const phrase = (g, id) => g.phrase ? `${g.phrase} ${choix(R.T.emojis, id)}` : g.reponse;
+  // Reponse publique : jamais une des 20 dernieres sous cette publication, jamais deux fois de suite le meme emoji.
+  async function tirer(L, g, pub, id) {
+    const cle = `dits:${pub}`, V = await memoire.lit(cle) || [], autre = L.filter(t => R.emoji(t) !== R.emoji(V.at(-1))), P = autre.filter(t => !V.includes(t));
+    const t = P.length ? choix(P, id) : autre.sort((a, b) => V.lastIndexOf(a) - V.lastIndexOf(b))[0];
+    await memoire.ecrit(cle, [...V, t].slice(-20)); return R.dit(t, g);
+  }
   let verifiee = false;
   const place = async n => {
     if (!verifiee && actif) { verifiee = true; await meta("app", { fields: "id" }); }   // seul appel de lecture qui rend X-App-Usage ; bloque, il arrete le passage avant tout envoi
@@ -61,17 +68,18 @@ export async function passage({ jeton, donnees, memoire, appel, actif, maintenan
       for (const c of C) if (repondu(c) || await memoire.lit(`fait:c${c.id}`)) faits.add(qui(c));
       for (const c of C.sort((x, y) => quand(x.timestamp) - quand(y.timestamp))) {
         if (R.nous(c) || !qui(c) || faits.has(qui(c)) || maintenant - quand(c.timestamp) > delai) continue;
+        if (R.robot(c.text)) { dire("À LIRE commentaire", ": une personne doit répondre"); continue; }
         const d = R.demande(c.text, g, G); if (!d) continue;
         faits.add(qui(c)); await place(4);
-        const ok = !!c.from?.id && await abonne(c.from.id) === true, dest = { comment_id: c.id };
+        const ab = c.from?.id ? await abonne(c.from.id) : null, ok = ab === true, dest = { comment_id: c.id };
         if (!actif) { dire("SIMULATION commentaire", d.mot, ok ? "guide" : "invitation"); simule = true; continue; }
-        let mot = choix(ok ? R.MERCI : R.ECRIT, c.id); await memoire.ecrit(`fait:c${c.id}`, maintenant);
-        try { if (ok) await message(dest, { text: `${d.reponse}\n\n${R.TON_PDF}${d.url}` }); else await inviter(dest, R.A_CONFIRMER, d); dire("ENVOYÉ commentaire", d.mot, ok ? "guide" : "invitation"); }
+        let L = ok ? R.T.envoye : R.T.ecrit; await memoire.ecrit(`fait:c${c.id}`, maintenant);
+        try { if (ok) await message(dest, { text: `${phrase(d, c.id)}\n\n${R.TON_PDF}${d.url}` }); else await inviter(dest, choix(ab === null ? R.T.confirmer : R.T.inviter, c.id), d); dire("ENVOYÉ commentaire", d.mot, ok ? "guide" : "invitation"); }
         catch (x) {
           if (x instanceof Arret) { await memoire.oublie(`fait:c${c.id}`); throw x; }
-          mot = R.dit(x instanceof Refuse ? R.REFUS : R.DOUTE, d); dire(x instanceof Refuse ? "REFUSÉ" : "INCERTAIN", "commentaire", d.mot, x.message);
+          L = R.T.rate; dire(x instanceof Refuse ? "REFUSÉ" : "INCERTAIN", "commentaire", d.mot, x.message);
         }
-        try { await meta(`${c.id}/replies`, { message: mot }, true); } catch (x) { dire("réponse publique non posée", x.message); if (x instanceof Arret) throw x; }
+        try { await meta(`${c.id}/replies`, { message: await tirer(L, d, p.id, c.id) }, true); } catch (x) { dire("réponse publique non posée", x.message); if (x instanceof Arret) throw x; }
       }
       if (!simule) await memoire.ecrit(`vus:${p.id}`, p.comments_count);
     }
@@ -80,17 +88,17 @@ export async function passage({ jeton, donnees, memoire, appel, actif, maintenan
     const der = C.at(-1), id = der.from.id, cle = `fait:d${der.id}`, essai = `fait:e${der.id}`; if (await memoire.lit(cle) || maintenant - (await memoire.lit(essai) || 0) < H / 6) return;
     await place(4); const ab = await abonne(id), prec = C.findLast(R.nous)?.message || "", age = maintenant - quand(der.created_time);
     // Instagram ne repond pas sur l'abonnement : jamais le guide, mais jamais le silence. On relit 10 minutes, on ecrit une fois, puis on relit toutes les 10 minutes.
-    const attend = ab === null && prec === R.dit(R.A_CONFIRMER, g), patiente = ab === null && prec === R.dit(R.PATIENTE, g);
+    const attend = ab === null && R.parmi(prec, g, "confirmer"), patiente = ab === null && R.parmi(prec, g, "patienter");
     if (attend && age < H / 6) return;
     if (patiente) { if (!await memoire.lit(essai)) dire("ABONNEMENT INVÉRIFIABLE", g.mot, ": on relit"); await memoire.ecrit(essai, maintenant); return; }
     if (!actif) { dire("SIMULATION message", g.mot, ab === true ? "guide" : "invitation"); return; }
     await memoire.ecrit(cle, maintenant);
     try {
-      if (attend) { await message({ id }, { text: R.dit(R.PATIENTE, g) }); dire("ABONNEMENT INVÉRIFIABLE", g.mot, ": message envoyé, sans le guide"); return; }
+      if (attend) { await message({ id }, { text: R.dit(choix(R.T.patienter, der.id), g) }); dire("ABONNEMENT INVÉRIFIABLE", g.mot, ": message envoyé, sans le guide"); return; }
       if (ab !== true) {
-        await inviter({ id }, ab === null ? R.A_CONFIRMER : [R.PAS_ABONNE, R.TOUJOURS_PAS].some(t => prec === R.dit(t, g)) ? R.TOUJOURS_PAS : R.PAS_ABONNE, g); dire("INVITATION", g.mot); return;
+        await inviter({ id }, choix((ab === null ? R.T.confirmer : R.parmi(prec, g, "inviter", "toujours_pas") ? R.T.toujours_pas : R.T.inviter).filter(t => R.dit(t, g) !== prec), der.id), g); dire("INVITATION", g.mot); return;
       }
-      await donner({ id }, avecTexte ? g.reponse : R.dit(R.LE_VOICI, g), g);
+      await donner({ id }, phrase(g, der.id), g);
       dire("ENVOYÉ message", g.mot);
     } catch (x) {
       if (x instanceof Arret) await memoire.oublie(cle);

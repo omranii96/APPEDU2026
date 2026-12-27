@@ -47,7 +47,23 @@
   "Va voir tes messages, on te dit tout 😉",
   "Réponse en privé 💛",
   "On t’a répondu dans tes messages 🌊",
-  "Passe voir tes messages ☀️"
+  "Passe voir tes messages ☀️",
+  "Coucou, regarde en privé 👀",
+  "On t’attend dans tes messages 🧡",
+  "Petit mot pour toi en privé 🐚",
+  "Jette un œil à tes messages 🙌",
+  "Tu as un message de notre part 💌",
+  "La suite est en privé ✨",
+  "On se retrouve en message 🤗",
+  "On te dit tout en privé 🌺",
+  "Viens voir en message 💙",
+  "Regarde ta messagerie 📬",
+  "On continue en privé 🌞",
+  "C’est par ici, dans tes messages 👉",
+  "Un mot pour toi en privé 🌸",
+  "On t’explique en message 🙂",
+  "Ouvre tes messages 🐬",
+  "On t’a fait signe en privé 👋"
  ],
  "rate": [
   "Écris-nous {mot} en message, on te l’envoie 😊",
@@ -70,6 +86,11 @@
   "On ne te voit pas encore parmi nos abonnés 🙈 Suis @visitedjerba, puis écris-nous {mot}",
   "Il manque juste l’abonnement à @visitedjerba 😉 Ensuite, écris-nous {mot}"
  ],
+ "patienter": [
+  "Regarde si tu suis bien @visitedjerba, puis écris-nous {mot} toi-même, sans le bouton 😊",
+  "Vérifie que tu suis bien @visitedjerba et écris-nous {mot} à la main 🌴"
+ ],
+ "perime": "Ces dates sont passées, alors voici nos réponses utiles pour Djerba",
  "emojis": [
   "😊",
   "🌴",

@@ -16,16 +16,16 @@ DEPOT = "https://raw.githubusercontent.com/omranii96/APPEDU2026/"; PDFS = DEPOT 
 LIENS = ("https://drive.google.com/", "https://docs.google.com/", DEPOT); TAILLE = 25_000_000   # 25 Mo : maximum d'Instagram pour un PDF
 TENTES = Path.home() / ".visitdjerba-envois-tentes"; VERROU = Path.home() / ".visitdjerba-envois-verrou"   # hors du depot
 AUTOMATE = ICI / "automate/ACTIF"   # present : l'automate Cloudflare envoie les guides, ce programme n'envoie plus rien tout seul
+TEXTES = json.loads((ICI / "fetes/guides/reponses.json").read_text("utf-8"))   # phrases courtes et variees, ecrites par fetes/guides/reponses.py
 PLAFOND = 40; PAUSE = 1.0; AGE_PUB = timedelta(days=30); AGE_COM = timedelta(days=6, hours=20)
 TON_PDF = "Ton PDF : "
-MERCI = ("C'est envoyé, regarde tes messages 📩", "C'est parti, regarde tes messages 🌴", "Voilà, c'est dans tes messages ☀️")
-ECRIT = ("On t'a écrit, regarde tes messages 📩", "Regarde tes messages, on t'explique 🌴", "C'est dans tes messages ☀️")
+MERCI = TEXTES["envoye"]; ECRIT = TEXTES["ecrit"]
+# Trois anciennes invitations, encore reconnues dans les conversations, plus jamais envoyees
 BOUTON = "{mot}"   # 20 caracteres au plus (Instagram) ; le clic envoie exactement ce texte, comme un message ordinaire
 A_CONFIRMER = "Ton guide {mot} est prêt, il est réservé aux abonnés de @visitedjerba 😊 Pour le recevoir, touche le bouton ou écris-nous {mot}"
 PAS_ABONNE = "Ce guide est réservé aux abonnés 😊 Abonne-toi à @visitedjerba, puis touche le bouton ou écris-nous {mot}, et on te l'envoie"
 TOUJOURS_PAS = "On ne voit pas encore ton abonnement. Ouvre le profil @visitedjerba, touche Suivre, puis le bouton ici ou écris-nous {mot}"
-DOUTE = "Regarde tes messages. Si tu n'as rien reçu, envoie-nous {mot} en message privé."
-REFUS = "On n'arrive pas à t'écrire. Envoie-nous {mot} en message privé et tu le reçois."
+ROBOT = set("robot robots bot bots ia automatique automatiques automatise automatisee humain humaine chatgpt".split())   # jamais de reponse automatique a cette question, jamais de dementi : une personne repond
 POLI = set("bonjour bonsoir salut hello coucou slt bjr bsr svp stp s il te vous plait merci beaucoup oui ok moi je veux voudrais j aimerais le la les l votre ton guide programme pdf envoie envoyez envoyer mot please visit djerba visitedjerba".split())
 OUI = set("oui ouii ouiii ouiiii yes ouais ok okay volontiers daccord".split()); AVEC_OUI = POLI | OUI | set("d accord avec plaisir bien sur en pdf".split()) - {"guide"}
 FAIT = AVEC_OUI | set("c est fait bon abonne abonnee suis viens de m deja maintenant y voila".split())   # « c'est fait », apres une invitation seulement
@@ -40,6 +40,9 @@ def proche(a, b):
     if min(len(a), len(b)) < 5 or abs(len(a) - len(b)) > 1: return False
     i = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b))); x, y = a[i:], b[i:]
     return x[1:] == y[1:] or x[1:] == y or x == y[1:] or x[2:] == y[2:] and x[:2] == y[:2][::-1]
+def choix(L, i, sauf=""): L = [t for t in L if t != sauf]; return L[zlib.crc32(str(i).encode()) % len(L)]
+def phrase(g, i=""): return f"{g['phrase']} {choix(TEXTES['emojis'], i)}" if g.get("phrase") else g["reponse"]
+def parmi(m, g, *familles): t = (m or {}).get("message") or ""; return any(t == x.format(mot=g["mot"]) for L in familles for x in L)
 def avec(texte, lien): return f"{texte}\n\n{TON_PDF}{lien}"
 PERIME = "Ce programme est terminé, les dates sont passées. À la place, voici Djerba en 24 réponses : taxi, plage, budget, météo, papiers. Et pour les sorties du moment, regarde nos stories."
 def guides(f=None):
@@ -59,9 +62,10 @@ def guides(f=None):
             k = "".join(mots(a))
             if not k or k in G: raise ValueError(f"mot invalide ou en double : {a}")
             G[k] = {**g, "cle": k, "mot": a}
+    for g in G.values(): g["phrase"] = TEXTES["pdf"].get(g["mot"], "")
     jour = str((datetime.now(timezone.utc) + timedelta(hours=1)).date())
     for k, g in G.items():   # un programme date, passe sa fin : on envoie les reponses utiles a la place, jamais un agenda perime
-        if (g.get("fin") or "9999") < jour: G[k] = {**G["faq"], "cle": k, "mot": g["mot"], "reponse": PERIME}
+        if (g.get("fin") or "9999") < jour: G[k] = {**G["faq"], "cle": k, "mot": g["mot"], "reponse": PERIME, "phrase": TEXTES["perime"]}
     return G
 def cherche(L, G):
     """Le guide nomme dans une liste de mots : le mot exact d'abord, puis une faute legere (jamais si le mot est celui d'un autre guide)."""
@@ -81,6 +85,7 @@ def colle(L, G):
     return R
 def demande_commentaire(texte, g, G):
     L = colle(mots(texte), G)
+    if ROBOT & set(L): return None
     if any(proche(m, g["cle"]) and (m == g["cle"] or m not in G) for m in L): return g
     return seul(texte, G)   # « FAMILLE » ecrit sous la publication SEMAINE
 def seul(texte, G):
@@ -147,7 +152,7 @@ def inviter(dest, texte, g):
     except Refuse as x: print("Bouton refusé, on envoie le texte seul :", g["mot"], x); return message(dest, text=t)
 def invitation(m, G):
     """Le guide propose par une de nos invitations, sinon None."""
-    t = m.get("message") or ""; x = re.search(r"écris-nous ([^\s,]+)", t)
+    t = m.get("message") or ""; x = re.search(r"[éÉ]cris-nous ([^\s,]+)", t)
     return G.get("".join(mots(x[1]))) if x and "@visitedjerba" in t else None
 def donner_pdf(qui, g):
     """Le PDF en piece jointe, toujours depuis le depot (un lien Drive /view n'est pas un fichier) ; s'il manque ou si Instagram le refuse nettement, son lien, une seule fois."""
@@ -180,10 +185,10 @@ def commentaires(G, apply, now, vus=None):
             n += 1; faits.add(qui(c)); faits.discard(None)
             i = (c.get("from") or {}).get("id"); ok = bool(i) and abonne(i) is True
             if not apply: print("SIMULATION : commentaire →", d["mot"], "" if ok else "(abonnement pas confirmé : invitation, sans le guide)"); continue
-            P = MERCI if ok else ECRIT; public = P[zlib.crc32(c["id"].encode()) % len(P)]; dest = {"comment_id": c["id"]}
-            try: message(dest, text=avec(d["reponse"], l)) if ok else inviter(dest, A_CONFIRMER, d); print("ENVOYÉ : commentaire →", d["mot"], "" if ok else "(invitation)")
-            except Refuse as x: public = REFUS.format(mot=d["mot"]); print("REFUSÉ par Instagram :", d["mot"], x)
-            except Incertain as x: public = DOUTE.format(mot=d["mot"]); print("INCERTAIN, pas relancé :", d["mot"], x)
+            P = MERCI if ok else ECRIT; public = choix(P, c["id"]); dest = {"comment_id": c["id"]}
+            try: message(dest, text=avec(phrase(d, c["id"]), l)) if ok else inviter(dest, choix(TEXTES["confirmer"], c["id"]), d); print("ENVOYÉ : commentaire →", d["mot"], "" if ok else "(invitation)")
+            except Refuse as x: public = choix(TEXTES["rate"], c["id"]).format(mot=d["mot"]); print("REFUSÉ par Instagram :", d["mot"], x)
+            except Incertain as x: public = choix(TEXTES["rate"], c["id"]).format(mot=d["mot"]); print("INCERTAIN, pas relancé :", d["mot"], x)
             note(c["id"])   # apres Arret, rien n'est note : le commentaire sera repris
             try: ordre(f"{c['id']}/replies", message=public)
             except (Refuse, Incertain) as x: print("Réponse publique non posée :", x)
@@ -197,7 +202,7 @@ def analyse(C, G):
     i = next((i for i in range(len(C) - 1, -1, -1) if nous(C[i])), -1); eux = C[i + 1:]
     if not eux or any(not (m.get("message") or "").strip() for m in eux): return None   # vocal, photo, reaction : a une personne
     t = " ".join(m["message"] for m in eux)
-    debut = lambda m, g: nous(m) and " ".join(mots(m.get("message"))).startswith(" ".join(mots(g["reponse"]))[:80])
+    debut = lambda m, g: nous(m) and any(p and " ".join(mots(m.get("message"))).startswith(" ".join(mots(p))[:80]) for p in (g["reponse"], g.get("phrase")))
     if i >= 0 and (g := invitation(C[i], G)) and (L := mots(t)) and len(L) <= 9 and all(m in FAIT for m in L) and not {"pas", "non"} & set(L) and set(L) & (OUI | {"fait", "bon", "abonne", "abonnee", "voila"}): return g, True
     if dit_oui(t) and not seul(t, G): return next(((g, False) for g in G.values() if i >= 0 and debut(C[i], g)), None)
     if not (g := seul(t, G)): return None
@@ -208,10 +213,10 @@ def livrer(C, g, avec_texte, apply):
     if not lien_pdf(g): print("PDF PAS EN LIGNE :", g["mot"], ": message laissé à une personne"); return False
     qui = C[-1]["from"]["id"]; a = abonne(qui)
     if a is not True:
-        d = next((m for m in reversed(C) if nous(m)), {}); d = d.get("message") or ""
-        if a is None and d == A_CONFIRMER.format(mot=g["mot"]): print("ABONNEMENT INVÉRIFIABLE :", g["mot"], ": message laissé à une personne, ne pas envoyer le guide"); return False
+        d = next((m for m in reversed(C) if nous(m)), {})
+        if a is None and parmi(d, g, [A_CONFIRMER], TEXTES["confirmer"], TEXTES["patienter"]): print("ABONNEMENT INVÉRIFIABLE :", g["mot"], ": message laissé à une personne, ne pas envoyer le guide"); return False
         if not apply: print("SIMULATION : message →", g["mot"], "pas abonné : invitation" if a is False else "pas abonné ou inconnu : invitation"); return True
-        t = A_CONFIRMER if a is None else TOUJOURS_PAS if d and d in (PAS_ABONNE.format(mot=g["mot"]), TOUJOURS_PAS.format(mot=g["mot"])) else PAS_ABONNE; note(C[-1]["id"])
+        deja = parmi(d, g, [PAS_ABONNE, TOUJOURS_PAS], TEXTES["inviter"], TEXTES["toujours_pas"]); t = choix(TEXTES["confirmer" if a is None else "toujours_pas" if deja else "inviter"], C[-1]["id"], next((x for x in TEXTES["toujours_pas"] if parmi(d, g, [x])), "")); note(C[-1]["id"])
         try: inviter({"id": qui}, t, g); print("INVITATION envoyée, pas le guide :", g["mot"]); return True
         except (Refuse, Incertain, Arret) as x:
             print("INVITATION pas partie, pas relancée :", g["mot"], type(x).__name__, x)
@@ -220,7 +225,7 @@ def livrer(C, g, avec_texte, apply):
     if not apply: print("SIMULATION : message →", g["mot"], "texte et PDF" if avec_texte else "PDF"); return True
     note(C[-1]["id"]); parti = False
     try:
-        if avec_texte: message({"id": qui}, text=g["reponse"]); parti = True; time.sleep(PAUSE)
+        if avec_texte: message({"id": qui}, text=phrase(g, C[-1]["id"])); parti = True; time.sleep(PAUSE)
         donner_pdf(qui, g); print("ENVOYÉ : message →", g["mot"]); return True
     except (Refuse, Incertain, Arret) as x:
         print("ENVOI INCOMPLET, pas relancé :", g["mot"], type(x).__name__, x)

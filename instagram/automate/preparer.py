@@ -1,4 +1,4 @@
-"""Ecrit donnees.json (mots, textes et adresse de chaque PDF) pour l'automate Cloudflare. A relancer apres tout changement de guide, PDF deja commite.
+"""Ecrit donnees.json (mots, textes et adresse de chaque PDF) et textes.mjs (reponses courtes ; il faut alors relancer installer.py) pour l'automate Cloudflare. A relancer apres tout changement de guide, PDF deja commite.
   python3 automate/preparer.py"""
 import json, sys
 from pathlib import Path
@@ -7,8 +7,10 @@ import envois as E
 def donnees():
     L = json.loads(E.GUIDES.read_text("utf-8")); R = []
     for g, m in [(g, g["mot"]) for g in L] + [(g, m) for g in L for m in g.get("aussi", [])]:   # meme ordre que envois.guides
-        R.append({"cle": "".join(E.mots(m)), "mot": m, "reponse": g["reponse"], "url": E.piece(g), **({"fin": g["fin"]} if g.get("fin") else {})})
+        R.append({"cle": "".join(E.mots(m)), "mot": m, "reponse": g["reponse"], "phrase": E.TEXTES["pdf"][m], "url": E.piece(g), **({"fin": g["fin"]} if g.get("fin") else {})})
     return R
+CLES = ("envoye", "ecrit", "rate", "inviter", "confirmer", "toujours_pas", "patienter", "perime", "emojis")
+def textes(): return "// Ecrit par preparer.py depuis fetes/guides/reponses.json, ne pas modifier ici.\nexport default " + json.dumps({k: E.TEXTES[k] for k in CLES}, ensure_ascii=False, indent=1) + ";\n"
 if __name__ == "__main__":
     E.guides(); R = donnees(); assert all("cdn.jsdelivr.net" in g["url"] for g in R), "PDF pas encore commité"
-    (ICI / "donnees.json").write_text(json.dumps(R, ensure_ascii=False, indent=0) + "\n", "utf-8"); print(len(R), "mots")
+    (ICI / "donnees.json").write_text(json.dumps(R, ensure_ascii=False, indent=0) + "\n", "utf-8"); (ICI / "textes.mjs").write_text(textes(), "utf-8"); print(len(R), "mots")

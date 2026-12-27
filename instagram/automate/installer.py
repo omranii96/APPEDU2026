@@ -4,7 +4,7 @@ L'acces Cloudflare est ajoute par le reseau de l'environnement, jamais lu ici. L
 JAMAIS deux envois a la fois : avant --actif oui, arreter messages.py veiller / envois.py pour les guides."""
 import argparse, json, subprocess, sys, tempfile
 from pathlib import Path
-ICI = Path(__file__).resolve().parent; NOM = "visitdjerba-guides"; FICHIERS = ("worker.mjs", "passage.mjs", "regles.mjs")
+ICI = Path(__file__).resolve().parent; NOM = "visitdjerba-guides"; FICHIERS = ("worker.mjs", "passage.mjs", "regles.mjs", "textes.mjs")
 def cf(methode, chemin, corps=None, formulaire=()):
     a = ["curl", "-sS", "-m", "60", "-X", methode, "https://api.cloudflare.com/client/v4" + chemin]
     if corps is not None: a += ["-H", "Content-Type: application/json", "--data", json.dumps(corps)]

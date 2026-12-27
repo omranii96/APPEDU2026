@@ -1,22 +1,26 @@
 // Memes regles que envois.py (test_automate.py compare les deux). Aucun appel ici : que du texte.
+import T from "./textes.mjs";
+export { T };
 export const COMPTE = "17841425193223119", NOM = "visitedjerba";
-export const MERCI = ["C'est envoyé, regarde tes messages 📩", "C'est parti, regarde tes messages 🌴", "Voilà, c'est dans tes messages ☀️"];
-export const ECRIT = ["On t'a écrit, regarde tes messages 📩", "Regarde tes messages, on t'explique 🌴", "C'est dans tes messages ☀️"];
+// Anciennes invitations, encore reconnues dans les conversations, plus jamais envoyees.
 export const A_CONFIRMER = "Ton guide {mot} est prêt, il est réservé aux abonnés de @visitedjerba 😊 Pour le recevoir, touche le bouton ou écris-nous {mot}";
 export const PAS_ABONNE = "Ce guide est réservé aux abonnés 😊 Abonne-toi à @visitedjerba, puis touche le bouton ou écris-nous {mot}, et on te l'envoie";
 export const TOUJOURS_PAS = "On ne voit pas encore ton abonnement. Ouvre le profil @visitedjerba, touche Suivre, puis le bouton ici ou écris-nous {mot}";
-export const PATIENTE = "Instagram ne nous dit pas encore si tu es abonné·e à @visitedjerba 😊 Vérifie que c'est bien le cas, puis écris-nous {mot} en tapant le mot toi-même, et on regarde à nouveau";
-export const DOUTE = "Regarde tes messages. Si tu n'as rien reçu, envoie-nous {mot} en message privé.";
-export const REFUS = "On n'arrive pas à t'écrire. Envoie-nous {mot} en message privé et tu le reçois.";
 export const PERIME = "Ce programme est terminé, les dates sont passées. À la place, voici Djerba en 24 réponses : taxi, plage, budget, météo, papiers. Et pour les sorties du moment, regarde nos stories.";
-export const TON_PDF = "Ton PDF : ", OUVRIR = "Ouvrir mon guide", LE_VOICI = "Voici ton guide {mot} 🌴";
+export const TON_PDF = "Ton PDF : ", OUVRIR = "Ouvrir mon guide";
+export const PATIENTE = "Instagram ne nous dit pas encore si tu es abonné·e à @visitedjerba 😊 Vérifie que c'est bien le cas, puis écris-nous {mot} en tapant le mot toi-même, et on regarde à nouveau";
 const E = s => new Set(s.split(" "));
 const POLI = E("bonjour bonsoir salut hello coucou slt bjr bsr svp stp s il te vous plait merci beaucoup oui ok moi je veux voudrais j aimerais le la les l votre ton guide programme pdf envoie envoyez envoyer mot please visit djerba visitedjerba");
 const OUI = E("oui ouii ouiii ouiiii yes ouais ok okay volontiers daccord");
 const AVEC_OUI = new Set([...POLI, ...OUI, ...E("d accord avec plaisir bien sur en pdf")]);
 const FAIT = new Set([...AVEC_OUI, ...E("c est fait bon abonne abonnee suis viens de m deja maintenant y voila")]);
 const DIT_FAIT = new Set([...OUI, ...E("fait bon abonne abonnee voila")]);
+const ROBOT = E("robot robots bot bots ia automatique automatiques automatise automatisee humain humaine chatgpt");
+export const robot = t => mots(t).some(m => ROBOT.has(m));   // jamais de reponse automatique a cette question, jamais de dementi : une personne repond
 export const dit = (texte, g) => texte.replaceAll("{mot}", g.mot);
+const famille = { confirmer: [A_CONFIRMER], patienter: [PATIENTE], inviter: [PAS_ABONNE], toujours_pas: [TOUJOURS_PAS] };
+export const parmi = (message, g, ...noms) => noms.some(n => [...famille[n], ...T[n]].some(t => message === dit(t, g)));
+export const emoji = t => (t || "").match(/\p{Extended_Pictographic}/gu)?.at(-1) || "";
 export const mots = t => (t || "").toLowerCase().replaceAll("œ", "oe").replaceAll("’", "'").normalize("NFD").replace(/[^\x00-\x7f]/g, "").match(/[a-z0-9]+/g) || [];
 export function proche(a, b) {   // une seule faute, jamais sur un mot court
   if (a === b) return true;
@@ -28,7 +32,7 @@ export function proche(a, b) {   // une seule faute, jamais sur un mot court
 /** donnees.json -> { mot normalise : guide } ; un programme date, passe sa fin, donne la FAQ a la place. */
 export function guides(L, jour) {
   const G = Object.fromEntries(L.map(g => [g.cle, g]));
-  for (const g of L) if (g.fin && g.fin < jour) G[g.cle] = { ...G.faq, cle: g.cle, mot: g.mot, reponse: PERIME };
+  for (const g of L) if (g.fin && g.fin < jour) G[g.cle] = { ...G.faq, cle: g.cle, mot: g.mot, reponse: PERIME, phrase: T.perime };
   return G;
 }
 const a = (G, m) => Object.hasOwn(G, m);
@@ -47,11 +51,11 @@ export function seul(texte, G) {
   const L = colle(mots(texte), G), reste = L.filter(m => !POLI.has(m) || a(G, m));
   return L.length > 9 || new Set(reste).size !== 1 ? null : cherche(reste, G);
 }
-export const demande = (texte, g, G) => colle(mots(texte), G).some(m => proche(m, g.cle) && (m === g.cle || !a(G, m))) ? g : seul(texte, G);
+export const demande = (texte, g, G) => robot(texte) ? null : colle(mots(texte), G).some(m => proche(m, g.cle) && (m === g.cle || !a(G, m))) ? g : seul(texte, G);
 export const ditOui = t => { const L = mots(t); return L.length > 0 && L.length <= 6 && L.some(m => OUI.has(m)) && L.every(m => AVEC_OUI.has(m)); };
 export const nous = o => (o.from || {}).id === COMPTE || o.username === NOM || (o.from || {}).username === NOM;
 export function invitation(m, G) {
-  const t = m.message || "", x = t.match(/écris-nous ([^\s,]+)/), k = x && mots(x[1]).join("");
+  const t = m.message || "", x = t.match(/[éÉ]cris-nous ([^\s,]+)/), k = x && mots(x[1]).join("");
   return x && t.includes("@visitedjerba") && a(G, k) ? G[k] : null;
 }
 /** Conversation triee -> { g, avecTexte } si sa fin ne demande qu'un guide, sinon null. */
@@ -59,7 +63,7 @@ export function analyse(C, G) {
   const i = C.findLastIndex(nous), eux = C.slice(i + 1);
   if (!eux.length || eux.some(m => !(m.message || "").trim())) return null;
   const t = eux.map(m => m.message).join(" "), L = mots(t);
-  const debut = (m, g) => nous(m) && mots(m.message).join(" ").startsWith(mots(g.reponse).join(" ").slice(0, 80));
+  const debut = (m, g) => nous(m) && [g.reponse, g.phrase].some(p => p && mots(m.message).join(" ").startsWith(mots(p).join(" ").slice(0, 80)));
   if (i >= 0) {
     const g = invitation(C[i], G);
     if (g && L.length && L.length <= 9 && L.every(m => FAIT.has(m)) && L.some(m => DIT_FAIT.has(m))) return { g, avecTexte: true };
