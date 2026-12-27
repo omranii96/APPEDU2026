@@ -103,7 +103,7 @@
    "FAMILLE-post-3.jpg"
   ],
   "reponse": "Djerba avec tes enfants : quoi faire à chaque âge, où manger, où dormir, et une semaine déjà organisée. Choisis leur envie page 2, puis touche le numéro. Les fermes et les ateliers se réservent avant.\n\nLe guide complet est en PDF. Une activité, une table ou le désert ? Contacte-nous ici pour réserver",
-  "legende": "Tu viens à Djerba avec tes enfants ? Garde ça !\n\nCommente FAMILLE et on t’envoie le guide en PDF, en message.\n\nDedans : des idées pour chaque âge, du bébé à l’ado, les crocodiles, les fermes, une chasse au trésor prête à jouer, où manger et où dormir, quoi faire quand il pleut, et une semaine déjà organisée.\n\nTu connais des parents qui partent bientôt ? Envoie-leur.\n\n#Djerba #DjerbaEnFamille #VacancesEnFamille #VoyageAvecEnfants #QueFaireADjerba",
+  "legende": "Tu viens à Djerba avec tes enfants ? Garde ça !\n\nCommente FAMILLE et on t’envoie le guide en PDF, en message.\n\nDedans : des idées pour chaque âge, du bébé à l’ado, les crocodiles, les fermes, une chasse au trésor prête à jouer, où manger et où dormir, un passeport et un diplôme à gagner, et une semaine déjà organisée.\n\nTu connais des parents qui partent bientôt ? Envoie-leur.\n\n#Djerba #DjerbaEnFamille #VacancesEnFamille #VoyageAvecEnfants #QueFaireADjerba",
   "sources": [
    "https://www.yalladjerba.com/visiter/djerba-avec-des-enfants",
    "https://www.djerbaexplore.com/en/pratical_info/",
@@ -179,37 +179,25 @@
  },
  {
   "mot": "ACTIVITES",
-  "titre": "20 activités, à Djerba",
+  "titre": "Qu’est-ce qu’on fait, à Djerba ?",
   "pdf": "Visit-Djerba-ACTIVITES.pdf",
   "post": [
    "ACTIVITES-post-1.jpg",
    "ACTIVITES-post-2.jpg",
    "ACTIVITES-post-3.jpg"
   ],
-  "reponse": "20 activités à Djerba : sur l’eau (kitesurf, paddle, bateau, plongée), en balade (cheval, quad, vélo, dromadaire), avec les artisans (poterie, tissage, huilerie, criée), en visite (Djerbahood, la Ghriba, le fort, Djerba Explore) et au calme (thalasso, flamants, marchés, coucher du soleil).\n\nLe guide complet est en PDF. Une activité, une table ou le désert ? Contacte-nous ici pour réserver",
-  "legende": "Tu crois qu’à Djerba il n’y a que la plage ? On a compté 20 activités.\n\nCommente ACTIVITES et on t’envoie la liste en PDF, en message.\n\nDedans : les sorties en mer, les balades, les ateliers, les visites, avec les prix qu’on a pu vérifier et les jours de fermeture.\n\n#Djerba #ActivitesDjerba #QueFaireADjerba #SortirADjerba #VacancesTunisie",
+  "reponse": "Les activités à Djerba : combien de temps ça dure, dès quel âge, et quand y aller. Choisis ton envie page 2, puis touche le numéro. Dis-nous laquelle te tente, on t’aide à réserver.\n\nLe guide complet est en PDF. Une activité, une table ou le désert ? Contacte-nous ici pour réserver",
+  "legende": "Tu crois qu’à Djerba on ne fait que bronzer ?\n\nCommente ACTIVITES et on t’envoie le guide en PDF, en message.\n\nDedans : 17 activités, en mer, à cheval, chez un potier ou en cuisine. Pour chacune, la durée, l’âge, la saison et notre conseil. Plus un plan B quand le vent se lève, et les 6 questions à poser avant de réserver.\n\nTu commencerais par laquelle ?\n\n#Djerba #ActivitesDjerba #QueFaireADjerba #SortirADjerba #VacancesTunisie",
   "sources": [
-   "https://www.yalladjerba.com/visiter/quad-et-buggy-a-djerba",
-   "https://www.yalladjerba.com/visiter/djerba-a-velo",
-   "https://www.yalladjerba.com/visiter/activites-nautiques-a-djerba",
-   "https://destination-djerba.com/etablissement/global-kite/",
-   "https://www.yalladjerba.com/visiter/artisanat-de-djerba",
-   "https://destination-djerba.com/etablissement/atelier-de-tissage-riadh-ben-taher/",
-   "https://destination-djerba.com/etablissement/huilerie-souterraine-fsili/",
-   "https://www.yalladjerba.com/visiter/erriadh-djerbahood",
-   "https://www.routard.com/fr/guide/afrique/tunisie/djerba-jerba/hara-sghira/synagogue-de-la-ghriba",
-   "https://djerbaauthority.com/fr/articles/djerba-official-tickets",
    "https://www.djerbaexplore.com/en/pratical_info/",
-   "https://www.yalladjerba.com/visiter/thalasso-a-djerba",
-   "https://www.yalladjerba.com/visiter/ras-rmel-flamants-roses",
-   "https://www.yalladjerba.com/sortir/souks-et-marches-de-djerba",
-   "https://www.yalladjerba.com/sortir/que-faire-le-soir-a-djerba"
+   "https://www.yalladjerba.com/visiter/artisanat-de-djerba",
+   "https://destination-djerba.com/etablissement/huilerie-souterraine-fsili/"
   ],
-  "public": "Laquelle tu fais en premier ?",
+  "public": "17 activités, avec durée, âge et saison",
   "lien": "",
   "pages": [],
   "origine": "fetes",
-  "alt": "20 activités, à Djerba. Laquelle tu fais en premier ?. Guide Visit Djerba à recevoir en commentant ACTIVITES.",
+  "alt": "Qu’est-ce qu’on fait, à Djerba ?. 17 activités, avec durée, âge et saison. Guide Visit Djerba à recevoir en commentant ACTIVITES.",
   "date": "2027-01-09",
   "heure": "19:00"
  },
