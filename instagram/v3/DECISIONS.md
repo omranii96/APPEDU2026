@@ -112,3 +112,5 @@ Le propriétaire : « AUCUN crédit sur les images, j'ai l'accord pour tout. » 
 ## 27 décembre 2026 : Nouvel An et pharmacies
 - Nouvel An : le propriétaire garde la version A. La version B (fetes/festif, dépôt privé) n'est pas publiée.
 - Pharmacies : la story de 18 h et le carrousel de midi portent « Mis à jour tous les jours à 18 h ».
+
+- 27/12/2026 : Cyclone n'existe plus, ne jamais le citer. La base de 374 fiches du proprietaire est dans le depot prive (sources-2027/base-lieux). « La pepite » : mardi un lieu, vendredi une activite (« Contacte-nous pour reserver »), sans prix. Catamaran et cueillette des olives : hors saison, ne pas publier.

@@ -384,54 +384,53 @@
  ],
  "pepites": [
   {
-   "photo": "l:ttg-fort-barque.jpg",
-   "cadre": "50% 60%",
-   "petit": "Houmt Souk,",
-   "grand": "Le fort",
+   "photo": "l:azur-terrasse.jpg",
+   "cadre": "50% 55%",
+   "petit": "Sidi Mahrez,",
+   "grand": "Villa Azur",
    "lignes": [
     [
-     "Fort Ghazi Mustapha",
-     "au bord de la mer",
-     "1425"
+     "La terrasse",
+     "sur la plage de Sidi Mahrez",
+     "Vue mer"
     ],
     [
-     "L’entrée",
-     "fermé le vendredi",
-     "8 dinars"
+     "Au menu",
+     "poissons et plats tunisiens",
+     "À la carte"
     ],
     [
-     "Les horaires",
-     "l’hiver",
-     "9 h 30 à 16 h 30"
+     "Pour y aller",
+     "depuis Houmt Souk",
+     "10 km"
     ]
    ],
-   "pied": "Juste après, va te perdre dans les souks du centre.",
-   "fin": "2027-02-05"
+   "pied": "Réserve ta table ou contacte-nous."
   },
   {
-   "photo": "l:dreams-plage.jpg",
-   "cadre": "35% 60%",
-   "petit": "Guellala,",
-   "grand": "Chez Dreams",
+   "photo": "l:holiday-cabanes-mer.jpg",
+   "cadre": "45% 50%",
+   "petit": "En bateau,",
+   "grand": "Hessi Jerbi",
    "lignes": [
     [
-     "Le poisson",
-     "pêche du jour, face à la mer",
-     "Local"
+     "Une plage",
+     "de sable blanc",
+     "6 heures"
     ],
     [
-     "Les recettes",
-     "couscous au mérou, poulpe en gargoulette",
-     "Djerbien"
+     "Le déjeuner",
+     "dans une cabane, au bord de l’eau",
+     "Compris"
     ],
     [
-     "Les assiettes",
-     "faites par un potier du village",
-     "En argile"
+     "Le trajet",
+     "depuis ton hôtel",
+     "Compris"
     ]
    ],
-   "pied": "Réserve ta table ou contacte-nous.",
-   "fin": "2027-02-05"
+   "pied": "Envie d’y aller ? Contacte-nous pour réserver.",
+   "fin": "2027-04-30"
   },
   {
    "photo": "l:fadhloun-blanc.jpg",
@@ -459,77 +458,29 @@
    "fin": "2027-02-05"
   },
   {
-   "photo": "l:hood-fresque-rue.jpg",
-   "cadre": "38% 50%",
-   "petit": "Erriadh,",
-   "grand": "Djerbahood",
-   "lignes": [
-    [
-     "Des fresques",
-     "dans les rues du village",
-     "Partout"
-    ],
-    [
-     "La visite",
-     "à toute heure",
-     "Gratuit"
-    ],
-    [
-     "À pied",
-     "prends ton temps",
-     "1 à 2 heures"
-    ]
-   ],
-   "pied": "Ce sont des maisons habitées : on parle doucement."
-  },
-  {
-   "photo": "l:holiday-lagon-drone.jpg",
+   "photo": "l:holiday-cavaliere-coucher.jpg",
    "cadre": "50% 45%",
-   "petit": "En bateau,",
-   "grand": "Ras Rmel",
+   "petit": "Sidi Jmour,",
+   "grand": "À cheval",
    "lignes": [
     [
-     "Une langue de sable",
-     "entourée d’eau claire",
-     "Au nord"
+     "Une balade",
+     "sur la plage, au coucher du soleil",
+     "1 h 30"
     ],
     [
-     "Les flamants roses",
-     "on les regarde de loin",
-     "Déc. à mars"
+     "Débutants",
+     "casque et gilet fournis",
+     "Dès 6 ans"
     ],
     [
-     "La sortie",
-     "seulement si la mer est calme",
-     "En bateau"
+     "Le trajet",
+     "depuis ton hôtel",
+     "Compris"
     ]
    ],
    "pied": "Envie d’y aller ? Contacte-nous pour réserver.",
-   "fin": "2027-03-20"
-  },
-  {
-   "photo": "l:arena-padel.jpg",
-   "cadre": "50% 50%",
-   "petit": "À l’abri, Bourgo",
-   "grand": "Arena",
-   "lignes": [
-    [
-     "Padel, foot, basket",
-     "tout est couvert",
-     "À Midoun"
-    ],
-    [
-     "Les enfants aussi",
-     "petits et grands",
-     "Bienvenus"
-    ],
-    [
-     "S’il pleut",
-     "ou s’il fait trop chaud",
-     "Parfait"
-    ]
-   ],
-   "pied": "Demande les horaires et les terrains avant d’y aller."
+   "fin": "2027-04-30"
   },
   {
    "photo": "l:depart-musee-guellala.jpg",
@@ -557,28 +508,79 @@
    "fin": "2027-02-05"
   },
   {
-   "photo": "l:holiday-cavaliers-coucher.jpg",
-   "cadre": "45% 40%",
-   "petit": "Côte ouest,",
-   "grand": "Sidi Jmour",
+   "photo": "l:holiday-calligraphie.jpg",
+   "cadre": "50% 40%",
+   "petit": "Houmt Souk,",
+   "grand": "Ton prénom en arabe",
    "lignes": [
     [
-     "Le soleil",
-     "se couche dans la mer",
-     "Chaque soir"
+     "Un calligraphe",
+     "te montre les gestes, dans la vieille ville",
+     "2 heures"
     ],
     [
-     "Arrive",
-     "avec une veste, il y a du vent",
-     "30 min avant"
+     "Pour qui",
+     "pas besoin de lire l’arabe",
+     "Dès 7 ans"
     ],
     [
-     "Le retour",
-     "avec ton taxi",
-     "À fixer avant"
+     "Ta feuille",
+     "tu repars avec",
+     "À toi"
     ]
    ],
-   "pied": "Tu y es déjà allé ? Dis-nous en message."
+   "pied": "Envie d’y aller ? Contacte-nous pour réserver.",
+   "fin": "2027-04-30"
+  },
+  {
+   "photo": "l:ttg-fort-barque.jpg",
+   "cadre": "50% 60%",
+   "petit": "Houmt Souk,",
+   "grand": "Le fort",
+   "lignes": [
+    [
+     "Fort Ghazi Mustapha",
+     "au bord de la mer",
+     "1425"
+    ],
+    [
+     "L’entrée",
+     "fermé le vendredi",
+     "8 dinars"
+    ],
+    [
+     "Les horaires",
+     "l’hiver",
+     "9 h 30 à 16 h 30"
+    ]
+   ],
+   "pied": "Juste après, va te perdre dans les souks du centre.",
+   "fin": "2027-02-05"
+  },
+  {
+   "photo": "l:ontt-tente-desert.jpg",
+   "cadre": "55% 50%",
+   "petit": "Dans le Sud,",
+   "grand": "Une nuit au désert",
+   "lignes": [
+    [
+     "Le programme",
+     "Matmata, puis les grandes dunes",
+     "2 jours"
+    ],
+    [
+     "Le soir",
+     "dromadaire, dîner et feu de camp",
+     "Aux étoiles"
+    ],
+    [
+     "Le départ",
+     "depuis ton hôtel",
+     "Djerba, Zarzis"
+    ]
+   ],
+   "pied": "Envie d’y aller ? Contacte-nous pour réserver.",
+   "fin": "2027-04-30"
   },
   {
    "photo": "l:explore-place.jpg",
@@ -606,28 +608,276 @@
    "fin": "2027-02-05"
   },
   {
-   "photo": "l:azur-terrasse.jpg",
-   "cadre": "50% 55%",
-   "petit": "Sidi Mahrez,",
-   "grand": "Villa Azur",
+   "photo": "l:ontt-pain.jpg",
+   "cadre": "50% 50%",
+   "petit": "Erriadh,",
+   "grand": "Cuisine djerbienne",
    "lignes": [
     [
-     "La terrasse",
-     "sur la plage de Sidi Mahrez",
-     "Vue mer"
+     "Le marché",
+     "tu choisis les légumes à Houmt Souk",
+     "1 heure"
     ],
     [
-     "Au menu",
-     "poissons et plats tunisiens",
-     "À la carte"
+     "La cuisine",
+     "couscous et brik, dans une maison",
+     "3 heures"
     ],
     [
-     "Pour y aller",
-     "depuis Houmt Souk",
-     "10 km"
+     "Le repas",
+     "tu manges ce que tu as préparé",
+     "Ensemble"
     ]
    ],
-   "pied": "Réserve ta table ou contacte-nous."
+   "pied": "Envie d’y aller ? Contacte-nous pour réserver.",
+   "fin": "2027-04-30"
+  },
+  {
+   "photo": "l:dreams-plage.jpg",
+   "cadre": "35% 60%",
+   "petit": "Guellala,",
+   "grand": "Chez Dreams",
+   "lignes": [
+    [
+     "Le poisson",
+     "pêche du jour, face à la mer",
+     "Local"
+    ],
+    [
+     "Les recettes",
+     "couscous au mérou, poulpe en gargoulette",
+     "Djerbien"
+    ],
+    [
+     "Les assiettes",
+     "faites par un potier du village",
+     "En argile"
+    ]
+   ],
+   "pied": "Réserve ta table ou contacte-nous.",
+   "fin": "2027-02-05"
+  },
+  {
+   "photo": "l:depart-potier.jpg",
+   "cadre": "50% 45%",
+   "petit": "À Djerba,",
+   "grand": "Les mains dans l’argile",
+   "lignes": [
+    [
+     "L’atelier",
+     "chez une céramiste de l’île",
+     "2 à 3 heures"
+    ],
+    [
+     "Tu essaies",
+     "à la main, au tour, puis la déco",
+     "3 techniques"
+    ],
+    [
+     "Pour qui",
+     "débutants et enfants",
+     "Tout le monde"
+    ]
+   ],
+   "pied": "Envie d’y aller ? Contacte-nous pour réserver.",
+   "fin": "2027-04-30"
+  },
+  {
+   "photo": "l:hood-fresque-rue.jpg",
+   "cadre": "38% 50%",
+   "petit": "Erriadh,",
+   "grand": "Djerbahood",
+   "lignes": [
+    [
+     "Des fresques",
+     "dans les rues du village",
+     "Partout"
+    ],
+    [
+     "La visite",
+     "à toute heure",
+     "Gratuit"
+    ],
+    [
+     "À pied",
+     "prends ton temps",
+     "1 à 2 heures"
+    ]
+   ],
+   "pied": "Ce sont des maisons habitées : on parle doucement."
+  },
+  {
+   "photo": "l:ontt-ksar-ouled.jpg",
+   "cadre": "50% 50%",
+   "petit": "Dans le Sud,",
+   "grand": "Star Wars",
+   "lignes": [
+    [
+     "Le circuit",
+     "Matmata, Tataouine, Tozeur",
+     "3 jours"
+    ],
+    [
+     "La maison de Luke",
+     "un vrai décor, à Matmata",
+     "À visiter"
+    ],
+    [
+     "Les nuits",
+     "à l’hôtel",
+     "2 comprises"
+    ]
+   ],
+   "pied": "Envie d’y aller ? Contacte-nous pour réserver.",
+   "fin": "2027-04-30"
+  },
+  {
+   "photo": "l:holiday-lagon-drone.jpg",
+   "cadre": "50% 45%",
+   "petit": "En bateau,",
+   "grand": "Ras Rmel",
+   "lignes": [
+    [
+     "Une langue de sable",
+     "entourée d’eau claire",
+     "Au nord"
+    ],
+    [
+     "Les flamants roses",
+     "on les regarde de loin",
+     "Déc. à mars"
+    ],
+    [
+     "La sortie",
+     "seulement si la mer est calme",
+     "En bateau"
+    ]
+   ],
+   "pied": "Envie d’y aller ? Contacte-nous pour réserver.",
+   "fin": "2027-03-20"
+  },
+  {
+   "photo": "l:ttg-barques.jpg",
+   "cadre": "50% 60%",
+   "petit": "En mer,",
+   "grand": "Avec les pêcheurs",
+   "lignes": [
+    [
+     "La sortie",
+     "dans la lagune, avec des pêcheurs",
+     "4 heures"
+    ],
+    [
+     "La charfia",
+     "un piège à poissons en palmes",
+     "Ancien"
+    ],
+    [
+     "Avec des enfants",
+     "gilets fournis",
+     "Oui"
+    ]
+   ],
+   "pied": "Envie d’y aller ? Contacte-nous pour réserver.",
+   "fin": "2027-04-30"
+  },
+  {
+   "photo": "l:arena-padel.jpg",
+   "cadre": "50% 50%",
+   "petit": "À l’abri, Bourgo",
+   "grand": "Arena",
+   "lignes": [
+    [
+     "Padel, foot, basket",
+     "tout est couvert",
+     "À Midoun"
+    ],
+    [
+     "Les enfants aussi",
+     "petits et grands",
+     "Bienvenus"
+    ],
+    [
+     "S’il pleut",
+     "ou s’il fait trop chaud",
+     "Parfait"
+    ]
+   ],
+   "pied": "Demande les horaires et les terrains avant d’y aller."
+  },
+  {
+   "photo": "l:ddjerba-paddle.jpg",
+   "cadre": "30% 50%",
+   "petit": "Sur la lagune,",
+   "grand": "Paddle ou kayak",
+   "lignes": [
+    [
+     "La balade",
+     "sur une eau plate et peu profonde",
+     "1 h 30 à 2 h"
+    ],
+    [
+     "Jamais essayé ?",
+     "on t’explique avant de partir",
+     "Débutants"
+    ],
+    [
+     "Les enfants",
+     "en kayak, avec un adulte",
+     "À deux"
+    ]
+   ],
+   "pied": "Envie d’y aller ? Contacte-nous pour réserver.",
+   "fin": "2027-04-30"
+  },
+  {
+   "photo": "l:holiday-cavaliers-coucher.jpg",
+   "cadre": "45% 40%",
+   "petit": "Côte ouest,",
+   "grand": "Sidi Jmour",
+   "lignes": [
+    [
+     "Le soleil",
+     "se couche dans la mer",
+     "Chaque soir"
+    ],
+    [
+     "Arrive",
+     "avec une veste, il y a du vent",
+     "30 min avant"
+    ],
+    [
+     "Le retour",
+     "avec ton taxi",
+     "À fixer avant"
+    ]
+   ],
+   "pied": "Tu y es déjà allé ? Dis-nous en message."
+  },
+  {
+   "photo": "l:holiday-semi-rigide.jpg",
+   "cadre": "50% 55%",
+   "petit": "Au sud-est,",
+   "grand": "Borj El Kastil",
+   "lignes": [
+    [
+     "Un vieux fort",
+     "sur une pointe sauvage",
+     "Par la mer"
+    ],
+    [
+     "La sortie",
+     "en bateau, avec deux baignades",
+     "3 heures"
+    ],
+    [
+     "Les dauphins",
+     "ils sont sauvages, rien n’est promis",
+     "Peut-être"
+    ]
+   ],
+   "pied": "Envie d’y aller ? Contacte-nous pour réserver.",
+   "fin": "2027-04-30"
   }
  ]
 }

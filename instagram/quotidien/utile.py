@@ -161,7 +161,7 @@ def r_question(n):
     if not (LIEUX / f["photo"][2:]).exists(): raise Absente("photo du dépôt privé absente")
     return carte((f["photo"], "50% 50%"), f["petit"], f["grand"], [ligne(a, b, d, 40) for a, b, d in f["lignes"]], f["pied"])
 def r_pepite(n):
-    """Mardi et vendredi : un seul lieu, faits lus sur son site officiel. Les places paires sortent le mardi : le fort et Fadhloun ferment le vendredi."""
+    """Mardi et vendredi : places paires le mardi, un lieu ; places impaires le vendredi, une activite. Le fort et Fadhloun ferment le vendredi."""
     j = n.date(); L = json.loads((ICI / "donnees/idees.json").read_text("utf-8"))["pepites"]; f = L[(j.toordinal() // 7 * 2 + (j.weekday() == 4)) % len(L)]
     if str(j) > f.get("fin", "9999"): raise Absente("horaires ou prix trop anciens, à revérifier")
     if not (LIEUX / f["photo"][2:]).exists(): raise Absente("photo du dépôt privé absente")
