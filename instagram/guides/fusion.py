@@ -1,7 +1,7 @@
 """Ajoute les guides de ../fetes/guides a ceux de ce dossier. Ne publie rien, n'envoie rien.
 python3 ../fetes/guides/fabriquer.py PHOTOS SORTIE   puis   python3 fusion.py SORTIE MOT [MOT ...]     copie le PDF et les images de ces mots seulement (ceux que le proprietaire a valides), met guides.json a jour avec les dates de programme.csv.
 AUSSI : un autre mot qui recoit le meme guide"""
-import importlib.util, json, shutil, sys
+import importlib.util, json, re, shutil, sys
 from pathlib import Path
 from PIL import Image
 from fabrique import ICI, ecrire
@@ -11,7 +11,7 @@ def leger(a, b):   # moins de 350 Ko, comme les autres
 def envie(m, s):   # publications validees le 27/12/2026 (« Valider les cinq ») : textes de conversion.txt, images MOT-envie-1..6
     B = {b.split("\n", 1)[0].strip(): b for b in (ICI.parent / "fetes/guides/conversion.txt").read_text("utf-8").split("\n== ")[1:]}
     if m not in B: return {}
-    t = B[m].split("\nLégende\n", 1)[1].split("\nCommentaire à épingler\n"); F = [f"{m}-envie-{i}.jpg" for i in range(1, 7)]; assert f"Commente {m} ou un emoji" in t[0] and all((s / "envie" / f).exists() for f in F), m
+    t = B[m].split("\nLégende\n", 1)[1].split("\nCommentaire à épingler\n"); F = [f"{m}-envie-{i}.jpg" for i in range(1, 7)]; assert re.search(rf"Commente {m}$", t[0], re.M) and "emoji" not in B[m] and all((s / "envie" / f).exists() for f in F), m
     return dict(post=F, legende=t[0].strip(), epingle=t[1].strip())
 AUSSI = {"FAMILLE": ["ENFANTS"]}   # le guide FAMILLE remplace ENFANTS (proprietaire, 27/12/2026)
 def main(sortie, mots):
