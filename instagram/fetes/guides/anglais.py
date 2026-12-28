@@ -22,7 +22,11 @@ G_ = {"FICHIER": str(FA), "__name__": "g", "MAGAZINE": Zm}; exec(src, G_); T, Ph
 SAUF = {"mot", "photo", "sources", "tags", "legende_ig", "public", "cle", "modele", "insta", "carte", "cols", "Q", "fiches", "gros", "magazine"}
 PHO = re.compile(r"^(?:[lk]:[\w-]+|P\d\d|WM-\d+|D\d+|[\dA-Z][\w-]{1,9})@[\d.]+,[\d.]+$|^\d{3}$")
 HEURE = re.compile(r"^(\d{1,2}) h(?: (\d\d))?$")
-def heure(o): a, b = HEURE.match(o).groups(); a = int(a); return "Noon" if a == 12 and not b else f"{a % 12 or 12}{'.' + b if b else ''} {'pm' if a >= 12 else 'am'}"
+DUREE = False   # ACTIVITES : « 6 h » y est une duree
+def heure(o):
+    a, b = HEURE.match(o).groups(); a = int(a)
+    if DUREE: assert b in (None, "30"), o; return f"{a}{'.5' if b else ''} hrs"
+    return "Noon" if a == 12 and not b else f"{a % 12 or 12}{'.' + b if b else ''} {'pm' if a >= 12 else 'am'}"
 def passe(o, f, non, k=""):   # applique f a chaque texte visible
     if isinstance(o, dict): return {c: v if c in SAUF or (c == "legende" and "tags" in o) else passe(v, f, non, c) for c, v in o.items()}
     if isinstance(o, (list, tuple)): return type(o)(passe(v, f, non, k) for v in o)
@@ -40,18 +44,28 @@ def lire(d, mots):
     for m in mots: L = [t.replace("\n", "\\n") for t in textes(m) if m == "COMMUN" or t not in commun()]; (d / f"{m}.fr.txt").write_text("\n".join(L), "utf-8"); print(m, len(L), sum(map(len, L)))
 def commun(): f = ICI / "anglais/COMMUN.json"; return json.loads(f.read_text("utf-8")) if f.exists() else {}
 def dico(m): f = ICI / f"anglais/{m}.json"; return {**commun(), **(json.loads(f.read_text("utf-8")) if f.exists() else {})}
-def ranger(d, mots):
+def memoire():   # une phrase deja traduite dans un autre guide se reprend telle quelle
+    M = {}
+    for f in sorted((ICI / "anglais").glob("*.json")):
+        if f.stem not in ("photos", "COMMUN"): M |= {a: b for a, b in json.loads(f.read_text("utf-8")).items() if len(a) > 25}
+    return M
+def ranger(d, mots):   # MOT.en.txt : une ligne par texte, ou « 12|texte » d'apres les numeros de MOT.fr.txt, les lignes absentes venant de la memoire
     for m in mots:
-        deja = commun() if m != "COMMUN" else {}; A = [t for t in textes(m) if t not in deja]; E = (d / f"{m}.en.txt").read_text("utf-8").rstrip("\n").split("\n"); assert len(A) == len(E), (m, len(A), len(E))
+        deja = commun() if m != "COMMUN" else {}; A = [t for t in textes(m) if t not in deja]; E = (d / f"{m}.en.txt").read_text("utf-8").rstrip("\n").split("\n")
+        if re.match(r"\d+\|", E[0]):
+            Z = dict(x.split("|", 1) for x in E); W = memoire(); E = [Z.get(str(i)) or W.get(a) for i, a in enumerate(A, 1)]; vide = [f"{i} {a}" for i, (a, b) in enumerate(zip(A, E), 1) if not b]
+            assert not vide and all(int(k) <= len(A) for k in Z), (m, vide)
+        assert len(A) == len(E), (m, len(A), len(E))
         X = {a: a if b == "=" else b.replace("\\n", "\n") for a, b in zip(A, E)}; (ICI / "anglais").mkdir(exist_ok=True); (ICI / f"anglais/{m}.json").write_text(json.dumps(X, ensure_ascii=False, indent=0), "utf-8")
-        for a, b in X.items():   # les nombres doivent se retrouver ; les heures changent de forme, donc a relire
-            n = lambda s: sorted(re.findall(r"\d+", s))
-            if n(a) != n(b): print(m, "NOMBRES", a, "=>", b)
+        for a, b in X.items():   # les nombres doivent se retrouver ; une heure de l'apres-midi change de forme
+            n = lambda s: sorted(re.findall(r"\d+", s)); h = lambda s: re.sub(r"\b(1[3-9]|2[0-3]) h\b", lambda k: str(int(k[1]) - 12), s)
+            if n(a) != n(b) and n(h(a)) != n(b): print(m, "NOMBRES", a, "=>", b)
 def COM(v): L = []; passe(v, lambda t: L.append(t) or t, set()); return L
 def faire(d, mots):
+    global DUREE
     M = Photos(a_[1]); f = GU / "guides-en.json"; S = {g["fr"]: g for g in (json.loads(f.read_text("utf-8")) if f.exists() else [])}; PH = json.loads((ICI / "anglais/photos.json").read_text("utf-8")); P = B.programme()
     for m in mots:
-        D = dico(m); g, non = prend(m); manque = [t for t in textes(m) if t not in D]; assert not manque, (m, manque[:3]); g = passe(g, lambda t: re.sub(r"(\d) (am|pm)\b", "\\1\u00a0\\2", D[t]), non); en = MOTS[m]
+        DUREE = m == "ACTIVITES"; D = dico(m); g, non = prend(m); print("  heures :", [x for x in re.findall(r"['\"](\d{1,2} h(?: \d\d)?)['\"]", str(g))]); manque = [t for t in textes(m) if t not in D]; assert not manque, (m, manque[:3]); g = passe(g, lambda t: re.sub(r"(\d) (am|pm)\b", "\\1\u00a0\\2", D[t]), non); en = MOTS[m]
         for k, v in PH.get(m, {}).items():
             if k == "0": g["photo"] = v
             else: x = list(g["pages"][int(k) - 1]); x[0] = v; g["pages"][int(k) - 1] = tuple(x)
