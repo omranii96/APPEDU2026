@@ -135,6 +135,44 @@ for x in T: assert "—" not in x and len(x) <= 110 and not re.search(r"robot|au
 assert all("{mot}" in x for x in RATE + INVITER + CONFIRMER + TOUJOURS_PAS) and not any("envoyé" in x.lower() for x in RATE + ECRIT)
 assert len(set(ECRIT)) >= 24
 for x in INVITER + CONFIRMER + TOUJOURS_PAS: assert re.search(r"[ÉéEe]cris-nous \{mot\}", x) and "@visitedjerba" in x, x
+# Guides en anglais (proprietaire, 28/12/2026) : memes roles. Garder « message us {mot} » et « @visitedjerba » dans inviter : l'envoi reconnait l'invitation grace a eux
+EN = {k: v.split("\n") for k, v in dict(ecrit="""Check your DMs 😊
+We just messaged you 💬
+A little message is waiting for you 📩
+Have a look at your messages 🌴
+It’s in your DMs 😉
+We wrote to you in private 💛
+Your messages, right now 🌊
+Take a peek at your DMs ☀️
+Hey, look in your messages 👀
+See you in the DMs 🧡
+A note for you in private 🐚
+You’ve got a message from us 💌
+The rest is in your DMs ✨
+Let’s chat in private 🤗
+Go check your messages 🌺
+Your inbox is calling 📬
+We sent you a note 💙
+Over to your DMs 👉
+Private message for you 🌸
+Open your messages 🐬
+We said hi in private 👋
+More in your messages 🙌
+Meet us in the DMs 🌞
+Tap your messages, we’re there 🙂""", rate="""Message us {mot} and we’ll send it over 😊
+Send us {mot} in a private message 🌴
+Drop {mot} in our DMs 📩
+Just DM us the word {mot} ☀️
+One little {mot} in our DMs and it’s yours 💛
+Come say {mot} in private 😉""", inviter="""Your {mot} guide is ready 😊 Follow @visitedjerba, then tap the button or message us {mot}
+It’s free for our followers 🌴 Follow @visitedjerba, then tap the button or message us {mot}
+Just one thing: follow @visitedjerba 😉 Then tap the button or message us {mot}
+Already following us? Perfect 🙌 If not, follow @visitedjerba, then tap the button or message us {mot}""").items()}
+EN["perime"] = ["Those dates have passed, so here are our handy answers for Djerba"]
+for x in sum(EN.values(), []): assert "—" not in x and len(x) <= 110 and not re.search(r"robot|automat|bot\b|error|block|bug|system", x, re.I), x
+for x in EN["inviter"]: assert "essage us {mot}" in x and "@visitedjerba" in x, x
+assert all("{mot}" in x for x in EN["rate"]) and len(set(EN["ecrit"])) == 24 and not any("sent it" in x.lower() for x in EN["rate"] + EN["ecrit"])
+EN["perime"] = EN["perime"][0]
 REGLES = ["Sous une même publication, ne jamais reprendre une des 20 dernières réponses ni l’emoji de la précédente.", "« Envoyé » seulement après confirmation d’Instagram.", "Refus, doute ou limite : une phrase de « rate » ou rien, et une alerte au propriétaire en privé pour qu’une personne reprenne.",
  "Message privé : la phrase du guide, un emoji, le PDF. Rien d’autre.", "Une vraie question ou une phrase longue : une personne répond.", "Si quelqu’un demande si c’est un robot : ne jamais répondre automatiquement, ne jamais nier. Une personne répond."]
-(ICI / "reponses.json").write_text(json.dumps(dict(regles=REGLES, envoye=ENVOYE, ecrit=ECRIT, rate=RATE, inviter=INVITER, confirmer=CONFIRMER, toujours_pas=TOUJOURS_PAS, patienter=PATIENTER, perime=PERIME, emojis=EMOJIS, pdf=PDF), ensure_ascii=False, indent=1), "utf-8"); print(len(ENVOYE), len(ECRIT), len(RATE), len(PDF), "OK")
+(ICI / "reponses.json").write_text(json.dumps(dict(regles=REGLES, envoye=ENVOYE, ecrit=ECRIT, rate=RATE, inviter=INVITER, confirmer=CONFIRMER, toujours_pas=TOUJOURS_PAS, patienter=PATIENTER, perime=PERIME, emojis=EMOJIS, pdf=PDF, en=EN), ensure_ascii=False, indent=1), "utf-8"); print(len(ENVOYE), len(ECRIT), len(RATE), len(PDF), "OK")

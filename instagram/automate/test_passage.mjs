@@ -86,3 +86,29 @@ test("D1 l'emporte sur la légende ; sans association, une légende sans mot ne 
   w = monde({ legende: NATUREL, C: [com(1, "❤️")] }); const r = await w.go({ associations: { p: "constructor" } }); assert.equal(w.posts.length, 0); assert.ok(r.journal.some(l => l.startsWith("ALERTE")));
 });
 test("réclamation : une personne répond, rien ne part", async () => { for (const x of ["Arnaque !", "Je n'ai jamais rien reçu", "le lien ne marche pas", "Remboursez-moi", "😡"]) { const w = monde({ legende: NATUREL, C: [com(1, x)] }); const r = await w.go({ associations: { p: D[0].cle } }); assert.equal(w.posts.length, 0, x); assert.ok(r.journal[0].startsWith("À LIRE"), x); } });
+
+// Guides en anglais (propriétaire, 28/12/2026) : le mot anglais envoie le guide anglais, avec des textes anglais du début à la fin.
+const EN = [["WEEK", "SEMAINE"], ["FAMILY", "FAMILLE"], ["QUESTIONS", "FAQ"]].map(([m, fr]) => ({ cle: m.toLowerCase(), mot: m, fr, langue: "en", reponse: `Here is the ${m} guide, long enough to be recognised in the conversation, day one, day two.`, url: `https://cdn/en/${m}.pdf`, phrase: `Here you go, ${m} is ready` }));
+const DE = [...D, ...EN], anglais = x => !/[éèàç]|cris-nous|guide est|abonne/i.test(x);
+test("anglais : sous une publication française, WEEK invite en anglais, SEMAINE en français", async () => {
+  for (const [x, mot] of [["WEEK", "WEEK"], ["Week please!", "WEEK"], ["hi, WEEK guide thanks", "WEEK"], ["I'd love the week guide for my trip", "WEEK"], ["the guide in English please", "WEEK"], ["SEMAINE in english please", "WEEK"], ["FAMILY", "FAMILY"], ["SEMAINE", "SEMAINE"], ["semaine svp", "SEMAINE"]]) {
+    const w = monde({ neuf: true, C: [com(1, x)] }); await w.go({ donnees: DE }); await w.go({ donnees: DE }); const g = DE.find(g => g.mot === mot), [m] = w.prives(); assert.equal(w.prives().length, 1, x); assert.equal(w.publics().length, 1, x);
+    if (mot.startsWith("SEM")) { dans(R.T.inviter, m.text); dans(R.T.ecrit, w.publics()[0]); assert.equal(m.quick_replies[0].title, "C'est fait ✅"); }
+    else { dans(R.T.en.inviter, m.text, g); dans(R.T.en.ecrit, w.publics()[0], g); assert.deepEqual(m.quick_replies, [{ content_type: "text", title: "Done ✅", payload: mot }]); assert.ok(anglais(m.text + w.publics()[0])); }
+    secret(w);
+  }
+});
+test("anglais : clic ou réponse, le guide anglais part une seule fois, tout en anglais", async () => {
+  for (const inv of R.T.en.inviter) for (const x of ["Done ✅", "done", "yes", "Yes, I followed you", "I'm following now", "ok thanks", "WEEK", "week please"]) {
+    const w = monde({ neuf: true, conv: [[msg(1, R.dit(inv, EN[0]), NOUS), msg(2, x)]] }); await w.go({ donnees: DE }); await w.go({ donnees: DE });
+    assert.equal(w.prives().length, 1, x); const p = w.prives()[0].attachment.payload; assert.ok(p.text.startsWith(EN[0].phrase), x); assert.deepEqual(p.buttons, [{ type: "web_url", url: EN[0].url, title: "Open my guide" }]);
+  }
+  for (const x of ["I'm not following you", "no", "are you a bot?", "is this automated?", "are you a real person?", "How much is a taxi?"]) { const w = monde({ neuf: true, conv: [[msg(1, R.dit(R.T.en.inviter[0], EN[0]), NOUS), msg(2, x)]] }); await w.go({ donnees: DE }); assert.equal(w.posts.length, 0, x); }
+});
+test("anglais : bouton refusé, le lien avec un texte anglais ; envoi refusé, une phrase anglaise", async () => {
+  let w = monde({ neuf: true, conv: [[msg(1, R.dit(R.T.en.inviter[0], EN[0]), NOUS), msg(2, "done")]], err: b => b.includes("attachment") && [400, 100] }); await w.go({ donnees: DE }); assert.ok(w.prives().at(-1).text.endsWith("\n\nYour PDF: " + EN[0].url));
+  w = monde({ C: [com(1, "WEEK")], err: b => b.includes("comment_id") && [400, 100] }); await w.go({ donnees: DE }); dans(R.T.en.rate, w.publics()[0], EN[0]);
+});
+test("anglais : programme périmé, les questions en anglais à la place", () => { const G = R.guides([...DE, { ...EN[0], cle: "newyear", mot: "NEWYEAR", fr: "SORTIES", fin: "2020-01-01" }], "2026-12-28"); assert.deepEqual([G.newyear.url, G.newyear.reponse, G.newyear.phrase, G.newyear.langue], [EN[2].url, R.EN.PERIME, R.T.en.perime, "en"]); });
+test("anglais : plaintes et question « robot ? » laissées à une personne", async () => { for (const x of ["This is a scam", "I never received it", "the link doesn't work", "are you a bot?", "is this automated?", "are you a real person?", "I want a refund"]) { const w = monde({ neuf: true, legende: "Commente SEMAINE ou un emoji", C: [com(1, x)] }); await w.go({ donnees: DE }); assert.equal(w.posts.length, 0, x); } });
+test("sans guide anglais, rien ne change : WEEK n'est pas compris", async () => { const w = monde({ neuf: true, C: [com(1, "WEEK")] }); await w.go(); assert.equal(w.posts.length, 0); });

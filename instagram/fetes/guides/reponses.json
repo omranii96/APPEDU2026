@@ -150,5 +150,48 @@
   "SAISON": "Tiens, alors tu viens quand ?",
   "ADOS": "Tiens, donne-lui le téléphone et laisse-le choisir",
   "BEBE": "Tiens, profitez bien de votre petit bout"
+ },
+ "en": {
+  "ecrit": [
+   "Check your DMs 😊",
+   "We just messaged you 💬",
+   "A little message is waiting for you 📩",
+   "Have a look at your messages 🌴",
+   "It’s in your DMs 😉",
+   "We wrote to you in private 💛",
+   "Your messages, right now 🌊",
+   "Take a peek at your DMs ☀️",
+   "Hey, look in your messages 👀",
+   "See you in the DMs 🧡",
+   "A note for you in private 🐚",
+   "You’ve got a message from us 💌",
+   "The rest is in your DMs ✨",
+   "Let’s chat in private 🤗",
+   "Go check your messages 🌺",
+   "Your inbox is calling 📬",
+   "We sent you a note 💙",
+   "Over to your DMs 👉",
+   "Private message for you 🌸",
+   "Open your messages 🐬",
+   "We said hi in private 👋",
+   "More in your messages 🙌",
+   "Meet us in the DMs 🌞",
+   "Tap your messages, we’re there 🙂"
+  ],
+  "rate": [
+   "Message us {mot} and we’ll send it over 😊",
+   "Send us {mot} in a private message 🌴",
+   "Drop {mot} in our DMs 📩",
+   "Just DM us the word {mot} ☀️",
+   "One little {mot} in our DMs and it’s yours 💛",
+   "Come say {mot} in private 😉"
+  ],
+  "inviter": [
+   "Your {mot} guide is ready 😊 Follow @visitedjerba, then tap the button or message us {mot}",
+   "It’s free for our followers 🌴 Follow @visitedjerba, then tap the button or message us {mot}",
+   "Just one thing: follow @visitedjerba 😉 Then tap the button or message us {mot}",
+   "Already following us? Perfect 🙌 If not, follow @visitedjerba, then tap the button or message us {mot}"
+  ],
+  "perime": "Those dates have passed, so here are our handy answers for Djerba"
  }
 }

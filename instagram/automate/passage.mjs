@@ -40,13 +40,13 @@ export async function passage({ jeton, donnees, memoire, appel, actif, associati
     if (jauge >= JAUGE_MAX) throw new Plein(`quota à ${jauge} %, on ralentit`); if (appels + n > plafond) throw new Plein("suite au prochain passage"); };   // jamais un envoi coupe en deux
   async function inviter(dest, texte, g) {
     const text = R.dit(texte, g);
-    try { return await message(dest, { text, quick_replies: [{ content_type: "text", title: R.FAIT_BOUTON, payload: g.mot }] }); }
+    try { return await message(dest, { text, quick_replies: [{ content_type: "text", title: R.fixes(g).FAIT_BOUTON, payload: g.mot }] }); }
     catch (x) { if (!(x instanceof Refuse)) throw x; dire("BOUTON REFUSÉ", dest.comment_id ? "en réponse à un commentaire" : "en message", x.message); return message(dest, { text }); }
   }
   // Un seul message, texte et bouton : un PDF joint epuise vite le temps qu'Instagram accorde par heure (27 controles = 125 %, le 27/12/2026).
   async function donner(dest, text, g) {
-    try { return await message(dest, { attachment: { type: "template", payload: { template_type: "button", text, buttons: [{ type: "web_url", url: g.url, title: R.OUVRIR }] } } }); }
-    catch (x) { if (!(x instanceof Refuse)) throw x; dire("bouton refusé, lien à la place", g.mot, x.message); return message(dest, { text: `${text}\n\n${R.TON_PDF}${g.url}` }); }
+    try { return await message(dest, { attachment: { type: "template", payload: { template_type: "button", text, buttons: [{ type: "web_url", url: g.url, title: R.fixes(g).OUVRIR }] } } }); }
+    catch (x) { if (!(x instanceof Refuse)) throw x; dire("bouton refusé, lien à la place", g.mot, x.message); return message(dest, { text: `${text}\n\n${R.fixes(g).TON_PDF}${g.url}` }); }
   }
   async function pages(chemin, garder, maxi, params) {
     let L = [], p = params;
@@ -76,11 +76,11 @@ export async function passage({ jeton, donnees, memoire, appel, actif, associati
         const d = R.demande(c.text, g, G, libre); if (!d || double(c, d)) continue;
         servis.push(c); await place(3);
         if (!actif) { dire("SIMULATION commentaire", d.mot, "invitation"); simule = true; continue; }
-        let L = R.T.ecrit; await memoire.ecrit(`fait:c${c.id}`, maintenant);
-        try { await inviter({ comment_id: c.id }, choix(R.T.inviter, c.id), d); compte.invitations++; dire("ENVOYÉ commentaire", d.mot, "invitation"); }
+        let L = R.textes(d).ecrit; await memoire.ecrit(`fait:c${c.id}`, maintenant);
+        try { await inviter({ comment_id: c.id }, choix(R.textes(d).inviter, c.id), d); compte.invitations++; dire("ENVOYÉ commentaire", d.mot, "invitation"); }
         catch (x) {
           if (x instanceof Arret) { await memoire.oublie(`fait:c${c.id}`); throw x; }
-          L = R.T.rate; compte.rates++; dire(x instanceof Refuse ? "REFUSÉ" : "INCERTAIN", "commentaire", d.mot, x.message);
+          L = R.textes(d).rate; compte.rates++; dire(x instanceof Refuse ? "REFUSÉ" : "INCERTAIN", "commentaire", d.mot, x.message);
         }
         try { await meta(`${c.id}/replies`, { message: await tirer(L, d, p.id, c.id) }, true); } catch (x) { dire("réponse publique non posée", x.message); if (x instanceof Arret) throw x; }
         if (libre && /\?/.test(c.text || "")) dire("À LIRE commentaire", ": une question sous un guide, une personne peut compléter");
@@ -96,7 +96,7 @@ export async function passage({ jeton, donnees, memoire, appel, actif, associati
     await memoire.ecrit(cle, maintenant);
     try {
       if (ok) { await donner({ id }, phrase(g, der.id), g); compte.guides++; dire("ENVOYÉ message", g.mot); }
-      else { await inviter({ id }, choix(R.T.inviter, der.id), g); compte.invitations++; dire("INVITATION", g.mot); }
+      else { await inviter({ id }, choix(R.textes(g).inviter, der.id), g); compte.invitations++; dire("INVITATION", g.mot); }
     } catch (x) {
       if (x instanceof Arret) await memoire.oublie(cle); else compte.rates++;
       dire("PAS PARTI", g.mot, x.constructor.name, x.message); if (x instanceof Arret) throw x;
