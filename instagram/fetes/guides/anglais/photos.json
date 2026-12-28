@@ -1,0 +1,5 @@
+{
+ "SEMAINE": {"0": "k:plages-16@35,50", "1": "k:borj-el-kebir-11@50,60", "2": "k:djerbahood-08@50,55", "3": "k:couchers-de-soleil-11@50,45", "4": "k:chenini-10@50,45", "5": "k:houmt-souk-04@50,50"},
+ "SORTIES": {"0": "k:couchers-de-soleil-12@45,50", "1": "k:plages-03@50,55", "2": "k:borj-el-kebir-10@50,50", "3": "k:djerbahood-11@50,50", "4": "k:houmt-souk-06@50,55"},
+ "AGENDA": {"0": "k:houmt-souk-05@50,60", "1": "k:houmt-souk-10@50,60", "3": "k:plages-08@50,55", "5": "k:midoun-01@50,55"}
+}
