@@ -25,7 +25,7 @@ class Base(unittest.TestCase):
     neuf = False   # vrai : la personne ecrit pour la premiere fois
     def setUp(s):
         d = tempfile.TemporaryDirectory(); s.addCleanup(d.cleanup); d = Path(d.name); (d / "g.json").write_text(json.dumps(JEU)); s.absents = {}; s.posts = []; s.err = {}; s.P = [dict(id="p", caption="Une semaine ici ?\nCommente SEMAINE et on t'envoie le programme.", timestamp=T(5), comments_count=3)]; s.C = []; s.conv = []; E._VU.clear()
-        for o, n, v in ((E, "GUIDES", d / "g.json"), (E, "TENTES", d / "t"), (E, "VERROU", d / "v"), (E, "PAUSE", 0), (E, "AUTOMATE", d / "ACTIF"), (E, "call", s.faux), (E, "piece", E.adresse), (E, "lisible", lambda u: s.absents.get(u, True)), (M, "lire", lambda: [C if s.neuf else [msg("0", E.TEXTES["inviter"][0].format(mot="SEMAINE"), "nous"), *C] for C in s.conv])):
+        for o, n, v in ((E, "GUIDES", d / "g.json"), (E, "GUIDES_EN", d / "en.json"), (E, "TENTES", d / "t"), (E, "VERROU", d / "v"), (E, "PAUSE", 0), (E, "AUTOMATE", d / "ACTIF"), (E, "call", s.faux), (E, "piece", E.adresse), (E, "lisible", lambda u: s.absents.get(u, True)), (M, "lire", lambda: [C if s.neuf else [msg("0", E.TEXTES["inviter"][0].format(mot="SEMAINE"), "nous"), *C] for C in s.conv])):
             p = mock.patch.object(o, n, v); p.start(); s.addCleanup(p.stop)
         s.G = E.guides(); s.sortie = io.StringIO(); c = contextlib.redirect_stdout(s.sortie); c.__enter__(); s.addCleanup(c.__exit__, None, None, None)
     def faux(s, chemin, post=False, **k):
@@ -140,6 +140,21 @@ class Abonnes(Base):
         for k, g in G.items():
             s.assertLessEqual(len(E.BOUTON), 20); s.assertEqual(E.analyse([dict(message=E.TEXTES["inviter"][0].format(mot=g["mot"]), **{"from": {"id": E.ACCOUNT}}), dict(message=E.BOUTON, **{"from": {"id": "9"}})], G)[0]["cle"], k)
             for t in (E.A_CONFIRMER, E.PAS_ABONNE, E.TOUJOURS_PAS, *E.TEXTES["inviter"], *E.TEXTES["confirmer"], *E.TEXTES["toujours_pas"]): s.assertEqual(E.invitation(dict(message=t.format(mot=g["mot"])), G)["cle"], k)
+class Anglais(Base):
+    """Guides en anglais (proprietaire, 28/12/2026) : le mot anglais envoie le guide anglais, textes anglais."""
+    neuf = True
+    EN = [dict(mot=m, fr=f, reponse=f"Here is the {m} guide, long enough to be recognised in the conversation.", phrase=f"Here you go, {m} is ready", pdf=f"Visit-Djerba-{m}.pdf") for m, f in (("WEEK", "SEMAINE"), ("FAMILY", "FAMILLE"))]
+    def setUp(s): super().setUp(); s.ecrire(s.EN); s.G = E.guides()
+    def ecrire(s, L): E.GUIDES_EN.write_text(json.dumps(L))
+    def test_fichier(s):
+        s.assertEqual((s.G["week"]["langue"], s.G["week"]["pdf"], s.G["week"]["phrase"]), ("en", "en/Visit-Djerba-WEEK.pdf", "Here you go, WEEK is ready")); s.ecrire([{**s.EN[0], "pdf": "en/Visit-Djerba-WEEK.pdf"}]); s.assertEqual(E.guides()["week"]["pdf"], "en/Visit-Djerba-WEEK.pdf")
+        E.GUIDES_EN.unlink(); s.assertNotIn("week", E.guides())
+        for k, v in (("mot", "SEMAINE"), ("mot", "DEUX MOTS"), ("fr", "INCONNU"), ("fr", ""), ("phrase", ""), ("pdf", "../x.pdf"), ("fin", "2030-01-01")): s.ecrire([{**s.EN[0], k: v}]); s.assertRaises(ValueError, E.guides)   # fin : il faut le guide anglais de FAQ
+        s.ecrire([s.EN[0], {**s.EN[1], "fr": "SEMAINE"}]); s.assertRaises(ValueError, E.guides)
+    def test_commentaire(s):
+        s.C = [com("1", "WEEK please"), com("2", "SEMAINE", "2")]; E.commentaires(s.G, True, N); a, b = s.prives(); s.assertIn(a["text"], [x.format(mot="WEEK") for x in E.TEXTES["en"]["inviter"]]); s.assertEqual(a["quick_replies"], [dict(content_type="text", title="Done ✅", payload="WEEK")]); s.assertIn(s.publics()[0], E.TEXTES["en"]["ecrit"]); s.assertEqual(b["quick_replies"][0]["title"], E.BOUTON)
+    def test_clic(s):
+        s.conv = [[msg("1", E.TEXTES["en"]["inviter"][0].format(mot="WEEK"), "nous"), msg("2", "Done ✅")]]; s.assertEqual(E.messages(s.G, True), 1); s.assertTrue(s.prives()[0]["text"].startswith("Here you go, WEEK")); s.assertEqual(s.prives()[1]["attachment"]["payload"]["url"], E.PDFS + "en/Visit-Djerba-WEEK.pdf")
 class Pdf(unittest.TestCase):
     def test_piece(s):
         s.assertRegex(E.piece({"pdf": "Visit-Djerba-SEMAINE.pdf"}), r"^https://cdn\.jsdelivr\.net/gh/omranii96/APPEDU2026@[0-9a-f]{40}/instagram/guides/pdf/Visit-Djerba-SEMAINE\.pdf$"); s.assertEqual(E.piece({"pdf": "absent.pdf"}), E.PDFS + "absent.pdf")
