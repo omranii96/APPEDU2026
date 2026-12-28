@@ -71,7 +71,8 @@ def wait_ready(cid, tries=40, pause=6):
 
 def publish(post, urls):
     if post["format"] == "REELS":
-        cid = call(f"{ACCOUNT}/media", post=True, media_type="REELS", video_url=urls[0], caption=post["caption"])["id"]
+        cid = call(f"{ACCOUNT}/media", post=True, media_type="REELS", video_url=urls[0], caption=post["caption"],
+                   trial_params=json.dumps({"graduation_strategy": "SS_PERFORMANCE"}))["id"]   # toujours un Reel de test (proprietaire)
     else:
         kids = [call(f"{ACCOUNT}/media", post=True, image_url=u, is_carousel_item="true")["id"] for u in urls]
         for k in kids:
