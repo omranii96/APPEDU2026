@@ -15,10 +15,13 @@ class T_(unittest.TestCase):
     def test_avancees(s):
         s.assertEqual([p["id"] for p in P.annee(T("2026-12-27T18:50"), s.d)], ["0108R"]); s.assertEqual([p["id"] for p in P.annee(T("2027-01-08T18:50"), s.d)], ["0307R"])
     def test_retiree(s): s.assertEqual(P.annee(T("2027-01-06T19:00"), s.d, ["0106C"]), [])
-    def test_carrousels_a_la_place_des_photos(s):
-        for n in range(1, 7): (s.d / f"0104S-{n}.jpg").write_bytes(b"x"); (s.d / f"0118C-{n}.jpg").write_bytes(b"x")
-        s.assertEqual([(p["id"], p["format"], len(p["fichiers"])) for p in P.annee(T("2027-01-04T18:50"), s.d)], [("0104S", "Carrousel", 6)])
-        p, = P.annee(T("2027-01-18T18:50"), s.d); s.assertEqual(p["id"], "0118C"); s.assertIn("Chenini", p["legende"])
+    def test_carrousels_a_la_place_des_photos(s):   # pas avance : il remplace la photo du jour
+        for n in range(1, 5): (s.d / f"0308S-{n}.jpg").write_bytes(b"x")
+        s.assertEqual([(p["id"], p["format"], len(p["fichiers"])) for p in P.annee(T("2027-03-08T18:50"), s.d)], [("0308S", "Carrousel", 4)])
+    def test_carrousels_avances(s):   # avance a 13 h, un jour sur deux : la photo revient a sa date, le mois de la legende suit
+        for f in [f"0104S-{n}" for n in range(1, 7)] + ["0104P-1"]: (s.d / f"{f}.jpg").write_bytes(b"x")
+        p, = P.annee(T("2026-12-29T12:43"), s.d); s.assertEqual(p["id"], "0104S"); s.assertIn("Djerba en décembre,", p["legende"]); s.assertNotIn("Djerba en janvier,", p["legende"])
+        s.assertEqual(P.annee(T("2026-12-30T12:43"), s.d), []); s.assertEqual([p["id"] for p in P.annee(T("2027-01-04T18:50"), s.d)], ["0104P"])
     def test_absente(s):
         (s.d / "0106C-3.jpg").unlink()
         with s.assertRaises(P.Stop): P.annee(T("2027-01-06T19:00"), s.d)
