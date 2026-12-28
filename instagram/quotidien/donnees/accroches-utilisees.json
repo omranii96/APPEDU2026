@@ -64,5 +64,17 @@
   "cle": "9-spot",
   "texte": "Tu y emmènes qui ?",
   "levier": "proche"
+ },
+ {
+  "jour": "2026-12-29",
+  "cle": "6-hotel",
+  "texte": "Tu descends au petit-déjeuner à l’ouverture ou à 9 h 58 ?",
+  "levier": "humour"
+ },
+ {
+  "jour": "2026-12-29",
+  "cle": "9-spot",
+  "texte": "On met quel spot demain ?",
+  "levier": "local"
  }
 ]
