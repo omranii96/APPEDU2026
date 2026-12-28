@@ -15,6 +15,10 @@ class T_(unittest.TestCase):
     def test_avancees(s):
         s.assertEqual([p["id"] for p in P.annee(T("2026-12-27T18:50"), s.d)], ["0108R"]); s.assertEqual([p["id"] for p in P.annee(T("2027-01-08T18:50"), s.d)], ["0307R"])
     def test_retiree(s): s.assertEqual(P.annee(T("2027-01-06T19:00"), s.d, ["0106C"]), [])
+    def test_carrousels_a_la_place_des_photos(s):
+        for n in range(1, 7): (s.d / f"0104S-{n}.jpg").write_bytes(b"x"); (s.d / f"0118C-{n}.jpg").write_bytes(b"x")
+        s.assertEqual([(p["id"], p["format"], len(p["fichiers"])) for p in P.annee(T("2027-01-04T18:50"), s.d)], [("0104S", "Carrousel", 6)])
+        p, = P.annee(T("2027-01-18T18:50"), s.d); s.assertEqual(p["id"], "0118C"); s.assertIn("Chenini", p["legende"])
     def test_absente(s):
         (s.d / "0106C-3.jpg").unlink()
         with s.assertRaises(P.Stop): P.annee(T("2027-01-06T19:00"), s.d)
