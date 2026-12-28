@@ -145,7 +145,7 @@ def r_semaine(n):
     try: x = euro(j); L.insert(0, ligne("1 euro", "cours moyen de la Banque centrale", f"{x['valeur']} dinars", 60)); pied = f"Cours du {date_fr(x['jour'])}. Chaque bureau de change affiche le sien."
     except Exception as x: print("  euro sauté :", x)
     d = next((j + timedelta(days=k) for k in range(7) if (j + timedelta(days=k)).weekday() == 6 and (j + timedelta(days=k)).day <= 7), None)
-    if d: L.append(ligne("Musées et sites publics", "premier dimanche du mois", "Gratuits", 44))
+    if d: L.append(ligne("Musées gratuits", "Tunisiens et résidents seulement", "Dimanche", 44))
     L += [ligne("Fermés", "Djerba Explore et l’huilerie Fsili", "Lundi", 44), ligne("Fermés", "le fort et le musée de Houmt Souk", "Vendredi", 44)]
     return carte(("c079.jpg", "50% 60%"), "La semaine,", "pratique", L[:6], pied)
 def r_idees(n):
