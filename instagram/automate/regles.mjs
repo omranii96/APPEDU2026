@@ -8,15 +8,21 @@ export const PAS_ABONNE = "Ce guide est réservé aux abonnés 😊 Abonne-toi �
 export const TOUJOURS_PAS = "On ne voit pas encore ton abonnement. Ouvre le profil @visitedjerba, touche Suivre, puis le bouton ici ou écris-nous {mot}";
 export const PERIME = "Ce programme est terminé, les dates sont passées. À la place, voici Djerba en 24 réponses : taxi, plage, budget, météo, papiers. Et pour les sorties du moment, regarde nos stories.";
 export const TON_PDF = "Ton PDF : ", OUVRIR = "Ouvrir mon guide", FAIT_BOUTON = "C'est fait ✅";
+// Guides en anglais (proprietaire, 28/12/2026) : le mot anglais, le guide anglais, tous les textes en anglais.
+export const EN = { TON_PDF: "Your PDF: ", OUVRIR: "Open my guide", FAIT_BOUTON: "Done ✅", PERIME: "This programme is over, its dates have passed. Here is Djerba in 24 answers instead: taxis, beaches, budget, weather, papers. For what is on right now, see our stories." };
+export const textes = g => g.langue === "en" ? T.en : T, fixes = g => g.langue === "en" ? EN : { TON_PDF, OUVRIR, FAIT_BOUTON };
+const enAnglais = (g, G) => !g || g.langue === "en" ? g : Object.values(G).find(x => x.fr === g.mot) || null;   // la version anglaise d'un guide, sinon null
+const LANGUE = new Set(["english", "anglais"]);
 export const PATIENTE = "Instagram ne nous dit pas encore si tu es abonné·e à @visitedjerba 😊 Vérifie que c'est bien le cas, puis écris-nous {mot} en tapant le mot toi-même, et on regarde à nouveau";
 const E = s => new Set(s.split(" "));
-const POLI = E("bonjour bonsoir salut hello coucou slt bjr bsr svp stp s il te vous plait merci beaucoup oui ok moi je veux voudrais j aimerais le la les l votre ton guide programme pdf envoie envoyez envoyer mot please visit djerba visitedjerba");
-const OUI = E("oui ouii ouiii ouiiii yes ouais ok okay volontiers daccord");
+const POLI = E("bonjour bonsoir salut hello coucou slt bjr bsr svp stp s il te vous plait merci beaucoup oui ok moi je veux voudrais j aimerais le la les l votre ton guide programme pdf envoie envoyez envoyer mot please visit djerba visitedjerba hi hey hello pls please thanks thank you your the a me i d can could get have send want would like");
+const OUI = E("oui ouii ouiii ouiiii yes ouais ok okay volontiers daccord yeah yep sure");
 const AVEC_OUI = new Set([...POLI, ...OUI, ...E("d accord avec plaisir bien sur en pdf")]);
-const FAIT = new Set([...AVEC_OUI, ...E("c est fait bon abonne abonnee suis viens de m deja maintenant y voila")]);
-const DIT_FAIT = new Set([...OUI, ...E("fait bon abonne abonnee voila")]);
-const ROBOT = E("robot robots bot bots ia automatique automatiques automatise automatisee humain humaine chatgpt");
-export const robot = t => mots(t).some(m => ROBOT.has(m));   // jamais de reponse automatique a cette question, jamais de dementi : une personne repond
+const FAIT = new Set([...AVEC_OUI, ...E("c est fait bon abonne abonnee suis viens de m deja maintenant y voila done am ve just now already follow followed following subscribed it is did great perfect")]);
+const DIT_FAIT = new Set([...OUI, ...E("fait bon abonne abonnee voila done follow followed following subscribed")]);
+const ROBOT = E("robot robots bot bots ia automatique automatiques automatise automatisee humain humaine chatgpt automated automatic human");
+const REELLE = /\b(?:real person|are you (?:a )?(?:real|ai))\b/;
+export const robot = t => mots(t).some(m => ROBOT.has(m)) || REELLE.test(mots(t).join(" "));   // jamais de reponse automatique a cette question, jamais de dementi : une personne repond
 export const dit = (texte, g) => texte.replaceAll("{mot}", g.mot);
 const famille = { confirmer: [A_CONFIRMER, "Tu suis déjà @visitedjerba ? Écris-nous {mot} et on te l’envoie 😊", "Si tu suis @visitedjerba, écris-nous {mot} et c’est à toi 🌴"], patienter: [PATIENTE, "Regarde si tu suis bien @visitedjerba, puis écris-nous {mot} toi-même, sans le bouton 😊", "Vérifie que tu suis bien @visitedjerba et écris-nous {mot} à la main 🌴"], inviter: [PAS_ABONNE], toujours_pas: [TOUJOURS_PAS] };
 export const parmi = (message, g, ...noms) => noms.some(n => [...famille[n], ...T[n]].some(t => message === dit(t, g)));
@@ -32,7 +38,7 @@ export function proche(a, b) {   // une seule faute, jamais sur un mot court
 /** donnees.json -> { mot normalise : guide } ; un programme date, passe sa fin, donne la FAQ a la place. */
 export function guides(L, jour) {
   const G = Object.fromEntries(L.map(g => [g.cle, g]));
-  for (const g of L) if (g.fin && g.fin < jour) G[g.cle] = { ...G.faq, cle: g.cle, mot: g.mot, reponse: PERIME, phrase: T.perime };
+  for (const g of L) if (g.fin && g.fin < jour) G[g.cle] = { ...(g.langue === "en" && enAnglais({ mot: "FAQ" }, G) || G.faq), cle: g.cle, mot: g.mot, reponse: g.langue === "en" ? EN.PERIME : PERIME, phrase: textes(g).perime, ...(g.langue ? { langue: g.langue, fr: g.fr } : {}) };
   return G;
 }
 const a = (G, m) => Object.hasOwn(G, m);
@@ -48,8 +54,9 @@ export function annonce(legende, G) {
 const colle = (L, G) => { const R = []; for (const m of L) if (R.length && a(G, R.at(-1) + m)) R[R.length - 1] += m; else R.push(m); return R; };
 /** Le mot du guide et au plus des mots de politesse. Une vraie phrase rend null : une personne y repond. */
 export function seul(texte, G) {
-  const L = colle(mots(texte), G), reste = L.filter(m => !POLI.has(m) || a(G, m));
-  return L.length > 9 || new Set(reste).size !== 1 ? null : cherche(reste, G);
+  const L = colle(mots(texte), G), en = L.some(m => LANGUE.has(m)), reste = L.filter(m => (!POLI.has(m) || a(G, m)) && !(en && (LANGUE.has(m) || m === "in" || m === "en")));
+  const g = L.length > 9 || new Set(reste).size !== 1 ? null : cherche(reste, G);
+  return en ? enAnglais(g, G) : g;   // « SEMAINE in English please »
 }
 // « Commente FAMILLE, un emoji ou ce que tu veux » : sous ces publications seulement, tout commentaire vaut le mot (proprietaire, 27/12/2026). Sauf : question « robot ? » et emoji fache, qu'une personne lit.
 const OUVERT = /\b(?:(?:un|n importe quel|l) emojis?|n importe quels? (?:emojis?|mots?|commentaires?)|n importe quoi|(?:tu|vous) (?:veux|voulez))\b/;
@@ -57,13 +64,18 @@ export const ouvert = legende => { const L = mots(legende); return L.some((m, i)
 export const queEmojis = t => /\p{So}/u.test(t || "") && !/[\p{L}\p{N}]/u.test(t);
 export const fache = t => queEmojis(t) && /[😠😡🤬👎🤮🤢💩🖕]/u.test(t);   // une personne lit, rien ne part
 // Reclamation sous une publication ouverte a tout commentaire : une personne repond, jamais l'automate.
-const PLAINTE = /\b(?:arnaques?|arnaqueurs?|escrocs?|escroqueries?|scam|spam|menteurs?|mensonges?|voleurs?|rembours\w*|plaintes?|reclamations?|honte|honteux|(?<!pas )decue?s?|(?:pas|rien|jamais)(?: \w+)? recu|(?:marche|fonctionne|ouvre|repond\w*) (?:pas|plus|jamais)|est nul)\b/;
+const PLAINTE = /\b(?:arnaques?|arnaqueurs?|escrocs?|escroqueries?|scam|spam|menteurs?|mensonges?|voleurs?|rembours\w*|plaintes?|reclamations?|honte|honteux|(?<!pas )decue?s?|(?:pas|rien|jamais)(?: \w+)? recu|(?:marche|fonctionne|ouvre|repond\w*) (?:pas|plus|jamais)|est nul|liars?|fraud|refunds?|complaints?|(?:never|not|didn t|haven t)(?: \w+)? (?:received?|got|get|gotten|working)|(?:doesn|does|can|won|don|isn)(?: not|not| t) (?:work|open|working)|broken|(?<!not )disappointed|rip off|shame)\b/;
 export const plainte = t => PLAINTE.test(mots(t).join(" "));
-export const demande = (texte, g, G, libre = false) => robot(texte) || fache(texte) || libre && plainte(texte) ? null : (colle(mots(texte), G).some(m => proche(m, g.cle) && (m === g.cle || !a(G, m))) ? g : seul(texte, G)) || (libre ? g : null);
+export function demande(texte, g, G, libre = false) {
+  if (robot(texte) || fache(texte) || libre && plainte(texte)) return null;
+  const L = colle(mots(texte), G), dit = g => g && L.some(m => proche(m, g.cle) && (m === g.cle || !a(G, m))), e = enAnglais(g, G);
+  if (e && L.some(m => LANGUE.has(m)) && (dit(g) || L.every(m => LANGUE.has(m) || POLI.has(m) || m === "in" || m === "en"))) return e;   // « the guide in English please »
+  return dit(g) ? g : dit(e) ? e : seul(texte, G) || (libre ? g : null);
+}
 export const ditOui = t => { const L = mots(t); return L.length > 0 && L.length <= 6 && L.some(m => OUI.has(m)) && L.every(m => AVEC_OUI.has(m)); };
 export const nous = o => (o.from || {}).id === COMPTE || o.username === NOM || (o.from || {}).username === NOM;
 export function invitation(m, G) {
-  const t = m.message || "", x = t.match(/[éÉ]cris-nous ([^\s,]+)/), k = x && mots(x[1]).join("");
+  const t = m.message || "", x = t.match(/(?:[éÉ]cris-nous|[mM]essage us) ([^\s,]+)/), k = x && mots(x[1]).join("");
   return x && t.includes("@visitedjerba") && a(G, k) ? G[k] : null;
 }
 const debute = (m, g) => nous(m) && [g.reponse, g.phrase].some(p => p && mots(m.message).join(" ").startsWith(mots(p).join(" ").slice(0, 80)));

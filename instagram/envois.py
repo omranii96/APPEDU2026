@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import messages as M
 from publish import ACCOUNT, call
-ICI = Path(__file__).resolve().parent; GUIDES = ICI / "guides/guides.json"
+ICI = Path(__file__).resolve().parent; GUIDES = ICI / "guides/guides.json"; GUIDES_EN = ICI / "guides/guides-en.json"   # absent : pas de guide anglais
 DEPOT = "https://raw.githubusercontent.com/omranii96/APPEDU2026/"; PDFS = DEPOT + "claude/optimistic-goodall-tpvlyd/instagram/guides/pdf/"
 LIENS = ("https://drive.google.com/", "https://docs.google.com/", DEPOT); TAILLE = 25_000_000   # 25 Mo : maximum d'Instagram pour un PDF
 TENTES = Path.home() / ".visitdjerba-envois-tentes"; VERROU = Path.home() / ".visitdjerba-envois-verrou"   # hors du depot
@@ -25,10 +25,10 @@ BOUTON = "C'est fait ✅"   # 20 caracteres au plus (Instagram) ; le clic envoie
 A_CONFIRMER = "Ton guide {mot} est prêt, il est réservé aux abonnés de @visitedjerba 😊 Pour le recevoir, touche le bouton ou écris-nous {mot}"
 PAS_ABONNE = "Ce guide est réservé aux abonnés 😊 Abonne-toi à @visitedjerba, puis touche le bouton ou écris-nous {mot}, et on te l'envoie"
 TOUJOURS_PAS = "On ne voit pas encore ton abonnement. Ouvre le profil @visitedjerba, touche Suivre, puis le bouton ici ou écris-nous {mot}"
-ROBOT = set("robot robots bot bots ia automatique automatiques automatise automatisee humain humaine chatgpt".split())   # jamais de reponse automatique a cette question, jamais de dementi : une personne repond
-POLI = set("bonjour bonsoir salut hello coucou slt bjr bsr svp stp s il te vous plait merci beaucoup oui ok moi je veux voudrais j aimerais le la les l votre ton guide programme pdf envoie envoyez envoyer mot please visit djerba visitedjerba".split())
-OUI = set("oui ouii ouiii ouiiii yes ouais ok okay volontiers daccord".split()); AVEC_OUI = POLI | OUI | set("d accord avec plaisir bien sur en pdf".split()) - {"guide"}
-FAIT = AVEC_OUI | set("c est fait bon abonne abonnee suis viens de m deja maintenant y voila".split())   # « c'est fait », apres une invitation seulement
+ROBOT = set("robot robots bot bots ia automatique automatiques automatise automatisee humain humaine chatgpt automated automatic human".split()); REELLE = re.compile(r"\b(?:real person|are you (?:a )?(?:real|ai))\b")   # jamais de reponse automatique a cette question, jamais de dementi : une personne repond
+POLI = set("bonjour bonsoir salut hello coucou slt bjr bsr svp stp s il te vous plait merci beaucoup oui ok moi je veux voudrais j aimerais le la les l votre ton guide programme pdf envoie envoyez envoyer mot please visit djerba visitedjerba hi hey hello pls please thanks thank you your the a me i d can could get have send want would like".split())
+OUI = set("oui ouii ouiii ouiiii yes ouais ok okay volontiers daccord yeah yep sure".split()); AVEC_OUI = POLI | OUI | set("d accord avec plaisir bien sur en pdf".split()) - {"guide"}
+FAIT = AVEC_OUI | set("c est fait bon abonne abonnee suis viens de m deja maintenant y voila done am ve just now already follow followed following subscribed it is did great perfect".split())   # « c'est fait », apres une invitation seulement
 class Arret(Exception): "Limite ou acces : on arrete ce passage, tout reste a faire au suivant."
 class Refuse(Exception): "Instagram a dit non : rien n'est parti."
 class Incertain(Exception): "Pas de reponse claire : c'est peut-etre parti, on ne relance pas."
@@ -44,6 +44,24 @@ def choix(L, i, sauf=""): L = [t for t in L if t != sauf]; return L[zlib.crc32(s
 def phrase(g, i=""): return f"{g['phrase']} {choix(TEXTES['emojis'], i)}" if g.get("phrase") else g["reponse"]
 def parmi(m, g, *familles): t = (m or {}).get("message") or ""; return any(t == x.format(mot=g["mot"]) for L in familles for x in L)
 def avec(texte, lien): return f"{texte}\n\n{TON_PDF}{lien}"
+EN = {"TON_PDF": "Your PDF: ", "FAIT_BOUTON": "Done ✅", "PERIME": "This programme is over, its dates have passed. Here is Djerba in 24 answers instead: taxis, beaches, budget, weather, papers. For what is on right now, see our stories."}
+LANGUE = {"english", "anglais"}
+def textes(g): return TEXTES["en"] if g.get("langue") == "en" else TEXTES
+def en_anglais(g, G):
+    """La version anglaise d'un guide, sinon None."""
+    return g if not g or g.get("langue") == "en" else next((x for x in G.values() if x.get("fr") == g["mot"]), None)
+def guides_anglais(G):
+    """guides/guides-en.json : [{mot, fr, titre, pdf, reponse, phrase, fin}] ; pdf dans guides/pdf/en/. Verifie contre les guides francais G."""
+    R = []; F = {g["mot"] for g in G.values() if g.get("langue") != "en"}; vus = {g["cle"] for g in G.values() if g.get("langue") != "en"}; fr = set()
+    for g in json.loads(GUIDES_EN.read_text("utf-8")) if GUIDES_EN.exists() else []:
+        k = "".join(mots(g["mot"])); p = (g.get("pdf") or "").removeprefix("en/")
+        if not k or k in vus or mots(g["mot"]) != [k]: raise ValueError(f"mot anglais invalide ou en double : {g['mot']}")
+        if g.get("fr") not in F or g["fr"] in fr: raise ValueError(f"{g['mot']} : guide français inconnu ou déjà traduit : {g.get('fr')}")
+        if x := M.refus(g.get("reponse") or "") or M.refus(g.get("phrase") or ""): raise ValueError(f"{g['mot']} : {x}")
+        if len(g["reponse"].encode()) > 700 or not re.fullmatch(r"[\w-]+\.pdf", p, re.A): raise ValueError(f"{g['mot']} : texte trop long ou nom de PDF invalide")
+        vus.add(k); fr.add(g["fr"]); R.append({**g, "cle": k, "langue": "en", "pdf": "en/" + p})
+    if any(g.get("fin") for g in R) and "FAQ" not in fr: raise ValueError("un guide anglais daté demande aussi la version anglaise de FAQ, envoyée à la place une fois les dates passées")
+    return R
 PERIME = "Ce programme est terminé, les dates sont passées. À la place, voici Djerba en 24 réponses : taxi, plage, budget, météo, papiers. Et pour les sorties du moment, regarde nos stories."
 def guides(f=None):
     L = json.loads(Path(f or GUIDES).read_text("utf-8")); G = {}
@@ -63,9 +81,11 @@ def guides(f=None):
             if not k or k in G: raise ValueError(f"mot invalide ou en double : {a}")
             G[k] = {**g, "cle": k, "mot": a}
     for g in G.values(): g["phrase"] = TEXTES["pdf"].get(g["mot"], "")
+    if f is None: G.update({g["cle"]: g for g in guides_anglais(G)})
     jour = str((datetime.now(timezone.utc) + timedelta(hours=1)).date())
     for k, g in G.items():   # un programme date, passe sa fin : on envoie les reponses utiles a la place, jamais un agenda perime
-        if (g.get("fin") or "9999") < jour: G[k] = {**G["faq"], "cle": k, "mot": g["mot"], "reponse": PERIME, "phrase": TEXTES["perime"]}
+        if (g.get("fin") or "9999") < jour:
+            en = g.get("langue") == "en"; G[k] = {**(en_anglais(G["faq"], G) if en else G["faq"]), "cle": k, "mot": g["mot"], "reponse": EN["PERIME"] if en else PERIME, "phrase": textes(g)["perime"], **({"fr": g["fr"]} if en else {})}
     return G
 def cherche(L, G):
     """Le guide nomme dans une liste de mots : le mot exact d'abord, puis une faute legere (jamais si le mot est celui d'un autre guide)."""
@@ -88,18 +108,21 @@ def ouvert(legende):
     L = mots(legende); return any(m in ("commente", "commentez") and re.search(r"\b(?:(?:un|n importe quel|l) emojis?|n importe quels? (?:emojis?|mots?|commentaires?)|n importe quoi|(?:tu|vous) (?:veux|voulez))\b", " ".join(L[i + 1:i + 14])) for i, m in enumerate(L))
 def que_emojis(t): K = [unicodedata.category(x) for x in t or ""]; return "So" in K and not any(k[0] in "LN" for k in K)
 def fache(t): return que_emojis(t) and bool(set(t) & set("😠😡🤬👎🤮🤢💩🖕"))
-PLAINTE = re.compile(r"\b(?:arnaques?|arnaqueurs?|escrocs?|escroqueries?|scam|spam|menteurs?|mensonges?|voleurs?|rembours\w*|plaintes?|reclamations?|honte|honteux|(?<!pas )decue?s?|(?:pas|rien|jamais)(?: \w+)? recu|(?:marche|fonctionne|ouvre|repond\w*) (?:pas|plus|jamais)|est nul)\b")
+PLAINTE = re.compile(r"\b(?:arnaques?|arnaqueurs?|escrocs?|escroqueries?|scam|spam|menteurs?|mensonges?|voleurs?|rembours\w*|plaintes?|reclamations?|honte|honteux|(?<!pas )decue?s?|(?:pas|rien|jamais)(?: \w+)? recu|(?:marche|fonctionne|ouvre|repond\w*) (?:pas|plus|jamais)|est nul|liars?|fraud|refunds?|complaints?|(?:never|not|didn t|haven t)(?: \w+)? (?:received?|got|get|gotten|working)|(?:doesn|does|can|won|don|isn)(?: not|not| t) (?:work|open|working)|broken|(?<!not )disappointed|rip off|shame)\b")
 def plainte(t): return bool(PLAINTE.search(" ".join(mots(t))))   # une personne repond
 def demande_commentaire(texte, g, G, libre=False):
     L = colle(mots(texte), G)
-    if ROBOT & set(L) or fache(texte) or libre and plainte(texte): return None
-    if any(proche(m, g["cle"]) and (m == g["cle"] or m not in G) for m in L): return g
+    if ROBOT & set(L) or REELLE.search(" ".join(mots(texte))) or fache(texte) or libre and plainte(texte): return None
+    dit = lambda g: g and any(proche(m, g["cle"]) and (m == g["cle"] or m not in G) for m in L); e = en_anglais(g, G)
+    if e and LANGUE & set(L) and (dit(g) or all(m in LANGUE | POLI | {"in", "en"} for m in L)): return e   # « the guide in English please »
+    if dit(g): return g
+    if dit(e): return e
     return seul(texte, G) or (g if libre else None)   # « FAMILLE » ecrit sous la publication SEMAINE
 def seul(texte, G):
     """Le mot du guide, avec au plus des mots de politesse : « SEMAINE svp ». Une vraie phrase (« on a passe une semaine ») revient None : a une personne d'y repondre."""
-    L = colle(mots(texte), G); reste = [m for m in L if m not in POLI or m in G]
+    L = colle(mots(texte), G); en = LANGUE & set(L); reste = [m for m in L if (m not in POLI or m in G) and not (en and m in LANGUE | {"in", "en"})]
     if len(L) > 9 or len(set(reste)) != 1: return None
-    return cherche(reste, G)
+    g = cherche(reste, G); return en_anglais(g, G) if en else g   # « SEMAINE in English please »
 def dit_oui(texte): L = mots(texte); return bool(L) and len(L) <= 6 and any(m in OUI for m in L) and all(m in AVEC_OUI for m in L)
 def nous(o): return (o.get("from") or {}).get("id") == ACCOUNT or "visitedjerba" in (o.get("username"), (o.get("from") or {}).get("username"))
 def ordre(chemin, **k):
@@ -145,19 +168,19 @@ def lien_pdf(g):
 def message(dest, **m): return ordre(f"{ACCOUNT}/messages", recipient=json.dumps(dest), message=json.dumps(m, ensure_ascii=False))
 def inviter(dest, texte, g):
     """Texte et bouton ; si Instagram refuse nettement le bouton, le texte seul (il dit aussi quel mot ecrire)."""
-    t = texte.format(mot=g["mot"]); b = BOUTON
+    t = texte.format(mot=g["mot"]); b = EN["FAIT_BOUTON"] if g.get("langue") == "en" else BOUTON
     try: return message(dest, text=t, quick_replies=[dict(content_type="text", title=b, payload=g["mot"])])
     except Refuse as x: print("Bouton refusé, on envoie le texte seul :", g["mot"], x); return message(dest, text=t)
 def invitation(m, G):
     """Le guide propose par une de nos invitations, sinon None."""
-    t = m.get("message") or ""; x = re.search(r"[éÉ]cris-nous ([^\s,]+)", t)
+    t = m.get("message") or ""; x = re.search(r"(?:[éÉ]cris-nous|[mM]essage us) ([^\s,]+)", t)
     return G.get("".join(mots(x[1]))) if x and "@visitedjerba" in t else None
 def donner_pdf(qui, g):
     """Le PDF en piece jointe, toujours depuis le depot (un lien Drive /view n'est pas un fichier) ; s'il manque ou si Instagram le refuse nettement, son lien, une seule fois."""
     if lisible(adresse(g)):
         try: return message({"id": qui}, attachment=dict(type="file", payload=dict(url=piece(g))))
         except Refuse as x: print("Pièce jointe refusée, on envoie le lien :", g["mot"], x)
-    return message({"id": qui}, text=TON_PDF + lien_pdf(g))
+    return message({"id": qui}, text=(EN["TON_PDF"] if g.get("langue") == "en" else TON_PDF) + lien_pdf(g))
 def pages(chemin, garder, maxi, **k):
     """Lit les pages suivantes tant que garder(page) est vrai."""
     R = []
@@ -183,10 +206,10 @@ def commentaires(G, apply, now, vus=None):
             if not lien_pdf(d): print("PDF PAS EN LIGNE, commentaire gardé pour plus tard :", d["mot"]); attente += 1; continue
             n += 1; servis.append(c)
             if not apply: print("SIMULATION : commentaire →", d["mot"], "(invitation)"); continue
-            public = choix(ECRIT, c["id"]); dest = {"comment_id": c["id"]}
-            try: inviter(dest, choix(TEXTES["inviter"], c["id"]), d); print("ENVOYÉ : commentaire →", d["mot"], "(invitation)")
-            except Refuse as x: public = choix(TEXTES["rate"], c["id"]).format(mot=d["mot"]); print("REFUSÉ par Instagram :", d["mot"], x)
-            except Incertain as x: public = choix(TEXTES["rate"], c["id"]).format(mot=d["mot"]); print("INCERTAIN, pas relancé :", d["mot"], x)
+            public = choix(textes(d)["ecrit"], c["id"]); dest = {"comment_id": c["id"]}
+            try: inviter(dest, choix(textes(d)["inviter"], c["id"]), d); print("ENVOYÉ : commentaire →", d["mot"], "(invitation)")
+            except Refuse as x: public = choix(textes(d)["rate"], c["id"]).format(mot=d["mot"]); print("REFUSÉ par Instagram :", d["mot"], x)
+            except Incertain as x: public = choix(textes(d)["rate"], c["id"]).format(mot=d["mot"]); print("INCERTAIN, pas relancé :", d["mot"], x)
             note(c["id"])   # apres Arret, rien n'est note : le commentaire sera repris
             try: ordre(f"{c['id']}/replies", message=public)
             except (Refuse, Incertain) as x: print("Réponse publique non posée :", x)
@@ -201,7 +224,7 @@ def analyse(C, G):
     if not eux or any(not (m.get("message") or "").strip() for m in eux): return None   # vocal, photo, reaction : a une personne
     t = " ".join(m["message"] for m in eux)
     debut = lambda m, g: nous(m) and any(p and " ".join(mots(m.get("message"))).startswith(" ".join(mots(p))[:80]) for p in (g["reponse"], g.get("phrase")))
-    if i >= 0 and (g := invitation(C[i], G)) and (L := mots(t)) and len(L) <= 9 and all(m in FAIT for m in L) and not {"pas", "non"} & set(L) and set(L) & (OUI | {"fait", "bon", "abonne", "abonnee", "voila"}): return g, True
+    if i >= 0 and (g := invitation(C[i], G)) and (L := mots(t)) and len(L) <= 9 and all(m in FAIT for m in L) and not {"pas", "non"} & set(L) and set(L) & (OUI | {"fait", "bon", "abonne", "abonnee", "voila", "done", "follow", "followed", "following", "subscribed"}): return g, True
     if dit_oui(t) and not seul(t, G): return next(((g, False) for g in G.values() if i >= 0 and debut(C[i], g)), None)
     if not (g := seul(t, G)): return None
     return g, not any(debut(m, g) for m in C)   # deja recu ou non : un abonne qui a perdu son guide peut le redemander
@@ -216,7 +239,7 @@ def livrer(C, g, avec_texte, apply, G=None):
     if G and not confiance(C, G):
         if not apply: print("SIMULATION : message →", g["mot"], "invitation"); return True
         note(C[-1]["id"])
-        try: inviter({"id": qui}, choix(TEXTES["inviter"], C[-1]["id"]), g); print("INVITATION envoyée :", g["mot"]); return True
+        try: inviter({"id": qui}, choix(textes(g)["inviter"], C[-1]["id"]), g); print("INVITATION envoyée :", g["mot"]); return True
         except (Refuse, Incertain, Arret) as x:
             print("INVITATION pas partie, pas relancée :", g["mot"], type(x).__name__, x)
             if isinstance(x, Arret): oublie(C[-1]["id"]); raise
