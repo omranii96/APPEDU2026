@@ -1,0 +1,101 @@
+# theme|accroche|format|contenu|question de fin|etat (pret, a filmer, vote, attendre)
+Chiffres|Djerba en 2025|Carrousel chiffre choc|Plus d'un million de visiteurs dans l'année. La région Djerba-Zarzis est la première destination du pays. Et près de 188 000 habitants qui vivent ici toute l'année.|Tu faisais partie du million ?|prêt
+Chiffres|Plus de deux millions de passagers|Vidéo animée|Un compteur qui monte. C'est ce que voit passer l'aéroport de Djerba en un an. Ça veut dire à peu près 45 avions par jour, entre arrivées et départs.|Tu décolles d'où ?|prêt
+Chiffres|Août contre février|Avant et aujourd'hui|En août, plus de 80 vols par jour. En février, moins de 30. Même mer, même souk, mais tu trouves une table tout de suite.|Tu es plutôt août ou février ?|prêt
+Chiffres|Un visiteur sur quatre vient de France|Petits dessins comptés|Quatre valises, une seule bleu blanc rouge. C'est pour ça qu'au café, on te répond en français avant que tu demandes.|Et toi, tu viens de quelle ville ?|prêt
+Chiffres|514 km², ça donne quoi ?|Carte animée|Paris entre presque cinq fois dans l'île. Et pourtant, tu la traverses en moins d'une heure.|On fait le tour ensemble ?|prêt
+Chiffres|En un siècle, six fois plus de monde|Vidéo animée|32 000 habitants au début du XXe siècle. Près de 188 000 en 2024. Les barres grandissent sous tes yeux.|Ta famille est d'ici ?|prêt
+Chiffres|Notre montagne fait 53 mètres|Reel filmé|Tu montes à Guellala, tu te retournes, et voilà : c'est le sommet de Djerba. Tu n'es même pas essoufflé.|Qui a le vertige ?|à filmer
+Chiffres|Deux kilomètres de mer|Reel filmé|C'est la distance entre Ajim et le continent. Le bac met une quinzaine de minutes, avec les voitures, les moutons et les mamies.|Tu l'as déjà pris ?|à filmer
+Chiffres|24 monuments, un seul classement|Petits dessins comptés|22 mosquées, une synagogue et une église. Toutes protégées par l'UNESCO depuis 2023.|Combien tu en as vus ?|prêt
+Chiffres|Trois villes, une île|Carte annotée|Houmt Souk compte près de 90 000 habitants, Midoun près de 75 000 et Ajim environ 24 000, avec les villages autour.|Tu es de quel côté ?|prêt
+Dormir|Combien d'hôtels à Djerba ?|Quiz en story puis réponse|A : une trentaine. B : une soixantaine. C : plus de cent. La réponse, c'est C, en comptant la région de Zarzis.|Tu avais dit combien ?|prêt
+Dormir|Près de 50 000 lits|Chiffre choc|C'est ce que compte la région, tous hôtels réunis. Un peu plus de la moitié sont en 4 ou 5 étoiles.|Tu regardes les étoiles, toi ?|prêt
+Dormir|Hôtel ou maison d'hôtes ?|Vrai ou faux|L'hôtel : la plage devant, le buffet, les animations. La maison d'hôtes : peu de chambres, une cour, et quelqu'un qui connaît ton prénom.|Team buffet ou team cour ?|prêt
+Dormir|Dormir dans un houch|Belles images|Des murs épais, une cour, un citronnier. Tu fermes la porte et tu n'entends plus rien.|Tu y passerais une nuit ?|à filmer
+Dormir|Où dormir selon ton voyage|Carte annotée|Pour la plage : la côte entre Sidi Mahrez et Aghir. Pour le souk à pied : Houmt Souk. Pour les fresques : Erriadh. Pour le calme : l'intérieur de l'île.|Tu choisirais où ?|prêt
+Dormir|Avec des enfants, regarde ça d'abord|Liste à cocher|Un club enfants ouvert à ta date. Une pente douce pour entrer dans l'eau. Des chambres pour quatre. Et la distance entre la chambre et le buffet, parce que tu vas la faire dix fois.|Tu ajoutes quoi ?|prêt
+Dormir|À deux, on cherche quoi ?|Liste à cocher|Une chambre loin de la piscine animée. Une terrasse. Un dîner dehors. Et un hammam pour deux, si l'hôtel en a un.|Envoie-la à ta moitié|prêt
+Dormir|La question à poser avant de réserver|Question et réponse|« Est-ce que tout est ouvert à mes dates ? » L'hiver, certains restaurants et piscines d'hôtel ferment. Demande par écrit.|Ça t'est déjà arrivé ?|prêt
+Dormir|Piscine en hiver, oui mais|Vrai ou faux|Une piscine dehors sans chauffage, en janvier, c'est pour les courageux. Demande si elle est couverte et chauffée, et jusqu'à quelle heure.|Tu y vas quand même ?|prêt
+Dormir|Une nuit à l'hôtel, une nuit chez l'habitant|Fiche programme|Commence par la maison d'hôtes pour l'ambiance, puis finis à l'hôtel les pieds dans le sable.|Tu ferais l'inverse ?|prêt
+Plages|Sidi Mahrez, la grande|Fiche lieu|Du sable clair sur plusieurs kilomètres, une eau peu profonde, des cafés et des sports d'eau. C'est la plus facile pour un premier jour.|Tu l'as déjà faite ?|prêt
+Plages|Aghir, côté famille|Fiche lieu|Moins de monde, des palmiers derrière et des petits cafés. On vient avec la glacière et on reste jusqu'au soir.|Tu ramènes quoi dans la glacière ?|prêt
+Plages|Seguia, presque vide|Fiche lieu|Pas grand-chose autour, alors prends de l'eau et de quoi manger. En échange, tu as du silence et du vent.|Tu y vas avec qui ?|prêt
+Plages|Quelle plage selon le vent ?|Carte animée|De mars à octobre, le vent vient surtout de l'est. L'hiver, plutôt de l'ouest. Regarde d'où il souffle, puis change de côté.|Tu regardes le vent avant de partir ?|prêt
+Plages|L'eau est à combien ?|Vidéo animée|16 degrés en février, 29 en août. Et en octobre, elle est plus chaude qu'en juin.|Ton minimum, c'est combien ?|prêt
+Plages|Le vrai coucher de soleil|Carte annotée|Il faut aller à l'ouest. Sidi Jmour, un muret, un thermos, et tu ne parles plus pendant dix minutes.|Lever ou coucher ?|prêt
+Plages|Les drapeaux, en dix secondes|Petits dessins comptés|Vert : tu peux y aller, en faisant attention. Orange : grande prudence. Rouge : on reste au bord. Protection civile : 198.|Tu les connaissais ?|prêt
+Plages|Transat ou serviette ?|Vote en story|Sur une plage d'hôtel, les transats sont pour les clients. Les autres payent, si l'hôtel accepte. Le tarif, c'est lui qui le fixe.|Tu es plutôt transat ?|prêt
+Plages|Ce que tout le monde oublie|Liste à cocher|De la monnaie. Un tee-shirt pour le dos des enfants. Une bouteille d'eau par personne. Et un sac pour ramener tes déchets.|Tu oublies toujours quoi ?|prêt
+Plages|Ta plage en trois questions|Quiz en story|Tu veux du monde ou du calme ? Un café ou un pique-nique ? Du vent ou une eau plate ? Selon tes réponses : Sidi Mahrez, Aghir ou Seguia.|Tu es tombé sur laquelle ?|prêt
+Activités|Le quad, ça coûte combien ?|Fourchette de prix|Pour 1 h 30, compte 25 à 35 € environ. Pour trois heures, 50 à 55 €. Prends des lunettes, le sable, ça pique. Contacte-nous en message privé pour réserver.|Tu conduis ou tu te fais conduire ?|prêt
+Activités|Le bateau pirate, avec les enfants|Fourchette de prix|De la musique, un repas à bord et une baignade à Ras Rmel. Compte 20 à 35 € environ, selon la formule. Contacte-nous en message privé pour réserver.|Qui fait le capitaine ?|prêt
+Activités|À cheval, les pieds dans l'eau|Belles images|Au pas, avec un guide, même si tu n'es jamais monté. Contacte-nous en message privé pour réserver.|Tu galopes ou tu t'accroches ?|prêt
+Activités|Voler au-dessus de la mer|Reel filmé|Le parachute ascensionnel vu d'en bas, puis vu d'en haut. Le bruit s'arrête, et tu vois toute la côte. Contacte-nous en message privé pour réserver.|Tu oserais ?|prêt
+Activités|Le kitesurf, c'est quand ?|Question et réponse|Il faut du vent et une eau plate. La lagune a les deux une bonne partie de l'année. Pour débuter, prends un cours avec un moniteur diplômé.|Déjà essayé ?|prêt
+Activités|Dromadaire, mode d'emploi|Étapes|Un : tu montes quand il est assis. Deux : il se lève par l'arrière, donc penche-toi. Trois : tu cries, tout le monde crie.|Tu as crié ?|prêt
+Activités|Tourner sa propre poterie|Étapes|À Guellala, certains ateliers te laissent essayer. Ton bol sera tordu. Tu vas l'adorer quand même.|Bol ou cendrier raté ?|prêt
+Activités|Les dauphins, c'est promis ?|Vrai ou faux|Faux. Personne ne peut te les promettre, ils font ce qu'ils veulent. Une sortie sérieuse te le dit avant de partir.|Tu en as déjà vu ?|prêt
+Activités|Les flamants roses, sans les déranger|Fiche lieu|L'hiver, à la lagune. On vient tôt, on reste loin, on parle doucement. Pas de drone.|Tu les as vus où ?|prêt
+Activités|Djerba Explore en une demi-journée|Fourchette de prix|Les crocodiles, le musée et un village reconstitué. Compte 35 à 40 dinars environ pour un adulte. C'est fermé le lundi.|Tu as peur des crocodiles ?|prêt
+Désert|Un jour dans le Sud|Fourchette de prix|Matmata, les villages de montagne ou Ksar Ghilane. Tu pars tôt et tu rentres tard. Compte 60 à 100 € environ. Contacte-nous en message privé pour préparer ton excursion.|Tu dors dans le 4x4, toi aussi ?|prêt
+Désert|Deux jours, une nuit sous la tente|Fourchette de prix|Le thé au feu de bois et des étoiles partout. Compte 105 à 200 € environ, selon le programme. Contacte-nous en message privé pour préparer ton excursion.|Tente ou hôtel ?|prêt
+Désert|Il fait quel temps, dans le désert ?|Courbe des mois|D'octobre à avril, c'est agréable le jour et froid la nuit. En juillet et août, il fait trop chaud pour marcher.|Tu partirais quand ?|prêt
+Désert|Le sac pour le désert|Liste à cocher|Une écharpe, des chaussures fermées, une grosse veste, de l'eau et des lingettes. Le sable rentre partout. Partout.|Il manque quoi ?|prêt
+Désert|La maison sous la terre|Plan expliqué|À Matmata, on a creusé un grand trou, puis des chambres tout autour. Frais l'été, doux l'hiver.|Tu y dormirais ?|prêt
+Désert|Ksar Ghilane, la baignade au bout du sable|Belles images|Une source, des palmiers, et les dunes juste derrière. Oui, tu prends ton maillot pour le désert.|Tu plonges ?|prêt
+Désert|Chenini, accroché à la montagne|Belles images|Des maisons dans la roche et une mosquée blanche au milieu. Il faut marcher un peu, et ça vaut le coup.|Tu montes jusqu'en haut ?|prêt
+Désert|Un ksar, c'est quoi ?|Dictionnaire|Un grenier à plusieurs étages. Chaque famille avait sa petite porte, et un gardien veillait sur l'huile et le grain.|Tu en as visité un ?|prêt
+Désert|Le lac où il n'y a pas d'eau|Belles images|Le Chott el-Jérid : du sel à perte de vue. L'hiver, il reste un peu d'eau, parfois rose.|Neige ou sel ?|prêt
+Désert|Groupe ou privé ?|Vrai ou faux|En groupe : moins cher, et tu te fais des amis. En privé : tu choisis l'heure, et tu t'arrêtes pour chaque photo.|Tu es quel voyageur ?|prêt
+Enfants|Dix sorties avec les enfants|Carrousel numéroté|Les crocodiles, le bateau, la poterie, la calèche, les fresques, la plage d'Aghir, le fort, le marché, le cheval et la chasse aux portes bleues.|Laquelle en premier ?|prêt
+Enfants|La chasse aux portes bleues|Jeu à enregistrer|À Erriadh ou à Houmt Souk. Un point par porte bleue, deux avec un chat devant. Le perdant paye les glaces.|Ton score ?|prêt
+Enfants|Il pleut, on fait quoi ?|Fiche programme|Le musée de Guellala le matin, un atelier de poterie, puis un film à L'Agora. Et des gaufres, on ne va pas se mentir.|Ton plan pluie ?|prêt
+Enfants|À partir de quel âge ?|Petits dessins comptés|La plage et la calèche : tout petit. Le cheval : demande au centre, ça dépend de l'enfant. Conduire un quad : plutôt 16 ans, et chaque centre a sa règle.|Ils ont quel âge, les tiens ?|prêt
+Enfants|La sieste, ce sujet sérieux|Fiche programme|Sortie le matin avant 11 heures, chambre fraîche après manger, plage après 16 heures. Tout le monde est de meilleure humeur.|Qui fait la sieste chez toi ?|prêt
+Enfants|Manger avec un petit difficile|Liste à cocher|Poulet grillé, frites, brik au fromage, pastèque, pain chaud. Et demande « sans piquant », deux fois.|Il mange quoi, le tien ?|prêt
+Enfants|En avion avec un bébé|Liste à cocher|Un change dans le sac à main, de quoi téter au décollage, un doudou de secours. Et des bonbons pour les voisins.|Ton astuce ?|prêt
+Enfants|Leur carnet de vacances|Modèle à remplir|Une page par jour : ce que j'ai vu, ce que j'ai mangé, le mot que j'ai appris. Ils le relisent des années après.|Tu en as gardé un ?|prêt
+Enfants|Le souk avec une poussette|Question et réponse|Ça passe, mais viens tôt. Les pavés secouent un peu et les ruelles se remplissent vite. Le porte-bébé reste plus simple.|Poussette ou portage ?|prêt
+Enfants|Demande-leur leur avis|Reel filmé|Un micro, trois enfants, une question : « C'est quoi, le mieux à Djerba ? » On garde la réponse la plus drôle. Avec l'accord des parents.|Le tien dirait quoi ?|à filmer
+Piscines|Entrer à la piscine d'un hôtel|Question et réponse|Certains hôtels acceptent les visiteurs à la journée. Le tarif et les règles sont fixés par chaque hôtel, alors appelle avant.|Tu l'as déjà fait ?|prêt
+Piscines|Les cinq questions à poser|Liste à cocher|C'est ouvert aux visiteurs aujourd'hui ? De quelle heure à quelle heure ? Le repas est compris ? Et les serviettes ? Et pour les enfants ?|Tu en ajoutes une ?|prêt
+Piscines|En août, appelle avant|Vrai ou faux|« J'y vais, on verra sur place. » Mauvaise idée. Quand l'hôtel est plein, il garde sa piscine pour ses clients.|Ça t'est arrivé ?|prêt
+Piscines|Piscine, plage ou lagune ?|Vote en story|La piscine : tout près et sans vague. La plage : l'espace. La lagune : l'eau plate et presque personne.|Tu votes quoi ?|prêt
+Piscines|Le hammam, pour une première fois|Étapes|La chaleur, le savon noir, le gommage, puis le thé. Tu sors tout neuf, et tu dors comme un bébé.|Tu supportes la chaleur ?|prêt
+Manger|Combien coûte un repas ?|Fourchette de prix|Sur le pouce : une brik à l'œuf, 1 à 2 dinars environ. Un repas dans un petit restaurant : 8 à 20 dinars. Un restaurant avec entrée et boisson : 20 à 55 dinars.|Tu commandes quoi en premier ?|prêt
+Manger|La brik, sans te tacher|Étapes|Tu la tiens par les deux coins. Tu croques au milieu. Tu te penches en avant. Et tu te taches quand même.|Tu y arrives, toi ?|prêt
+Manger|Choisir son poisson à la criée|Étapes|À Houmt Souk, les vendeurs sont assis en hauteur et annoncent les prix. Tu achètes, puis un petit restaurant à côté peut te le griller.|Tu as déjà levé la main par erreur ?|prêt
+Manger|Le riz djerbien, ce n'est pas dans l'eau|Étapes|Il cuit à la vapeur, avec des herbes, de la viande coupée fin et beaucoup de patience. Une heure, en remuant de temps en temps.|Celui de ta mère est le meilleur ?|prêt
+Manger|Harissa : tu mets combien ?|Vote en story|Un : je regarde. Deux : une pointe. Trois : une cuillère. Quatre : je suis né ici.|Ton niveau ?|prêt
+Manger|Le café, ça se prend comment ?|Dictionnaire|Direct : au lait, dans un verre. Capucin : court, avec un nuage de lait. Express : tu connais. Compte 1 à 3 dinars environ.|Tu bois quoi ?|prêt
+Manger|Dix choses à goûter une fois|Carrousel numéroté|Brik, riz djerbien, poulpe séché, fricassé, lablabi, couscous au poisson, thé aux pignons, bambalouni, dattes et figues de Barbarie.|Il t'en reste combien ?|prêt
+Manger|Que rapporter dans la valise ?|Liste à cocher|De l'huile bien fermée, des épices, des dattes, un plat de Guellala dans un pull. Et laisse de la place, tu vas en racheter à l'aéroport.|Tu dépasses toujours les kilos ?|prêt
+Pratique|Le taxi, combien ?|Fourchette de prix|Entre les villages : 5 à 15 dinars environ, de jour et au compteur. La nuit, c'est la moitié en plus. De l'aéroport à Houmt Souk : 15 à 30 dinars environ.|Tu négocies, toi ?|prêt
+Pratique|Quel mois choisir ?|Courbe des mois|D'avril à juin : doux et fleuri. Septembre et octobre : la mer est chaude et il y a moins de monde. L'été : la fête. L'hiver : le calme.|Tu viens quand ?|prêt
+Pratique|Les papiers, pour un Français|Question et réponse|Le passeport, valable trois mois au moins à ton arrivée. La carte d'identité ne suffit plus.|Le tien est à jour ?|prêt
+Pratique|Les dinars, simplement|Question et réponse|Tu changes sur place, pas avant : on ne sort pas de dinars du pays. Garde ton reçu, il sert pour rechanger ce qui reste.|Tu payes en espèces ?|prêt
+Pratique|Les jours de marché|Carte annotée|Lundi et jeudi : Houmt Souk. Vendredi : Midoun. Le matin, toujours. À midi, c'est déjà rangé.|Tu y vas pour acheter ou pour regarder ?|prêt
+Pratique|Cinq phrases qui font sourire|Dictionnaire|Aslema : bonjour. Aychek : merci. Labes ? : ça va ? Bnin : c'est bon. Bislema : au revoir. Tu les dis mal, et on t'aime encore plus.|Tu en connais une autre ?|prêt
+Pratique|S'habiller, sans se prendre la tête|Question et réponse|Sur la plage, ton maillot. Dans les villages, un short correct et un tee-shirt. À la Ghriba, on couvre les épaules et les genoux.|Une question ? Pose-la|prêt
+Pratique|Les numéros à garder|Fiche à enregistrer|SAMU : 190. Police : 197. Protection civile : 198. Fais une capture maintenant, pas le jour où tu en as besoin.|C'est fait ?|prêt
+Pratique|Le bac ou la route ?|Carte animée|Le bac d'Ajim quand tu viens de Gabès, la route d'El Kantara quand tu viens de Zarzis. S'il y a trop de vent, le bac s'arrête.|Tu préfères lequel ?|prêt
+Savoir|L'histoire de l'île en sept dates|Frise animée|La Ghriba, la pourpre des Romains, les ibadites, les menzels, 1560, l'indépendance et l'UNESCO.|Quelle date t'a surpris ?|prêt
+Savoir|Le plan d'un menzel|Plan animé|Le talus, les arbres, la maison, la citerne. Tout se dessine un trait après l'autre.|Tu y vivrais ?|prêt
+Savoir|Des mosquées pour surveiller la mer|Vidéo animée|Sur la côte, elles étaient à portée de voix. Un danger arrivait, et l'alerte passait de l'une à l'autre.|Tu les avais remarquées ?|prêt
+Savoir|La couleur qui valait une fortune|Vidéo animée|À Meninx, on fabriquait la pourpre avec des coquillages. Il en fallait une montagne pour teindre un seul manteau.|Tu y es déjà passé sans le savoir ?|prêt
+Savoir|Pourquoi l'huile se faisait sous terre|Plan expliqué|Il fait frais, l'huile se garde mieux, et la pierre ne bouge pas. Certaines huileries se visitent.|Tu en as vu une ?|prêt
+Savoir|D'où vient le blanc des maisons ?|Question et réponse|De la chaux. Elle renvoie la chaleur et protège les murs. On en remet une couche régulièrement, souvent avant l'été.|Blanc et bleu, ou autre chose ?|prêt
+Savoir|Star Wars, côté Ajim|Reel filmé|Un petit bâtiment abandonné près du port. En 1976, c'était l'entrée du bar le plus connu de la galaxie.|Tu l'as trouvé du premier coup ?|à filmer
+Savoir|Les mots de l'île|Dictionnaire|Houch, menzel, houma, ghaba, fesguia. Un mot par image, avec son écriture arabe.|Tu en connais d'autres ?|prêt
+Savoir|Le chapeau et la malia|Belles images|Un grand tissu et un chapeau de paille posé dessus. Tu les vois au marché de Midoun. On demande avant de photographier.|Ta grand-mère en avait un ?|prêt
+Savoir|Le même endroit, avant|Avant et aujourd'hui|Une vieille photo de l'île et la même vue prise cette année. Seulement avec de vraies archives, jamais une image inventée.|Tu as une vieille photo ? Envoie-la|attendre
+Votes|Ta plage préférée|Vote en story puis podium|Huit plages, quatre duels, une gagnante. Le podium sort en carrousel avec le nombre de votes.|Tu défends laquelle ?|vote
+Votes|Ton beach bar de l'été|Vote en story puis podium|Ce sont les abonnés qui choisissent, pas nous. On écrit bien « le choix des abonnés » et le nombre de votes.|Tu votes pour qui ?|vote
+Votes|Où tu sors le samedi soir ?|Vote en story puis podium|Même principe pour les soirées. On ne met que des lieux ouverts ce mois-là.|Ta soirée préférée ?|vote
+Votes|Le meilleur coucher de soleil|Vote en story puis podium|Sidi Jmour, Ajim, Guellala ou la lagune. Avec vos photos, et votre nom dessus.|Envoie la tienne|vote
+Votes|Votre hôtel de cœur|Vote en story puis podium|Trois catégories : en famille, à deux, entre amis. Le choix des abonnés, une fois par saison.|Tu y retournes quand ?|vote
+Votes|Djerba en trois mots|Commentaires puis collage|On demande trois mots. On fait une image avec les plus écrits.|Tes trois mots ?|vote
+Votes|Tes questions, nos réponses|Reel filmé|Chaque semaine, une vraie question reçue. Quinze secondes, une réponse, et c'est tout.|Pose la prochaine|à filmer
+Votes|Djerba en chiffres, le guide|Guide à recevoir|Tous nos chiffres dans un seul PDF, avec les dessins et les cartes. Une fois par an.|Tu le veux ? Un mot à commenter|attendre
