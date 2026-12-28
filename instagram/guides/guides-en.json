@@ -72,5 +72,285 @@
   "pdf": "Visit-Djerba-BABY.pdf",
   "reponse": "Djerba with a baby: a typical day, easy beaches, short outings, where to stay, what to ask the hotel and a packing checklist. If there’s a fever or any doubt, call a doctor.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
   "phrase": "Here you go, enjoy your time with your little one"
+ },
+ {
+  "mot": "SOLAR",
+  "fr": "ECLIPSE",
+  "titre": "The eclipse 2 August 2027",
+  "pdf": "Visit-Djerba-SOLAR.pdf",
+  "reponse": "The eclipse of 2 August 2027 in Houmt Souk: starts at 8.56 am, Sun completely hidden from about 10.09 to 10.14 am, ends at 11.32 am. Elsewhere it may stay partial. ISO 12312-2 glasses during all partial phases: take them off only when the Sun is completely hidden, and put them back on as soon as it returns. Keep an eye on the children’s glasses.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, and whatever you do, don’t forget the glasses"
+ },
+ {
+  "mot": "FIRST",
+  "fr": "PREMIER",
+  "titre": "Your first time in Djerba",
+  "pdf": "Visit-Djerba-FIRST.pdf",
+  "reponse": "First time in Djerba, the essentials: check the entry rules for your nationality. The airport is 9 km from Houmt Souk, 15 to 20 minutes by metered taxi. Markets: Monday and Thursday in Houmt Souk, Friday morning in Midoun. Medical emergency: 190.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, everything we wish we’d known before"
+ },
+ {
+  "mot": "WINTER",
+  "fr": "HIVER",
+  "titre": "Djerba in winter",
+  "pdf": "Visit-Djerba-WINTER.pdf",
+  "reponse": "Djerba in winter: 18 to 21°C in the afternoon, a sea at 16 or 17°C from January to March, and few people. On the list: the flamingos of Ras Rmel, the potters of Guellala, the fort and souks of Houmt Souk, and ideas for staying indoors when the wind blows.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, winter in Djerba is worth it, just pack a jumper"
+ },
+ {
+  "mot": "TEENS",
+  "fr": "ADOS",
+  "titre": "Djerba with your teens",
+  "pdf": "Visit-Djerba-TEENS.pdf",
+  "reponse": "Djerba with your teens: what to do from what age, a photo challenge, where to eat, where to go out and three days already planned. Hand them the phone on page 2: they get to choose.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, hand them the phone and let them choose"
+ },
+ {
+  "mot": "NIGHT",
+  "fr": "SOIR",
+  "titre": "What shall we do tonight?",
+  "pdf": "Visit-Djerba-NIGHT.pdf",
+  "reponse": "Going out in Djerba in the evening: 24 pages, more than 40 places, each with its map. Pick what you fancy on page 2, then tap the number. Outside the season, check the place’s story of the day before you go.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, pick your mood on page 2"
+ },
+ {
+  "mot": "IFTAR",
+  "fr": "RAMADAN",
+  "titre": "Djerba during Ramadan",
+  "pdf": "Visit-Djerba-IFTAR.pdf",
+  "reponse": "Djerba during Ramadan (expected from 8 February to 9 or 10 March 2027): days are quiet and many restaurants are closed, but hotels usually serve food. Visit in the morning, have dinner after sunset. In the guide: opening hours, clothes and taxis.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, to make the most of Ramadan here"
+ },
+ {
+  "mot": "SAHARA",
+  "fr": "SUD",
+  "titre": "Three days in the South",
+  "pdf": "Visit-Djerba-SAHARA.pdf",
+  "reponse": "Here’s your 3-day route from Djerba: Tataouine and Chenini, then Matmata and the Douz oasis, then back. The right season: October to April, never June to August. Check your government’s official travel advice before you leave.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, the South is waiting, charge your phone first"
+ },
+ {
+  "mot": "FOOD",
+  "fr": "GOURMAND",
+  "titre": "What to eat in Djerba",
+  "pdf": "Visit-Djerba-FOOD.pdf",
+  "reponse": "What to eat in Djerba: rouz jerbi, fish from the auction, brik with an egg, fricassé and, in winter, lablabi. Allow 1 to 2 dinars for a brik and 10 to 20 dinars for a local meal. In the guide: three tables in Houmt Souk and the rice recipe.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, just don’t read it on an empty stomach"
+ },
+ {
+  "mot": "ROMANCE",
+  "fr": "COUPLE",
+  "titre": "Four days for two",
+  "pdf": "Visit-Djerba-ROMANCE.pdf",
+  "reponse": "Here are your four days for two: Houmt Souk with no plan, Erriadh and its murals, an hour’s horse ride by the water and sunset on the west coast, then the sea or pottery. For peace and quiet: April and May.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, enjoy it, you two"
+ },
+ {
+  "mot": "KIDS",
+  "fr": "PARENTS",
+  "titre": "Tunisia with kids",
+  "pdf": "Visit-Djerba-KIDS.pdf",
+  "reponse": "Here are 8 days in Tunisia with children: a base in Djerba (shallow beach, crocodiles, pottery, carriage ride), then two days in the South, with a night in Matmata. One outing a day. From June to August, stay on the island, in the shade from 11 am to 4 pm.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, and good luck with the kids’ suitcases"
+ },
+ {
+  "mot": "CAB",
+  "fr": "TAXI",
+  "titre": "Djerba without a car",
+  "pdf": "Visit-Djerba-CAB.pdf",
+  "reponse": "Djerba without a car? Yes, you can. From Houmt Souk, on the meter and by day: Erriadh about 5 dinars, Midoun about 11, Guellala 13 to 15. Airport bus: 1 dinar. Taxis cost 50% more from 9 pm to 5 am. December 2026 prices.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, now you can manage without a car"
+ },
+ {
+  "mot": "ANSWERS",
+  "fr": "FAQ",
+  "titre": "Djerba 24 answers",
+  "pdf": "Visit-Djerba-ANSWERS.pdf",
+  "reponse": "Djerba in 24 answers: metered taxis (about 0.58 dinar per km), no Uber or Bolt, swimming from June to October, three days to see the island. In the guide: money, the beach, rain, the desert and health.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, your answer is probably in there"
+ },
+ {
+  "mot": "TIPS",
+  "fr": "PRATIQUE",
+  "titre": "Djerba essentials to keep",
+  "pdf": "Visit-Djerba-TIPS.pdf",
+  "reponse": "Djerba essentials to keep: ambulance 190, police 197, civil protection 198. Check the entry rules for your nationality. Taxi from the airport: 15 to 20 minutes to Houmt Souk. You can’t take dinars out of the country. Strong wind: the ferry stops, go via El Kantara.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, keep it on your phone"
+ },
+ {
+  "mot": "NOCOST",
+  "fr": "ZERO",
+  "titre": "Djerba for zero dinars",
+  "pdf": "Visit-Djerba-NOCOST.pdf",
+  "reponse": "Here are 12 free things to do in Djerba: the murals of Erriadh, the potters of Guellala, the fish auction and souks of Houmt Souk, Saint-Nicolas church, the beach, Sidi Yati, sunset at Sidi Jmour, the flamingos in winter and the markets. The guide also has a full day planned.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, and all without spending a dinar"
+ },
+ {
+  "mot": "OLDTOWN",
+  "fr": "HOUMTSOUK",
+  "titre": "Houmt Souk in a morning",
+  "pdf": "Visit-Djerba-OLDTOWN.pdf",
+  "reponse": "Here’s your morning in Houmt Souk: the fish auction around 9 am, the souks and fondouks, Saint-Nicolas church, the fort (8 dinars, closed on Fridays), the harbour, then grilled fish. In the guide: the maps, three tables and what to do in the afternoon.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, start with the fish auction"
+ },
+ {
+  "mot": "BEACH",
+  "fr": "MER",
+  "titre": "The sea in Djerba",
+  "pdf": "Visit-Djerba-BEACH.pdf",
+  "reponse": "The sea in Djerba: Sidi Mahrez for sand and shallow water, La Seguia for peace and quiet, Sidi Jmour for sunset. The water is at its best from June to October. Look at the flags, and choose a beach with lifeguards. Emergency: 198.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, choose your beach and save us a spot"
+ },
+ {
+  "mot": "ROADTRIP",
+  "fr": "TUNISIE",
+  "titre": "Ten days north to south",
+  "pdf": "Visit-Djerba-ROADTRIP.pdf",
+  "reponse": "Here’s Tunisia in 10 days, without doubling back: Tunis, Carthage, Sidi Bou Saïd, El Jem, Kairouan, Tozeur and its oases, Douz, Matmata, then Djerba. The trick: arrive in Tunis and leave from Djerba. No desert from June to August. Check your government’s official travel advice before you leave.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, after ten days you’ll want to stay"
+ },
+ {
+  "mot": "ONEDAY",
+  "fr": "JOURNEE",
+  "titre": "One day in Djerba",
+  "pdf": "Visit-Djerba-ONEDAY.pdf",
+  "reponse": "Here’s your day in Djerba: the fish auction around 9 am in Houmt Souk, the souks, the fort (closed on Fridays), grilled fish, the murals of Erriadh in the afternoon, then sunset at Sidi Jmour. In the guide: what to change depending on the day you visit.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, your day is all planned"
+ },
+ {
+  "mot": "TWODAYS",
+  "fr": "WEEKEND",
+  "titre": "Two days in Djerba",
+  "pdf": "Visit-Djerba-TWODAYS.pdf",
+  "reponse": "Here are your two days in Djerba: Houmt Souk, the fort and Sidi Mahrez beach on day one, Erriadh, La Ghriba, Djerbahood and the potters of Guellala on day two. If your day 2 is a Saturday, swap them: La Ghriba is closed.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, two days and no stress"
+ },
+ {
+  "mot": "PICTURES",
+  "fr": "PHOTO",
+  "titre": "Ten photos to take in Djerba",
+  "pdf": "Visit-Djerba-PICTURES.pdf",
+  "reponse": "Here are ten photos to take in Djerba, with the right moment: Ajim harbour and Djerbahood in the morning, La Ghriba from 9 am to noon (except Saturdays), the jars of Guellala during the day, the west coast at sunset. Always ask before you photograph someone.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, send us your best photo"
+ },
+ {
+  "mot": "MARKET",
+  "fr": "MARCHE",
+  "titre": "The markets of Djerba",
+  "pdf": "Visit-Djerba-MARKET.pdf",
+  "reponse": "The markets of Djerba: Houmt Souk on Monday and Thursday mornings, Midoun on Friday mornings, and the fish auction every morning around 9 am in Houmt Souk. Arrive around 8 am, with cash. In the guide: what to take home and what to say when you haggle.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, and get there early"
+ },
+ {
+  "mot": "FRIDAY",
+  "fr": "MIDOUN",
+  "titre": "What to do in Midoun",
+  "pdf": "Visit-Djerba-FRIDAY.pdf",
+  "reponse": "Here’s Midoun: the market on Friday mornings, the Fsili oil mill underground (closed on Mondays), the Fadhloun mosque in the morning except Fridays, Djerba Explore and its crocodiles (closed on Mondays), and Sidi Mahrez beach nearby. In the guide: the maps and a day with kids.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, visit Midoun on a Friday if you can"
+ },
+ {
+  "mot": "HERITAGE",
+  "fr": "PATRIMOINE",
+  "titre": "The heritage of Djerba",
+  "pdf": "Visit-Djerba-HERITAGE.pdf",
+  "reponse": "Here’s Djerba’s heritage in two days. Day 1 on foot in Houmt Souk: Saint-Nicolas church, the fort from 1425, the museum. Day 2 by car: La Ghriba, Fadhloun, Sedouikech, Sidi Yati and Sidi Jmour. Avoid Friday and Saturday.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, enjoy your walk among the old stones"
+ },
+ {
+  "mot": "FRIENDS",
+  "fr": "AMIS",
+  "titre": "Five days with friends",
+  "pdf": "Visit-Djerba-FRIENDS.pdf",
+  "reponse": "Here are five days with friends: beach, boat trip, quad or buggy, Djerbahood and sunset, then the South or the market. For the South: not from June to August, and check your government’s official travel advice before you leave.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, now it’s up to you to convince the group"
+ },
+ {
+  "mot": "CRAFTS",
+  "fr": "ARTISAN",
+  "titre": "The craftsmen of Djerba",
+  "pdf": "Visit-Djerba-CRAFTS.pdf",
+  "reponse": "The craftsmen of Djerba: the potters of Guellala in the morning, weaving and baskets in Houmt Souk in the afternoon. Watching is free. To try the wheel, allow 20 dinars an hour, booked ahead. In the guide: the addresses, with maps.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, and bring us back a bowl"
+ },
+ {
+  "mot": "RAIN",
+  "fr": "PLUIE",
+  "titre": "It’s raining, what now?",
+  "pdf": "Visit-Djerba-RAIN.pdf",
+  "reponse": "Your plan B in Djerba: the Djerba Explore museum (closed on Mondays), the heritage museum in Houmt Souk (closed on Fridays), the workshops of Guellala, partly underground, and the lanes of Houmt Souk when it’s windy. In strong wind, the Ajim ferry stops: go via El Kantara.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, your day is saved"
+ },
+ {
+  "mot": "ALONE",
+  "fr": "SOLO",
+  "titre": "Djerba on your own",
+  "pdf": "Visit-Djerba-ALONE.pdf",
+  "reponse": "Here are four days on your own in Djerba: stay in Houmt Souk to do everything on foot, then go to Erriadh (7 minutes by taxi) and Guellala. Give your plan to someone close to you and swim at a beach with lifeguards.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, message us if you have a question while you’re here"
+ },
+ {
+  "mot": "ACTIVE",
+  "fr": "SPORT",
+  "titre": "Djerba on the move",
+  "pdf": "Visit-Djerba-ACTIVE.pdf",
+  "reponse": "Here are five active days: kitesurfing with an instructor, paddleboarding when there’s little wind, horse riding by the water, quad or bike. Check the wind the day before: if it’s blowing out to sea, no paddleboarding. Red flag: nobody in the water.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, and check the wind first"
+ },
+ {
+  "mot": "SLOW",
+  "fr": "CALME",
+  "titre": "Djerba nice and slow",
+  "pdf": "Visit-Djerba-SLOW.pdf",
+  "reponse": "Here are five days with no rush: one visit a day, in the morning. Sidi Mahrez, Houmt Souk, La Ghriba (closed on Saturdays) and Djerbahood, the Guellala museum, a carriage ride. The best time: April, May and October.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, take your time reading it"
+ },
+ {
+  "mot": "STARWARS",
+  "fr": "FILM",
+  "titre": "Star Wars for real",
+  "pdf": "Visit-Djerba-STARWARS.pdf",
+  "reponse": "The Star Wars locations in Tunisia: in Ajim, on the island, the outside of the cantina and Obi-Wan’s house. In Matmata, Hôtel Sidi Driss, Luke’s home. Near Tozeur, the Mos Espa sets. The buildings in Ajim are damaged: look from outside.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, may the Force be with you"
+ },
+ {
+  "mot": "PACKING",
+  "fr": "VALISE",
+  "titre": "Your suitcase for Djerba",
+  "pdf": "Visit-Djerba-PACKING.pdf",
+  "reponse": "Your suitcase by season: jumper and jacket in winter (18 to 19°C), light layers from March to May, hat and sunscreen from June to September (31 to 34°C), swimwear and a jumper in autumn. Power sockets as in France. Check the entry rules for your nationality.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, and leave a little room for the trip home"
+ },
+ {
+  "mot": "RETURN",
+  "fr": "RETOUR",
+  "titre": "Back home in Djerba",
+  "pdf": "Visit-Djerba-RETURN.pdf",
+  "reponse": "Here’s our list for your trip back home: the market with the elders, the fish auction, a menzel to show the children, a potter in Guellala, the rouz jerbi recipe to write down, and ten minutes of memories to record with your grandparents.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, welcome home"
+ },
+ {
+  "mot": "WEATHER",
+  "fr": "SAISON",
+  "titre": "When to go to Djerba",
+  "pdf": "Visit-Djerba-WEATHER.pdf",
+  "reponse": "When to go to Djerba: June, September and October for the sea, April, May and October for visits, October to April for the desert, winter for peace and quiet and the flamingos. In the guide: air and sea temperatures, month by month.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, so when are you coming?"
+ },
+ {
+  "mot": "THREEDAYS",
+  "fr": "TROISJOURS",
+  "titre": "Three days in Djerba",
+  "pdf": "Visit-Djerba-THREEDAYS.pdf",
+  "reponse": "Here are your three days in Djerba. Day 1: the fish auction, the fort and Sidi Mahrez beach. Day 2: La Ghriba before noon, the murals of Erriadh, the potters of Guellala and sunset at Sidi Jmour. Day 3: the sea or Midoun. In the guide: how to change the order depending on your arrival day.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here are your three days, have a great trip"
+ },
+ {
+  "mot": "HOTELS",
+  "fr": "DORMIR",
+  "titre": "Where to stay in Djerba",
+  "pdf": "Visit-Djerba-HOTELS.pdf",
+  "reponse": "Where to stay in Djerba: near Sidi Mahrez for the beach, in Houmt Souk to do everything on foot, in Erriadh for peace and quiet. Remember the tourist tax: 4, 8 or 12 dinars per night and per person from age 12. In the guide: the questions to ask before you pay.\n\nThe full guide is in the PDF. An activity, a table or a desert trip? Contact us here to book",
+  "phrase": "Here you go, to pick the right area for you"
  }
 ]
