@@ -3,13 +3,12 @@
 But : la personne commente le mot du guide et suit le compte. Une seule action demandée par publication.
 
 ## Règles
-- Pour avoir le guide : un seul mot, ou n'importe quel emoji. Jamais une phrase à écrire ni une question à laquelle répondre.
-- Couverture : le mot en très grand, trois emojis en exemple, et trois indices tirés du guide avec leur page. Un vrai nom est flouté : il est lisible dans le guide.
+- Pour avoir le guide : un seul mot, choisi selon le sujet (propriétaire, 28 décembre 2026). Pas d'emoji à commenter. Jamais une phrase à écrire ni une question à laquelle répondre.
+- Couverture : le mot en très grand, et trois indices tirés du guide avec leur page. Un vrai nom est flouté : il est lisible dans le guide.
 - Première image : à qui ça parle, « Guide gratuit », le mot à commenter, « pour nos abonnés », le nombre de pages. On comprend sans faire défiler.
 - Image 2 : une phrase que la personne a déjà dite. Image 3 : une info utile, donnée sans condition. Image 4 : ce qu'il y a dedans. Image 5 : de vraies pages. Image 6 : le mot, en grand.
 - Jamais de fausse urgence, de chiffre non vérifié, ni « like, partage et identifie trois amis ».
 - Le nombre de pages est contrôlé par `conversion.py` : la fabrication s'arrête s'il est faux.
-- « Ou un emoji » se publie seulement quand le programme sait y répondre.
 - Règle du propriétaire (28 décembre 2026) : on fait confiance. Un commentaire reçoit un message privé avec le bouton « C'est fait ✅ » ; au clic, le guide part, sans lire l'abonnement.
 
 ## Une accroche par guide
@@ -58,16 +57,16 @@ Première ligne de légende :
 5. Les vacances en famille, c'est aussi beaucoup de messages « tu as trouvé un truc ? ».
 
 Appel :
-1. Commente FAMILLE ou un emoji 🐊 (choisi)
-2. FAMILLE ou 🏖️, et le guide est pour toi.
-3. Tu le veux ? Un mot : FAMILLE. Ou un emoji.
-4. Un emoji en commentaire, et tu l'as. Gratuit pour nos abonnés.
-5. Pas envie d'écrire ? Mets un 🐊.
+1. Tu veux le guide ? Commente FAMILLE (choisi)
+2. Commente FAMILLE, et le guide est pour toi.
+3. Un mot : FAMILLE. Et tu l'as.
+4. Écris FAMILLE. Gratuit pour nos abonnés.
+5. Le nom flouté t'intrigue ? Commente FAMILLE.
 
 Commentaire à épingler :
-1. FAMILLE ou 🐊, et le guide est pour toi 👇 (choisi)
-2. Un emoji suffit 👇 Gratuit pour nos abonnés.
-3. Le nom flouté est page 13. Mets un 🐊 pour l'avoir 👇
+1. Écris FAMILLE ici, et le guide est pour toi 👇 (choisi)
+2. Un seul mot suffit : FAMILLE 👇 Gratuit pour nos abonnés.
+3. Le nom flouté est page 13. Écris FAMILLE pour l'avoir 👇
 
 Stories :
 1. Sondage : « Tu pars avec des enfants ? » Oui / Pas cette fois. Puis la première image du guide.
