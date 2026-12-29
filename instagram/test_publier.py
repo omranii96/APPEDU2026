@@ -22,6 +22,12 @@ class T_(unittest.TestCase):
         for f in [f"0104S-{n}" for n in range(1, 7)] + ["0104P-1"]: (s.d / f"{f}.jpg").write_bytes(b"x")
         p, = P.annee(T("2026-12-29T12:43"), s.d); s.assertEqual(p["id"], "0104S"); s.assertIn("Djerba en décembre,", p["legende"]); s.assertNotIn("Djerba en janvier,", p["legende"])
         s.assertEqual(P.annee(T("2026-12-30T12:43"), s.d), []); s.assertEqual([p["id"] for p in P.annee(T("2027-01-04T18:50"), s.d)], ["0104P"])
+    def test_participatif(s):   # une publication de 13 h sur cinq, jamais deux le meme jour, aucun guide promis
+        import csv
+        lire = lambda f: list(csv.DictReader((P.ICI / "v3/annee" / f).open(encoding="utf-8"), delimiter=";")); Q = lire("participatif.csv"); D = sorted([r["date"] for r in lire("avances.csv") if r["heure"] == "13:00"] + [r["date"] for r in Q])
+        s.assertEqual(len(D), len(set(D))); s.assertEqual([D[i] for i in (4, 9, 14, 19)], [r["date"] for r in Q])
+        for r in Q:
+            (s.d / f"{r['id']}-1.jpg").write_bytes(b"x"); s.assertEqual([(p["id"], p["format"]) for p in P.annee(T(r["date"] + "T12:43"), s.d)], [(r["id"], "Photo")]); s.assertNotRegex(r["legende"], r"(?i)\bcommentez?\b")
     def test_absente(s):
         (s.d / "0106C-3.jpg").unlink()
         with s.assertRaises(P.Stop): P.annee(T("2027-01-06T19:00"), s.d)

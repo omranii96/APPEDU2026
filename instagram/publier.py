@@ -86,7 +86,7 @@ def annee(now, stock=None, retires=()):
     L = []; av = ICI / "v3/annee/avances.csv"   # avances.csv : publications avancees, leur date d'origine reste vide
     A = {x["id"]: x for x in csv.DictReader(av.read_text("utf-8").splitlines(), delimiter=";")} if av.exists() else {}
     lire_ = lambda f: list(csv.DictReader((ICI / "v3/annee" / f).open(encoding="utf-8-sig"), delimiter=";")) if (ICI / "v3/annee" / f).exists() else []
-    PLUS = [r for f in ("carrousels-photo.csv", "savoir.csv", "motion.csv") for r in lire_(f)]; pris = {r["remplace"] for r in PLUS if r["remplace"] and r["id"] not in A}   # chacun prend la place d'une photo seule, qui revient a sa date si le carrousel est avance
+    PLUS = [r for f in ("carrousels-photo.csv", "savoir.csv", "motion.csv", "participatif.csv") for r in lire_(f)]; pris = {r["remplace"] for r in PLUS if r["remplace"] and r["id"] not in A}   # chacun prend la place d'une photo seule, qui revient a sa date si le carrousel est avance
     for r in [r for r in lire_("calendrier-2027.csv") if r["id"] not in pris] + PLUS:
         o = int(r["date"][5:7]); r = {**r, **A.get(r["id"], {})}; r["legende"] = r["legende"].replace(f"Djerba en {MOIS[o - 1]},", f"Djerba en {MOIS[int(r['date'][5:7]) - 1]},"); t = datetime.fromisoformat(f"{r['date']}T{r['heure']}").replace(tzinfo=TUNIS); limite = timedelta(minutes=90) if r["id"] == "0802P" else RETARD
         if not t - AVANCE <= now < t + limite or r["id"] in retires: continue
