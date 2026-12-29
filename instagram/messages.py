@@ -114,6 +114,7 @@ def veiller(minutes=115, pause=40):
     print("Veille terminée, aucun nouveau message."); return 0
 def montrer(L):
     print(f"{len(L)} message(s) à traiter")
+    if L: print("TON (proprietaire, 29/12/2026) : comme un mec sur Insta, chill et sympa. Court, detendu, un peu d'humour ; jamais lourd ni dragueur, et ne jamais pretendre etre quelqu'un.")
     for M in L:
         print(f"\n== {M[-1]['from'].get('username')}   ID_MESSAGE {M[-1]['id']}")
         for m in M[-8:]: print("  ", m["created_time"][:16], "nous" if m["from"].get("username") == "visitedjerba" else "eux ", "|", m.get("message") or "(sans texte)", "| pièce jointe" if m.get("attachments") else "", "| nous mentionne en story" if "mention" in (m.get("story") or {}) else "| répond à une story" if m.get("story") else "")
