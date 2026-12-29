@@ -126,3 +126,6 @@ Le propriétaire : « AUCUN crédit sur les images, j'ai l'accord pour tout. » 
 - 27/12/2026, 21 h 21, propriétaire : « Abonnés sûrs seulement ». Annule la décision de 21 h 08 : abonnement inconnu, pas de guide. En ligne le 27/12 à 23 h 03, avec son accord.
 - 27/12/2026, 23 h 29, propriétaire : « Valider les cinq ». Publications FAMILLE, ACTIVITES, SOIR, ADOS et BEBE en six images (`MOT-envie`), « Commente MOT ou un emoji ». BEBE le 14/1 et ADOS le 23/1 ; TROISJOURS passe au 3/4 et DORMIR au 6/4. Avant FAMILLE (2/1) : un essai réel de commentaire avec un emoji.
 - 28/12/2026, 0 h 25, propriétaire : « faire confiance toujours ! », « sans vérification ». Annule « Abonnés sûrs seulement » : l'automate invite à s'abonner, puis le guide part au clic « C'est fait », sans lire l'abonnement.
+
+## 29 décembre 2026, 22 h : carte blanche sur la stratégie
+Voir `STRATEGIE.md`. Carrousel de midi arrêté, guides réordonnés selon les vacances et les réservations, essai 21 h du 12 janvier au 31 mars, neuf publications de jours fériés retirées (leurs stories restent), bilan automatique le lundi.
