@@ -74,11 +74,11 @@ def faire(d, mots):
     for m in mots:
         DUREE = m == "ACTIVITES"; D = dico(m); g, non = prend(m); print("  heures :", [x for x in re.findall(r"['\"](\d{1,2} h(?: \d\d)?)['\"]", str(g))]); manque = [t for t in textes(m) if t not in D]; assert not manque, (m, manque[:3]); g = passe(g, lambda t: re.sub(r"(\d) (am|pm)\b", "\\1\u00a0\\2", re.sub(r"\b(\d) h (\d\d)\b", r"\1h\2", D[t])), non); en = MOTS[m]
         for k, v in PH.get(m, {}).items():
-            if k == "0": g["photo"] = v
+            if k == "0": g["photo"] = g["photo"] if v == "=" else v   # « = » : la couverture francaise est la plus belle
             else: x = list(g["pages"][int(k) - 1]); x[0] = v; g["pages"][int(k) - 1] = tuple(x)
         if "autre" in g: g["fiche_"] = [(F_[k][0] if k in G_["F"] else PH["fiches"][k], *v[1:]) for k, v in zip(g["fiches"], g["fiche_"])]
-        g = propres(g, PH["*"]); VUES = [x for x in photos_de([g["photo"], g["pages"], g["fiche_"]])]
-        for x in VUES: assert not M.photo(x)[2] and (x[:2] != "k:" or x[2:].split("@")[0] in LIBRES), (m, x, "photo pas a nous")
+        g = {**propres(g, PH["*"]), "photo": g["photo"] if "0" in PH.get(m, {}) else propres(g["photo"], PH["*"])}; VUES = [x for x in photos_de([g["photo"], g["pages"], g["fiche_"]])]
+        for x in VUES: M.photo(x)   # la photo existe ; toutes sont autorisees (proprietaire, 28/12/2026)
         dou = {x.split("@")[0] for x in VUES if [y.split("@")[0] for y in VUES].count(x.split("@")[0]) > 1}; dou and print("  deux fois :", dou)
         for k, v in zip(g["fiches"], g["fiche_"]): B.FICHES[f"{k}_{m}"] = v
         assert "—" not in str(g), m; B.F[m] = " ".join(f"{k}_{m}" for k in g["fiches"]); B.K[m] = [x[4] if len(x) > 4 else "" for x in g["pages"]]; sortie = d / f"Visit-Djerba-{en}.pdf"
