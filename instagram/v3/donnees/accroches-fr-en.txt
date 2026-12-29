@@ -1,0 +1,201 @@
+# n|famille|accroche FR|hook EN|règle
+1|Photo en commentaire|Balance ta plus belle photo de Djerba en commentaire.|Drop your best Djerba photo in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+2|Photo en commentaire|On veut voir vos plus beaux couchers de soleil à Djerba en commentaire !|Show us your best Djerba sunsets in the comments!|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+3|Photo en commentaire|Ton plus beau lever de soleil ? Mets la photo en commentaire.|Your best sunrise? Put the photo in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+4|Photo en commentaire|Ta plage préférée à Djerba en photo, en commentaire.|Your favourite beach in Djerba: one photo, in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+5|Photo en commentaire|Ta plus belle photo de Djerbahood en commentaire.|Your best Djerbahood photo, in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+6|Photo en commentaire|Montre-nous Houmt Souk à travers tes yeux, en commentaire.|Show us Houmt Souk through your eyes, in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+7|Photo en commentaire|T’as une photo de Djerba qui date de plus de 10 ans ? Mets-la en commentaire !|Got a Djerba photo that's over 10 years old? Put it in the comments!|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+8|Photo en commentaire|Une photo de ton village en commentaire.|A photo of your village, in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+9|Photo en commentaire|Montre-nous Djerba en hiver, en photo, en commentaire.|Show us Djerba in winter: a photo in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+10|Photo en commentaire|Ton meilleur souvenir de vacances à Djerba, en photo, en commentaire.|Your best holiday memory in Djerba: one photo, in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+11|Photo en commentaire|Une photo qui te donne envie de rentrer à Djerba, en commentaire.|A photo that makes you want to come back to Djerba, in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+12|Photo en commentaire|Ton plat djerbien préféré en photo, en commentaire.|Your favourite Djerban dish: a photo in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+13|Photo en commentaire|Ta plus belle vue sur la mer en commentaire.|Your best sea view, in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+14|Photo en commentaire|Une photo d’un coin méconnu de Djerba en commentaire.|A photo of a lesser-known corner of Djerba, in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+15|Photo en commentaire|La dernière photo de Djerba dans ton téléphone, en commentaire !|The last Djerba photo on your phone, in the comments!|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+16|Photo en commentaire|Djerba sans filtre : balance ta photo en commentaire.|Djerba, no filter: drop your photo in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+17|Photo en commentaire|Une photo de ton premier voyage à Djerba en commentaire.|A photo from your very first trip to Djerba, in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+18|Photo en commentaire|T’es à Djerba là ? Montre-nous où t’es en photo, en commentaire.|In Djerba right now? Show us where: a photo in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+19|Photo en commentaire|Ta plus belle photo de l’île aux flamants roses en commentaire.|Your best Flamingo Island photo, in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+20|Photo en commentaire|Si tu pouvais garder qu’une seule photo de Djerba, mets-la en commentaire.|If you could keep only one Djerba photo, put it in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+21|Photo en commentaire|Une photo de Djerba qui te rappelle ton enfance, en commentaire.|A Djerba photo that takes you back to childhood, in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+22|Photo en commentaire|Ta plus belle photo de Djerba depuis l’avion, en commentaire.|Your best view of Djerba from the plane, in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+23|Photo en commentaire|Une photo de Djerba sous la pluie en commentaire.|A photo of Djerba in the rain, in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+24|Photo en commentaire|Djerba by night : vos plus belles photos en commentaire.|Djerba by night: your best photos in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+25|Photo en commentaire|Ta photo préférée de Guellala en commentaire.|Your favourite Guellala photo, in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+26|Photo en commentaire|Une photo de Djerba que t’as jamais publiée, en commentaire.|A Djerba photo you've never posted, in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+27|Photo en commentaire|Montre-nous ton petit coin de paradis à Djerba en commentaire.|Show us your own little paradise in Djerba, in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+28|Photo en commentaire|Ta photo de Djerba la plus drôle, en commentaire.|Your funniest Djerba photo, in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+29|Photo en commentaire|Une photo de la Djerba d’avant, en commentaire.|A photo of the Djerba of years ago, in the comments.|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+30|Photo en commentaire|La photo parfaite pour donner envie de venir à Djerba ? En commentaire !|The perfect photo to make someone visit Djerba? In the comments!|Publication qui accepte les photos en commentaire. N'envoie aucun guide.
+31|Conseils et adresses|Un endroit à conseiller à quelqu’un qui vient à Djerba pour la première fois ?|One place you'd recommend to a first-timer in Djerba?|
+32|Conseils et adresses|Un mot pour quelqu’un qui découvre Djerba pour la première fois ?|One word for someone discovering Djerba for the first time?|
+33|Conseils et adresses|Tu viens à Djerba pour la première fois, tu vas où direct ?|First time in Djerba: where do you head first?|
+34|Conseils et adresses|Une erreur à éviter quand on vient à Djerba ?|One mistake to avoid when you come to Djerba?|
+35|Conseils et adresses|T’as une seule journée à Djerba, tu fais quoi ?|One single day in Djerba. What do you do?|
+36|Conseils et adresses|C’est quoi LE spot à ne pas louper ?|What's THE spot nobody should miss?|
+37|Conseils et adresses|Quel endroit mérite d’être un peu plus connu ?|Which place deserves to be better known?|
+38|Conseils et adresses|Tu m’emmènes manger où à Djerba ?|Where are you taking me to eat in Djerba?|
+39|Conseils et adresses|Ton resto préféré sur l’île ? On veut les vraies bonnes adresses.|Your favourite restaurant on the island? We want the real ones.|
+40|Conseils et adresses|Un plat à goûter absolument avant de quitter Djerba ?|One dish to try before leaving Djerba?|
+41|Conseils et adresses|La meilleure adresse pour prendre le petit-déj ?|The best place for breakfast?|
+42|Conseils et adresses|Où boire un café tranquille à Djerba ?|Where do you go for a quiet coffee in Djerba?|
+43|Conseils et adresses|Un endroit sympa pour voir le coucher de soleil ?|A nice spot to watch the sunset?|
+44|Conseils et adresses|Tu conseilles quelle plage à quelqu’un qui vient avec des enfants ?|Which beach would you pick for someone with kids?|
+45|Conseils et adresses|La meilleure sortie à faire en famille, selon toi ?|The best family outing, in your opinion?|
+46|Conseils et adresses|Un truc à faire à Djerba qu’on ne pense pas forcément à faire ?|Something to do in Djerba that people don't think of?|
+47|Conseils et adresses|Quel endroit tu pourrais visiter 100 fois sans t’en lasser ?|Which place could you visit 100 times without getting bored?|
+48|Conseils et adresses|Une activité que t’as testée et que tu referais direct ?|An activity you tried and would do again right away?|
+49|Conseils et adresses|Ton meilleur plan pour passer une journée à Djerba ?|Your best plan for a full day in Djerba?|
+50|Conseils et adresses|Où tu vas quand t’as besoin de décompresser ?|Where do you go when you need to unwind?|
+51|Conseils et adresses|Un endroit pour passer une belle soirée à deux ?|A place for a lovely evening for two?|
+52|Conseils et adresses|T’as de la famille qui vient à Djerba, tu l’emmènes où ?|Family is visiting Djerba. Where do you take them?|
+53|Conseils et adresses|Un souvenir à ramener de Djerba, tu choisirais quoi ?|One souvenir to bring back from Djerba: what do you choose?|
+54|Conseils et adresses|Si tu devais choisir un seul village à visiter ?|If you could visit only one village?|
+55|Conseils et adresses|Un endroit à découvrir en dehors de la zone touristique ?|A place to discover outside the hotel area?|
+56|Djerbiens et diaspora|T’es Djerbien mais tu vis où actuellement ?|From Djerba but living elsewhere? Where are you now?|
+57|Djerbiens et diaspora|Ça fait combien de temps que t’es pas rentré à Djerba ?|How long has it been since you were last home in Djerba?|
+58|Djerbiens et diaspora|Les Djerbiens à l’étranger, c’est quoi qui vous manque le plus ?|Djerbans abroad: what do you miss most?|
+59|Djerbiens et diaspora|T’arrives à Djerba, tu fais quoi en premier ?|You land in Djerba. What's the first thing you do?|
+60|Djerbiens et diaspora|Les Djerbiens, c’est quoi un truc qu’on est les seuls à comprendre ?|Djerbans, what's something only we understand?|
+61|Djerbiens et diaspora|Djerba en un mot, ça donne quoi ?|Djerba in one word?|
+62|Djerbiens et diaspora|T’as grandi dans quel coin de Djerba ?|Which part of Djerba did you grow up in?|
+63|Djerbiens et diaspora|C’est quoi ton meilleur souvenir d’enfance à Djerba ?|What's your best childhood memory in Djerba?|
+64|Djerbiens et diaspora|Quel endroit te rappelle direct ton enfance ?|Which place takes you straight back to childhood?|
+65|Djerbiens et diaspora|Quel plat te manque le plus quand tu quittes l’île ?|Which dish do you miss most when you leave the island?|
+66|Djerbiens et diaspora|Un mot djerbien que tu utilises même à l’étranger ?|A Djerban word you still use abroad?|
+67|Djerbiens et diaspora|Quelle expression trahit ton village à tous les coups ?|Which expression would give your village away?|
+68|Djerbiens et diaspora|Les Djerbiens, vous rentrez quand ?|Djerbans, when are you coming home?|
+69|Djerbiens et diaspora|C’est quoi le truc qui te fait vraiment sentir chez toi à Djerba ?|What really makes you feel at home in Djerba?|
+70|Djerbiens et diaspora|Quel endroit a le plus changé depuis ton enfance ?|Which place has changed the most since you were a kid?|
+71|Djerbiens et diaspora|Quelle tradition djerbienne tu voudrais transmettre à tes enfants ?|Which Djerban tradition would you pass on to your children?|
+72|Djerbiens et diaspora|C’était comment Djerba quand t’étais petit ?|What was Djerba like when you were little?|
+73|Djerbiens et diaspora|Quel bruit te fait penser direct à Djerba ?|Which sound makes you think of Djerba straight away?|
+74|Djerbiens et diaspora|Quelle odeur te rappelle Djerba ?|Which smell reminds you of Djerba?|
+75|Djerbiens et diaspora|Un truc que tu fais à chaque fois que tu rentres ?|Something you do every single time you come home?|
+76|Djerbiens et diaspora|Qu’est-ce qui te rend fier d’être Djerbien ?|What makes you proud to be from Djerba?|
+77|Djerbiens et diaspora|Tu viens à Djerba depuis combien d’années ?|How many years have you been coming to Djerba?|
+78|Djerbiens et diaspora|C’est en quelle année que t’as découvert l’île ?|What year did you first discover the island?|
+79|Djerbiens et diaspora|T’as rencontré quelqu’un d’important pour toi à Djerba ?|Did you meet someone important to you in Djerba?|
+80|Djerbiens et diaspora|D’où vous nous suivez aujourd’hui ? 🌍|Where are you following us from today? 🌍|
+81|Votre avis|Il manque quoi à Djerba, en vrai ?|Honestly, what is Djerba missing?|
+82|Votre avis|On en parle des poubelles à Djerba ?|Can we talk about the rubbish in Djerba?|Sujet sensible : poser la question sans prendre parti, répondre calmement.
+83|Votre avis|Franchement, vous en pensez quoi de la propreté de l’île ?|Honestly, how clean do you find the island?|Sujet sensible : poser la question sans prendre parti, répondre calmement.
+84|Votre avis|Si tu pouvais changer une seule chose à Djerba, ce serait quoi ?|If you could change just one thing in Djerba, what would it be?|
+85|Votre avis|Djerba en 2027, vous aimeriez voir quoi de nouveau ?|Djerba in 2027: what would you like to see?|Sujet sensible : poser la question sans prendre parti, répondre calmement.
+86|Votre avis|Il manque quoi pour les enfants à Djerba ?|What's missing for kids in Djerba?|
+87|Votre avis|Pourquoi pas plus d’activités en hiver à Djerba ?|Why aren't there more winter activities in Djerba?|
+88|Votre avis|T’aimerais voir quelle nouvelle activité arriver sur l’île ?|Which new activity would you like to see on the island?|
+89|Votre avis|La circulation à Djerba, on en pense quoi ?|Traffic in Djerba: what do you think?|Sujet sensible : poser la question sans prendre parti, répondre calmement.
+90|Votre avis|Les taxis à Djerba, vous en êtes contents ?|Taxis in Djerba: happy with them?|Sujet sensible : poser la question sans prendre parti, répondre calmement.
+91|Votre avis|Les plages à Djerba, il faudrait améliorer quoi selon vous ?|Djerba's beaches: what should be improved?|
+92|Votre avis|Djerba est-elle assez accessible sans voiture ?|Is Djerba easy enough without a car?|
+93|Votre avis|Les vols vers Djerba, il manque quelles destinations ?|Flights to Djerba: which destinations are missing?|
+94|Votre avis|Qu’est-ce qu’on devrait absolument préserver à Djerba ?|What should we absolutely preserve in Djerba?|
+95|Votre avis|Y a-t-il assez d’endroits pour sortir le soir ?|Are there enough places to go out at night?|
+96|Votre avis|Il manque quoi à Houmt Souk ?|What's missing in Houmt Souk?|
+97|Votre avis|Qu’est-ce qui pourrait rendre Djerba encore plus sympa ?|What would make Djerba even nicer?|
+98|Votre avis|Djerba et le tourisme, ça a changé comment selon vous ?|Djerba and tourism: how has it changed, in your view?|
+99|Votre avis|Qu’est-ce que vous aimeriez voir plus souvent sur notre page ?|What would you like to see more often on our page?|
+100|Votre avis|Quel guide vous aiderait vraiment pour votre prochain séjour ?|Which guide would really help with your next stay?|
+101|Vote|Djerba en été ou en hiver ?|Djerba in summer or in winter?|Résultat du vote en story le lendemain.
+102|Vote|Juillet ou septembre ?|July or September?|Résultat du vote en story le lendemain.
+103|Vote|Plage le matin ou coucher de soleil ?|Beach in the morning, or sunset?|Résultat du vote en story le lendemain.
+104|Vote|Hôtel ou dar djerbien ?|Hotel or traditional Djerban house?|Résultat du vote en story le lendemain.
+105|Vote|Houmt Souk ou Midoun ?|Houmt Souk or Midoun?|Résultat du vote en story le lendemain.
+106|Vote|Mer ou désert ?|Sea or desert?|Résultat du vote en story le lendemain.
+107|Vote|Erriadh ou Guellala ?|Erriadh or Guellala?|Résultat du vote en story le lendemain.
+108|Vote|Petit-déj tunisien ou brunch ?|Tunisian breakfast or brunch?|Résultat du vote en story le lendemain.
+109|Vote|Couscous ou poisson grillé ?|Couscous or grilled fish?|Résultat du vote en story le lendemain.
+110|Vote|Balade à cheval ou sortie en bateau ?|Horse ride or boat trip?|Résultat du vote en story le lendemain.
+111|Vote|Une journée à la plage ou une journée à visiter l’île ?|A day at the beach or a day exploring the island?|Résultat du vote en story le lendemain.
+112|Vote|Plage tranquille ou plage avec de l’ambiance ?|A quiet beach or a lively one?|Résultat du vote en story le lendemain.
+113|Vote|Djerba en famille ou entre amis ?|Djerba with family or with friends?|Résultat du vote en story le lendemain.
+114|Vote|Une semaine ou deux semaines à Djerba ?|One week or two weeks in Djerba?|Résultat du vote en story le lendemain.
+115|Vote|Vacances à l’hôtel ou en villa ?|Holidays in a hotel or in a villa?|Résultat du vote en story le lendemain.
+116|Vote|Tu préfères découvrir un nouveau resto ou retourner à ton préféré ?|Try a new restaurant or go back to your favourite?|Résultat du vote en story le lendemain.
+117|Vote|Un coucher de soleil à deux ou entre amis ?|Sunset for two, or with friends?|Résultat du vote en story le lendemain.
+118|Vote|Djerbahood le matin ou en fin de journée ?|Djerbahood in the morning or late in the day?|Résultat du vote en story le lendemain.
+119|Vote|Une journée à Tataouine ou un week-end dans le désert ?|A day in Tataouine or a weekend in the desert?|Résultat du vote en story le lendemain.
+120|Vote|Tu choisis quoi pour notre prochaine vidéo : Ajim ou Guellala ?|You choose our next video: Ajim or Guellala?|La vidéo choisie doit vraiment être faite.
+121|Guide enfants et famille|Y a rien à faire pour les enfants à Djerba ? Ah bon ? 👀|Nothing for kids to do in Djerba? Oh really? 👀|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+122|Guide enfants et famille|Djerba avec des enfants, c’est juste piscine et plage ? Pas vraiment.|Djerba with kids is just pool and beach? Not quite.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+123|Guide enfants et famille|Vous savez pas quoi faire avec les enfants à Djerba ? On a recensé X activités et X endroits à découvrir !|No idea what to do with the kids in Djerba? We counted X activities and X places!|Remplacer X par le nombre compté dans le guide. Pas de nombre, pas de publication.
+124|Guide enfants et famille|T’as des enfants et tu pars à Djerba ? Garde ce guide.|Got kids and heading to Djerba? Save this guide.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+125|Guide enfants et famille|Djerba avec un enfant de 3 ans, 6 ans ou 12 ans : on fait quoi ?|Djerba with a 3, 6 or 12-year-old: what do you do?|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+126|Guide enfants et famille|Les enfants s’ennuient pendant les vacances ? On a quelques idées.|Kids getting bored on holiday? We have a few ideas.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+127|Guide enfants et famille|X sorties à faire avec les enfants en dehors de l’hôtel.|X outings with the kids, outside the hotel.|Remplacer X par le nombre compté dans le guide. Pas de nombre, pas de publication.
+128|Guide enfants et famille|Il pleut, les enfants s’ennuient… on fait quoi ?|It's raining and the kids are bored… now what?|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+129|Guide enfants et famille|Tu viens à Djerba avec un bébé ? On a pensé à toi aussi.|Coming to Djerba with a baby? We thought of you too.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+130|Guide enfants et famille|Une semaine à Djerba avec les enfants, ça ressemble à quoi ?|A week in Djerba with kids: what does it look like?|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+131|Guide enfants et famille|T’en as marre de faire les mêmes sorties avec les enfants ?|Tired of the same outings with the kids?|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+132|Guide enfants et famille|Djerba avec des ados, on fait quoi ?|Djerba with teenagers: what do you do?|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+133|Guide enfants et famille|Les parents, vous connaissez ces endroits à Djerba ?|Parents, do you know these places in Djerba?|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+134|Guide enfants et famille|X idées pour occuper les enfants à Djerba.|X ideas to keep kids busy in Djerba.|Remplacer X par le nombre compté dans le guide. Pas de nombre, pas de publication.
+135|Guide enfants et famille|Si t’avais ce guide avant de venir à Djerba…|If only you'd had this guide before coming to Djerba…|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+136|Guide activités et visites|Tu penses avoir fait le tour de Djerba ? Regarde ça.|Think you've seen all of Djerba? Look at this.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+137|Guide activités et visites|Tu fais toujours les mêmes activités à Djerba ?|Always doing the same activities in Djerba?|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+138|Guide activités et visites|Djerba, c’est pas juste le quad et le jet-ski.|Djerba isn't just quad bikes and jet skis.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+139|Guide activités et visites|X activités à faire à Djerba. T’en as fait combien ?|X things to do in Djerba. How many have you done?|Remplacer X par le nombre compté dans le guide. Pas de nombre, pas de publication.
+140|Guide activités et visites|T’es à Djerba pour une semaine ? Voilà de quoi remplir tes vacances.|In Djerba for a week? Here's how to fill it.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+141|Guide activités et visites|Une journée à faire le tour de l’île, ça te dit ?|A day going all around the island: tempted?|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+142|Guide activités et visites|Tu connais vraiment Djerba ? On parie que tu connais pas tous ces endroits.|Do you really know Djerba? Bet you don't know all these places.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+143|Guide activités et visites|X excursions au départ de Djerba. Tu choisirais laquelle ?|X day trips from Djerba. Which one would you pick?|Remplacer X par le nombre compté dans le guide. Pas de nombre, pas de publication.
+144|Guide activités et visites|Tu viens à Djerba sans voiture ? Pas de souci.|Coming to Djerba without a car? No problem.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+145|Guide activités et visites|Djerba en hiver, y a quoi à faire ?|Djerba in winter: what is there to do?|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+146|Guide activités et visites|T’as seulement 48h à Djerba ? Voilà nos idées.|Only 48 hours in Djerba? Here are our ideas.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+147|Guide activités et visites|T’as 3 heures avant ton vol ? On fait quoi ?|3 hours before your flight? What do you do?|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+148|Guide activités et visites|Tu veux sortir de la zone touristique ? Garde ça.|Want to get out of the hotel area? Save this.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+149|Guide activités et visites|Les endroits à voir à Djerba au moins une fois.|Places to see in Djerba at least once.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+150|Guide activités et visites|Si tu viens à Djerba pour la première fois, regarde ça avant de partir.|First time in Djerba? Look at this before you go.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+151|Guide activités et visites|Djerbahood, t’as vraiment tout vu ?|Djerbahood: have you really seen it all?|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+152|Guide activités et visites|Djerba quand il pleut, ça donne quoi ?|Djerba when it rains: what's it like?|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+153|Guide activités et visites|T’as envie de voir le désert depuis Djerba ? On t’explique.|Fancy seeing the desert from Djerba? Here's how it works.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+154|Guide activités et visites|Tu pensais que Djerba se résumait à la plage ?|You thought Djerba was only about the beach?|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+155|Guide activités et visites|X coins de l’île à découvrir lors de ton prochain séjour.|X corners of the island to discover on your next stay.|Remplacer X par le nombre compté dans le guide. Pas de nombre, pas de publication.
+156|Guide restos, soir, budget|Tu manges toujours à l’hôtel ? On t’a préparé quelques adresses.|Always eating at the hotel? We have a few places for you.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+157|Guide restos, soir, budget|Tu sais pas où manger ce soir à Djerba ?|Don't know where to eat tonight in Djerba?|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+158|Guide restos, soir, budget|Tu cherches les bonnes adresses où manger djerbien ?|Looking for the right places to eat Djerban food?|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+159|Guide restos, soir, budget|X endroits où sortir le soir à Djerba.|X places to go out at night in Djerba.|Remplacer X par le nombre compté dans le guide. Pas de nombre, pas de publication.
+160|Guide restos, soir, budget|Djerba après 18h, on fait quoi ?|Djerba after 6 pm: what do you do?|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+161|Guide restos, soir, budget|Pas envie de boîte de nuit ? Y a d’autres plans.|Not in the mood for a nightclub? There are other plans.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+162|Guide restos, soir, budget|Un dîner en amoureux à Djerba ? On a des idées.|A romantic dinner in Djerba? We have ideas.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+163|Guide restos, soir, budget|T’es en vacances entre potes ? Garde ce guide.|On holiday with friends? Save this guide.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+164|Guide restos, soir, budget|Djerba à petits prix, c’est possible ?|Djerba on a small budget: possible?|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+165|Guide restos, soir, budget|Tu veux profiter de Djerba sans exploser ton budget ?|Want to enjoy Djerba without blowing your budget?|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+166|Guide restos, soir, budget|En couple à Djerba, il y a quoi à faire à part la plage ?|A couple in Djerba: what is there besides the beach?|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+167|Guide restos, soir, budget|Tu pars solo à Djerba ? Ce guide est pour toi.|Going to Djerba solo? This guide is for you.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+168|Guide restos, soir, budget|Tu viens pendant Ramadan ? Voilà ce qu’il faut savoir.|Coming during Ramadan? Here's what to know.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+169|Guide restos, soir, budget|On a regroupé les infos dont t’as besoin avant de venir à Djerba.|Everything you need before coming to Djerba, in one place.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+170|Guide restos, soir, budget|Tout ce qu’on aimerait savoir avant des vacances à Djerba.|Everything you'd want to know before a holiday in Djerba.|Finir par : « Dis-nous en commentaire, on t'envoie le guide. »
+171|Jeux et quiz|Les vrais Djerbiens vont reconnaître cet endroit direct.|True Djerbans will recognise this place straight away.|Donner la réponse le soir.
+172|Jeux et quiz|C’est où à Djerba ? 👀|Where in Djerba is this? 👀|Donner la réponse le soir.
+173|Jeux et quiz|Tu reconnais ce lieu juste avec cette photo ?|Can you recognise this place from just one photo?|Donner la réponse le soir.
+174|Jeux et quiz|Sans tricher : c’est quel village ?|No cheating: which village is it?|Donner la réponse le soir.
+175|Jeux et quiz|Ça, c’est Djerba ou pas ?|Is this Djerba or not?|Donner la réponse le soir.
+176|Jeux et quiz|Ça se trouve où sur l’île ?|Where on the island is this?|Donner la réponse le soir.
+177|Jeux et quiz|Tu reconnais ce lieu à son bruit ?|Can you recognise this place by its sound?|Donner la réponse le soir.
+178|Jeux et quiz|Ce mot, vous le dites comment à Djerba ?|How do you say this word in Djerba?|Donner la réponse le soir.
+179|Jeux et quiz|À ton avis, cette photo date de quelle année ?|What year do you think this photo was taken?|Donner la réponse le soir.
+180|Jeux et quiz|Tu connais le nom de ce plat ?|Do you know the name of this dish?|Donner la réponse le soir.
+181|Jeux et quiz|Qui sait à quoi servait cet objet ?|Who knows what this object was used for?|Donner la réponse le soir.
+182|Jeux et quiz|T’as reconnu cet endroit en combien de secondes ?|How many seconds did it take you to recognise this place?|Donner la réponse le soir.
+183|Jeux et quiz|Vrai ou faux ? On te donne la réponse ce soir.|True or false? Answer tonight.|Donner la réponse le soir.
+184|Jeux et quiz|Combien d’endroits de cette vidéo tu reconnais ?|How many places in this video do you recognise?|Donner la réponse le soir.
+185|Jeux et quiz|On est où ? Petite indication : c’est à Djerba.|Where are we? Little hint: it's in Djerba.|Donner la réponse le soir.
+186|Jeux et quiz|Quel détail a changé entre ces deux photos ?|Which detail changed between these two photos?|Donner la réponse le soir.
+187|Jeux et quiz|On note cette plage sur 10 ?|How would you rate this beach out of 10?|Donner la réponse le soir.
+188|Jeux et quiz|Quelqu’un connaît l’histoire de cet endroit ?|Does anyone know the story of this place?|Donner la réponse le soir.
+189|Jeux et quiz|Tu penses connaître Djerba par cœur ? Petit quiz.|Think you know Djerba by heart? Quick quiz.|Donner la réponse le soir.
+190|Jeux et quiz|Quelle photo tu préfères : 1, 2 ou 3 ?|Which photo do you prefer: 1, 2 or 3?|Donner la réponse le soir.
+191|Quotidien|T’avais prévu quoi à Djerba ce week-end ?|What are your plans in Djerba this weekend?|
+192|Quotidien|Vous sortez où ce soir ?|Where are you going out tonight?|
+193|Quotidien|Qui est à Djerba en ce moment ?|Who's in Djerba right now?|
+194|Quotidien|Y a du monde au souk aujourd’hui ?|Is the souk busy today?|
+195|Quotidien|Il fait quel temps dans ton coin de Djerba ?|What's the weather like in your corner of Djerba?|
+196|Quotidien|On fait quoi demain sur l’île ?|What are we doing on the island tomorrow?|
+197|Quotidien|Vous avez testé cette nouvelle adresse ?|Have you tried this new place?|
+198|Quotidien|Un événement à Djerba qu’on ne devrait pas louper cette semaine ?|An event in Djerba we shouldn't miss this week?|
+199|Quotidien|C’est quoi ton programme idéal pour dimanche ?|What's your ideal Sunday?|
+200|Quotidien|On prépare le prochain guide ensemble ? Dis-nous ce qui t’intéresse.|Shall we prepare the next guide together? Tell us what you'd like.|
