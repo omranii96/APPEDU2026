@@ -19,15 +19,21 @@ N, I, J, R = Y.N, Y.I, Y.J, Y.R; H = 1350
 FIT = """<script>document.fonts.ready.then(()=>{for(const d of document.querySelectorAll('[data-h]')){let z=+d.dataset.z;const w=+(d.dataset.w||0);const trop=()=>d.scrollHeight>+d.dataset.h||(w&&[...d.querySelectorAll('.k,.g'),d].some(x=>x.scrollWidth>w));d.style.fontSize=z+'px';while(trop()&&z>+d.dataset.m)d.style.fontSize=(--z)+'px';if(trop())document.body.style.background=document.body.firstElementChild.style.background='#f0f'}})</script>"""
 def fit(corps, st, h, z, m, w=0): return f'<div class=a style="{st}" data-h={h} data-z={z} data-m={m} data-w={w}>{corps}</div>'
 def page(c, fond): return Y.page(c + FIT, fond, H)
-def titre(a, b, st, h, w, z, c1, c2, plume=R):
+def titre(a, b, st, h, w, z, c1, c2, plume=R, suite=""):
     a = f'<div class=g style="font-size:.66em;color:{c1}">{Y.virgule(e(a), plume, z * .66)}</div>'
-    return fit(a + f'<div class=k style="font-size:1em;color:{c2};margin-top:8px;white-space:normal;line-height:.98;text-wrap:balance">{e(b)}</div>', st + f";width:{w}px", h, z, 44, w)
+    return fit(a + f'<div class=k style="font-size:1em;color:{c2};margin-top:8px;white-space:normal;line-height:.98;text-wrap:balance">{e(b)}</div>' + suite, st + f";width:{w}px", h, z, 44, w)
 def voile(h, k=.8): return f'<div class=a style="left:0;right:0;top:0;height:{h}px;background:linear-gradient({N}{round(k*255):02X},{N}{round(k*.85*255):02X} 55%,{N}00)"></div>'
+def anglais(mot):
+    """(titre anglais, mot anglais) du guide en ligne, sinon rien : jamais un mot qui ne declenche aucun envoi."""
+    if mot == "ZERO": return None   # guide anglais NOCOST pas encore en ligne
+    return next(((x["titre"], x["mot"]) for x in json.loads((ICI / "guides-en.json").read_text("utf-8")) if x["fr"] == mot), None)
+DRAPEAU = f'<img src="file://{ICI.parent / "charte-v2/drapeaux/gb.svg"}" style="height:.82em;border-radius:4px;vertical-align:-.08em;margin-right:.45em">'
 def couverture(M, g, appel):
     f, p, c = M.photo(g["photo"]); a, b = g["titre"].split(" / ")
     bas = (f'<div style="font-size:40px;font-weight:600">Commente</div><div class=k style="font-size:92px;margin-top:2px">{g["mot"]}</div><div style="font-size:34px;font-weight:600;margin-top:12px">et on t’envoie le guide en PDF</div>' if appel else f'<div style="font-size:46px;font-weight:700;line-height:1.2;width:720px">{e(g["sous"])}</div><div style="font-size:32px;font-weight:600;margin-top:10px">Garde ce guide pour ton voyage</div>')
-    h = 290 if appel else 190
-    return page(Y.photo(f, p, f"left:0;right:0;top:0;height:{H-h+10}px") + voile(620) + titre(a, b, "left:64px;top:70px", 330, 940, 132, I, J) + (Y.bloc(e(g["sous"]), f"left:68px;top:420px;color:{I};font-size:42px;font-weight:700;text-shadow:0 0 18px {N},0 0 6px {N}") if appel else "")
+    en = anglais(g["mot"]) if appel else None; h = 350 if en else 290 if appel else 190
+    if en: bas += f'<div style="font-size:34px;font-weight:600;margin-top:14px;white-space:nowrap">{DRAPEAU}Comment <b style="font-weight:800">{en[1]}</b> for the English guide</div>'
+    return page(Y.photo(f, p, f"left:0;right:0;top:0;height:{H-h+10}px") + voile(700 if en else 620) + titre(a, b, "left:64px;top:70px", 330 + 130 * bool(en), 940, 132, I, J, suite=f'<div style="font-size:44px;font-weight:700;line-height:1.2;color:{I};margin:26px 0 0 4px;text-shadow:0 0 18px {N}">{e(g["sous"])}</div><div style="font-size:37px;font-weight:500;line-height:1.2;color:{I};margin:8px 0 0 4px;text-shadow:0 0 18px {N}">{e(en[0])}</div>' if en else "") + (Y.bloc(e(g["sous"]), f"left:68px;top:420px;color:{I};font-size:42px;font-weight:700;text-shadow:0 0 18px {N},0 0 6px {N};width:944px;line-height:1.25") if appel and not en else "")
         + Y.bloc(bas, f"left:0;right:0;bottom:0;height:{h}px;background:{J};color:{N};padding:34px 64px 0") + Y.logo(f"right:56px;bottom:{(h-150)//2}px", 122, False) + credit(c), N)
 def credit(c): return ""   # regle du proprietaire, 27/12/2026 : aucun credit sur les images
 def etape(M, g, x, i, n, conseil="", haut=0):
@@ -45,7 +51,7 @@ def appel(M, g):
     k = fit(k, "left:0;right:0;top:0", 610, 40, 32)
     z = min(210, int(930 / (.80 * len(g["mot"]))))
     return page(Y.bloc(f'<div class=g style="font-size:84px">{"Commente"}</div><div class=k style="font-size:{z}px;margin-top:4px">{g["mot"]}</div>', f"left:64px;top:90px;color:{N}") + Y.bloc("On t’envoie le guide en PDF, en message :", f"left:64px;top:450px;color:{N};font-size:38px;font-weight:700") + Y.bloc(k, f"left:64px;right:64px;top:520px;height:620px;color:{N}")
-        + Y.bloc("Rien reçu ? Regarde dans tes demandes de messages.", f"left:64px;bottom:72px;color:{N};font-size:33px;font-weight:600;width:760px") + Y.logo("right:60px;bottom:64px", 130, False), J)
+        + Y.bloc("Rien reçu ? Regarde dans tes demandes de messages." + (f'<div style="margin-top:14px;white-space:nowrap">{DRAPEAU}Comment {anglais(g["mot"])[1]} for the English guide</div>' if anglais(g["mot"]) else ""), f"left:64px;bottom:{44 if anglais(g['mot']) else 72}px;color:{N};font-size:33px;font-weight:600;width:760px") + Y.logo("right:60px;bottom:64px", 130, False), J)
 def apercu(g, n):
     k = "".join(f'<div style="display:flex;gap:28px;align-items:baseline;border-top:2px solid {N}2E;padding:.5em 0"><b class=k style="font-size:1.5em;width:1.6em;color:#B23A2B">{i}</b><span style="font-weight:700;line-height:1.25">{e(ligne(a, b)[0])}<span style="font-weight:500">{e(ligne(a, b)[1])}</span></span></div>' for i, a, b in n)
     return page(titre("Ton guide,", "Dans l’ordre", "left:64px;top:84px", 230, 760, 104, N, N, "#D9503F") + Y.logo("right:60px;top:92px", 130, False) + Y.bloc(e(g["sous"]), f"left:66px;top:318px;color:{N};font-size:38px;font-weight:600") + fit(k, "left:64px;right:64px;top:400px", 850, 42, 28), I)
