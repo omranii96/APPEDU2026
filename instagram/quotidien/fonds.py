@@ -11,15 +11,15 @@ P = {
  "vols-tunis": "tunis-07 carthage-04 tunis-08",
  "meteo": "lagune-et-ras-rmel-03 dromadaires-01 catamaran-02 lagune-et-ras-rmel-01 barques-et-peche-22 bateau-pirate-09 bac-d-ajim-07",
  "meteo-semaine": "hotels-08 lagune-et-ras-rmel-02 mosquees-18 bateau-pirate-03 djerbahood-13 mosquees-02",
- "meteo-demain": "barques-et-peche-20 couchers-de-soleil-09 lagune-et-ras-rmel-06",
+ "meteo-demain": "barques-et-peche-20 couchers-de-soleil-10 couchers-de-soleil-09",
  "gris": "cheval-et-caleche-06 mosquees-30 cheval-et-caleche-05 dromadaires-13 mosquees-17",
- "pharmacies": "paddle-01 swincar-02 lagune-et-ras-rmel-06",
+ "pharmacies": "couchers-de-soleil-12 couchers-de-soleil-11",
  "garde": "portes-05 mosquees-29 oukalas-et-fondouks-02 oukalas-et-fondouks-07",
  "devises": "houmt-souk-08 souks-et-marches-13 houmt-souk-12 souks-et-marches-08 houmt-souk-07 souks-et-marches-14",
  "bac": "bac-d-ajim-02 bac-d-ajim-01 bac-d-ajim-07 bac-d-ajim-06",
- "euros": "poterie-de-guellala-22 houmt-souk-09 portes-07",
- "ce-soir": "cote-et-tournages-04 table-djerbienne-01 paddle-03 table-djerbienne-03 table-djerbienne-04",
- "week-end": "quad-et-buggy-02 plongee-01 catamaran-06 kitesurf-06 dromadaires-14 cheval-et-caleche-03"}
+ "euros": "poterie-de-guellala-22 portes-07 souks-et-marches-13",
+ "ce-soir": "cote-et-tournages-04 table-djerbienne-01 table-djerbienne-04",
+ "week-end": "plongee-01 catamaran-06 dromadaires-14 bateau-pirate-03"}
 P = {k: v.split() for k, v in P.items()}
 def prendre(nom):
     """Copie locale, sinon depot prive. Injoignable ou abimee : la photo de secours, jamais un fond uni."""
