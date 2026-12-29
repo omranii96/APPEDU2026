@@ -40,4 +40,6 @@ assert "Imsak demain" not in R.midi(".", T, p, D(3, 19)) and "EXEMPLE" in R.midi
 for v in H.AFFICHEES: assert all(i in R.mois(".", T, p, v) and f in R.mois(".", T, p, v) for i, f in T[v].values())
 assert R.heure_adhan(T, D(2, 21)) == "18:09" and "mascotte" not in R.maghrib(T, p, p) and "Saha ftourkom" in R.maghrib(T, p, p) and "Chahya tayba" in R.maghrib(T, p, D(2, 20))
 assert F.PARTIES[0][0] == 0 and all(b - a < 60 for a, b in F.PARTIES) and all(a[1] == b[0] for a, b in zip(F.PARTIES, F.PARTIES[1:])) and all("/djerba/" in q[0] for Q in F.PLANS for q in Q)
+assert F.TETE >= .5 and F.PARTIES[0][1] + F.TETE < 60   # l'adhan commence toujours par son debut
+import test_publication
 print("ok")
