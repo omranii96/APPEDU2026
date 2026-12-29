@@ -62,7 +62,7 @@ def vols(j, sens):
 LOCALITES = {"Midoun": "djerba-midoun/", "Houmt Souk": "djerba-houmt-souk/", "Ajim": "djerba-ajim/"}
 def page_du_jour(h, j):
     """pharmaciedegarde.tn : la page doit porter la date du jour et un releve de moins de 24 h."""
-    d = re.search(r'class="date">[^<\d]*(\d+)(?:er)? (\S+) (\d{4})<', h); r = re.search(r"Dernier relevé[^<]*? le (\d+)(?:er)? (\S+) (\d{4}) à (\d+):(\d+)", h)
+    d = re.search(r'class="(?:date|lieu-infos)">[^<\d]*(\d+)(?:er)? (\S+) (\d{4})(?:<| ·)', h); r = re.search(r"(?:Dernier relevé|Dernière ouverture relevée)[^<]*? le (\d+)(?:er)? (\S+) (\d{4}) à (\d+):(\d+)", h)
     try: jour = date(int(d[3]), MOIS.index(d[2]) + 1, int(d[1])); rel = datetime(int(r[3]), MOIS.index(r[2]) + 1, int(r[1]), int(r[4]), int(r[5]), tzinfo=TUNIS)
     except (TypeError, ValueError) as x: raise Absente("pharmaciedegarde.tn : date illisible") from x
     if jour != j: raise Absente(f"pharmaciedegarde.tn affiche le {jour:%d/%m}, pas le {j:%d/%m} : à lancer le jour même")
@@ -72,9 +72,12 @@ def lire_local(h, j, zone):
     """Page d'une localite : la liste « Pharmacies de nuit » y est des le matin, avec la date du jour. Le nombre annonce doit etre lu en entier."""
     page_du_jour(h, j); d = re.search(r'<details[^>]* id="nuit">(.*?)</details>', h, re.S)
     if not d: return []
-    R = [dict(garde="nuit", nom=texte(n), zone=zone, adresse=texte(a), tel=tel(b)) for n, a, b in re.findall(r'<li class="ph" id="nuit-\d+".*?<h3>(.*?)</h3>.*?<p>(.*?)</p>\s*<b>([^<]*\d[^<]*)</b>', d[1], re.S)]
-    nb = re.search(r'class="nb">(\d+)<', d[1])
-    if not nb or int(nb[1]) != len(R): raise Absente(f"pharmaciedegarde.tn : liste de nuit incomplète à {zone}")
+    F = re.findall(r'<li class="ph" id="nuit-\d+".*?</li>', d[1], re.S); nb = re.search(r'class="nb">(\d+)<', d[1]); R = []
+    if not nb or int(nb[1]) != len(F): raise Absente(f"pharmaciedegarde.tn : liste de nuit incomplète à {zone}")
+    for f in F:   # une fiche sans numero ne peut pas etre confirmee par le second site : elle est ecartee
+        n = re.search(r"<h3>(.*?)</h3>", f, re.S); a = re.search(r"<p>(.*?)</p>", f, re.S); b = re.search(r"<b>([^<]*\d[^<]*)</b>", f)
+        if not n: raise Absente(f"pharmaciedegarde.tn : fiche de nuit illisible à {zone}")
+        if b: R.append(dict(garde="nuit", nom=texte(n[1]), zone=zone, adresse=texte(a[1]) if a else "", tel=tel(b[1])))
     return R
 def lire_nuit(h, j):
     rel = page_du_jour(h, j); R = []

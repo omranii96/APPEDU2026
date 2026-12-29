@@ -18,12 +18,12 @@
     ],
     [
      "Un tour de potier",
-     "à Guellala, dès 20 dinars",
+     "à Guellala, avec un artisan",
      "1 heure"
     ],
     [
      "L’huilerie sous terre",
-     "Fsili, 7 dinars par enfant",
+     "Fsili, à Midoun",
      "Sauf lundi"
     ]
    ]
@@ -121,12 +121,12 @@
    "lignes": [
     [
      "L’huilerie sous terre",
-     "Fsili, à Midoun, 10 dinars",
+     "Fsili, à Midoun",
      "Sauf lundi"
     ],
     [
      "Un atelier de poterie",
-     "à Guellala, dès 20 dinars",
+     "à Guellala",
      "1 heure"
     ],
     [
@@ -322,13 +322,13 @@
     ],
     [
      "Taxi de jour",
-     "environ, pour la voiture entière",
-     "18 dinars"
+     "pour la voiture entière",
+     "15 à 20 dinars"
     ],
     [
      "Taxi de 21 h à 5 h",
-     "environ, pour la voiture entière",
-     "28 dinars"
+     "pour la voiture entière",
+     "25 à 30 dinars"
     ]
    ],
    "pied": "Une autre question ? Écris-nous ici, on te répond.",
@@ -444,9 +444,9 @@
      "XIVe siècle"
     ],
     [
-     "L’entrée",
-     "le matin, fermée le vendredi",
-     "5 dinars"
+     "La visite",
+     "fermée le vendredi",
+     "Le matin"
     ],
     [
      "La tenue",
@@ -544,9 +544,9 @@
      "1425"
     ],
     [
-     "L’entrée",
-     "fermé le vendredi",
-     "8 dinars"
+     "Le jour de repos",
+     "ferme ce jour-là",
+     "Vendredi"
     ],
     [
      "Les horaires",

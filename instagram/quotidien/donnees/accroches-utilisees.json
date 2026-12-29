@@ -76,5 +76,17 @@
   "cle": "9-spot",
   "texte": "On met quel spot demain ?",
   "levier": "local"
+ },
+ {
+  "jour": "2026-12-30",
+  "cle": "6-hotel",
+  "texte": "C’est quoi, pour toi, une belle chambre ?",
+  "levier": "avis"
+ },
+ {
+  "jour": "2026-12-30",
+  "cle": "9-spot",
+  "texte": "Les Djerbiens, vous êtes où ? ❤️",
+  "levier": "fierte"
  }
 ]
