@@ -48,8 +48,8 @@
 2027-01-02 9 duo 1318 1367 | Tu prends quoi ? | Couscous | Brik
 2027-01-02 12 ph 394 | Cherche / la caravane
 2027-01-02 13 quiz 5@50,50,500 | Et ça, / c’est quoi ? | Harissa | Ketchup
+2027-01-02 16 carte 70 | Qui fait / 200 photos ? | Envoie-la à la personne qui photographie la porte, puis le chat, puis encore la porte.
 2027-01-02 20 sol 5 | Harissa | Des piments rouges, de l’ail, des épices et de l’huile d’olive.
-2027-01-02 21 carte 70 | Qui fait / 200 photos ? | Envoie-la à la personne qui photographie la porte, puis le chat, puis encore la porte.
 2027-01-03 8 nom 85 | Bonne fête, / Geneviève | Envoie-lui un peu de Houmt Souk ce matin.
 2027-01-03 9 duo 481 408 | Dunes ou oasis ? | Dunes | Oasis
 2027-01-03 13 q 489 | Tu pars / au désert | Une seule chose dans ton sac ?

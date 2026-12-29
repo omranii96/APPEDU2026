@@ -36,29 +36,33 @@ def uv(j, brut):
     m = round(max(V)); return (m, *next(x[1:] for x in UV if m <= x[0]))
 def d_meteo(n):
     j = n.date(); brut = U.lire(f"https://api.met.no/weatherapi/locationforecast/2.0/complete?lat={Q.LAT}&lon={Q.LON}"); d = dict(meteo=Q.meteo(j, brut), ailleurs={v: X[0] for v, X in Q.ailleurs(j).items()})
-    for k, f in (("uv", lambda: uv(j, brut)), ("mer", lambda: U.mer(j))):
+    for k, f in (("uv", lambda: uv(j, brut)), ("mer", lambda: U.mer(j)), ("suite", lambda: Q.semaine(j, brut)[1:7])):
         try: d[k] = f()
         except Exception as x: print("  ", k, "sauté :", x)
     return d
 def r_meteo(n, d=None):
     j = n.date(); d = d or d_meteo(n); m = d["meteo"]; vent = dict(m["infos"])["Vent"].split(",")[0]
     L = ([("Mer", "Sea", d["mer"]["etat"], f'{MER_EN[d["mer"]["etat"]]}, {d["mer"]["vagues"]:.1f} m')] if "mer" in d else []) + [("Vent", "Wind", vent, "")] + ([("UV", "UV index", str(d["uv"][0]), f'{d["uv"][1]} · {d["uv"][2]}')] if "uv" in d else []) + [("Coucher", "Sunset", Q.soleil(j), "")]
-    case = lambda f, a, v, s: f'<div style="border-top:2px solid {Y.N}40;padding:14px 0 16px"><div>{bi(f, a, 31)}</div><div style="font-weight:800;font-size:46px;line-height:1.15;white-space:nowrap">{e(v)}</div>' + (f'<div style="font-size:28px">{e(s)}</div>' if s else "") + "</div>"
+    case = lambda f, a, v, s: f'<div style="border-top:2px solid {Y.N}40;padding:9px 0 11px"><div>{bi(f, a, 30)}</div><div style="font-weight:800;font-size:46px;line-height:1.15;white-space:nowrap">{e(v)}</div>' + (f'<div style="font-size:28px">{e(s)}</div>' if s else "") + "</div>"
     ville = lambda v, c, t: f'<div style="flex:1"><div style="font-size:36px;font-weight:700">{e(v)}</div><div style="display:flex;align-items:center;gap:8px"><div style="position:relative;width:78px;height:84px">{Y.ciel(c, 78, "left:0;top:0", "#8FA9BA")}</div><b class=k style="font-size:62px">{t}°</b></div></div>'
+    suite = f'<div style="display:flex;border-top:2px solid {Y.N}40;padding-top:14px">' + "".join(f'<div style="flex:1;text-align:center"><b style="display:block;font-weight:700;font-size:31px;line-height:1.1">{M.JOURS[x.weekday()][:3].capitalize()}</b><span style="font-size:26px">{JOURS_EN[x.weekday()][:3]}</span><div style="position:relative;width:64px;height:66px;margin:2px auto 0">{Y.ciel(c, 64, "left:0;top:0", "#8FA9BA")}</div><b style="font-weight:800;font-size:38px">{t}°</b></div>' for x, c, t in d["suite"]) + "</div>" if "suite" in d else ""
     ph = K.JOUR if m["ciel"] in Y.BEAU else None
-    corps = f'<div style="display:flex;align-items:center;gap:24px"><b class=k style="font-size:210px;letter-spacing:-.05em">{m["max"]}°</b><div><div style="font-size:42px;font-weight:700">Djerba</div><div style="font-size:42px;font-weight:700">{e(M.MOTS[m["ciel"]])}</div><div style="font-size:36px">{e(CIEL_EN[m["ciel"]])}</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin-top:14px">{"".join(case(*x) for x in L)}</div><div style="display:flex;gap:20px;border-top:2px solid {Y.N}40;padding-top:16px">{"".join(ville(v, *x) for v, x in d["ailleurs"].items())}</div>'
-    return gabarit("Météo", "Weather today", j, corps, 820, Y.I, Y.dehors(m["ciel"], ph, 560, False), Y.pose_meteo(m["ciel"], m["max"], int(vent.split()[0])), "right:30px;bottom:0", mw=270, tete=596, titre=96)
+    corps = f'<div style="display:flex;align-items:center;gap:24px"><b class=k style="font-size:196px;letter-spacing:-.05em">{m["max"]}°</b><div><div style="font-size:42px;font-weight:700">Djerba</div><div style="font-size:42px;font-weight:700">{e(M.MOTS[m["ciel"]])}</div><div style="font-size:36px">{e(CIEL_EN[m["ciel"]])}</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin-top:14px">{"".join(case(*x) for x in L)}</div><div style="display:flex;gap:20px;border-top:2px solid {Y.N}40;padding:12px 0 8px">{"".join(ville(v, *x) for v, x in d["ailleurs"].items())}</div>' + suite
+    return gabarit("Météo", "Weather today", j, corps, 646, Y.I, Y.dehors(m["ciel"], ph, 400, False), Y.pose_meteo(m["ciel"], m["max"], int(vent.split()[0])), "right:30px;bottom:0", mw=250, tete=430, titre=96)
 # --- vols ------------------------------------------------------------------------------------------------------
 def tableau(arr, dep, haut):
     """Une seule image, autant de colonnes qu'il faut. Aucun vol n'est laisse de cote : trop de vols pour rester lisible, la story ne sort pas."""
-    k = next((k for k in (1, 2) if max(len(arr), len(dep)) / k * 34 <= haut), 2); nb = -(-max(len(arr), len(dep)) // k); H = min(62, haut // max(1, nb))
+    k = next((k for k in (1, 2) if max(len(arr), len(dep)) / k * 34 <= haut), 2); nb = -(-max(len(arr), len(dep)) // k); H = min(72, haut // max(1, nb))
     if H < 22: raise Absente("trop de vols pour une seule image lisible")
     def retard(v):
         m = K.re.search(r"Prévu (\d\d):(\d\d)", v.get("statut") or ""); return (int(m[1]) * 60 + int(m[2]) - int(v["heure"][:2]) * 60 - int(v["heure"][3:])) % 1440 if m else 0
-    z = min(34, round(H * .7)) if k == 1 else min(25, round(H * .78))
+    z = min(36, round(H * .62)) if k == 1 else min(25, round(H * .78))
+    nomv = lambda v: v["ville"].replace(" / ", "/")
+    def taille(v): return max(15, min(z, int((469 - 24 - 6.1 * z if k == 1 else 220 - 2.75 * z - (7 + 2.2 * z if v.get("statut") else 0)) / (.6 * len(nomv(v))))))
+    zk = min(map(taille, arr + dep))   # une seule taille de nom quand il y a la place
     def un(v, c):
-        s = v.get("statut") or ""; info = f'<b style="font-weight:700;color:{Y.J}">{f"+{retard(v)}" if k == 2 and retard(v) else e(s.replace("Prévu ", "→ "))}</b>' if s else e(v["vol"]) if k == 1 else ""
-        return f'<div style="display:flex;align-items:center;gap:{12 if k == 1 else 7}px;height:{H}px;border-top:1px solid {Y.I}30;white-space:nowrap;font-size:{z}px"><b style="font-weight:700;color:{c}">{e(v["heure"])}</b><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:600">{e(v["ville"])}</span><span style="font-size:{z * .8:.0f}px">{info}</span></div>'
+        s = v.get("statut") or ""; tx = nomv(v); zn = zk if k == 1 else taille(v); info = f'<b style="font-weight:700;color:{Y.J}">{f"+{retard(v)}" if k == 2 and retard(v) else e(s.replace("Prévu ", "→ "))}</b>' if s else e(v["vol"]) if k == 1 else ""
+        return f'<div style="display:flex;align-items:center;gap:{12 if k == 1 else 7}px;height:{H}px;border-top:1px solid {Y.I}30;white-space:nowrap;font-size:{z}px"><b style="font-weight:700;color:{c}">{e(v["heure"])}</b><span style="flex:1;min-width:0;font-weight:600;font-size:{zn}px">{e(tx)}</span><span style="font-size:{z * .8:.0f}px">{info}</span></div>'
     def cote(V, c, f, a): p = -(-len(V) // k) or 1; return f'<div style="flex:1;min-width:0"><div style="white-space:nowrap;margin-bottom:10px"><b class=k style="font-size:50px;color:{c}">{f}</b> <span class=g style="font-size:38px">{a}</span></div><div style="display:flex;gap:14px">' + "".join(f'<div style="flex:1;min-width:0">{"".join(un(v, c) for v in V[i * p:(i + 1) * p])}</div>' for i in range(k)) + "</div></div>"
     return f'<div style="display:flex;gap:30px">{cote(arr, Y.J, "Arrivées", "Arrivals")}{cote(dep, Y.R, "Départs", "Departures")}</div>'
 def r_vols(n, aeroport, fr, en):
@@ -73,7 +77,7 @@ def r_pharma(n, garde):
     if not S: raise Absente("aucune pharmacie confirmée")
     lig = "".join(Y.ligne(f'<b style="font-weight:700;font-size:46px;line-height:1.1;display:block">{e(p["zone"])}</b><span style="font-size:30px;line-height:1.22;display:block;margin-top:3px">{e(p["nom"])}<br>{e(p["adresse"])}</span>', e(p["tel"]), 165, 54) for p in S)
     nuit = garde == "nuit"
-    return gabarit("Pharmacies", "de nuit · Night pharmacies" if nuit else "de garde · Open today", j, ('<div style="font-size:36px;font-weight:700;margin-bottom:14px">19 h 30 → 8 h 30 · 7:30 pm → 8:30 am</div>' if nuit else "") + lig, 506, masc="merci" if nuit else "montre", mw=290, pied=("Appelle avant d’y aller. Urgence : 190", "Call before you go. Emergency: 190"))
+    return gabarit("Pharmacies", "de nuit · Night pharmacies" if nuit else "de garde · Open today", j, ('<div style="font-size:36px;font-weight:700;margin-bottom:14px">19 h 30 → 8 h 30 · 7:30 pm → 8:30 am</div>' if nuit else "") + lig, 506, masc="secours", mw=330, pied=("Appelle avant d’y aller. Urgence : 190", "Call before you go. Emergency: 190"))
 FERIES = {(1, 1), (20, 3), (9, 4), (1, 5), (25, 7), (13, 8), (15, 10), (17, 12)}   # feries tunisiens a date fixe ; les fetes lunaires viennent de l'agenda
 def ferie(j):
     import csv
@@ -99,7 +103,7 @@ def rang(t, l, d, z=44): return f'<div style="display:flex;align-items:center;ju
 def r_cesoir(n):
     S = sorties(n.date(), n.date(), max("17:30", f"{n + timedelta(minutes=20):%H:%M}"))[:4]
     if not S: raise Absente("aucune sortie sûre ce soir")
-    return gabarit("Ce soir", "Tonight in Djerba", n.date(), "".join(rang(t, l, U.h(h) if K.re.match(r"\d", h) else "Ce soir") for _, h, t, l in S), 860, photo=photo("c066.jpg", "50% 60%"), tete=596, masc="joie", mw=370)
+    return gabarit("Ce soir", "Tonight in Djerba", n.date(), "".join(rang(t, l, U.h(h) if K.re.match(r"\d", h) else "Ce soir") for _, h, t, l in S), 860, photo=photo("c066.jpg", "50% 60%"), tete=596, masc="cinema" if all(l.startswith("Cinéma") for *_, l in S) else "fete", mw=390)
 def r_weekend(n):
     j = n.date(); v = j + timedelta(days=(4 - j.weekday()) % 7); S = [x for x in sorties(v, v + timedelta(days=2)) if not x[3].startswith("Cinéma")][:5]
     if len(S) < 2: raise Absente("moins de deux sorties sûres ce week-end")
@@ -130,7 +134,7 @@ def r_alerte(n):
     L = [rang(f"Vigilance {v['niveau'].lower()}", f"{NIV_EN[v['niveau']]} weather warning", v["quoi"] + (f" · {q}" if q else "")), rang("Jusqu’au", "Until", f"{date_fr(v['fin'].date())}, {U.h(f'{v['fin']:%H:%M}')}", 40)]
     try: m = U.mer(n.date()); L.append(rang(f"Mer : {m['etat'].lower()}", f"Sea: {MER_EN[m['etat']].lower()}", f"{m['vagues']:.1f} m".replace(".", ",")))
     except Exception as x: print("  mer sautée :", x)
-    return gabarit("Alerte", "Weather warning", n.date(), "".join(L), 860, photo=photo("c136.jpg", "50% 50%"), tete=596, masc="pluie" if "pluie" in v["quoi"].lower() or "orage" in v["quoi"].lower() else "vent" if "vent" in v["quoi"].lower() else "surprise", mw=320, pied=("Bac et sorties en mer : demande avant de partir.", "Ferry and boat trips: ask before you go."))
+    return gabarit("Alerte", "Weather warning", n.date(), "".join(L), 860, photo=photo("c136.jpg", "50% 50%"), tete=596, masc="attention", mw=330, pied=("Bac et sorties en mer : demande avant de partir.", "Ferry and boat trips: ask before you go."))
 R = {"meteo": r_meteo, "vols-djerba": lambda n: r_vols(n, "DJERBA", "Vols Djerba", "Djerba flights today"), "vols-tunis": lambda n: r_vols(n, "TUNIS", "Vols Tunis", "Tunis-Carthage flights"), "garde": r_garde, "ce-soir": r_cesoir, "week-end": r_weekend, "devises": r_devises, "euros": r_euros, "pharmacies": lambda n: r_pharma(n, "nuit"), "alerte": r_alerte}
 def nom(x, n): return f"utile-alerte-{U.vigilance(n)['niveau'].lower()}" if x == "alerte" else f"utile-{x}"   # une alerte qui monte d'un niveau ressort, la meme jamais deux fois
 def main(N):

@@ -1,6 +1,6 @@
 {
  "vols-arrivees": {
-  "releve": "2026-12-29T13:11+01:00",
+  "releve": "2026-12-29T18:24+01:00",
   "source": "https://www.oaca.nat.tn/vols/api/flight/filter",
   "niveau": "officiel",
   "nombre": 17,
@@ -62,7 +62,7 @@
     "numVol": "TO6474"
    },
    {
-    "commentaire": "En avance 13:40",
+    "commentaire": "Atterri 13:40",
     "aeroport": "DJERBA",
     "direction": "LILLE",
     "heure": "13:50",
@@ -70,7 +70,7 @@
     "numVol": "BJ763"
    },
    {
-    "commentaire": "En avance 14:44",
+    "commentaire": "Atterri 14:58",
     "aeroport": "DJERBA",
     "direction": "BRUXELLES",
     "heure": "15:10",
@@ -78,7 +78,7 @@
     "numVol": "BJ385"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 16:32",
     "aeroport": "DJERBA",
     "direction": "TUNIS CARTHAGE",
     "heure": "16:00",
@@ -86,7 +86,7 @@
     "numVol": "UG008"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 17:33",
     "aeroport": "DJERBA",
     "direction": "PARIS ORLY",
     "heure": "16:50",
@@ -94,7 +94,7 @@
     "numVol": "TO6410"
    },
    {
-    "commentaire": "",
+    "commentaire": "En avance 18:45",
     "aeroport": "DJERBA",
     "direction": "PARIS ORLY",
     "heure": "19:00",
@@ -102,7 +102,7 @@
     "numVol": "TO8602"
    },
    {
-    "commentaire": "",
+    "commentaire": "En avance 19:05",
     "aeroport": "DJERBA",
     "direction": "MANCHESTER",
     "heure": "19:10",
@@ -144,7 +144,7 @@
   ]
  },
  "vols-departs": {
-  "releve": "2026-12-29T13:11+01:00",
+  "releve": "2026-12-29T18:24+01:00",
   "source": "https://www.oaca.nat.tn/vols/api/flight/filter",
   "niveau": "officiel",
   "nombre": 17,
@@ -214,7 +214,7 @@
     "numVol": "TO6475"
    },
    {
-    "commentaire": "Enregistrement",
+    "commentaire": "Décollé 15:10",
     "aeroport": "DJERBA",
     "direction": "PARIS CDG",
     "heure": "15:00",
@@ -222,7 +222,7 @@
     "numVol": "BJ508"
    },
    {
-    "commentaire": "Retardé 17:30",
+    "commentaire": "Décollé 18:12",
     "aeroport": "DJERBA",
     "direction": "PARIS ORLY",
     "heure": "15:45",
@@ -230,7 +230,7 @@
     "numVol": "TU634"
    },
    {
-    "commentaire": "Enregistrement",
+    "commentaire": "Décollé 16:10",
     "aeroport": "DJERBA",
     "direction": "MEDINE",
     "heure": "16:00",
@@ -238,7 +238,7 @@
     "numVol": "BJ4630"
    },
    {
-    "commentaire": "",
+    "commentaire": "Décollé 16:19",
     "aeroport": "DJERBA",
     "direction": "NANTES",
     "heure": "16:15",
@@ -246,7 +246,7 @@
     "numVol": "BJ704"
    },
    {
-    "commentaire": "",
+    "commentaire": "Décollé 17:15",
     "aeroport": "DJERBA",
     "direction": "TUNIS CARTHAGE",
     "heure": "16:45",
@@ -254,7 +254,7 @@
     "numVol": "UG009"
    },
    {
-    "commentaire": "",
+    "commentaire": "Estimé 18:15",
     "aeroport": "DJERBA",
     "direction": "PARIS ORLY",
     "heure": "17:35",
@@ -262,7 +262,7 @@
     "numVol": "TO6411"
    },
    {
-    "commentaire": "",
+    "commentaire": "Enregistrement",
     "aeroport": "DJERBA",
     "direction": "PARIS ORLY",
     "heure": "19:45",
@@ -270,7 +270,7 @@
     "numVol": "TO8603"
    },
    {
-    "commentaire": "",
+    "commentaire": "Enregistrement",
     "aeroport": "DJERBA",
     "direction": "MANCHESTER",
     "heure": "20:00",
@@ -278,7 +278,7 @@
     "numVol": "U22296"
    },
    {
-    "commentaire": "",
+    "commentaire": "Enregistrement",
     "aeroport": "DJERBA",
     "direction": "TUNIS CARTHAGE",
     "heure": "20:15",
@@ -288,7 +288,7 @@
   ]
  },
  "pharmacies": {
-  "releve": "2026-12-29T13:10+01:00",
+  "releve": "2026-12-29T18:24+01:00",
   "sources": [
    "https://www.pharmaciedegarde.tn/medenine/",
    "https://djerba.com.tn/fr/services/health/pharmacies"
@@ -330,7 +330,7 @@
   ]
  },
  "vols-tunis-arrivees": {
-  "releve": "2026-12-29T13:10+01:00",
+  "releve": "2026-12-29T18:24+01:00",
   "source": "https://www.oaca.nat.tn/vols/api/flight/filter",
   "niveau": "officiel",
   "nombre": 83,
@@ -584,7 +584,7 @@
     "numVol": "TU701"
    },
    {
-    "commentaire": "Retardé 13:25",
+    "commentaire": "Atterri 14:40",
     "aeroport": "TUNIS",
     "direction": "LYON ",
     "heure": "11:50",
@@ -616,7 +616,7 @@
     "numVol": "TU757"
    },
    {
-    "commentaire": "Estimé 13:10",
+    "commentaire": "Atterri 13:07",
     "aeroport": "TUNIS",
     "direction": "DUBAI",
     "heure": "12:35",
@@ -624,7 +624,7 @@
     "numVol": "TU147"
    },
    {
-    "commentaire": "Estimé 13:10",
+    "commentaire": "Atterri 13:07",
     "aeroport": "TUNIS",
     "direction": "DUBAI",
     "heure": "12:35",
@@ -632,7 +632,7 @@
     "numVol": "EK747"
    },
    {
-    "commentaire": "Estimé 13:25",
+    "commentaire": "Atterri 13:15",
     "aeroport": "TUNIS",
     "direction": "BASEL EURO AIRPORT",
     "heure": "12:55",
@@ -640,7 +640,7 @@
     "numVol": "BJ167"
    },
    {
-    "commentaire": "Atterri 13:06",
+    "commentaire": "Atterri 13:00",
     "aeroport": "TUNIS",
     "direction": "MITIGA ",
     "heure": "13:00",
@@ -656,7 +656,7 @@
     "numVol": "RJ551"
    },
    {
-    "commentaire": "Estimé 14:00",
+    "commentaire": "Atterri 14:09",
     "aeroport": "TUNIS",
     "direction": "ISTANBUL",
     "heure": "13:10",
@@ -664,7 +664,7 @@
     "numVol": "TU215"
    },
    {
-    "commentaire": "Estimé 13:50",
+    "commentaire": "Atterri 13:51",
     "aeroport": "TUNIS",
     "direction": "TOZEUR - NEFTA",
     "heure": "13:20",
@@ -672,7 +672,7 @@
     "numVol": "UG031"
    },
    {
-    "commentaire": "En avance 13:25",
+    "commentaire": "Atterri 13:14",
     "aeroport": "TUNIS",
     "direction": "DOHA",
     "heure": "13:35",
@@ -680,7 +680,7 @@
     "numVol": "QR1399"
    },
    {
-    "commentaire": "Estimé 14:05",
+    "commentaire": "Atterri 14:10",
     "aeroport": "TUNIS",
     "direction": "MILAN",
     "heure": "13:40",
@@ -688,7 +688,7 @@
     "numVol": "BJ635"
    },
    {
-    "commentaire": "En avance 13:30",
+    "commentaire": "Atterri 13:25",
     "aeroport": "TUNIS",
     "direction": "PARIS CDG",
     "heure": "13:40",
@@ -696,7 +696,7 @@
     "numVol": "BJ511"
    },
    {
-    "commentaire": "En avance 13:45",
+    "commentaire": "Atterri 13:47",
     "aeroport": "TUNIS",
     "direction": "ISTANBUL",
     "heure": "13:50",
@@ -704,7 +704,7 @@
     "numVol": "BJ641"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 15:35",
     "aeroport": "TUNIS",
     "direction": "BENGHAZI",
     "heure": "14:00",
@@ -712,7 +712,7 @@
     "numVol": "UZ215"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 15:17",
     "aeroport": "TUNIS",
     "direction": "BRUXELLES",
     "heure": "14:00",
@@ -720,7 +720,7 @@
     "numVol": "TU955"
    },
    {
-    "commentaire": "Estimé 14:50",
+    "commentaire": "Atterri 14:35",
     "aeroport": "TUNIS",
     "direction": "PARIS ORLY",
     "heure": "14:20",
@@ -728,7 +728,7 @@
     "numVol": "TU719"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 14:18",
     "aeroport": "TUNIS",
     "direction": "MISRATA",
     "heure": "14:20",
@@ -736,7 +736,7 @@
     "numVol": "NB121"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 15:20",
     "aeroport": "TUNIS",
     "direction": "ALGER",
     "heure": "15:15",
@@ -744,7 +744,7 @@
     "numVol": "TU375"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 15:55",
     "aeroport": "TUNIS",
     "direction": "ALGER",
     "heure": "15:20",
@@ -752,7 +752,7 @@
     "numVol": "BJ131"
    },
    {
-    "commentaire": "En avance 15:20",
+    "commentaire": "Atterri 15:15",
     "aeroport": "TUNIS",
     "direction": "LONDON GATWICK",
     "heure": "15:35",
@@ -760,7 +760,7 @@
     "numVol": "BJ845"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 17:27",
     "aeroport": "TUNIS",
     "direction": "TOULOUSE",
     "heure": "15:35",
@@ -768,7 +768,7 @@
     "numVol": "TU283"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 15:57",
     "aeroport": "TUNIS",
     "direction": "CAGLIARI ELMAS",
     "heure": "15:50",
@@ -776,7 +776,7 @@
     "numVol": "TU4421"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 16:01",
     "aeroport": "TUNIS",
     "direction": "PARIS CDG",
     "heure": "16:10",
@@ -784,7 +784,7 @@
     "numVol": "AF1184"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 16:35",
     "aeroport": "TUNIS",
     "direction": "ORAN",
     "heure": "16:15",
@@ -792,7 +792,7 @@
     "numVol": "TU709"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 16:21",
     "aeroport": "TUNIS",
     "direction": "ISTANBUL",
     "heure": "16:25",
@@ -800,7 +800,7 @@
     "numVol": "TK0663"
    },
    {
-    "commentaire": "Retardé 18:20",
+    "commentaire": "Retardé 19:00",
     "aeroport": "TUNIS",
     "direction": "MARSEILLE",
     "heure": "16:45",
@@ -808,7 +808,7 @@
     "numVol": "TU903"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 16:25",
     "aeroport": "TUNIS",
     "direction": "MISRATA",
     "heure": "16:50",
@@ -816,7 +816,7 @@
     "numVol": "BM416"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 17:25",
     "aeroport": "TUNIS",
     "direction": "MITIGA ",
     "heure": "17:10",
@@ -824,7 +824,7 @@
     "numVol": "YL840"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 17:11",
     "aeroport": "TUNIS",
     "direction": "CASABLANCA ",
     "heure": "17:20",
@@ -832,7 +832,7 @@
     "numVol": "AT572"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 18:08",
     "aeroport": "TUNIS",
     "direction": "DJERBA",
     "heure": "17:45",
@@ -848,7 +848,7 @@
     "numVol": "LN304"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 18:01",
     "aeroport": "TUNIS",
     "direction": "MITIGA ",
     "heure": "18:00",
@@ -864,7 +864,7 @@
     "numVol": "AH4002"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 18:03",
     "aeroport": "TUNIS",
     "direction": "ROME ",
     "heure": "18:20",
@@ -872,7 +872,7 @@
     "numVol": "AZ866"
    },
    {
-    "commentaire": "",
+    "commentaire": "Retardé 20:20",
     "aeroport": "TUNIS",
     "direction": "BORDEAUX",
     "heure": "18:40",
@@ -880,7 +880,7 @@
     "numVol": "TU629"
    },
    {
-    "commentaire": "",
+    "commentaire": "Estimé 18:55",
     "aeroport": "TUNIS",
     "direction": "PARIS ORLY",
     "heure": "18:45",
@@ -896,7 +896,7 @@
     "numVol": "UZ217"
    },
    {
-    "commentaire": "",
+    "commentaire": "En avance 18:45",
     "aeroport": "TUNIS",
     "direction": "LUXEMBOURG",
     "heure": "19:05",
@@ -928,7 +928,7 @@
     "numVol": "BJ185"
    },
    {
-    "commentaire": "",
+    "commentaire": "En avance 19:40",
     "aeroport": "TUNIS",
     "direction": "LYON ",
     "heure": "20:00",
@@ -944,7 +944,7 @@
     "numVol": "BJ517"
    },
    {
-    "commentaire": "",
+    "commentaire": "Atterri 16:22",
     "aeroport": "TUNIS",
     "direction": "LONDON LHR.",
     "heure": "20:50",
@@ -976,7 +976,7 @@
     "numVol": "BJ739"
    },
    {
-    "commentaire": "",
+    "commentaire": "En avance 21:21",
     "aeroport": "TUNIS",
     "direction": "COLOGNE",
     "heure": "21:25",
@@ -1008,7 +1008,7 @@
     "numVol": "TK6114"
    },
    {
-    "commentaire": "",
+    "commentaire": "Estimé 23:35",
     "aeroport": "TUNIS",
     "direction": "PARIS ORLY",
     "heure": "23:10",
@@ -1034,7 +1034,7 @@
   ]
  },
  "vols-tunis-departs": {
-  "releve": "2026-12-29T13:10+01:00",
+  "releve": "2026-12-29T18:24+01:00",
   "source": "https://www.oaca.nat.tn/vols/api/flight/filter",
   "niveau": "officiel",
   "nombre": 82,
@@ -1248,7 +1248,7 @@
     "numVol": "EY740"
    },
    {
-    "commentaire": "Décollé 11:01",
+    "commentaire": "Décollé 11:34",
     "aeroport": "TUNIS",
     "direction": "PARIS CDG",
     "heure": "10:55",
@@ -1256,7 +1256,7 @@
     "numVol": "AF1085"
    },
    {
-    "commentaire": "Estimé 12:00",
+    "commentaire": "Décollé 13:11",
     "aeroport": "TUNIS",
     "direction": "TOULOUSE",
     "heure": "10:55",
@@ -1320,7 +1320,7 @@
     "numVol": "AT571"
    },
    {
-    "commentaire": "Décollé 23:01",
+    "commentaire": "Décollé 12:31",
     "aeroport": "TUNIS",
     "direction": "ORAN",
     "heure": "12:00",
@@ -1344,7 +1344,7 @@
     "numVol": "BM417"
    },
    {
-    "commentaire": "Retardé 14:40",
+    "commentaire": "Décollé 16:28",
     "aeroport": "TUNIS",
     "direction": "MARSEILLE",
     "heure": "12:50",
@@ -1360,7 +1360,7 @@
     "numVol": "TO8285"
    },
    {
-    "commentaire": "Enregistrement Fermé",
+    "commentaire": "Décollé 13:26",
     "aeroport": "TUNIS",
     "direction": "FRANKFURT",
     "heure": "13:05",
@@ -1368,7 +1368,7 @@
     "numVol": "LH1323"
    },
    {
-    "commentaire": "Enregistrement Fermé",
+    "commentaire": "Décollé 13:52",
     "aeroport": "TUNIS",
     "direction": "CAGLIARI ELMAS",
     "heure": "13:10",
@@ -1376,7 +1376,7 @@
     "numVol": "TU4420"
    },
    {
-    "commentaire": "Estimé 14:35",
+    "commentaire": "Décollé 15:28",
     "aeroport": "TUNIS",
     "direction": "BORDEAUX",
     "heure": "13:30",
@@ -1384,7 +1384,7 @@
     "numVol": "TU628"
    },
    {
-    "commentaire": "Enregistrement Fermé",
+    "commentaire": "Décollé 14:32",
     "aeroport": "TUNIS",
     "direction": "LONDON LHR.",
     "heure": "13:45",
@@ -1392,7 +1392,7 @@
     "numVol": "TU790"
    },
    {
-    "commentaire": "Enregistrement Fermé",
+    "commentaire": "Décollé 14:14",
     "aeroport": "TUNIS",
     "direction": "MITIGA ",
     "heure": "14:00",
@@ -1400,7 +1400,7 @@
     "numVol": "YL811"
    },
    {
-    "commentaire": "Enregistrement",
+    "commentaire": "Décollé 15:37",
     "aeroport": "TUNIS",
     "direction": "MUNICH",
     "heure": "14:25",
@@ -1408,7 +1408,7 @@
     "numVol": "BJ280"
    },
    {
-    "commentaire": "Enregistrement",
+    "commentaire": "Décollé 14:50",
     "aeroport": "TUNIS",
     "direction": "AMMAN",
     "heure": "14:30",
@@ -1416,7 +1416,7 @@
     "numVol": "RJ552"
    },
    {
-    "commentaire": "Enregistrement",
+    "commentaire": "Décollé 15:03",
     "aeroport": "TUNIS",
     "direction": "DUBAI",
     "heure": "14:55",
@@ -1424,7 +1424,7 @@
     "numVol": "EK748"
    },
    {
-    "commentaire": "",
+    "commentaire": "Décollé 15:03",
     "aeroport": "TUNIS",
     "direction": "DUBAI",
     "heure": "14:55",
@@ -1432,7 +1432,7 @@
     "numVol": "TU148"
    },
    {
-    "commentaire": "Estimé 15:30",
+    "commentaire": "Décollé 16:35",
     "aeroport": "TUNIS",
     "direction": "MITIGA ",
     "heure": "15:00",
@@ -1440,7 +1440,7 @@
     "numVol": "UZ216"
    },
    {
-    "commentaire": "Enregistrement",
+    "commentaire": "Décollé 15:39",
     "aeroport": "TUNIS",
     "direction": "DJERBA",
     "heure": "15:00",
@@ -1448,7 +1448,7 @@
     "numVol": "UG008"
    },
    {
-    "commentaire": "Enregistrement",
+    "commentaire": "Décollé 15:18",
     "aeroport": "TUNIS",
     "direction": "LILLE",
     "heure": "15:00",
@@ -1456,7 +1456,7 @@
     "numVol": "BJ738"
    },
    {
-    "commentaire": "Enregistrement",
+    "commentaire": "Décollé 15:22",
     "aeroport": "TUNIS",
     "direction": "GENEVE",
     "heure": "15:15",
@@ -1464,7 +1464,7 @@
     "numVol": "BJ184"
    },
    {
-    "commentaire": "Enregistrement",
+    "commentaire": "Décollé 15:32",
     "aeroport": "TUNIS",
     "direction": "BENGHAZI",
     "heure": "15:20",
@@ -1472,7 +1472,7 @@
     "numVol": "NB102"
    },
    {
-    "commentaire": "Enregistrement",
+    "commentaire": "Décollé 16:04",
     "aeroport": "TUNIS",
     "direction": "DOHA",
     "heure": "16:00",
@@ -1480,7 +1480,7 @@
     "numVol": "QR1400"
    },
    {
-    "commentaire": "",
+    "commentaire": "Décollé 16:04",
     "aeroport": "TUNIS",
     "direction": "DOHA",
     "heure": "16:00",
@@ -1488,7 +1488,7 @@
     "numVol": "QR01400"
    },
    {
-    "commentaire": "",
+    "commentaire": "Décollé 17:42",
     "aeroport": "TUNIS",
     "direction": "DIASS / CONAKRY",
     "heure": "16:10",
@@ -1496,7 +1496,7 @@
     "numVol": "TU343"
    },
    {
-    "commentaire": "",
+    "commentaire": "Décollé 16:56",
     "aeroport": "TUNIS",
     "direction": "MARSEILLE",
     "heure": "16:30",
@@ -1504,7 +1504,7 @@
     "numVol": "BJ516"
    },
    {
-    "commentaire": "TERMINAL 2",
+    "commentaire": "Décollé 17:32",
     "aeroport": "TUNIS",
     "direction": "MEDINE",
     "heure": "16:40",
@@ -1512,7 +1512,7 @@
     "numVol": "TU713"
    },
    {
-    "commentaire": "",
+    "commentaire": "Estimé 18:00",
     "aeroport": "TUNIS",
     "direction": "ABIDJAN / BAMAKO",
     "heure": "17:10",
@@ -1520,7 +1520,7 @@
     "numVol": "TU399"
    },
    {
-    "commentaire": "",
+    "commentaire": "Décollé 17:22",
     "aeroport": "TUNIS",
     "direction": "PARIS CDG",
     "heure": "17:15",
@@ -1528,7 +1528,7 @@
     "numVol": "AF1185"
    },
    {
-    "commentaire": "",
+    "commentaire": "Décollé 17:35",
     "aeroport": "TUNIS",
     "direction": "PARIS ORLY",
     "heure": "17:20",
@@ -1536,7 +1536,7 @@
     "numVol": "TU724"
    },
    {
-    "commentaire": "",
+    "commentaire": "Décollé 17:13",
     "aeroport": "TUNIS",
     "direction": "ISTANBUL",
     "heure": "17:25",
@@ -1544,7 +1544,7 @@
     "numVol": "TK0664"
    },
    {
-    "commentaire": "",
+    "commentaire": "Estimé 18:35",
     "aeroport": "TUNIS",
     "direction": "PARIS ORLY",
     "heure": "17:30",
@@ -1552,7 +1552,7 @@
     "numVol": "TU722"
    },
    {
-    "commentaire": "TERMINAL 2",
+    "commentaire": "Retardé 19:50",
     "aeroport": "TUNIS",
     "direction": "MEDINE",
     "heure": "17:50",
@@ -1560,7 +1560,7 @@
     "numVol": "TU913"
    },
    {
-    "commentaire": "",
+    "commentaire": "Décollé 17:56",
     "aeroport": "TUNIS",
     "direction": "MITIGA ",
     "heure": "18:00",
@@ -1568,7 +1568,7 @@
     "numVol": "BM401"
    },
    {
-    "commentaire": "",
+    "commentaire": "Enregistrement Fermé",
     "aeroport": "TUNIS",
     "direction": "MISRATA",
     "heure": "18:10",
@@ -1576,7 +1576,7 @@
     "numVol": "YL881"
    },
    {
-    "commentaire": "",
+    "commentaire": "Enregistrement Fermé",
     "aeroport": "TUNIS",
     "direction": "CASABLANCA ",
     "heure": "18:20",
@@ -1584,7 +1584,7 @@
     "numVol": "AT573"
    },
    {
-    "commentaire": "",
+    "commentaire": "Enregistrement Fermé",
     "aeroport": "TUNIS",
     "direction": "DJERBA",
     "heure": "18:30",
@@ -1608,7 +1608,7 @@
     "numVol": "7A110"
    },
    {
-    "commentaire": "",
+    "commentaire": "Enregistrement Fermé",
     "aeroport": "TUNIS",
     "direction": "MITIGA ",
     "heure": "19:00",
@@ -1616,7 +1616,7 @@
     "numVol": "YL821"
    },
    {
-    "commentaire": "",
+    "commentaire": "Enregistrement Fermé",
     "aeroport": "TUNIS",
     "direction": "ROME ",
     "heure": "19:10",
@@ -1624,7 +1624,7 @@
     "numVol": "AZ867"
    },
    {
-    "commentaire": "",
+    "commentaire": "Enregistrement Fermé",
     "aeroport": "TUNIS",
     "direction": "ALGER",
     "heure": "19:20",
@@ -1632,7 +1632,7 @@
     "numVol": "AH4003"
    },
    {
-    "commentaire": "",
+    "commentaire": "Enregistrement Fermé",
     "aeroport": "TUNIS",
     "direction": "MITIGA ",
     "heure": "19:20",
@@ -1640,7 +1640,7 @@
     "numVol": "LN305"
    },
    {
-    "commentaire": "",
+    "commentaire": "Enregistrement",
     "aeroport": "TUNIS",
     "direction": "PARIS ORLY",
     "heure": "19:30",
@@ -1648,7 +1648,7 @@
     "numVol": "TO8337"
    },
    {
-    "commentaire": "",
+    "commentaire": "Enregistrement",
     "aeroport": "TUNIS",
     "direction": "MITIGA ",
     "heure": "19:50",
@@ -1656,7 +1656,7 @@
     "numVol": "UZ218"
    },
    {
-    "commentaire": "",
+    "commentaire": "Enregistrement",
     "aeroport": "TUNIS",
     "direction": "LUXEMBOURG",
     "heure": "20:05",
@@ -1664,7 +1664,7 @@
     "numVol": "LG952"
    },
    {
-    "commentaire": "",
+    "commentaire": "Enregistrement",
     "aeroport": "TUNIS",
     "direction": "LYON ",
     "heure": "20:45",
@@ -1672,7 +1672,7 @@
     "numVol": "TO8777"
    },
    {
-    "commentaire": "",
+    "commentaire": "Enregistrement",
     "aeroport": "TUNIS",
     "direction": "BENGHAZI",
     "heure": "20:50",
@@ -1712,7 +1712,7 @@
     "numVol": "EW383"
    },
    {
-    "commentaire": "",
+    "commentaire": "Estimé 23:50",
     "aeroport": "TUNIS",
     "direction": "CASABLANCA ",
     "heure": "22:35",

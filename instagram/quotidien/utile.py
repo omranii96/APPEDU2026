@@ -8,7 +8,7 @@ import collecte as C, sources as Q, style as Y
 from modeles import JOURS, MOIS, bloc, date_fr, e
 ICI = Path(__file__).resolve().parent; Absente = Q.Absente; PH = ICI / "photos-libres"; LIEUX = ICI.parents[2] / "media/prive/sources-2027/lieux"   # photos des lieux, depot prive
 PEREMPTION = dict(bac=timedelta(minutes=30), mer=timedelta(hours=24), euro=timedelta(days=5))   # age maximal de l'observation au moment du dessin
-HEURES = {8: ("alerte", "aujourdhui"), 10: ("bac",), 11: ("vols", "semaine", "idees", "question", "pepite"), 16: ("alerte", "bac-soir"), 17: ("cesoir",)}
+HEURES = {10: ("bac",), 11: ("semaine", "idees", "question", "pepite"), 16: ("bac-soir",)}   # meteo, alertes, devises, sorties et pharmacies : rubriques.py, a heure fixe
 def h(x): return re.sub(r"^0?(\d+):(\d\d)$", lambda m: m[1] + " h" + ("" if m[2] == "00" else " " + m[2]), x)
 def texte(brut): return [x.strip() for x in html.unescape(re.sub("<[^>]+>", "\n", re.sub(r"(?s)<(script|style|head|svg).*?</\1>", " ", brut))).split("\n") if x.strip()]
 def lire(url):
@@ -154,7 +154,7 @@ def r_idees(n):
     try: c = Q.meteo(j)["ciel"] in ("pluie", "orage")
     except Exception: c = False
     L = T["abri" if c else k]; f = L[j.toordinal() // 7 % len(L)]
-    return carte((f["photo"], "50% 55%"), f["petit"], f["grand"], [ligne(a, b, d, 40) for a, b, d in f["lignes"] if not (d.startswith("Sauf ") and JOURS[j.weekday()] in d)], f.get("pied", ""))
+    return carte((f["photo"], "50% 55%"), f["petit"], f["grand"], [ligne(a, b, d, 40) for a, b, d in f["lignes"] if not (d.startswith("Sauf ") and JOURS[j.weekday()] in d)], f.get("pied", ""), "enfants" if k == "enfants" and not c else "")
 def r_question(n):
     """Jeudi et dimanche : une vraie question de voyageur, la reponse vient de nos guides verifies. « fin » : date apres laquelle un prix ne sort plus."""
     j = n.date(); L = json.loads((ICI / "donnees/idees.json").read_text("utf-8"))["questions"]; f = L[(j.toordinal() // 7 * 2 + (j.weekday() == 3)) % len(L)]

@@ -26,5 +26,5 @@ def ligne(g, d, h, z=44, filet=I): return f'<div style="display:flex;align-items
 MASCOTTE = V2 / "mascotte"
 def mascotte(pose, st): return f'<img class=a src="file://{MASCOTTE}/{pose}.png" style="{st}">'
 def pose_meteo(ciel, maxi, vent):
-    """Le temps du jour decide de la pose : pluie, vent fort, chaleur, froid, sinon la joie du soleil."""
-    return "pluie" if ciel in ("pluie", "averses", "orage") else "vent" if vent >= 35 else "chaud" if maxi >= 31 else "froid" if maxi <= 13 else "joie" if ciel in BEAU else "montre"
+    """Le temps du jour decide de la pose : pluie, vent fort, chaleur, froid, sinon le soleil ou les nuages."""
+    return "orage" if ciel == "orage" else "pluie" if ciel in ("pluie", "averses") else "vent" if vent >= 35 else "chaud" if maxi >= 31 else "froid" if maxi <= 13 else "soleil" if ciel in BEAU else "nuage"
