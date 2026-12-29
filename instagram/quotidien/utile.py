@@ -4,11 +4,11 @@ Regle : chaque donnee a une duree de vie (PEREMPTION). Absente, trop vieille ou 
 import csv, html, json, re, subprocess, sys, tempfile, urllib.parse
 from datetime import date, datetime, timedelta
 from pathlib import Path
-import collecte as C, sources as Q, style as Y
+import collecte as C, sources as Q, style as Y, taux as X
 from modeles import JOURS, MOIS, bloc, date_fr, e
 ICI = Path(__file__).resolve().parent; Absente = Q.Absente; PH = ICI / "photos-libres"; LIEUX = ICI.parents[2] / "media/prive/sources-2027/lieux"   # photos des lieux, depot prive
 PEREMPTION = dict(bac=timedelta(minutes=30), mer=timedelta(hours=24), euro=timedelta(days=5))   # age maximal de l'observation au moment du dessin
-HEURES = {8: ("alerte", "aujourdhui"), 10: ("bac",), 11: ("vols", "semaine", "idees", "question", "pepite"), 16: ("alerte", "bac-soir"), 17: ("cesoir",)}
+HEURES = {8: ("alerte", "aujourdhui"), 10: ("bac", "change"), 11: ("vols", "semaine", "idees", "question", "pepite"), 16: ("alerte", "bac-soir", "euros"), 17: ("cesoir",)}
 def h(x): return re.sub(r"^0?(\d+):(\d\d)$", lambda m: m[1] + " h" + ("" if m[2] == "00" else " " + m[2]), x)
 def texte(brut): return [x.strip() for x in html.unescape(re.sub("<[^>]+>", "\n", re.sub(r"(?s)<(script|style|head|svg).*?</\1>", " ", brut))).split("\n") if x.strip()]
 def lire(url):
@@ -95,10 +95,11 @@ MARCHES = {0: ("Houmt Souk", "toute la matinée"), 3: ("Houmt Souk", "toute la m
 FERMES = {0: "Djerba Explore et l’huilerie Fsili", 4: "Le fort et le musée de Houmt Souk", 5: "La Ghriba"}
 # --- dessin ----------------------------------------------------------------------------------------------------
 def ligne(g, sous, d, taille=52, haut=0): return f'<div style="display:flex;align-items:center;justify-content:space-between;gap:30px;border-top:2px solid {Y.I}38;padding:{haut or 24}px 0"><div style="min-width:0"><b style="display:block;font-weight:700;font-size:44px;line-height:1.14">{e(g)}</b>' + (f'<span style="display:block;font-size:35px;line-height:1.25;margin-top:5px">{e(sous)}</span>' if sous else "") + f'</div><b style="font-weight:700;font-size:{taille}px;color:{Y.J};white-space:nowrap;text-align:right">{e(d)}</b></div>'
-def carte(ph, petit, grand, lignes, pied=""):
+def carte(ph, petit, grand, lignes, pied="", pose=""):
     """Texte ancre en bas, vraie photo sur tout le reste : jamais de grand vide."""
     f, cadre = ph; s2 = min(124, int(930 / (.66 * len(grand)))); haut = 262 + sum(212 if "font-size:72px" in l else 152 if "display:block;font-size:35px" in l else 116 for l in lignes) + (110 if pied else 0); p = 1920 - 312 - haut
     return Y.page(Y.photo(LIEUX / f[2:] if f.startswith("l:") else PH / f, cadre, f"left:0;right:0;top:0;height:{p + 190}px") + f'<div class=a style="left:0;right:0;top:0;height:{p + 192}px;background:radial-gradient(ellipse 620px 480px at 100% 330px,{Y.N}B0,{Y.N}00),linear-gradient({Y.N}00 {100 * max(0, p - 230) // (p + 190)}%,{Y.N}CC {100 * p // (p + 190)}%,{Y.N} 100%)"></div>' + Y.logo("right:68px;top:258px", 128)
+        + (f'<img class=a src="file://{MASCOTTE}/{pose}.png" style="right:30px;top:{p - 478}px;height:530px;-webkit-mask:linear-gradient(#000 74%,#0000 97%)">' if pose and p > 920 else "")
         + f'<div class=a style="left:68px;right:68px;bottom:312px;color:{Y.I}"><div class=g style="font-size:72px;text-shadow:0 0 26px {Y.N}">{Y.virgule(e(petit), Y.R, 72)}</div><div class=k style="font-size:{s2}px;color:{Y.J};margin-top:4px;line-height:.95">{e(grand)}</div><div style="margin-top:34px;border-bottom:2px solid {Y.I}38">{"".join(lignes)}</div>'
         + (f'<p style="margin:26px 0 0;font-size:35px;line-height:1.3;text-wrap:pretty">{e(pied)}</p>' if pied else "") + "</div>", Y.N)
 def r_bac(n):
@@ -132,7 +133,7 @@ def r_vols(n):
             if v["heure"] < f"{n:%H:%M}" and not (p and p[0] > f"{n:%H:%M}") or not (v["statut"] == "Annulé" or ret >= 30): continue
             L.append((v["heure"], ligne(f'{mot.capitalize()} {v["ville"]}', f'{v["compagnie"]}, {v["vol"]}, prévu à {h(v["heure"])}', "Annulé" if v["statut"] == "Annulé" else h(p[0]), 50)))
     if not L: raise Absente("aucun vol annulé ni retardé de 30 minutes ou plus")
-    return carte(("c041.jpg", "50% 60%"), "Les vols,", "ce qui change", [x for _, x in sorted(L)[:5]], f"Relevé à {h(f'{n:%H:%M}')}, aéroport de Djerba. Vérifie toujours auprès de ta compagnie.")
+    return carte(("c041.jpg", "50% 60%"), "Les vols,", "ce qui change", [x for _, x in sorted(L)[:5]], f"Relevé à {h(f'{n:%H:%M}')}, aéroport de Djerba. Vérifie toujours auprès de ta compagnie.", "annule" if all("Annulé" in x for _, x in L[:5]) else "retard")
 def r_cesoir(n):
     """Un seul lieu par story (regle du proprietaire) : ici les films de L'Agora. Les soirees ont chacune leur story, par la veille des sorties."""
     P = {}
@@ -166,8 +167,26 @@ def r_pepite(n):
     if str(j) > f.get("fin", "9999"): raise Absente("horaires ou prix trop anciens, à revérifier")
     if not (LIEUX / f["photo"][2:]).exists(): raise Absente("photo du dépôt privé absente")
     return carte((f["photo"], f["cadre"]), f["petit"], f["grand"], [ligne(a, b, d, 40) for a, b, d in f["lignes"]], f["pied"])
-R = {"pepite": r_pepite, "question": r_question, "bac": r_bac, "bac-soir": r_bac_soir, "aujourdhui": r_aujourdhui, "alerte": r_alerte, "vols": r_vols, "cesoir": r_cesoir, "semaine": r_semaine, "idees": r_idees}
-JOUR = {"semaine": (0,), "idees": (2, 5), "question": (3, 6), "pepite": (1, 4)}   # rubriques hebdomadaires : seulement ces jours-la (lundi = 0)
+MASCOTTE = ICI.parent / "charte-v2/mascotte"; DRAPEAUX = ICI.parent / "charte-v2/drapeaux"
+def nb(v, d=3): return f"{v:.{d}f}".replace(".", ",")
+def releve(n, jour): return f"{date_fr(jour).capitalize()}" + (f", relevé à {h(f'{n:%H:%M}')}" if jour == n.date() else ", derniers cours affichés")
+def fond_change(ph, cadre): return Y.photo(LIEUX / ph, cadre, "left:0;right:0;top:0;height:760px") + f'<div class=a style="left:0;right:0;top:0;height:762px;background:linear-gradient({Y.N}66,{Y.N}B8 35%,{Y.N}E6 60%,{Y.N} 80%)"></div>' + Y.logo("right:64px;top:252px", 128)
+def r_change(n):
+    """Devise, achat, vente : la mascotte montre le tableau. Dates, cours et devises viennent de taux.py, jamais de ce fichier."""
+    T = X.tableau(n.date()); z = min(78, 704 // len(T))
+    tete = f'<div style="display:grid;grid-template-columns:1fr 200px 200px;align-items:end;padding:0 24px 14px 0;font-size:30px;font-weight:700;line-height:1.05"><span>Devise<br><i>Currency</i></span><span style="text-align:right;color:{Y.J}">Achat<br><i>Buy</i></span><span style="text-align:right">Vente<br><i>Sell</i></span></div>'
+    L = "".join(f'<div style="display:grid;grid-template-columns:58px 1fr 200px 200px;align-items:center;height:{z}px;padding-right:24px;border-top:2px solid {Y.I}30"><img src="file://{DRAPEAUX}/{r["drapeau"]}.svg" style="width:42px;height:42px"><span style="font-size:33px;white-space:nowrap"><b style="font-weight:700">{f"{r['unite']:,}".replace(",", " ")} {r["code"]}</b> <span style="font-size:28px;opacity:.82">{e(r["nom"])}</span></span><b class=n style="color:{Y.J}">{nb(r["achat"])}</b><b class=n>{nb(r["vente"])}</b></div>' for r in T)
+    return Y.page(fond_change("holiday-bracelets.jpg", "50% 50%") + f'<style>.n{{font-weight:700;font-size:38px;text-align:right;font-variant-numeric:tabular-nums}}i{{font-style:normal;font-weight:500;font-size:25px;color:{Y.I};opacity:.8}}</style>'
+        + f'<div class=a style="left:64px;right:64px;top:262px;color:{Y.I}"><div class=g style="font-size:76px">{Y.virgule("Le change,", Y.R, 76)}</div><div class=k style="font-size:112px;color:{Y.J};margin-top:4px">du jour</div><p style="margin:16px 0 26px;font-size:31px">{releve(n, T[0]["jour"])}<br><span style="font-size:27px;opacity:.82">En dinars tunisiens / In Tunisian dinars</span></p>{tete}{L}</div>'
+        + f'<img class=a src="file://{MASCOTTE}/montre.png" style="right:6px;bottom:0;height:405px"><div class=a style="left:64px;width:620px;bottom:300px;color:{Y.I}"><p style="margin:0;font-size:34px;line-height:1.25;font-weight:700;text-wrap:balance">Tu donnes des euros ? Regarde la colonne Achat.</p><p style="margin:8px 0 0;font-size:28px;line-height:1.25;opacity:.85">Exchanging euros? Check the Buy column.</p><p style="margin:14px 0 0;font-size:24px;opacity:.7">Cours indicatifs / Indicative rates</p></div>', Y.N)
+def r_euros(n):
+    """Mardi et samedi : ce que valent quelques billets, au cours d'achat du jour, arrondi au dinar."""
+    T = X.tableau(n.date()); a = T[0]["achat"]
+    L = "".join(f'<div style="display:grid;grid-template-columns:260px 1fr auto;align-items:center;height:134px;border-top:2px solid {Y.I}30"><b style="font-weight:700;font-size:58px">{m} €</b><span style="font-size:30px;opacity:.75">environ</span><b style="font-weight:700;font-size:62px;color:{Y.J};text-align:right">{f"{round(m * a):,}".replace(",", " ")} dinars</b></div>' for m in (10, 20, 50, 100, 200, 500))
+    return Y.page(fond_change("holiday-bracelets.jpg", "50% 50%") + f'<div class=a style="left:64px;right:64px;top:262px;color:{Y.I}"><div class=g style="font-size:76px">Combien valent</div><div class=k style="font-size:112px;color:{Y.J};margin-top:4px">tes euros ?</div><p style="margin:16px 0 34px;font-size:31px">What are your euros worth?<br><span style="font-size:27px;opacity:.82">{releve(n, T[0]["jour"])}</span></p>{L}</div>'
+        + f'<img class=a src="file://{MASCOTTE}/accueille.png" style="right:14px;bottom:0;height:455px"><div class=a style="left:64px;width:400px;bottom:300px;color:{Y.I}"><p style="margin:0;font-size:32px;line-height:1.3;font-weight:700;text-wrap:balance">Garde ton reçu de change jusqu’au départ.</p><p style="margin:8px 0 0;font-size:27px;line-height:1.3;opacity:.85">Keep your exchange receipt until you leave.</p></div>', Y.N)
+R = {"change": r_change, "euros": r_euros, "pepite": r_pepite, "question": r_question, "bac": r_bac, "bac-soir": r_bac_soir, "aujourdhui": r_aujourdhui, "alerte": r_alerte, "vols": r_vols, "cesoir": r_cesoir, "semaine": r_semaine, "idees": r_idees}
+JOUR = {"semaine": (0,), "idees": (2, 5), "question": (3, 6), "pepite": (1, 4), "euros": (1, 5)}   # rubriques hebdomadaires : seulement ces jours-la (lundi = 0)
 def main(voulues=()):
     n = datetime.now(Q.TUNIS); N = [x for x in (voulues or HEURES.get(n.hour, ())) if voulues or n.date().weekday() in JOUR.get(x, range(7))]
     out = ICI / "sortie" / f"{n.date()}-stories"; out.mkdir(parents=True, exist_ok=True)
