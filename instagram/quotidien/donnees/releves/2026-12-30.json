@@ -248,13 +248,13 @@
   ]
  },
  "vols-tunis-arrivees": {
-  "releve": "2026-12-29T18:26+01:00",
+  "releve": "2026-12-30T00:36+01:00",
   "source": "https://www.oaca.nat.tn/vols/api/flight/filter",
   "niveau": "officiel",
   "nombre": 81,
   "brut": [
    {
-    "commentaire": "",
+    "commentaire": "Estimé 03:30",
     "aeroport": "TUNIS",
     "direction": "MEDINE",
     "heure": "02:50",
@@ -262,7 +262,7 @@
     "numVol": "TU714"
    },
    {
-    "commentaire": "",
+    "commentaire": "Retardé 07:00",
     "aeroport": "TUNIS",
     "direction": "MEDINE",
     "heure": "03:40",
@@ -270,7 +270,7 @@
     "numVol": "TU914"
    },
    {
-    "commentaire": "",
+    "commentaire": "Estimé 05:30",
     "aeroport": "TUNIS",
     "direction": "CASABLANCA ",
     "heure": "04:35",
@@ -294,7 +294,7 @@
     "numVol": "TU343"
    },
    {
-    "commentaire": "",
+    "commentaire": "Estimé 07:30",
     "aeroport": "TUNIS",
     "direction": "ABIDJAN / BAMAKO",
     "heure": "06:20",
@@ -478,7 +478,7 @@
     "numVol": "TU753"
    },
    {
-    "commentaire": "",
+    "commentaire": "Retardé 01:10",
     "aeroport": "TUNIS",
     "direction": "LYON ",
     "heure": "12:00",
@@ -566,7 +566,7 @@
     "numVol": "BJ511"
    },
    {
-    "commentaire": "",
+    "commentaire": "En avance 13:15",
     "aeroport": "TUNIS",
     "direction": "MALTE",
     "heure": "13:40",
@@ -936,13 +936,13 @@
   ]
  },
  "vols-tunis-departs": {
-  "releve": "2026-12-29T18:26+01:00",
+  "releve": "2026-12-30T00:36+01:00",
   "source": "https://www.oaca.nat.tn/vols/api/flight/filter",
   "niveau": "officiel",
-  "nombre": 81,
+  "nombre": 83,
   "brut": [
    {
-    "commentaire": "",
+    "commentaire": "Décollé 00:07",
     "aeroport": "TUNIS",
     "direction": "ISTANBUL",
     "heure": "00:20",
@@ -950,7 +950,7 @@
     "numVol": "TK0658"
    },
    {
-    "commentaire": "Cargo",
+    "commentaire": "Décollé 00:12",
     "aeroport": "TUNIS",
     "direction": "ISTANBUL",
     "heure": "01:30",
@@ -1014,7 +1014,15 @@
     "numVol": "UG002"
    },
    {
-    "commentaire": "",
+    "commentaire": "Cargo",
+    "aeroport": "TUNIS",
+    "direction": "LE CAIRE",
+    "heure": "07:15",
+    "compagnie": "CARGO WINGS EXPRESS",
+    "numVol": "CWE9200"
+   },
+   {
+    "commentaire": "Retardé 20:40",
     "aeroport": "TUNIS",
     "direction": "LYON ",
     "heure": "07:15",
@@ -1104,18 +1112,18 @@
    {
     "commentaire": "",
     "aeroport": "TUNIS",
-    "direction": "MITIGA ",
-    "heure": "09:20",
-    "compagnie": "LIBYAN WINGS",
-    "numVol": "YL801"
-   },
-   {
-    "commentaire": "",
-    "aeroport": "TUNIS",
     "direction": "MONTREAL",
     "heure": "09:20",
     "compagnie": "TUNISAIR ",
     "numVol": "TU202"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "TUNIS",
+    "direction": "MITIGA ",
+    "heure": "09:20",
+    "compagnie": "LIBYAN WINGS",
+    "numVol": "YL801"
    },
    {
     "commentaire": "",
@@ -1464,18 +1472,18 @@
    {
     "commentaire": "",
     "aeroport": "TUNIS",
-    "direction": "PARIS ORLY",
-    "heure": "17:15",
-    "compagnie": "TRANSAVIA FRANCE",
-    "numVol": "TO8285"
-   },
-   {
-    "commentaire": "",
-    "aeroport": "TUNIS",
     "direction": "PARIS CDG",
     "heure": "17:15",
     "compagnie": "AIR FRANCE",
     "numVol": "AF1185"
+   },
+   {
+    "commentaire": "",
+    "aeroport": "TUNIS",
+    "direction": "PARIS ORLY",
+    "heure": "17:15",
+    "compagnie": "TRANSAVIA FRANCE",
+    "numVol": "TO8285"
    },
    {
     "commentaire": "",
@@ -1500,6 +1508,14 @@
     "heure": "17:30",
     "compagnie": "TUNISAIR ",
     "numVol": "TU1713"
+   },
+   {
+    "commentaire": "TERMINAL 2",
+    "aeroport": "TUNIS",
+    "direction": "MEDINE",
+    "heure": "17:30",
+    "compagnie": "TUNISAIR ",
+    "numVol": "TU913"
    },
    {
     "commentaire": "",
