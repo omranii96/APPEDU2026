@@ -2,7 +2,7 @@
   python3 publier.py midi  [--apply]                  le carrousel du jour (meteo, vols, pharmacies), cree AUJOURD'HUI par quotidien/jour.py --midi
   python3 publier.py story [--apply]                  les stories meteo du jour, creees AUJOURD'HUI par quotidien/stories.py
   python3 publier.py pharmacies [--apply]             la story des pharmacies de cette nuit, a 18 h, creee par quotidien/stories.py pharmacies
-  python3 publier.py jeux [--apply]                   la story jeu, question, photo ou video du creneau (9 h 10, 13 h 10, 16 h 10, 20 h 10), voir quotidien/jeux.py
+  python3 publier.py jeux [--apply]                   la story jeu, question, photo ou video du creneau (10 h 10, reponse a 21 h 10 ; environ un jour sur quatre), voir quotidien/jeux.py
   python3 publier.py guides [--apply]                 la publication « Commente MOT » arrivee a l'heure, voir guides/guides.json ; envois.py envoie ensuite le guide
   python3 publier.py utile [--apply]                  les stories utiles que quotidien/utile.py vient de dessiner
   python3 publier.py fetes [--apply]                  les stories et publications des fetes a date fixe, voir fetes/publication.csv
@@ -69,7 +69,7 @@ def jeux(now, stock=None):
         if not t - AVANCE <= now < t + timedelta(hours=2): continue
         if reponse_seule(Path(n).stem): print("SAUTÉE ", n, ": la question du matin n'est pas partie"); continue
         d = Path(stock) if stock else rapatrier([n], "stories", "quotidien/jeux.sha256"); L.append(dict(id=f"jeu-{Path(n).stem}", format="Story", legende="", fichiers=[d / n], alt=""))
-    if not L and S and now.date() > datetime.strptime(max(S)[:10], "%Y-%m-%d").date() - timedelta(days=4): print("STOCK BIENTÔT VIDE : dernière story jeu le", max(S)[:10])
+    if S and not any(str(now.date()) <= n[:10] <= str(now.date() + timedelta(days=10)) for n in S): print("STOCK BIENTÔT VIDE : aucune story jeu dans les dix prochains jours")
     return L
 def reponse_seule(i):
     T = {f"{d}-{int(h):02d}10": t for d, h, t, *_ in (l.split() for l in (ICI / "quotidien/jeux.txt").read_text("utf-8").splitlines() if l[:2] == "20")}

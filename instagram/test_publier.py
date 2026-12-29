@@ -10,27 +10,33 @@ class T_(unittest.TestCase):
         for n in ("0106C-1", "0106C-2", "0106C-3", "0106C-4", "0106C-5", "0802P-1"): (s.d / f"{n}.jpg").write_bytes(b"x")
         [(s.d / f"{n}.mp4").write_bytes(b"x") for n in ("0108R", "0110R", "0307R")]
     def test_heures(s):
-        s.assertEqual([p["id"] for p in P.annee(T("2027-01-06T18:50"), s.d)], ["0106C"]); s.assertEqual(P.annee(T("2027-01-06T18:20"), s.d), []); s.assertEqual(P.annee(T("2027-01-07T00:00"), s.d), [])
+        s.assertEqual([p["id"] for p in P.annee(T("2027-01-10T14:50"), s.d)], ["0106C"]); s.assertEqual(P.annee(T("2027-01-10T14:20"), s.d), []); s.assertEqual(P.annee(T("2027-01-06T19:05"), s.d), [])
         s.assertEqual([p["id"] for p in P.annee(T("2027-01-10T19:10"), s.d)], ["0110R"]); s.assertEqual([p["id"] for p in P.annee(T("2027-08-02T07:50"), s.d)], ["0802P"]); s.assertEqual(P.annee(T("2027-08-02T19:00"), s.d), [])
     def test_avancees(s):
-        s.assertEqual([p["id"] for p in P.annee(T("2026-12-27T18:50"), s.d)], ["0108R"]); s.assertEqual([p["id"] for p in P.annee(T("2027-01-08T18:50"), s.d)], ["0307R"])
-    def test_retiree(s): s.assertEqual(P.annee(T("2027-01-06T19:00"), s.d, ["0106C"]), [])
-    def test_carrousels_a_la_place_des_photos(s):   # pas avance : il remplace la photo du jour
-        for n in range(1, 5): (s.d / f"0308S-{n}.jpg").write_bytes(b"x")
-        s.assertEqual([(p["id"], p["format"], len(p["fichiers"])) for p in P.annee(T("2027-03-08T18:50"), s.d)], [("0308S", "Carrousel", 4)])
-    def test_carrousels_avances(s):   # avance a 13 h, un jour sur deux : la photo revient a sa date, le mois de la legende suit
-        for f in [f"0104S-{n}" for n in range(1, 7)] + ["0104P-1"]: (s.d / f"{f}.jpg").write_bytes(b"x")
-        p, = P.annee(T("2026-12-29T12:43"), s.d); s.assertEqual(p["id"], "0104S"); s.assertIn("Djerba en décembre,", p["legende"]); s.assertNotIn("Djerba en janvier,", p["legende"])
-        s.assertEqual(P.annee(T("2026-12-30T12:43"), s.d), []); s.assertEqual([p["id"] for p in P.annee(T("2027-01-04T18:50"), s.d)], ["0104P"])
-    def test_participatif(s):   # une publication de 13 h sur cinq, jamais deux le meme jour, aucun guide promis
+        s.assertEqual([p["id"] for p in P.annee(T("2026-12-27T18:50"), s.d)], ["0108R"]); s.assertEqual([p["id"] for p in P.annee(T("2027-01-08T19:05"), s.d)], ["0307R"])
+    def test_retiree(s): s.assertEqual(P.annee(T("2027-01-10T15:00"), s.d, ["0106C"]), [])
+    def annee_reelle(s):
         import csv
-        lire = lambda f: list(csv.DictReader((P.ICI / "v3/annee" / f).open(encoding="utf-8"), delimiter=";")); Q = lire("participatif.csv"); D = sorted([r["date"] for r in lire("avances.csv") if r["heure"] == "13:00"] + [r["date"] for r in Q])
-        s.assertEqual(len(D), len(set(D))); s.assertEqual([D[i] for i in (4, 9, 14, 19)], [r["date"] for r in Q])
+        lire = lambda f: list(csv.DictReader((P.ICI / f).open(encoding="utf-8-sig"), delimiter=";")); return lire("v3/annee/avances.csv"), lire("v3/annee/participatif.csv"), lire("guides/programme.csv")
+    def test_le_mois_de_la_legende_suit(s):
+        for n in range(1, 7): (s.d / f"0131C-{n}.jpg").write_bytes(b"x")
+        p, = P.annee(T("2027-02-16T14:50"), s.d); s.assertEqual(p["id"], "0131C"); s.assertIn("Djerba en février,", p["legende"]); s.assertNotIn("Djerba en janvier,", p["legende"])
+    def test_quinze_heures_un_jour_sur_deux(s):
+        """15 h : une seule publication, un jour sur deux, sans trou jusqu'a fin decembre 2027 ; jamais deux fois le meme visuel."""
+        A, Q, G = s.annee_reelle(); D = [r["date"] for r in A + Q + G if r["heure"] == "15:00" and r["date"] < "2028"]; J = [datetime.fromisoformat(x) for x in sorted(D)]
+        s.assertEqual(len(D), len(set(D))); s.assertEqual((min(D), max(D)), ("2026-12-31", "2027-12-31")); s.assertLessEqual({(b - a).days for a, b in zip(J, J[1:])}, {2, 3}); s.assertEqual(len(A), len({r["id"] for r in A}))
+        E = {r["id"]: r["date"] for r in A}; s.assertEqual([E[k] for k in ("0208P", "0310C", "0517P", "0728C", "1229C")], ["2027-02-08", "2027-03-10", "2027-05-17", "2027-07-28", "2027-12-29"]); s.assertNotIn("0802P", E)
+    def test_soir_leger(s):   # 19 h : les Reels seulement, vendredi et dimanche
+        import csv
+        A, *_ = s.annee_reelle(); E = {r["id"]: r for r in A}; C = list(csv.DictReader((P.ICI / "v3/annee/calendrier-2027.csv").open(encoding="utf-8-sig"), delimiter=";"))
+        X = [r | E.get(r["id"], {}) for r in C]; s.assertEqual({r["id"] for r in X if r["heure"] == "19:00" and r["format"] != "Reel"}, {"0102P"}); s.assertLessEqual({datetime.fromisoformat(r["date"]).weekday() for r in X if r["heure"] == "19:00" and r["date"] > "2026-12-30"}, {4, 6})
+    def test_participatif(s):   # une sur cinq, aucun guide promis
+        A, Q, G = s.annee_reelle(); D = sorted(["2026-12-29"] + [r["date"] for r in A + Q + G if r["heure"] == "15:00"]); s.assertEqual([D[i] for i in (4, 9, 14, 19)], [r["date"] for r in Q])
         for r in Q:
-            (s.d / f"{r['id']}-1.jpg").write_bytes(b"x"); s.assertEqual([(p["id"], p["format"]) for p in P.annee(T(r["date"] + "T12:43"), s.d)], [(r["id"], "Photo")]); s.assertNotRegex(r["legende"], r"(?i)\bcommentez?\b")
+            (s.d / f"{r['id']}-1.jpg").write_bytes(b"x"); s.assertEqual([(p["id"], p["format"]) for p in P.annee(T(r["date"] + "T14:43"), s.d)], [(r["id"], "Photo")]); s.assertNotRegex(r["legende"], r"(?i)\bcommentez?\b")
     def test_absente(s):
         (s.d / "0106C-3.jpg").unlink()
-        with s.assertRaises(P.Stop): P.annee(T("2027-01-06T19:00"), s.d)
+        with s.assertRaises(P.Stop): P.annee(T("2027-01-10T15:00"), s.d)
     def midi(s, now, n=7, age=0):
         d = s.d / "quotidien/sortie" / f"{now.date()}-carrousel"; d.mkdir(parents=True, exist_ok=True); (d / "legende.txt").write_text("a")
         for i in range(n): f = d / f"0{i+1}.jpg"; f.write_bytes(b"x"); x = (now - timedelta(hours=age)).timestamp(); os.utime(f, (x, x))
@@ -75,9 +81,16 @@ class Jeux(unittest.TestCase):
     def test_video(s):
         with mock.patch.object(P, "call", return_value={"id": "1"}) as c: P.conteneur(dict(format="Story"), ["https://x/a.mp4"]); s.assertEqual(c.call_args.kwargs, dict(post=True, media_type="STORIES", video_url="https://x/a.mp4"))
     def test_stock_complet(s):
-        """Chaque ligne de jeux.txt a son fichier, et chaque jour ses quatre stories au moins."""
+        """Chaque ligne de jeux.txt a son fichier, et le stock va jusqu'a fin decembre 2027 sans etre quotidien."""
         import sys; sys.path.insert(0, str(P.ICI / "quotidien")); L = [l.split() for l in (P.ICI / "quotidien/jeux.txt").read_text("utf-8").splitlines() if l[:2] == "20"]
-        a = sorted(f"{d}-{int(h):02d}10" + (".mp4" if t == "vid" else ".jpg") for d, h, t, *_ in L); b = sorted(l.split()[1] for l in (P.ICI / "quotidien/jeux.sha256").read_text().splitlines()); s.assertEqual(a, b); [s.assertTrue({f"{j}-{h}" for h in ("0910", "1310", "1610", "2010")} <= {x[:15] for x in a}, j) for j in {x[:10] for x in a}]
+        a = sorted(f"{d}-{int(h):02d}10" + (".mp4" if t == "vid" else ".jpg") for d, h, t, *_ in L); b = sorted(l.split()[1] for l in (P.ICI / "quotidien/jeux.sha256").read_text().splitlines()); s.assertEqual(a, b)
+        J = sorted({x[:10] for x in a if "2027-01-01" <= x < "2028"}); E = [(datetime.fromisoformat(y) - datetime.fromisoformat(x)).days for x, y in zip(J, J[1:])]; s.assertLessEqual(max(E), 8); s.assertLess(len(J), 100); s.assertGreaterEqual(J[-1], "2027-12-30")
+        R = {l[0] for l in L if l[2] == "sol"}; s.assertLessEqual(R, {l[0] for l in L if l[2] == "quiz"})
+    def test_stock_vide(s):
+        import contextlib, io
+        for j, vide in (("2027-05-01T12:00", False), ("2028-03-01T12:00", True)):
+            with contextlib.redirect_stdout(io.StringIO()) as o: s.ids(j)
+            s.assertEqual("STOCK BIENTÔT VIDE" in o.getvalue(), vide)
 class Guides(unittest.TestCase):
     def faire(s, now, **x):
         import json

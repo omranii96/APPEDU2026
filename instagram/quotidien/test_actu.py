@@ -50,9 +50,9 @@ class Fetes(unittest.TestCase):
             if r["certitude"] == "fixe" and "férié" in r["nom"]: s.assertIn(r["date"], T, r["nom"])
 class Partage(unittest.TestCase):
     def test_prenoms_confirmes(s):
-        C = {r["date"]: plat(r["nom"]).split(", ") for r in F if r["type"] == "prénom" and r["statut"] == "confirmé"}
+        C = {r["date"][5:]: plat(r["nom"]).split(", ") for r in F if r["type"] == "prénom" and r["statut"] == "confirmé"}
         for x in L:
-            if x["type"] == "nom": s.assertIn(plat(x["mots"][0].split(" / ")[1]), C.get(x["id"][:10], []), x["id"])
+            if x["type"] == "nom": s.assertIn(plat(x["mots"][0].split(" / ")[1]), C.get(x["id"][5:10], []), x["id"])
     def test_info(s):
         """Les infos ecrites d'avance passent les memes controles de sujet et de forme que l'actualite du jour."""
         for x in L:

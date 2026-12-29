@@ -8,7 +8,7 @@ import collecte as C, sources as Q, style as Y
 from modeles import JOURS, MOIS, bloc, date_fr, e
 ICI = Path(__file__).resolve().parent; Absente = Q.Absente; PH = ICI / "photos-libres"; LIEUX = ICI.parents[2] / "media/prive/sources-2027/lieux"   # photos des lieux, depot prive
 PEREMPTION = dict(bac=timedelta(minutes=30), mer=timedelta(hours=24), euro=timedelta(days=5))   # age maximal de l'observation au moment du dessin
-HEURES = {10: ("bac",), 11: ("semaine", "idees", "question", "pepite"), 16: ("bac-soir",)}   # meteo, alertes, devises, sorties et pharmacies : rubriques.py, a heure fixe
+HEURES = {11: ("semaine", "idees", "question", "pepite", "bac-soir"), 16: ("bac-soir",)}   # meteo, alertes, devises, sorties et pharmacies : rubriques.py, a heure fixe
 def h(x): return re.sub(r"^0?(\d+):(\d\d)$", lambda m: m[1] + " h" + ("" if m[2] == "00" else " " + m[2]), x)
 def texte(brut): return [x.strip() for x in html.unescape(re.sub("<[^>]+>", "\n", re.sub(r"(?s)<(script|style|head|svg).*?</\1>", " ", brut))).split("\n") if x.strip()]
 def lire(url):
@@ -28,7 +28,7 @@ def bac(n, lire=lire):
     if not R: raise Absente("aucune observation du bac de moins de 30 minutes")
     return R
 def r_bac_soir(n):
-    if max(b["minutes"] for b in bac(n)) < 60: raise Absente("moins d'une heure d'attente : la story du matin suffit")
+    if max(b["minutes"] for b in bac(n)) < 60: raise Absente("moins d'une heure d'attente : pas de story")
     return r_bac(n)
 def duree(m):
     """Arrondi a 10 minutes : l'estimation n'est pas plus precise."""
@@ -150,28 +150,29 @@ def r_semaine(n):
     L += [ligne("Fermés", "Djerba Explore et l’huilerie Fsili", "Lundi", 44), ligne("Fermés", "le fort et le musée de Houmt Souk", "Vendredi", 44)]
     return carte(("c079.jpg", "50% 60%"), "La semaine,", "pratique", L[:6], pied)
 def r_idees(n):
-    j = n.date(); T = json.loads((ICI / "donnees/idees.json").read_text("utf-8")); k = {2: "enfants", 5: "gratuit"}.get(j.weekday())
+    j = n.date(); T = json.loads((ICI / "donnees/idees.json").read_text("utf-8")); k = ("enfants", "gratuit")[j.toordinal() // 7 % 2]
     try: c = Q.meteo(j)["ciel"] in ("pluie", "orage")
     except Exception: c = False
-    L = T["abri" if c else k]; f = L[j.toordinal() // 7 % len(L)]
+    L = T["abri" if c else k]; f = L[j.toordinal() // 14 % len(L)]
     return carte((f["photo"], "50% 55%"), f["petit"], f["grand"], [ligne(a, b, d, 40) for a, b, d in f["lignes"] if not (d.startswith("Sauf ") and JOURS[j.weekday()] in d)], f.get("pied", ""), "enfants" if k == "enfants" and not c else "")
 def r_question(n):
-    """Jeudi et dimanche : une vraie question de voyageur, la reponse vient de nos guides verifies. « fin » : date apres laquelle un prix ne sort plus."""
-    j = n.date(); L = json.loads((ICI / "donnees/idees.json").read_text("utf-8"))["questions"]; f = L[(j.toordinal() // 7 * 2 + (j.weekday() == 3)) % len(L)]
+    """Un jeudi sur deux : une vraie question de voyageur, la reponse vient de nos guides verifies. « fin » : date apres laquelle un prix ne sort plus."""
+    j = n.date(); L = json.loads((ICI / "donnees/idees.json").read_text("utf-8"))["questions"]; f = L[j.toordinal() // 14 % len(L)]
     if str(j) > f.get("fin", "9999"): raise Absente("prix trop ancien, à revérifier")
     if not (LIEUX / f["photo"][2:]).exists(): raise Absente("photo du dépôt privé absente")
     return carte((f["photo"], "50% 50%"), f["petit"], f["grand"], [ligne(a, b, d, 40) for a, b, d in f["lignes"]], f["pied"])
 def r_pepite(n):
-    """Mardi et vendredi : places paires le mardi, un lieu ; places impaires le vendredi, une activite. Le fort et Fadhloun ferment le vendredi."""
-    j = n.date(); L = json.loads((ICI / "donnees/idees.json").read_text("utf-8"))["pepites"]; f = L[(j.toordinal() // 7 * 2 + (j.weekday() == 4)) % len(L)]
+    """Un jeudi sur deux, en alternance avec la question de voyageur : un lieu ou une activite. Jamais le vendredi : le fort et Fadhloun ferment."""
+    j = n.date(); L = json.loads((ICI / "donnees/idees.json").read_text("utf-8"))["pepites"]; f = L[j.toordinal() // 14 % len(L)]
     if str(j) > f.get("fin", "9999"): raise Absente("horaires ou prix trop anciens, à revérifier")
     if not (LIEUX / f["photo"][2:]).exists(): raise Absente("photo du dépôt privé absente")
     return carte((f["photo"], f["cadre"]), f["petit"], f["grand"], [ligne(a, b, d, 40) for a, b, d in f["lignes"]], f["pied"])
 MASCOTTE = ICI.parent / "charte-v2/mascotte"; DRAPEAUX = ICI.parent / "charte-v2/drapeaux"
 R = {"pepite": r_pepite, "question": r_question, "bac": r_bac, "bac-soir": r_bac_soir, "aujourdhui": r_aujourdhui, "alerte": r_alerte, "vols": r_vols, "cesoir": r_cesoir, "semaine": r_semaine, "idees": r_idees}
-JOUR = {"semaine": (0,), "idees": (2, 5), "question": (3, 6), "pepite": (1, 4)}   # rubriques hebdomadaires : seulement ces jours-la (lundi = 0)
+JOUR = {"semaine": (0,), "idees": (5,), "question": (3,), "pepite": (3,)}   # proprietaire, 29/12/2026 : « pas tous les jours ». Lundi, jeudi, samedi (lundi = 0)
+def prevues(n): return [x for x in HEURES.get(n.hour, ()) if n.weekday() in JOUR.get(x, range(7)) and x != ("pepite", "question")[n.date().toordinal() // 7 % 2]]   # pepite et question : un jeudi chacune
 def main(voulues=()):
-    n = datetime.now(Q.TUNIS); N = [x for x in (voulues or HEURES.get(n.hour, ())) if voulues or n.date().weekday() in JOUR.get(x, range(7))]
+    n = datetime.now(Q.TUNIS); N = list(voulues) or prevues(n)
     out = ICI / "sortie" / f"{n.date()}-stories"; out.mkdir(parents=True, exist_ok=True)
     for x in N: (out / f"utile-{x}.jpg").unlink(missing_ok=True)
     with tempfile.TemporaryDirectory() as t:

@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageStat
 import style as Y
 from modeles import e
-ICI = Path(__file__).resolve().parent; N, I, J, R = Y.N, Y.I, Y.J, Y.R; HEURES = {"8": "0810", "9": "0910", "12": "1210", "13": "1310", "16": "1610", "20": "2010", "21": "2110"}
+ICI = Path(__file__).resolve().parent; N, I, J, R = Y.N, Y.I, Y.J, Y.R; HEURES = {"8": "0810", "9": "0910", "10": "1010", "12": "1210", "13": "1310", "16": "1610", "20": "2010", "21": "2110"}
 def insecable(t): return re.sub(r" ([?!:;»])", "\u00a0\\1", t).replace("« ", "«\u00a0").replace("-l", "-\u2060l").replace("‑", "-")   # ni « : » en debut de ligne, ni « Envoie- » coupe
 def lire(f=ICI / "jeux.txt"):
     L = []

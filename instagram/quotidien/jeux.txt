@@ -24,121 +24,121 @@
 2026-12-29 16 ph 347@50,60,420 | Cap / sur le large
 2026-12-29 20 q 966@55,50 | La prochaine fois, / on filme quoi ? | Un lieu, une activité, un métier : dis-nous.
 2026-12-29 21 liste 1041 | Ton prénom, / ta mission | A B C = tu choisis la plage; D E F = tu paies le thé; G H I = tu conduis; J K L = tu fais les photos; M N O = tu choisis le restaurant; P Q R S = tu négocies au souk; T U V = tu réveilles tout le monde; W X Y Z = tu te reposes
-2026-12-30 8 nom 199@60,50 | Bonne fête, / Roger | Envoie-la-lui. Réponse attendue : « Bien reçu. »
-2026-12-30 9 quiz 67@60,50 | Cette porte, / elle est où ? | Erriadh | Midoun
-2026-12-30 12 mot 1299@60,0 | Une semaine ici, / on fait quoi ? | SEMAINE | On t’envoie le programme, jour par jour.
-2026-12-30 13 q 198@68,50 | Un prénom / pour elle ? | Cette barque attend ton idée.
-2026-12-30 16 ph 573@40,50 | De l’eau, / dans le Sahara
-2026-12-30 20 sol 67@60,50 | Erriadh | Le village de Djerbahood. Les fresques sont dans la rue, la balade est libre.
-2026-12-30 21 prenoms 1227@50,60 | Un M / dans tes contacts ? | Marie, Manon, Mathieu, Michel, Monique | Cette personne te paie un thé à Djerba.
-2026-12-31 8 nom 1111 | Bonne fête, / Sylvestre | Sa fête tombe toujours un soir de réveillon. Envoie-lui cette story.
-2026-12-31 9 q 810@72,50 | Ton plus beau / souvenir 2026 ? | Une phrase suffit.
-2026-12-31 12 mot 1404@50,50 | Deux jours, / ça suffit ? | WEEKEND | On t’envoie deux jours à Djerba, étape par étape.
-2026-12-31 13 q 361 | Ton coin préféré / de l’île ? | Un lieu public, on ira le voir.
-2026-12-31 16 vid 83:12.5:6.2:50 | On ne dit rien, / on regarde
-2026-12-31 20 q 956@15,50 | Tu passes en 2027 / avec qui ? | Envoie-lui cette story.
-2026-12-31 21 carte 546 | Le groupe / qui ne part jamais | Envoie-la dans le groupe « Vacances » qui n’a toujours rien décidé.
+2026-12-30 10 mot 1299@60,0 | Une semaine ici, / on fait quoi ? | SEMAINE | On t’envoie le programme, jour par jour.
+2026-12-31 10 q 810@72,50 | Ton plus beau / souvenir 2026 ? | Une phrase suffit.
+2026-12-31 21 q 956@15,50 | Tu passes en 2027 / avec qui ? | Envoie-lui cette story.
 2027-01-01 8 q 897@60,50 | Jour férié, / ici et en France | On va marcher sur la plage ? Envoie-la à la personne qui dort encore.
-2027-01-01 9 q 370 | Bonjour, / 2027 | Tu nous souhaites quoi ?
-2027-01-01 13 q w199@75,50 | Tu prépares / ton séjour ? | Pose-nous ta question, on te répond.
-2027-01-01 16 ph 373 |
-2027-01-01 20 q 460@45,50 | Ton meilleur / souvenir ici ? | Une phrase suffit.
-2027-01-01 21 carte 338 | Le premier « oui » / décide | Demande « on part ? » à trois personnes. La plus rapide choisit les dates.
-2027-01-02 8 nom 595@60,50 | Bonne fête, / Basile | Et non, pas le basilic. Envoie-la à celui que tu connais.
-2027-01-02 9 duo 1318 1367 | Tu prends quoi ? | Couscous | Brik
-2027-01-02 12 ph 394 | Cherche / la caravane
-2027-01-02 13 quiz 5@50,50,500 | Et ça, / c’est quoi ? | Harissa | Ketchup
-2027-01-02 16 carte 70 | Qui fait / 200 photos ? | Envoie-la à la personne qui photographie la porte, puis le chat, puis encore la porte.
-2027-01-02 20 sol 5 | Harissa | Des piments rouges, de l’ail, des épices et de l’huile d’olive.
-2027-01-03 8 nom 85 | Bonne fête, / Geneviève | Envoie-lui un peu de Houmt Souk ce matin.
-2027-01-03 9 duo 481 408 | Dunes ou oasis ? | Dunes | Oasis
-2027-01-03 13 q 489 | Tu pars / au désert | Une seule chose dans ton sac ?
-2027-01-03 16 vid 13:22.8:3.6:50 | Et au bout, / la cascade
-2027-01-03 20 q 113@30,50 | Ce silence, / tu l’entends ? | Tu tiendrais combien de temps sans téléphone ?
-2027-01-03 21 carte 1348@60,50 | « L’an prochain », / c’est quand ? | Envoie-la à la personne qui te répond ça depuis trois étés.
-2027-01-04 8 nom 53@30,50 | Bonne fête, / Angèle | Envoie-lui cette eau, elle va comprendre.
-2027-01-04 9 duo 1291 1006 | On se retrouve où ? | Erriadh | Midoun
-2027-01-04 12 mot 1230@60,50 | Avec les enfants, / on fait quoi ? | FAMILLE | On t’envoie le guide : quoi faire à chaque âge.
-2027-01-04 13 quiz 1233 | Un menzel, / c’est quoi ? | Un domaine familial | Un bateau
-2027-01-04 16 vid 8:0.2:6.2:50 | On pose les valises, / ici ?
-2027-01-04 20 sol 1233 | Un domaine familial | À Djerba, plusieurs menzels forment une houma, un quartier.
-2027-01-04 21 liste 1028 | Ton mois, / ton programme | Janvier = marcher sur la plage; Février = flâner au souk; Mars = tourner un pot; Avril = chercher les fresques; Mai = monter à cheval; Juin = ramer en paddle; Juillet = dormir à l’ombre; Août = attendre le soir; Septembre = partir en quad; Octobre = boire un thé; Novembre = visiter un musée; Décembre = ne rien faire
-2027-01-05 8 nom 895@60,50 | Bonne fête, / Édouard | Ed, Eddy ou Édouard : envoie-la à chacun.
-2027-01-05 9 duo 366 1454@40,50 | Ta matinée ? | Souk | Mer
-2027-01-05 13 vid 104:9:9:50 | La piste / des palmiers
-2027-01-05 16 duo 475@60,50 825@45,50 | Et l’après-midi ? | Poterie | Fresques
-2027-01-05 20 q 420@25,50 | Ta journée idéale, / à Djerba ? | En trois mots.
-2027-01-05 21 carte 749 | Maman, / on part quand ? | Envoie-la à ta mère et compte les minutes avant qu’elle regarde la météo.
-2027-01-06 8 nom 205@45,50 | Bonne fête, / Balthazar | Et à Melchior, et à Gaspard. La caravane est prête.
-2027-01-06 9 quiz1 452@30,50,500 | Ce pain, / tu le trempes ? | Dans l’huile | Dans la harissa
-2027-01-06 12 mot 1293@60,50 | Djerba, / combien par jour ? | BUDGET | On t’envoie le calcul, avec les prix de décembre.
-2027-01-06 13 q 304 | Sur l’île, / on mange où ? | Le plat et le quartier.
-2027-01-06 16 vid 146:2.4:6:50 | Tout en haut, / un village
-2027-01-06 20 quiz1 91 | Et ton assiette, / alors ? | Piquante | Douce
-2027-01-06 21 prenoms 1203@50,60 | En A, / tu choisis la plage | Antoine, Alice, André, Anaïs, Aurélie | Dis-nous laquelle.
-2027-01-07 8 nom 48@55,50 | Bonne fête, / Raymond | Envoie-lui le fort de Houmt Souk, il a l’habitude des vieux murs.
-2027-01-07 9 duo 1329@30,50 328@60,50 | Tu te lèves pour quoi ? | Plage | Quad
-2027-01-07 13 ph 1250 | Rien, / à perte de vue
-2027-01-07 16 duo 273@30,50 1224 | Tu montes sur quoi ? | Quad | Cheval
-2027-01-07 20 q 418@60,50,640 | Allez, / à l’eau ? | Tout de suite, ou plus tard ?
-2027-01-07 21 carte 1207 | Qui a peur / des dromadaires ? | Envoie-la à la personne qui dit non, puis qui demande la photo.
-2027-01-08 8 nom 1031 | Bonne fête, / Lucien | Tu en connais un ? Offre-lui un peu d’ombre.
-2027-01-08 9 quiz 58@40,50 | Tiens, / qui est là ? | Des flamants | Des hérons
-2027-01-08 12 mot 51@50,50 | À deux, / on va où ? | COUPLE | On t’envoie quatre jours à deux, prêts à suivre.
-2027-01-08 13 q w033 | À Djerba, / quel animal ? | Celui que tu as croisé, en une phrase.
-2027-01-08 16 ph 200 |
-2027-01-08 20 sol 58@40,50 | Des flamants roses | On les regarde de loin, sans les déranger.
-2027-01-08 21 prenoms 745 | Cherche / un prénom en S | Sophie, Simon, Sylvie, Sarah, Stéphane | Demande-lui une chanson pour la route de la plage.
-2027-01-09 8 nom 1321@60,50 | Bonne fête, / Alix | Envoie-lui cette story. La paire rose ou la paire orange ?
-2027-01-09 9 quiz w085 | Alors, / quel sport ? | Kitesurf | Planche à voile
-2027-01-09 13 vid 29:7:8:60 | Allez, / qui monte ?
-2027-01-09 16 duo 965@25,50 422 | Tu prends la mer comment ? | En bateau | En paddle
-2027-01-09 20 sol w085 | Kitesurf | L’aile est dans le ciel. Une planche à voile, elle, a un mât.
-2027-01-09 21 carte 345@50,75 | Collègue, / on pose nos congés ? | Envoie-la à la personne qui regarde les vols pendant les réunions.
-2027-01-10 8 nom 1235@70,50 | Bonne fête, / Guillaume | Il est lequel, sur la photo ? Envoie-la-lui.
-2027-01-10 9 quiz 357 | Cette maison, / elle est où ? | Matmata | Tozeur
-2027-01-10 12 mot 1305@50,50 | Tes photos, / tu les fais où ? | PHOTO | On t’envoie dix lieux, avec le bon moment pour chacun.
-2027-01-10 13 duo 580@20,50 531@65,50 | Le désert, plutôt comment ? | En 4x4 | À dos de dromadaire
-2027-01-10 16 ph 102@75,50 | Une pause, / sur le Chott
-2027-01-10 20 sol 357 | Matmata | Des maisons creusées dans la terre, autour d’une cour.
-2027-01-10 21 liste 111 | Le dernier chiffre / de ton numéro | 0 = grasse matinée; 1 = balade à cheval; 2 = tour en paddle; 3 = marché le matin; 4 = atelier de poterie; 5 = sortie en bateau; 6 = quad; 7 = baignade; 8 = thé à la menthe; 9 = tu choisis pour nous
-2027-01-11 8 nom 971@55,50 | Bonne fête, / Paulin | Envoie-lui ce petit bateau bleu.
-2027-01-11 9 quiz w363 | Djerba à l’UNESCO, / depuis quand ? | 2013 | 2023
-2027-01-11 13 q 369 | Dis, / tu viens quand ? | Juste le mois.
-2027-01-11 16 vid 101:0.8:5:50 | Un fort, / au bout de rien
-2027-01-11 20 sol w363 | 2023 | Sept zones de l’île et 24 monuments, dont la mosquée Fadhloun.
-2027-01-11 21 carte 856 | Qui se plaint / du froid ? | Envoie-la à la personne qui donne la température tous les matins au bureau.
-2027-01-12 8 nom 972@50,50 | Bonne fête, / Tatiana | Envoie-lui ce mur d’Erriadh, avec un petit mot.
-2027-01-12 9 duo w046 w157@55,50 | Tu dors où ? | Maison d’hôtes | Hôtel
-2027-01-12 12 mot 441@50,50 | Et le reste / du pays ? | TUNISIE | On t’envoie dix jours, de Tunis à Djerba.
-2027-01-12 13 quiz w262@50,60 | Ici, / on faisait quoi ? | De l’huile | Du pain
-2027-01-12 16 vid 19:1:10:50 | La seule route / du jour
-2027-01-12 20 sol w262@50,60 | De l’huile d’olive | Dans l’ancienne huilerie El Fsili, à Midoun.
-2027-01-12 21 prenoms 372@50,60 | Un L / pour la baignade | Léa, Lucas, Laurent, Louise, Lucie | Vous entrez dans l’eau ensemble, même froide.
-2027-01-13 8 nom 590 | Bonne fête, / Yvette | Un collier pour elle. Lequel ?
-2027-01-13 9 quiz 540@55,50 | Cette arène, / elle est où ? | El Jem | Carthage
-2027-01-13 13 vid 23:14:9:50 | Des jardins, / là-haut
-2027-01-13 16 duo 842@30,50 857@70,50 | Quel bleu ? | Sidi Bou Saïd | Djerba
-2027-01-13 20 sol 540@55,50 | El Jem | Un amphithéâtre romain, au milieu de la ville.
-2027-01-13 21 carte 1287 | Toujours en retard, / même en vacances | Départ à 8 h. Dis-lui 7 h.
-2027-01-14 8 nom 66@80,50 | Bonne fête, / Nina | Envoie-lui cette porte, elle choisira quand l’ouvrir.
-2027-01-14 9 quiz 904@60,50 | Le marché de Midoun, / quel jour ? | Vendredi | Dimanche
-2027-01-14 12 info pratique 1126 | Demain, / les soldes | 15 janvier | Les soldes d’hiver commencent en Tunisie, pour six semaines.; Au moins 20 % en moins. L’ancien prix doit être affiché. | Dès le vendredi 15 janvier | En Tunisie
-2027-01-14 13 duo 1005@55,50 501 | Tu ramènes quoi ? | Une poterie | Un tapis
-2027-01-14 16 vid 150:0.8:9:50 | El Jem, / vu du ciel
-2027-01-14 20 sol 904@60,50 | Vendredi matin | C’est demain. Et à Houmt Souk, c’est lundi et jeudi.
-2027-01-14 21 carte 421 | Qui répond en vocal / a perdu | Envoie-la à la personne qui fait des vocaux de quatre minutes.
-2027-01-15 8 nom 201@40,50 | Bonne fête, / Rémi | Do, ré, mi… oui, on sait, il l’a déjà entendue.
-2027-01-15 9 quiz w030 | Le bac d’Ajim, / il va où ? | Jorf | Zarzis
-2027-01-15 12 mot 1313@50,50 | Ta valise, / tu mets quoi ? | VALISE | On t’envoie la liste, mois par mois.
-2027-01-15 13 q w125@35,50 | Il t’a gardé / la place | Tu viens avec qui ?
-2027-01-15 16 ph 957@45,50 |
-2027-01-15 20 sol w030 | Jorf | Si le vent est trop fort, il s’arrête. On passe alors par la chaussée d’El Kantara.
-2027-01-15 21 prenoms 1223@50,30 | Un N / pour la crème solaire | Nicolas, Nathalie, Noé, Nina, Noémie | Toi, tu prends les chapeaux.
-2027-01-16 8 nom 1301@50,50 | Bonne fête, / Marcel | Envoie-la à un Marcel. Le prénom, pas le débardeur.
-2027-01-16 9 quiz w134 | Cette photo, / quelle année ? | 1959 | 1999
-2027-01-16 12 mot 783@40,50 | Et le désert, / alors ? | SUD | On t’envoie trois jours dans le Sud, au départ de Djerba.
-2027-01-16 13 duo 963@17,50 348 | Tu embarques sur lequel ? | Bateau pirate | Catamaran
-2027-01-16 16 vid 20:1:9:50 | Trouve / la voiture
-2027-01-16 20 sol w134 | 1959 | La récolte des dattes, à Djerba.
-2027-01-16 21 carte 346@30,50 | Qui oublie toujours / sa serviette ? | Envoie-la à la personne qui te pique la tienne à chaque baignade.
+2027-01-01 10 q 370 | Bonjour, / 2027 | Tu nous souhaites quoi ?
+2027-01-02 10 nom 595@60,50 | Bonne fête, / Basile | Et non, pas le basilic. Envoie-la à celui que tu connais.
+2027-01-06 10 nom 205@45,50 | Bonne fête, / Balthazar | Et à Melchior, et à Gaspard. La caravane est prête.
+2027-01-10 10 nom 1235@70,50 | Bonne fête, / Guillaume | Il est lequel, sur la photo ? Envoie-la-lui.
+2027-01-14 10 info pratique 1126 | Demain, / les soldes | 15 janvier | Les soldes d’hiver commencent en Tunisie, pour six semaines.; Au moins 20 % en moins. L’ancien prix doit être affiché. | Dès le vendredi 15 janvier | En Tunisie
+2027-01-18 10 carte 338 | Le premier « oui » / décide | Demande « on part ? » à trois personnes. La plus rapide choisit les dates.
+2027-01-22 10 carte 856 | Qui se plaint / du froid ? | Envoie-la à la personne qui donne la température tous les matins au bureau.
+2027-01-26 10 mot 1293@60,50 | Djerba, / combien par jour ? | BUDGET | On t’envoie le calcul, avec les prix de décembre.
+2027-01-30 10 liste 1028 | Ton mois, / ton programme | Janvier = marcher sur la plage; Février = flâner au souk; Mars = tourner un pot; Avril = chercher les fresques; Mai = monter à cheval; Juin = ramer en paddle; Juillet = dormir à l’ombre; Août = attendre le soir; Septembre = partir en quad; Octobre = boire un thé; Novembre = visiter un musée; Décembre = ne rien faire
+2027-02-03 10 quiz 58@40,50 | Tiens, / qui est là ? | Des flamants | Des hérons
+2027-02-03 21 sol 58@40,50 | Des flamants roses | On les regarde de loin, sans les déranger.
+2027-02-07 10 mot 51@50,50 | À deux, / on va où ? | COUPLE | On t’envoie quatre jours à deux, prêts à suivre.
+2027-02-11 10 duo 1318 1367 | Tu prends quoi ? | Couscous | Brik
+2027-02-15 10 q 198@68,50 | Un prénom / pour elle ? | Cette barque attend ton idée.
+2027-02-19 10 vid 83:12.5:6.2:50 | On ne dit rien, / on regarde
+2027-02-23 10 quiz 67@60,50 | Cette porte, / elle est où ? | Erriadh | Midoun
+2027-02-23 21 sol 67@60,50 | Erriadh | Le village de Djerbahood. Les fresques sont dans la rue, la balade est libre.
+2027-02-27 10 ph 573@40,50 | De l’eau, / dans le Sahara
+2027-03-07 10 carte 546 | Le groupe / qui ne part jamais | Envoie-la dans le groupe « Vacances » qui n’a toujours rien décidé.
+2027-03-11 10 quiz 904@60,50 | Le marché de Midoun, / quel jour ? | Vendredi | Dimanche
+2027-03-11 21 sol 904@60,50 | Vendredi matin | C’est demain. Et à Houmt Souk, c’est lundi et jeudi.
+2027-03-15 10 q 361 | Ton coin préféré / de l’île ? | Un lieu public, on ira le voir.
+2027-03-19 10 mot 1230@60,50 | Avec les enfants, / on fait quoi ? | FAMILLE | On t’envoie le guide : quoi faire à chaque âge.
+2027-03-23 10 duo 481 408 | Dunes ou oasis ? | Dunes | Oasis
+2027-03-27 10 vid 13:22.8:3.6:50 | Et au bout, / la cascade
+2027-03-31 10 prenoms 1227@50,60 | Un M / dans tes contacts ? | Marie, Manon, Mathieu, Michel, Monique | Cette personne te paie un thé à Djerba.
+2027-04-04 10 ph 373 |
+2027-04-08 10 quiz 5@50,50,500 | Et ça, / c’est quoi ? | Harissa | Ketchup
+2027-04-08 21 sol 5 | Harissa | Des piments rouges, de l’ail, des épices et de l’huile d’olive.
+2027-04-12 10 q w199@75,50 | Tu prépares / ton séjour ? | Pose-nous ta question, on te répond.
+2027-04-16 10 duo 1291 1006 | On se retrouve où ? | Erriadh | Midoun
+2027-04-20 10 carte 345@50,75 | Collègue, / on pose nos congés ? | Envoie-la à la personne qui regarde les vols pendant les réunions.
+2027-04-24 10 vid 8:0.2:6.2:50 | On pose les valises, / ici ?
+2027-04-28 10 mot 1305@50,50 | Tes photos, / tu les fais où ? | PHOTO | On t’envoie dix lieux, avec le bon moment pour chacun.
+2027-05-06 10 quiz1 452@30,50,500 | Ce pain, / tu le trempes ? | Dans l’huile | Dans la harissa
+2027-05-10 10 carte 70 | Qui fait / 200 photos ? | Envoie-la à la personne qui photographie la porte, puis le chat, puis encore la porte.
+2027-05-14 10 duo 366 1454@40,50 | Ta matinée ? | Souk | Mer
+2027-05-18 10 q 460@45,50 | Ton meilleur / souvenir ici ? | Une phrase suffit.
+2027-05-22 10 vid 104:9:9:50 | La piste / des palmiers
+2027-05-26 10 mot 1313@50,50 | Ta valise, / tu mets quoi ? | VALISE | On t’envoie la liste, mois par mois.
+2027-05-30 10 carte 749 | Maman, / on part quand ? | Envoie-la à ta mère et compte les minutes avant qu’elle regarde la météo.
+2027-06-03 10 ph 394 | Cherche / la caravane
+2027-06-07 10 prenoms 372@50,60 | Un L / pour la baignade | Léa, Lucas, Laurent, Louise, Lucie | Vous entrez dans l’eau ensemble, même froide.
+2027-06-11 10 quiz 1233 | Un menzel, / c’est quoi ? | Un domaine familial | Un bateau
+2027-06-11 21 sol 1233 | Un domaine familial | À Djerba, plusieurs menzels forment une houma, un quartier.
+2027-06-15 10 q 489 | Tu pars / au désert | Une seule chose dans ton sac ?
+2027-06-19 10 duo 1329@30,50 328@60,50 | Tu te lèves pour quoi ? | Plage | Quad
+2027-06-23 10 vid 146:2.4:6:50 | Tout en haut, / un village
+2027-06-27 10 mot 441@50,50 | Et le reste / du pays ? | TUNISIE | On t’envoie dix jours, de Tunis à Djerba.
+2027-07-01 10 q 418@60,50,640 | Allez, / à l’eau ? | Tout de suite, ou plus tard ?
+2027-07-05 10 duo 475@60,50 825@45,50 | Et l’après-midi ? | Poterie | Fresques
+2027-07-09 10 carte 1207 | Qui a peur / des dromadaires ? | Envoie-la à la personne qui dit non, puis qui demande la photo.
+2027-07-13 10 duo 273@30,50 1224 | Tu montes sur quoi ? | Quad | Cheval
+2027-07-17 10 liste 111 | Le dernier chiffre / de ton numéro | 0 = grasse matinée; 1 = balade à cheval; 2 = tour en paddle; 3 = marché le matin; 4 = atelier de poterie; 5 = sortie en bateau; 6 = quad; 7 = baignade; 8 = thé à la menthe; 9 = tu choisis pour nous
+2027-07-21 10 prenoms 1223@50,30 | Un N / pour la crème solaire | Nicolas, Nathalie, Noé, Nina, Noémie | Toi, tu prends les chapeaux.
+2027-07-25 10 mot 1404@50,50 | Deux jours, / ça suffit ? | WEEKEND | On t’envoie deux jours à Djerba, étape par étape.
+2027-07-29 10 ph 1250 | Rien, / à perte de vue
+2027-08-02 10 prenoms 1203@50,60 | En A, / tu choisis la plage | Antoine, Alice, André, Anaïs, Aurélie | Dis-nous laquelle.
+2027-08-06 10 carte 346@30,50 | Qui oublie toujours / sa serviette ? | Envoie-la à la personne qui te pique la tienne à chaque baignade.
+2027-08-10 10 q 113@30,50 | Ce silence, / tu l’entends ? | Tu tiendrais combien de temps sans téléphone ?
+2027-08-14 10 duo 965@25,50 422 | Tu prends la mer comment ? | En bateau | En paddle
+2027-08-18 10 vid 29:7:8:60 | Allez, / qui monte ?
+2027-08-22 10 quiz w085 | Alors, / quel sport ? | Kitesurf | Planche à voile
+2027-08-22 21 sol w085 | Kitesurf | L’aile est dans le ciel. Une planche à voile, elle, a un mât.
+2027-08-30 10 duo 580@20,50 531@65,50 | Le désert, plutôt comment ? | En 4x4 | À dos de dromadaire
+2027-09-03 10 q 420@25,50 | Ta journée idéale, / à Djerba ? | En trois mots.
+2027-09-07 10 vid 101:0.8:5:50 | Un fort, / au bout de rien
+2027-09-11 10 carte 1348@60,50 | « L’an prochain », / c’est quand ? | Envoie-la à la personne qui te répond ça depuis trois étés.
+2027-09-15 10 ph 200 |
+2027-09-19 10 quiz w363 | Djerba à l’UNESCO, / depuis quand ? | 2013 | 2023
+2027-09-19 21 sol w363 | 2023 | Sept zones de l’île et 24 monuments, dont la mosquée Fadhloun.
+2027-09-23 10 q 304 | Sur l’île, / on mange où ? | Le plat et le quartier.
+2027-09-27 10 quiz 357 | Cette maison, / elle est où ? | Matmata | Tozeur
+2027-09-27 21 sol 357 | Matmata | Des maisons creusées dans la terre, autour d’une cour.
+2027-10-01 10 vid 19:1:10:50 | La seule route / du jour
+2027-10-05 10 duo w046 w157@55,50 | Tu dors où ? | Maison d’hôtes | Hôtel
+2027-10-09 10 mot 783@40,50 | Et le désert, / alors ? | SUD | On t’envoie trois jours dans le Sud, au départ de Djerba.
+2027-10-13 10 quiz1 91 | Et ton assiette, / alors ? | Piquante | Douce
+2027-10-17 10 carte 1287 | Toujours en retard, / même en vacances | Départ à 8 h. Dis-lui 7 h.
+2027-10-25 10 quiz w134 | Cette photo, / quelle année ? | 1959 | 1999
+2027-10-25 21 sol w134 | 1959 | La récolte des dattes, à Djerba.
+2027-10-29 10 q w033 | À Djerba, / quel animal ? | Celui que tu as croisé, en une phrase.
+2027-11-02 10 duo 842@30,50 857@70,50 | Quel bleu ? | Sidi Bou Saïd | Djerba
+2027-11-06 10 vid 23:14:9:50 | Des jardins, / là-haut
+2027-11-10 10 quiz w262@50,60 | Ici, / on faisait quoi ? | De l’huile | Du pain
+2027-11-10 21 sol w262@50,60 | De l’huile d’olive | Dans l’ancienne huilerie El Fsili, à Midoun.
+2027-11-14 10 ph 102@75,50 | Une pause, / sur le Chott
+2027-11-18 10 quiz 540@55,50 | Cette arène, / elle est où ? | El Jem | Carthage
+2027-11-18 21 sol 540@55,50 | El Jem | Un amphithéâtre romain, au milieu de la ville.
+2027-11-22 10 prenoms 745 | Cherche / un prénom en S | Sophie, Simon, Sylvie, Sarah, Stéphane | Demande-lui une chanson pour la route de la plage.
+2027-11-26 10 duo 1005@55,50 501 | Tu ramènes quoi ? | Une poterie | Un tapis
+2027-11-30 10 q 369 | Dis, / tu viens quand ? | Juste le mois.
+2027-12-04 10 vid 150:0.8:9:50 | El Jem, / vu du ciel
+2027-12-08 10 carte 421 | Qui répond en vocal / a perdu | Envoie-la à la personne qui fait des vocaux de quatre minutes.
+2027-12-16 10 ph 957@45,50 |
+2027-12-20 10 quiz w030 | Le bac d’Ajim, / il va où ? | Jorf | Zarzis
+2027-12-20 21 sol w030 | Jorf | Si le vent est trop fort, il s’arrête. On passe alors par la chaussée d’El Kantara.
+2027-12-24 10 q w125@35,50 | Il t’a gardé / la place | Tu viens avec qui ?
+2027-12-28 10 duo 963@17,50 348 | Tu embarques sur lequel ? | Bateau pirate | Catamaran
+2027-12-30 10 nom 199@60,50 | Bonne fête, / Roger | Envoie-la-lui. Réponse attendue : « Bien reçu. »
+2027-12-31 10 nom 1111 | Bonne fête, / Sylvestre | Sa fête tombe toujours un soir de réveillon. Envoie-lui cette story.
+2028-01-01 10 vid 20:1:9:50 | Trouve / la voiture
+2028-01-03 10 nom 85 | Bonne fête, / Geneviève | Envoie-lui un peu de Houmt Souk ce matin.
+2028-01-05 10 nom 895@60,50 | Bonne fête, / Édouard | Ed, Eddy ou Édouard : envoie-la à chacun.
+2028-01-07 10 nom 48@55,50 | Bonne fête, / Raymond | Envoie-lui le fort de Houmt Souk, il a l’habitude des vieux murs.
+2028-01-09 10 nom 1321@60,50 | Bonne fête, / Alix | Envoie-lui cette story. La paire rose ou la paire orange ?
+2028-01-11 10 nom 971@55,50 | Bonne fête, / Paulin | Envoie-lui ce petit bateau bleu.
+2028-01-13 10 nom 590 | Bonne fête, / Yvette | Un collier pour elle. Lequel ?
+2028-01-15 10 nom 201@40,50 | Bonne fête, / Rémi | Do, ré, mi… oui, on sait, il l’a déjà entendue.
+2029-01-04 10 nom 53@30,50 | Bonne fête, / Angèle | Envoie-lui cette eau, elle va comprendre.
+2029-01-08 10 nom 1031 | Bonne fête, / Lucien | Tu en connais un ? Offre-lui un peu d’ombre.
+2029-01-12 10 nom 972@50,50 | Bonne fête, / Tatiana | Envoie-lui ce mur d’Erriadh, avec un petit mot.
+2029-01-14 10 nom 66@80,50 | Bonne fête, / Nina | Envoie-lui cette porte, elle choisira quand l’ouvrir.
+2029-01-16 10 nom 1301@50,50 | Bonne fête, / Marcel | Envoie-la à un Marcel. Le prénom, pas le débardeur.
