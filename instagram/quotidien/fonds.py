@@ -30,12 +30,16 @@ def prendre(nom):
     if not bon(b): print("  fond", nom, "indisponible : photo de secours"); return SECOURS
     CACHE.mkdir(exist_ok=True); f.write_bytes(b); return f
 def du_jour(rub, j, plus=0): L = P[rub]; return prendre(L[(j.toordinal() + plus) % len(L)])
-def clarte(f):
+def clarte(f, haut=None):
+    """Clarte moyenne ; avec « haut », celle des zones claires sous cette hauteur (0 a 1), la ou le texte est pose."""
     from PIL import Image, ImageStat
-    im = Image.open(f); im.draft("L", (135, 240)); return ImageStat.Stat(im.convert("L")).mean[0]
-def plein(f, texte=250, h=1920, cadre="50% 50%", bas=True):
+    from urllib.parse import unquote
+    im = Image.open(unquote(str(f))); im.draft("L", (135, 240)); im = im.convert("L")
+    if haut is None: return ImageStat.Stat(im).mean[0]
+    d = max(0, im.width - im.height * 9 / 16) / 2; im = im.crop((int(d), int(haut * im.height), int(im.width - d), im.height)); v = sorted(im.resize((60, 60)).tobytes()); return max(sum(v) / len(v), .62 * v[int(.85 * len(v))])
+def plein(f, texte=250, h=1920, cadre="50% 50%", bas=True, pres=False):
     """La photo en vraies couleurs sur toute l'image. La meme, assombrie sans la teinter, derriere le texte seulement : plus la photo est claire, plus on l'assombrit."""
-    b = max(.24, min(.62, 50 / max(1, clarte(f)))); a = max(0, texte - 150); m = f"linear-gradient(#0000 {a - 60}px,#000 {texte + 20}px,#000 {h - (520 if bas else 0)}px,{'#0008' if bas else '#000'} {h - (150 if bas else 0)}px)"
+    b = max(.24, min(.62, 50 / max(1, clarte(f, texte / h if pres else None)))); a = max(0, texte - 150); m = f"linear-gradient(#0000 {a - 60}px,#000 {texte + 20}px,#000 {h - (520 if bas else 0)}px,{'#0008' if bas else '#000'} {h - (150 if bas else 0)}px)"
     if texte < 100: m = "linear-gradient(#000,#000)"
     return Y.photo(f, cadre) + f'<div class=a style="inset:0;background:url(file://{f}) {cadre}/cover;filter:brightness({b:.2f}) saturate(1.2);-webkit-mask-image:{m}"></div><style>.g,.k,b,span,div{{text-shadow:0 1px 10px #0009}}img[src*=logo]{{filter:drop-shadow(0 0 8px #000A) drop-shadow(0 0 22px #0008)}}</style>'
 def main(packs, dest):

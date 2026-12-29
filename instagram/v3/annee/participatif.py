@@ -20,10 +20,10 @@ P = [("0106Q", "2027-01-06", "djerba/barques-et-peche/barques-et-peche-01", "30%
 MOIS = {"01": "janvier", "02": "février"}; fr = lambda t: re.sub(r" (?=[?!:;])", "\u00a0", t)
 def image(ph, pos, pose, a, b, en):
     p = ICI.parents[1] / "charte-v2/mascotte" / f"{pose}.png"; assert ph.exists() and p.exists(), (ph, p)
-    voile = f'<div class=a style="left:0;right:0;top:378px;height:340px;background:linear-gradient({N},{N}B0 45%,{N}00)"></div><div class=a style="left:0;right:0;bottom:0;height:420px;background:linear-gradient({N}00,{N}C8)"></div>'
-    pilule = f'<div class=a style="left:64px;top:372px;background:{J};color:{N};border-radius:60px;padding:20px 40px 22px;font-size:58px;font-weight:800;line-height:1;white-space:nowrap;display:flex;align-items:center;gap:22px">en commentaire<svg viewBox="0 0 24 24" style="height:.84em;width:.84em" fill=none stroke="{N}" stroke-width=3.4 stroke-linecap=round stroke-linejoin=round><path d="M12 3v17M5 13l7 7 7-7"/></svg></div>'
+    voile = f'<div class=a style="left:0;right:0;top:0;height:860px;background:linear-gradient(#0008,#0009 520px,#0000)"></div><style>.g,.k,div{{text-shadow:0 1px 10px #0009}}</style><div class=a style="left:0;right:0;bottom:0;height:420px;background:linear-gradient(#0000,#0009)"></div>'
+    pilule = f'<div class=a style="left:64px;top:372px;background:{J};color:{N};border-radius:60px;text-shadow:none;padding:20px 40px 22px;font-size:58px;font-weight:800;line-height:1;white-space:nowrap;display:flex;align-items:center;gap:22px">en commentaire<svg viewBox="0 0 24 24" style="height:.84em;width:.84em" fill=none stroke="{N}" stroke-width=3.4 stroke-linecap=round stroke-linejoin=round><path d="M12 3v17M5 13l7 7 7-7"/></svg></div>'
     im = Image.open(p); w, h = im.size; larg = min(500, 620 * w / h)
-    return Y.page(Y.photo(ph, pos, "left:-24px;right:-24px;top:380px;bottom:-24px") + voile + Y.bloc(Y.virgule(e(a), R, 78), f"left:64px;top:72px;color:{I};font-size:78px;white-space:nowrap", "g") + Y.bloc(e(b), f"left:62px;top:184px;color:{J};font-size:150px;line-height:1;white-space:nowrap", "k")
+    return Y.page(Y.photo(ph, pos) + voile + Y.bloc(Y.virgule(e(a), R, 78), f"left:64px;top:72px;color:{I};font-size:78px;white-space:nowrap", "g") + Y.bloc(e(b), f"left:62px;top:184px;color:{J};font-size:150px;line-height:1;white-space:nowrap", "k")
         + pilule + Y.bloc(e(en), f"left:68px;top:500px;color:{I};font-size:40px;font-weight:600;text-shadow:0 0 14px {N}") + f'<img class=a src="file://{p}" style="right:36px;bottom:0;width:{larg:.0f}px;filter:drop-shadow(0 6px 22px {N}88)">' + Y.logo("left:64px;bottom:56px;filter:drop-shadow(0 0 14px #051F2F)", 130), N, H)
 def main(photos, dest):
     D = Path(dest).resolve(); L = []
