@@ -185,7 +185,7 @@ def monter(M, index, sons, dest, brouillon=False):
     D = etapes(M); N = sum(D); n0 = len(M["scenes"]); T = [s.get("transition", "coupe") for s in M["scenes"]]   # transition vers la scene suivante
     marge = [LONGUEUR[t.split("-")[0]] // 2 for t in T]; marge[-1] = 0; stats = []
     dest.mkdir(parents=True, exist_ok=True); muet = dest / f"{M['id']}-muet.mp4"
-    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast" if brouillon else "medium", "-crf", "24" if brouillon else "17", "-pix_fmt", "yuv420p", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-threads", "3", str(muet)], stdin=subprocess.PIPE)
+    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast" if brouillon else "medium", "-crf", "24" if brouillon else "20", "-pix_fmt", "yuv420p", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-threads", "3", str(muet)], stdin=subprocess.PIPE)
     ech = [Plan(index[v]["p"], a, {**(o[0] if o else {}), "v": 1}, 2) for i in range(n0) for v, a, *o in plans(M, i, D)]
     m, e = np.mean([x.m for x in ech], 0), np.mean([x.e for x in ech], 0); m[0] = np.clip(m[0], 118, 142); del ech
     logo = calque(M, dest); grain = np.random.default_rng(7).normal(0, 2.1, (H + 64, W + 64)).astype(np.float32)
@@ -250,7 +250,7 @@ def sonoriser(M, muet, sons, sortie_, N, D):
     F = [f"[1:a]aresample=48000,aformat=channel_layouts=stereo,afade=in:d=0.02" + (f",afade=out:st={d - fin:.2f}:d={fin}" if fin else "") + "[m]"]; L = ["[m]"]; b = np.cumsum([0] + D) / FPS
     for k, (f, i, j, db) in enumerate(M.get("ambiances", [])):
         a, z = max(0, b[i] - .35), min(d, b[j] + .45); E += ["-stream_loop", "-1", "-t", f"{z - a:.2f}", "-i", str(sons / f)]
-        F.append(f"[{k + 2}:a]aresample=48000,aformat=channel_layouts=stereo,volume={db}dB,afade=in:d=.4,afade=out:st={z - a - .5:.2f}:d=.5,adelay={int(a * 1000)}:all=1[a{k}]"); L.append(f"[a{k}]")
+        F.append(f"[{k + 2}:a]aresample=48000,aformat=channel_layouts=stereo,volume={db}dB,afade=in:d=0.4,afade=out:st={z - a - .5:.2f}:d=0.5,adelay={int(a * 1000)}:all=1[a{k}]"); L.append(f"[a{k}]")
     F.append("".join(L) + f"amix=inputs={len(L)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[s]")
     subprocess.run(["ffmpeg", "-y", "-v", "error", *E, "-filter_complex", ";".join(F), "-map", "0:v", "-map", "[s]", "-t", f"{d:.3f}", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(sortie_)], check=True)
 

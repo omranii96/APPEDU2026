@@ -233,7 +233,7 @@
   "son": "sahara.mp3",
   "bpm": 119.95,
   "phase": 0.09,
-  "debut": 0,
+  "debut": 4,
   "credit_son": "Sahara dance, freesound.org/s/593834, CC0",
   "scenes": [
    {
@@ -244,7 +244,7 @@
       "u/DXudhr3jSvs",
       3,
       {
-       "haut": 0.27,
+       "haut": 0.3,
        "cam": "pousse"
       }
      ]
@@ -834,11 +834,11 @@
  {
   "id": "S05",
   "titre": "La nuit commence",
-  "son": "darbuka.mp3",
-  "bpm": 95.5,
-  "phase": 0,
+  "son": "vaquero.mp3",
+  "bpm": 97.56,
+  "phase": 0.493,
   "debut": 0,
-  "credit_son": "Darbuka Drum Percussion, freesound.org/s/538253, CC0",
+  "credit_son": "Lament of the Vaquero v1, freesound.org/s/735080, CC0",
   "scenes": [
    {
     "forme": "plein",
@@ -924,7 +924,7 @@
       41.5,
       {
        "y": 0.6,
-       "v": 0.851
+       "v": 0.863
       }
      ],
      [
@@ -962,7 +962,7 @@
       {
        "haut": 0.0,
        "x": 0.4,
-       "v": 0.477
+       "v": 0.495
       }
      ]
     ],
@@ -1004,7 +1004,7 @@
       "djerba/ambiances/palmiers-bateau-et-poterie-116",
       29.35,
       {
-       "v": 0.486
+       "v": 0.495
       }
      ]
     ],
