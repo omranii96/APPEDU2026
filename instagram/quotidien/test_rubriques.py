@@ -1,0 +1,58 @@
+"""python3 test_rubriques.py : les stories a heure fixe. Sans reseau."""
+import json, re, unittest
+from datetime import date, datetime, timedelta, timezone
+from unittest.mock import patch
+import collecte as C, rubriques as S, sources as Q, utile as U
+J = date(2026, 12, 30)
+def a(h=8, m=0, j=J): return datetime(j.year, j.month, j.day, h, m, tzinfo=Q.TUNIS)
+def v(n, h0=9, st=""): return [dict(heure=f"{h0 + i // 6:02}:{i % 6 * 10:02}", ville=f"V{i}Z", compagnie="c", vol=f"TU{i}", statut=st) for i in range(n)]
+def oaca(n, apt="TUNIS", k=0, **x): return [dict(commentaire="", aeroport=apt, direction="LYON", heure=f"{i // 5:02}:{i % 5 * 10:02}", compagnie="TUNISAIR", numVol=f"TU{i + k}") | x for i in range(n)]
+class T(unittest.TestCase):
+    def meteo(self, **x):
+        d = dict(meteo=dict(ciel="soleil", max=17, moments=[], infos=[("Vent", "20 km/h, nord")]), ailleurs={"Tunis": ("pluie", 11), "Tozeur": ("soleil", 12), "Douz": ("soleil", 13)}, uv=(3, "Modéré", "Moderate"), mer=dict(etat="Agitée", vagues=1.5, avis=[])); d.update(x); return S.r_meteo(a(), d)
+    def test_meteo(self):
+        h = self.meteo(); [self.assertIn(x, h) for x in (">17°<", ">Tunis<", ">11°<", ">Tozeur<", ">Douz<", "Agitée", "Moderate, 1.5 m", "20 km/h", "Modéré", "Sunset", "Weather today", "Mercredi 30 décembre · Wednesday, December 30")]
+        self.assertIn("c041", h); d = dict(ciel="pluie", max=9, moments=[], infos=[("Vent", "20 km/h, nord")]); self.assertNotIn("c041", self.meteo(meteo=d))   # pas de ciel bleu un jour de pluie
+    def test_meteo_donnee_absente(self):
+        d = dict(meteo=dict(ciel="soleil", max=17, moments=[], infos=[("Vent", "20 km/h, nord")]), ailleurs={}); h = S.r_meteo(a(), d); self.assertNotIn("UV", re.sub("(?s)<style.*?</style>|src=.*?>|base64[^\"']*", "", h)); self.assertNotIn(">Mer<", h)
+    def test_uv(self):
+        def b(V): return json.dumps(dict(properties=dict(timeseries=[dict(time=(datetime(2026, 12, 30, 6, tzinfo=timezone.utc) + timedelta(hours=i)).isoformat().replace("+00:00", "Z"), data=dict(instant=dict(details=dict(ultraviolet_index_clear_sky=x)))) for i, x in enumerate(V)])))
+        self.assertEqual(S.uv(J, b([0, 1, 5.6, 4, 2, 0])), (6, "Fort", "High")); self.assertEqual(S.uv(J, b([0, 1, 11, 4, 2, 0]))[1], "Extrême")
+        with self.assertRaises(Q.Absente): S.uv(J, b([1, 2]))
+    def test_vols_aucun_perdu(self):
+        for n in (3, 28, 29, 73):
+            h = S.tableau(v(n), v(n, st="Annulé"), 960); self.assertTrue(all(h.count(f">V{i}Z<") == 2 for i in range(n)), n); self.assertEqual(h.count(">Annulé<"), n)
+        with self.assertRaises(Q.Absente): S.tableau(v(100), v(3), 960)
+    def test_vols_retard(self):
+        L = v(40); L[0]["statut"] = "Prévu 09:35"; self.assertIn(">+35<", S.tableau(L, [], 960)); L = v(3); L[0].update(heure="23:50", statut="Prévu 00:40"); self.assertIn("→ 00:40", S.tableau(L, [], 960))
+    def test_vols_tunis(self):
+        def appel(L): return patch.object(C, "appel", side_effect=[L, oaca(30, k=500)])
+        with patch.object(C, "maintenant", return_value=a()), patch.object(C, "preuve") as p:
+            L = oaca(30); L[3]["commentaire"] = "Cargo"; L[4]["compagnie"] = "EXPRESS AIR CARGO"
+            with appel(L): self.assertEqual(len(C.vols(J, "arrivees", "TUNIS")["vols"]), 28)
+            self.assertEqual(p.call_args[0][1], "vols-tunis-arrivees")   # ne remplace pas la preuve de Djerba
+            for faux in (oaca(30, "DJERBA"), oaca(5)):
+                with appel(faux), self.assertRaises(Q.Absente): C.vols(J, "arrivees", "TUNIS")
+    def pharma(self, garde): return patch.object(C, "pharmacies", return_value=dict(liste=[dict(nom="Pharmacie X", zone="Midoun", adresse="Rue", tel="75 000 000", garde=garde)]))
+    def test_pharmacies(self):
+        with self.pharma("nuit"): self.assertIn("75 000 000", S.R["pharmacies"](a(19)))
+        dim = a(j=date(2027, 1, 3))
+        with self.pharma("jour"): self.assertIn("Open today", S.r_garde(dim)); self.assertIn("75 000 000", S.r_garde(a(j=date(2027, 3, 20))))
+        for g, n in (("jour", a()), ("nuit", dim)):
+            with self.pharma(g), self.assertRaises(Q.Absente): S.r_garde(n)
+    def test_ce_soir(self):
+        cine = [dict(heure=h, titre="Film", lieu="L’Agora") for h in ("15:00", "18:00", "21:30")]; ag = [dict(jour=J, heure="20:00", titre="Concert", lieu="Houmt Souk"), dict(jour=J, heure="20:00", titre="Bivouac", lieu="Sabria"), dict(jour=J, heure="soir", titre="Dîner", lieu="Midoun")]
+        with patch.object(U, "cinema", return_value=cine), patch.object(U, "agenda", return_value=ag):
+            h = S.r_cesoir(a(17, 28)); self.assertIn("18 h · 21 h 30", h); self.assertNotIn("15 h", h); self.assertIn("Concert", h); self.assertNotIn("Bivouac", h); self.assertIn(">Ce soir</b>", h)
+        with patch.object(U, "cinema", side_effect=Q.Absente("x")), patch.object(U, "agenda", return_value=[]), self.assertRaises(Q.Absente): S.r_cesoir(a(17))
+    def test_week_end(self):
+        jeu = date(2027, 1, 7); vu = []
+        def ag(x, y): vu.append((x, y)); return [dict(jour=x, heure="", titre=t, lieu="Midoun") for t in ("Un", "Deux")]
+        with patch.object(U, "cinema", return_value=[]), patch.object(U, "agenda", ag): self.assertIn("Fri", S.r_weekend(a(18, j=jeu)))
+        self.assertEqual(vu, [(date(2027, 1, 8), date(2027, 1, 10))])
+    def test_alerte(self):
+        o = dict(niveau="Orange", quoi="Vent violent", fin=a(20))
+        with patch.object(U, "vigilance", return_value=o), patch.object(U, "mer", side_effect=Q.Absente("x")): h = S.r_alerte(a()); self.assertIn("Orange weather warning", h); self.assertIn("Vent violent · Wind", h); self.assertEqual(S.nom("alerte", a()), "utile-alerte-orange")
+        with patch.object(U, "vigilance", return_value=None), self.assertRaises(Q.Absente): S.r_alerte(a())
+    def test_traductions(self): self.assertEqual(set(S.MER_EN), set(U.MER_RANG)); self.assertEqual(set(S.CIEL_EN), set(S.M.MOTS))
+if __name__ == "__main__": unittest.main()

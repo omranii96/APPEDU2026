@@ -34,7 +34,7 @@ def duree(m):
     """Arrondi a 10 minutes : l'estimation n'est pas plus precise."""
     m = round(m / 10) * 10
     return "Moins de 10 min" if m < 10 else f"{m} min" if m < 60 else f"{m // 60} h" + (f" {m % 60:02d}" if m % 60 else "")
-MER_RANG = ("Belle", "Calme", "Ridée", "Peu agitée", "Agitée", "Très agitée", "Forte", "Très forte", "Grosse", "Très grosse")
+MER_RANG = ("Belle", "Calme", "Ridée", "Peu agitée", "Agitée", "Houleuse", "Très agitée", "Forte", "Très forte", "Grosse", "Très grosse")
 def mer(j, lire=lire):
     """Zone cotiere de Djerba, Institut national de la meteorologie : le pire du matin et de l'apres-midi."""
     V = []

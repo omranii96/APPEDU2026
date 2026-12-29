@@ -27,12 +27,12 @@ def tel(s): return re.sub(r"^(00)?216", "", re.sub(r"\D", "", s))
 def bel(t): return f"{t[:2]} {t[2:5]} {t[5:]}" if len(t) == 8 else t
 
 # --- vols : source officielle OACA -----------------------------------------------------------------------------
-VILLES = {"TUNIS CARTHAGE": "Tunis", "PARIS ORLY": "Paris Orly", "PARIS CDG": "Paris CDG", "FRANKFURT": "Francfort", "DUESSELDORF": "Düsseldorf", "GENEVE": "Genève", "MUENCHEN": "Munich", "MEDINE": "Médine", "JEDDAH": "Djeddah", "ZUERICH": "Zurich"}
+VILLES = {"TUNIS CARTHAGE": "Tunis", "PARIS ORLY": "Paris Orly", "PARIS CDG": "Paris CDG", "FRANKFURT": "Francfort", "DUESSELDORF": "Düsseldorf", "GENEVE": "Genève", "MUENCHEN": "Munich", "MEDINE": "Médine", "JEDDAH": "Djeddah", "ZUERICH": "Zurich", "ATHENES": "Athènes", "LIEGE": "Liège", "DUBAI": "Dubaï", "MONTREAL": "Montréal", "DIASS": "Dakar", "MITIGA": "Tripoli", "LONDON LHR.": "Londres", "LONDON GATWICK": "Londres", "BASEL EURO AIRPORT": "Bâle", "CAGLIARI ELMAS": "Cagliari", "TOZEUR - NEFTA": "Tozeur"}
 CIES = {"NOUVEL AIR": "Nouvelair", "TUI FLY": "TUI fly", "EASYJET AIRLINES": "easyJet", "TRANSAVIA FRANCE": "Transavia"}
 def propre(s, table):
     s = re.sub(r"\s+", " ", s).strip(); return " / ".join(table.get(x.strip().upper(), x.strip().title()) for x in s.split("/"))
-def appel(j, m):
-    q = dict(frmmvtCod=m, frmaeropVil="-1", frmnumVol="", frmairport="djerba", frmhour="0", frmday=j.day, frmmonth=j.month, frmacty=j.year)
+def appel(j, m, aeroport="DJERBA"):
+    q = dict(frmmvtCod=m, frmaeropVil="-1", frmnumVol="", frmairport=aeroport.lower(), frmhour="0", frmday=j.day, frmmonth=j.month, frmacty=j.year)
     try: L = json.loads(lire(OACA + "?" + urllib.parse.urlencode(q)))
     except ValueError as x: raise Absente("l’OACA a répondu dans un format inattendu") from x
     if not isinstance(L, list): raise Absente("l’OACA a répondu dans un format inattendu")
@@ -44,19 +44,22 @@ def statut(c, prevu):
         d = int(m[1]) * 60 + int(m[2]) - int(prevu[:2]) * 60 - int(prevu[3:]); d += 1440 if d < -720 else 0
         return f"Prévu {m[1]}:{m[2]}" if d >= 15 else ""
     return "Retardé" if re.search("retard", c, re.I) else ""
-def vols(j, sens):
-    m = "A" if sens == "arrivees" else "D"; L = appel(j, m)
+def vols(j, sens, aeroport="DJERBA"):
+    """aeroport : DJERBA ou TUNIS. Un vol de fret n'interesse pas un voyageur : il ne sort pas."""
+    ici = () if aeroport == "DJERBA" else (aeroport,)
+    m = "A" if sens == "arrivees" else "D"; L = appel(j, m, *ici)
     if j > maintenant().date() + timedelta(days=2): raise Absente("vols non fiables à plus de deux jours")
-    if len(L) < 3: raise Absente(f"l’OACA ne donne que {len(L)} vol(s) pour cette date : relevé jugé incomplet")
-    if [v.get("numVol") for v in L] == [v.get("numVol") for v in appel(j + timedelta(days=1), m)]: raise Absente("l’OACA renvoie la même liste pour deux jours : date non garantie")
+    if len(L) < (20 if ici else 3): raise Absente(f"l’OACA ne donne que {len(L)} vol(s) pour cette date : relevé jugé incomplet")
+    if [v.get("numVol") for v in L] == [v.get("numVol") for v in appel(j + timedelta(days=1), m, *ici)]: raise Absente("l’OACA renvoie la même liste pour deux jours : date non garantie")
     vus, R = set(), []
     for v in L:
-        if v.get("aeroport") != "DJERBA" or not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", v.get("heure", "")) or not re.fullmatch(r"[A-Z0-9]{2,3}\d{1,5}[A-Z]?", v.get("numVol", "").strip()) or not v.get("direction", "").strip(): raise Absente("une ligne de l’OACA est illisible : relevé écarté")
+        if v.get("aeroport") != aeroport or not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", v.get("heure", "")) or not re.fullmatch(r"[A-Z0-9]{2,3}\d{1,5}[A-Z]?", v.get("numVol", "").strip()) or not v.get("direction", "").strip(): raise Absente("une ligne de l’OACA est illisible : relevé écarté")
+        if "cargo" in (v.get("commentaire") or "").lower() or "cargo" in v["compagnie"].lower(): continue
         k = (v["heure"], v["numVol"])
         if k in vus: continue
         vus.add(k); R.append(dict(heure=v["heure"], ville=propre(v["direction"], VILLES), compagnie=propre(v["compagnie"], CIES), vol=v["numVol"].strip(), statut=statut(v.get("commentaire") or "", v["heure"])))
-    R.sort(key=lambda v: v["heure"]); preuve(j, "vols-" + sens, dict(source=OACA, niveau="officiel", nombre=len(R), brut=L))
-    n = maintenant(); return dict(vols=R, source="OACA, aéroport de Djerba", releve=f"{n:%H:%M} le {n:%d/%m}")
+    R.sort(key=lambda v: v["heure"]); preuve(j, "vols-" + "".join(x.lower() + "-" for x in ici) + sens, dict(source=OACA, niveau="officiel", nombre=len(R), brut=L))
+    n = maintenant(); return dict(vols=R, source=f"OACA, aéroport de {aeroport.title()}", releve=f"{n:%H:%M} le {n:%d/%m}")
 
 # --- pharmacies : deux sites doivent donner le meme numero ------------------------------------------------------
 LOCALITES = {"Midoun": "djerba-midoun/", "Houmt Souk": "djerba-houmt-souk/", "Ajim": "djerba-ajim/"}

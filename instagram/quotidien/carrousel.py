@@ -48,7 +48,7 @@ def pharmacies(d, jour):
     def rang(p): return Y.ligne(f'<b style="font-weight:700;font-size:44px;line-height:1.15;display:block">{e(p["zone"])}{"" if nuit else " · nuit" if p["garde"] == "nuit" else " · jour"}</b><span style="font-size:{31 if len(p["adresse"]) < 40 and len(p["nom"]) < 40 else 26}px;line-height:1.22;display:block">{e(p["nom"])}<br>{e(p["adresse"])}</span>', e(p["tel"]), 156, 50)
     # Ce qui n'est pas confirme n'apparait pas, et on ne l'ecrit pas (demande du proprietaire, 26/12/2026).
     return [page(Y.titre("", "Pharmacies<br>" + ("de cette nuit" if nuit else "de garde"), 66, s2=118) + bloc(e(date_fr(jour)), f"left:66px;top:304px;color:{Y.I};font-size:40px")
-        + bloc("".join(map(rang, t)), f"left:64px;right:64px;top:382px;color:{Y.I}") + bloc(f'<span style="color:{Y.J}">Mis à jour tous les jours à 18 h, en story.</span><br>Appelle avant de te déplacer.<br>Urgence médicale : 190 (SAMU)', f"left:64px;bottom:48px;color:{Y.I};font-size:34px;font-weight:600") + Y.logo("right:56px;bottom:40px", 98), Y.N) for t in T]
+        + bloc("".join(map(rang, t)), f"left:64px;right:64px;top:382px;color:{Y.I}") + bloc(f'<span style="color:{Y.J}">Mis à jour tous les jours à 19 h, en story.</span><br>Appelle avant de te déplacer.<br>Urgence médicale : 190 (SAMU)', f"left:64px;bottom:48px;color:{Y.I};font-size:34px;font-weight:600") + Y.logo("right:56px;bottom:40px", 98), Y.N) for t in T]
 def composer(D, auj, fond=None):
     """D : rubriques obtenues ; le suffixe 2 designe demain. Une rubrique absente disparait partout, couverture et legende comprises."""
     if len(D) < 2: raise Q.Absente("moins de deux rubriques vérifiées : pas de carrousel")
@@ -72,7 +72,7 @@ def legende(D, auj, fond=None):
     if jours and D.get("ailleurs"): l.append("Et ailleurs en Tunisie ?\n" + "\n".join(f"{v} : " + ", ".join(f"{X[0 if n == 'Aujourd’hui' else 1][1]}° {n.lower()}" for n, _ in jours) + "." for v, X in D["ailleurs"].items()))
     for t, cles in (("Quels vols arrivent à Djerba ?", ("arrivees", "arrivees2")), ("Quels vols partent de Djerba ?", ("departs", "departs2"))):
         if v := villes(D, *cles): l.append(f"{t}\n{'Depuis' if 'arrivent' in t else 'Vers'} {', '.join(v)}. Les horaires sont sur l’image : vérifie toujours avec ta compagnie.")
-    if "pharmacies" in D: l.append("Quelle pharmacie est ouverte cette nuit à Djerba ?\n" + "\n".join(f"{p['nom']}, {p['zone']} : {p['tel']}" for p in D["pharmacies"]["liste"]) + "\nAppelle avant de te déplacer. La liste est mise à jour tous les jours à 18 h, en story.")
+    if "pharmacies" in D: l.append("Quelle pharmacie est ouverte cette nuit à Djerba ?\n" + "\n".join(f"{p['nom']}, {p['zone']} : {p['tel']}" for p in D["pharmacies"]["liste"]) + "\nAppelle avant de te déplacer. La liste est mise à jour tous les jours à 19 h, en story.")
     l.append("Enregistre cette publication et suis @visitedjerba : on recommence chaque jour.")
     mots = ([f"météo Djerba, température à Djerba en {en}"] if met else []) + (["aéroport Djerba-Zarzis, vols Djerba, arrivées et départs"] if vols else []) + (["pharmacie de nuit Djerba, pharmacie de garde Houmt Souk et Midoun"] if "pharmacies" in D else [])
     l.append(", ".join(mots).capitalize().replace("djerba", "Djerba").replace("zarzis", "Zarzis").replace("houmt souk", "Houmt Souk").replace("midoun", "Midoun") + ", vacances à Djerba, île de Djerba, Tunisie. Djerba weather, Djerba airport, Tunisia. جربة تونس")
