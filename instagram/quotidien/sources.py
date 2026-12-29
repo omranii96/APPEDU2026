@@ -5,6 +5,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 ICI = Path(__file__).parent; TUNIS = ZoneInfo("Africa/Tunis"); LAT, LON = 33.8752, 10.8574  # Houmt Souk
+VILLES = {"Tunis": (36.8065, 10.1815), "Tozeur": (33.9197, 8.1335), "Douz": (33.4664, 9.0203)}   # avec Djerba (proprietaire, 29/12/2026)
 class Absente(Exception): "Rubrique non publiable aujourd'hui ; le message dit pourquoi."
 def lire(url, **tetes):
     r = urllib.request.Request(url, headers={"User-Agent": os.environ.get("METEO_UA", "visit-media-search/1.0"), **tetes})
@@ -29,8 +30,8 @@ def genre(code):
     if "rain" in c or "sleet" in c or "snow" in c: return "pluie"
     return {"clearsky": "soleil", "fair": "soleil", "partlycloudy": "eclaircies", "fog": "brouillard"}.get(c, "nuages")
 def rose(a): return "nord,nord-est,est,sud-est,sud,sud-ouest,ouest,nord-ouest".split(",")[round(a / 45) % 8]
-def meteo(j, brut=None):
-    d = json.loads(brut or lire(f"https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={LAT}&lon={LON}"))
+def meteo(j, brut=None, ou=(LAT, LON)):
+    d = json.loads(brut or lire(f"https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={ou[0]}&lon={ou[1]}"))
     H = {}
     for t in d["properties"]["timeseries"]:
         q = datetime.fromisoformat(t["time"].replace("Z", "+00:00")).astimezone(TUNIS)
@@ -48,6 +49,13 @@ def meteo(j, brut=None):
     return dict(ciel=c, max=mx, moments=[dict(nom=n, temp=T(h), ciel="lune" if h == 19 and genre(ici(h)) in ("soleil", "eclaircies") and int(soleil(j).split()[0]) < 19 else genre(ici(h))) for n, h in (("Matin", 9), ("Après-midi", 14), ("Soir", 19)) if h in jour],
         infos=[("Vent", f"{round(vent[0]/5)*5} km/h, {rose(vent[1])}"), ("Lever du soleil", soleil(j, True)), ("Coucher du soleil", soleil(j))], conseil=conseil)
 
+def ailleurs(*jours):
+    """{ville: [(ciel, maximum) par jour]} ; une ville illisible n'apparait pas, jamais une valeur devinee."""
+    R = {}
+    for v, ou in VILLES.items():
+        try: b = lire(f"https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={ou[0]}&lon={ou[1]}"); R[v] = [(m["ciel"], m["max"]) for m in (meteo(j, b, ou) for j in jours)]
+        except Exception as x: print("  météo sautée :", v, "—", x)
+    return R
 def semaine(j, brut=None):
     """Sept jours a partir de j : [(jour, ciel, maximum)]. Au-dela de deux jours, MET Norway donne un point toutes les 6 h : on lit son maximum annonce."""
     brut = brut or lire(f"https://api.met.no/weatherapi/locationforecast/2.0/complete?lat={LAT}&lon={LON}"); H, R = {}, []
