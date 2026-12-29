@@ -1,6 +1,8 @@
 # Consignes des tâches planifiées, rythme allégé du 29 décembre 2026
 Le propriétaire a demandé : « alleger le reste pas tous les jours », « passer à 15h », « arriver jusqu'à minimum Décembre prochain ». Les horaires des tâches sont déjà réglés, seul le texte change. Dans chaque tâche, garder les règles existantes : un seul nouvel essai après deux minutes, aucun autre moyen de publier, aucun contrôle assoupli, Reels toujours en Reel d'essai, jamais de poussée forcée.
 
+**Appliqué le 29 décembre 2026 au soir, avec l’accord du propriétaire.** À savoir : quand les fêtes de `fetes/en-attente.csv` seront validées, ajouter 9 h à la tâche « jeux et fêtes », car leurs publications sont prévues à 9 h 10.
+
 ## Publication de 15 h, un jour sur deux (`trig_013kyXwaHqLZzLqaVKNPYSry`, 14 h 43)
 - Jusqu'au 31 décembre 2027, puis les guides jusqu'à fin janvier 2028. Ne pas désactiver la tâche après le 10 février.
 - Lancer `python3 publier.py annee`, puis `python3 publier.py guides`. « Rien à publier » est normal un jour sur deux. Deux jours de suite sans rien, sauf les 29 et 30 janvier 2027 : le signaler.
