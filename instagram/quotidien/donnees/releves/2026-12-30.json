@@ -1,6 +1,6 @@
 {
  "vols-arrivees": {
-  "releve": "2026-12-29T18:25+01:00",
+  "releve": "2026-12-30T00:02+01:00",
   "source": "https://www.oaca.nat.tn/vols/api/flight/filter",
   "niveau": "officiel",
   "nombre": 15,
@@ -22,7 +22,7 @@
     "numVol": "UG002"
    },
    {
-    "commentaire": "",
+    "commentaire": "En avance 08:30",
     "aeroport": "DJERBA",
     "direction": "BRUXELLES",
     "heure": "09:05",
@@ -30,7 +30,7 @@
     "numVol": "TB2705"
    },
    {
-    "commentaire": "",
+    "commentaire": "En avance 08:30",
     "aeroport": "DJERBA",
     "direction": "PARIS ORLY",
     "heure": "09:15",
@@ -128,7 +128,7 @@
   ]
  },
  "vols-departs": {
-  "releve": "2026-12-29T18:25+01:00",
+  "releve": "2026-12-30T00:02+01:00",
   "source": "https://www.oaca.nat.tn/vols/api/flight/filter",
   "niveau": "officiel",
   "nombre": 14,
