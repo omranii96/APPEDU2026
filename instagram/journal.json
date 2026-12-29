@@ -243,5 +243,13 @@
   "media": "18142337275660355",
   "a": "2026-12-29T18:25+01:00",
   "lien": "https://www.instagram.com/stories/visitedjerba/4062981403817630997"
+ },
+ "guide-SEMAINE": {
+  "media": "18404567188163502",
+  "a": "2026-12-29T18:50+01:00",
+  "guide": "SEMAINE",
+  "libre": false,
+  "lien": "https://www.instagram.com/p/Dhipy42Ecyi/",
+  "associe": true
  }
 }
