@@ -62,4 +62,14 @@ class Devises(unittest.TestCase):
         for x in ("Achat", "Vente", "3,265", "3,357", "1 000 JPY", "hausse.png", "depuis lundi", "since Monday"): s.assertIn(x, h)
         h = S.r_devises(n, s.T, None); s.assertIn("echange.png", h); s.assertNotIn("depuis", h); s.assertNotIn("dinartunisien", h)
         s.assertIn("1 632 dinars", S.r_euros(n, s.T))
+class UneStoryParSujet(unittest.TestCase):
+    def test_tunis(s):
+        """Lisible : une image. Trop de vols : arrivees et departs, deux stories au plus, aucun vol perdu."""
+        import unittest.mock as mk
+        V = lambda k: [dict(heure=f"{8 + i // 6:02}:{i % 6 * 10:02}", ville=f"Ville{i}", vol=f"TU{i}", statut="") for i in range(k)]
+        for k, deux in ((20, False), (75, True)):
+            with mk.patch.object(S.C, "vols", lambda *a: dict(vols=V(k))), mk.patch.object(S.K, "a_venir", lambda v, h: v): h = S.r_vols(S.datetime(2026, 12, 30, 7, 0, tzinfo=S.Q.TUNIS), "TUNIS", "Vols Tunis", "x")
+            s.assertEqual(isinstance(h, dict), deux)
+            for page in (h.values() if deux else [h]): [s.assertIn(f">Ville{i}<", page) for i in range(k)]; s.assertNotIn("ellipsis", page)
+            if deux: s.assertEqual(len(h), 2)
 if __name__ == "__main__": unittest.main()

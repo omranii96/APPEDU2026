@@ -69,8 +69,18 @@ def r_vols(n, aeroport, fr, en):
     j = n.date(); A, D = (K.a_venir(C.vols(j, s, *(() if aeroport == "DJERBA" else (aeroport,)))["vols"], f"{n:%H:%M}") for s in ("arrivees", "departs"))
     if not A and not D: raise Absente("plus aucun vol aujourd’hui")
     G = [v.get("statut") or "" for v in A + D]; pose = "annule" if "Annulé" in G else "retard" if sum("Prévu" in x or x == "Retardé" for x in G) > len(G) * .15 else "decolle"
-    corps = tableau(A, D, 930); foule = max(len(A), len(D)) * 34 > 930
-    return gabarit(fr, en, j, corps, 486, masc=pose, mw=310, pied=("Vérifie avec ta compagnie.", "Check with your airline." + (" +35 = 35 min late" if foule else "")), titre=84)
+    code = " +35 = 35 min late" if any("Prévu" in x for x in G) else ""; page = lambda corps, sfr, sen, code="", p=pose: gabarit(sfr, sen, j, corps, 486, masc=p, mw=310, pied=("Vérifie avec ta compagnie.", "Check with your airline." + code), titre=84)
+    if max(len(A), len(D)) <= 24: return page(tableau(A, D, 930), fr, en)
+    return {"arrivees": page(seul(A, Y.J, 930), "Arrivées Tunis", "Tunis-Carthage arrivals", code, "atterrit" if pose == "decolle" else pose), "departs": page(seul(D, Y.R, 930), "Départs Tunis", "Tunis-Carthage departures", code)}   # trop de vols pour une image lisible : deux stories, jamais plus
+def seul(V, coul, haut):
+    """Un seul sens, trois colonnes."""
+    p = max(1, -(-len(V) // 3)); H = min(62, haut // p); z = min(28, round(H * .7)); nomv = lambda v: v["ville"].replace(" / ", "/")
+    if H < 26: raise Absente("trop de vols pour une image lisible")
+    def un(v):
+        m = K.re.search(r"Prévu (\d\d):(\d\d)", v.get("statut") or ""); q = (int(m[1]) * 60 + int(m[2]) - int(v["heure"][:2]) * 60 - int(v["heure"][3:])) % 1440 if m else 0; info = f"+{q}" if q else (v.get("statut") or "") if not m else ""
+        zn = max(16, min(z, int((304 - 2.8 * z - 10 - (len(info) * .5 * z + 8 if info else 0)) / (.58 * len(nomv(v))))))
+        return f'<div style="display:flex;align-items:center;gap:10px;height:{H}px;border-top:1px solid {Y.I}30;white-space:nowrap;font-size:{z}px"><b style="font-weight:700;color:{coul}">{e(v["heure"])}</b><span style="flex:1;min-width:0;font-weight:600;font-size:{zn}px">{e(nomv(v))}</span><b style="font-weight:700;font-size:{z * .8:.0f}px;color:{Y.J}">{e(info)}</b></div>'
+    return '<div style="display:flex;gap:28px">' + "".join(f'<div style="flex:1;min-width:0">{"".join(map(un, V[i * p:(i + 1) * p]))}</div>' for i in range(3)) + "</div>"
 # --- pharmacies ------------------------------------------------------------------------------------------------
 def r_pharma(n, garde):
     j = n.date(); S = [p for p in C.pharmacies(j)["liste"] if p["garde"] == garde][:6]
@@ -101,8 +111,12 @@ def sorties(a, b, depuis="00:00"):
 def photo(f, cadre): return Y.photo(U.PH / f, cadre, "left:0;right:0;top:0;height:560px")
 def rang(t, l, d, z=44): return f'<div style="display:flex;align-items:center;justify-content:space-between;gap:26px;border-top:2px solid {Y.I}38;padding:17px 0"><div style="min-width:0"><b style="display:block;font-weight:700;font-size:{z}px;line-height:1.12">{e(t)}</b><span style="display:block;font-size:30px;margin-top:4px">{e(l)}</span></div><b style="font-weight:700;font-size:38px;color:{Y.J};white-space:nowrap">{e(d)}</b></div>'
 def r_cesoir(n):
-    S = sorties(n.date(), n.date(), max("17:30", f"{n + timedelta(minutes=20):%H:%M}"))[:4]
+    S = sorties(n.date(), n.date(), max("17:30", f"{n + timedelta(minutes=20):%H:%M}"))
     if not S: raise Absente("aucune sortie sûre ce soir")
+    if len(S) > 5:   # grand soir : toutes les adresses, sur deux colonnes, sans photo ; les films laissent la place
+        S = [x for x in S if not x[3].startswith("Cinéma")][:20]; p = -(-len(S) // 2); H = min(118, 900 // p); quand = lambda h: U.h(m[0]) if (m := K.re.search(r"\d\d?:\d\d", h)) else "Ce soir"; S = sorted(S, key=lambda x: (0, int(m[1]), int(m[2])) if (m := K.re.search(r"(\d\d?):(\d\d)", x[1])) else (1, 0, 0))
+        un = lambda x: f'<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;height:{H}px;border-top:2px solid {Y.I}38"><b style="font-weight:700;font-size:33px;line-height:1.08">{e(x[3].split(",")[0].removeprefix("Restaurant "))}</b><b style="font-weight:700;font-size:30px;color:{Y.J};white-space:nowrap">{e(quand(x[1]))}</b></div>'
+        return gabarit("Ce soir", "New Year’s Eve in Djerba" if (n.month, n.day) == (12, 31) else "Tonight in Djerba", n.date(), '<div style="display:flex;gap:36px">' + "".join(f'<div style="flex:1;min-width:0">{"".join(map(un, S[i * p:(i + 1) * p]))}</div>' for i in range(2)) + "</div>", 506, masc="fete", mw=390)
     return gabarit("Ce soir", "Tonight in Djerba", n.date(), "".join(rang(t, l, U.h(h) if K.re.match(r"\d", h) else "Ce soir") for _, h, t, l in S), 860, photo=photo("c066.jpg", "50% 60%"), tete=596, masc="cinema" if all(l.startswith("Cinéma") for *_, l in S) else "fete", mw=390)
 def r_weekend(n):
     j = n.date(); v = j + timedelta(days=(4 - j.weekday()) % 7); S = [x for x in sorties(v, v + timedelta(days=2)) if not x[3].startswith("Cinéma")][:5]
@@ -142,7 +156,9 @@ def main(N):
     with tempfile.TemporaryDirectory() as t:
         for x in N:
             for f in out.glob(f"utile-{x}*.jpg"): f.unlink()
-            try: h = R[x](n); f = nom(x, n); Path(t, f + ".html").write_text(h, "utf-8"); F.append(out / f"{f}.jpg")
+            try:
+                h = R[x](n); f = nom(x, n)
+                for g, page in ({f"{f}-{k}": v for k, v in h.items()} if isinstance(h, dict) else {f: h}).items(): Path(t, g + ".html").write_text(page, "utf-8"); F.append(out / f"{g}.jpg")
             except Exception as k: print("  sautée :", x, "—", k)
         if F: subprocess.run(["node", str(ICI / "rendu.js"), t, str(out)], check=True)
     print("Stories :", *(F or ["aucune maintenant"])); return 0
