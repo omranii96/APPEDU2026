@@ -4,7 +4,7 @@
 En cas de conflit avec un ancien document de calendrier, celui-ci l'emporte. Les règles de fond (charte, photos, prix, sources, essai des Reels) restent dans `v3/DECISIONS.md`.
 
 ## Ce que les chiffres disent
-325 publications relues, de 2019 à 2026. Seuls les « j'aime » et les commentaires sont lisibles ; vues, enregistrements, partages et audience sont refusés par Meta. Ceux des stories reviennent toujours à 0 : inutilisables.
+325 publications relues, de 2019 à 2026. Tableau ci-dessous fait avec les « j'aime » et commentaires seulement ; les vraies statistiques sont lisibles depuis le 30 décembre, voir la partie suivante. Le champ « j'aime » des stories revient toujours à 0 : inutilisable.
 Chaque publication est comparée à la médiane de son trimestre (1 = normal), car le compte a beaucoup changé d'une année à l'autre.
 | Ce qu'on compare | Résultat | Confiance |
 |---|---|---|
@@ -16,6 +16,19 @@ Chaque publication est comparée à la médiane de son trimestre (1 = normal), c
 | Nombre de publications par semaine | aucune différence nette | publier plus n'apporte rien |
 Depuis la reprise : « Djerba en chiffres » 25 j'aime, les autres entre 0 et 12. Compte endormi depuis fin 2022 : priorité à réveiller les abonnés existants.
 
+## Les vraies statistiques (30 décembre 2026)
+Sur 28 jours : 2 577 personnes touchées pour 25 551 abonnés, 281 interactions, 66 arrivées et 81 départs.
+| Constat | Chiffre | Décision |
+|---|---|---|
+| Ce qui fait connaître le compte : le Reel complice sur l'envie de partir, une phrase et une image d'avion ou de mer | « Quand la date de ton prochain voyage approche » : 329 102 personnes, 12 367 partages. Deuxième, « Et maintenant tu aimerais voyager où ? » : 17 049 | Un Reel de cette famille par semaine, en priorité sur les autres Reels. Situation drôle ou tendre que l'on envoie à quelqu'un. Jamais de guerre ni d'actualité grave |
+| Le Reel utile se garde | « Les 3 plus belles plages » : 24 445 personnes, 395 enregistrements. « Que faire en hiver » : 10 598 et 210 | Un sur deux en alternance, une idée simple par Reel |
+| Les stories touchent très peu de monde | 8 à 44 personnes par story le 29 décembre, la première vue le plus, les suivantes de moins en moins | Horaires du propriétaire gardés. Ne rien ajouter. Jamais plusieurs à la suite. Après sept jours de relevés, les rubriques facultatives les plus faibles s'arrêtent |
+| Meilleure publication récente | infographie « Djerba en chiffres » : 576 personnes ; carrousel de midi 199 à 453 ; guide SEMAINE 165 en cinq heures | Davantage d'infographies |
+| Abonnés en ligne | plus haut vers 21 h (environ 6 500), 15 h à 5 800, creux vers 4 h | L'essai 15 h / 21 h reste utile ; écart attendu faible |
+| Qui suit le compte | Tunisie 7 611, France 4 084 ; 25-44 ans surtout ; Djerba première ville (2 648) | Garder les deux publics : ceux qui rêvent et ceux qui y vivent |
+| Qui réagit ce mois-ci | France 26, Tunisie 9 (petit nombre) | Tendance à confirmer |
+Heures en ligne : Meta les donne à l'heure du Pacifique, converties ici (le creux tombe bien la nuit).
+
 ## Quatre promesses, un seul compte
 1. **Je prépare mon voyage** : guides, saisons, budget, où dormir. Janvier à juin surtout.
 2. **Je suis sur l'île** : stories du jour, sorties, pharmacies, activités. Pic d'avril à octobre.
@@ -26,7 +39,7 @@ Depuis la reprise : « Djerba en chiffres » 25 j'aime, les autres entre 0 et 12
 - **Une publication tous les deux jours**, plus un ou deux Reels d'essai (vendredi et dimanche, 19 h). Une participative sur cinq. Un guide « Commente MOT » tous les dix jours.
 - **Heure** : 15 h (choix du propriétaire). Du 12 janvier au 31 mars, 7 publications sur 16 passent à 21 h pour comparer. Décision le 1er avril ; sans écart net, on garde 15 h.
 - **Carrousel météo et vols de midi : arrêté** le 29 décembre. Tout est déjà en story, et il repoussait les vraies publications.
-- **Stories du jour** : horaires du propriétaire inchangés. À juger avec ses captures d'écran des vues, jamais avec l'API.
+- **Stories du jour** : horaires du propriétaire inchangés. À juger avec `stories.csv` : portée, réponses, sorties. Jamais avec les « j'aime » de l'API.
 
 ## Calendrier utile
 | Période | Quoi | Ce qu'on met |
@@ -41,6 +54,7 @@ Depuis la reprise : « Djerba en chiffres » 25 j'aime, les autres entre 0 et 12
 | octobre | vacances de la Toussaint (dates 2027 à vérifier), bonne saison du désert | ADOS, SUD, FILM |
 
 ## Ce qui manque (à créer, dans cet ordre)
+0. Reels complices « envie de partir » : un par semaine, voir les statistiques du 30 décembre.
 1. Participatives de la mi-février à décembre : il n'y en a que quatre, jusqu'au 6 février. Une sur cinq, donc une tous les dix jours.
 2. « Djerba me manque » : un seul guide (RETOUR). Suite de « On compte les jours », une fois par mois.
 3. Infographies dans la veine de « Djerba en chiffres » : seulement huit pour l'année.
@@ -52,7 +66,8 @@ Ces nouveautés remplacent une photo seule ; elles ne s'ajoutent jamais.
 Une publication seulement pour Saint-Valentin, 20 mars, fête des mères, 25 juillet, 13 août, 17 décembre et Noël. Les autres jours fériés restent en story. Quand une fête validée tombe le même jour qu'une publication ordinaire, l'ordinaire passe en réserve.
 
 ## Ajustement automatique
-Chaque lundi : `python3 bilan.py --ecrire`.
+Chaque jour, à 0 h 02 et 11 h 38 : `python3 bilan.py stories` (Instagram efface ces chiffres après 24 h). Chaque lundi : `python3 bilan.py --ecrire`.
+Score d'une publication : j'aime + 3 par commentaire + 4 par enregistrement + 5 par partage.
 - Deux fois la médiane de son format : on en fait une déclinaison dans les dix jours.
 - Cinq publications de suite d'un format sous la médiane : le format s'arrête.
 - Moins de cinq publications : aucune conclusion.

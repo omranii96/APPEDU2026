@@ -8,4 +8,12 @@ class T(unittest.TestCase):
     def test_trop_peu(s): s.assertEqual(B.conseils([r(10, "photo", 1), r(11, "guide", 50)])["arreter"], [])
     def test_trop_recent(s): s.assertEqual(B.conseils([r(10, "photo", 1, age=0)])["familles"], {})
     def test_familles(s): s.assertEqual([B.famille(i, p) for i, p in (("0104S", "FEED"), ("guide-ZERO", "FEED"), ("0108R", "REELS"), ("", "FEED"))], ["infographie", "guide", "reel d'essai", "hors calendrier"])
+    def test_score(s): s.assertEqual(B.score(10, 1, 1, 1), 22)
+    def test_stories(s):
+        from datetime import datetime
+        L = [dict(date="2027-01-05", heure="07:00", id=i, portee=str(p), reponses="1", releve=x) for i, p, x in (("story-2027-01-05-meteo", 40, "2027-01-05 22:23"), ("story-2027-01-05-utile-vols", 9, "2027-01-05 11:38"), ("jeu-2027-01-05-1010", 20, "2027-01-06 05:00"))]
+        s.assertEqual(B.bilan_stories(L, datetime(2027, 1, 6)), {"meteo": (1, 40, 1), "jeu": (1, 20, 1)})
+    def test_chiffre_refuse(s):
+        from unittest import mock
+        with mock.patch.object(B, "call", side_effect=RuntimeError("Meta 400")): s.assertEqual(B.mesures("1", "reach"), {})
 if __name__ == "__main__": unittest.main()
