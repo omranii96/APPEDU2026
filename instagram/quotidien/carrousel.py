@@ -3,6 +3,7 @@ import re
 from datetime import timedelta
 import modeles as M
 from modeles import bloc, date_fr, e
+import fonds as F
 import style as Y
 import sources as Q
 JOUR = (str(M.ICI) + "/photos-libres/c041.jpg", "50% 62%")   # port d'Ajim, CC0 : aucun credit a afficher
@@ -11,13 +12,13 @@ def deux(D): return any(k.endswith("2") for k in D)
 def couverture(D, jour, fond=None):
     q = date_fr(jour).capitalize() + (" et " + date_fr(jour + timedelta(days=1)) if deux(D) else "")
     return page(Y.photo(*((fond["chemin"], fond["cadrage"]) if fond else JOUR)) + Y.voile() + Y.titre("Aujourd’hui,", "à Djerba", 120, 72, s1=112, s2=158) + bloc(e(q), f"left:76px;top:408px;color:{Y.I};font-size:42px;font-weight:600") + Y.logo("right:56px;bottom:52px", 150), Y.N)
-def meteo(J2, ph=JOUR, ailleurs=None):
+def meteo(J2, ailleurs=None):
     """J2 : [(« Aujourd’hui », jour, donnees), (« Demain », jour, donnees)], un seul bloc s'il manque un jour. ailleurs : {ville: [(ciel, maximum) par jour de J2]}."""
     V = {"Djerba": [(d["ciel"], d["max"]) for _, _, d in J2], **(ailleurs or {})}; h = 640 // max(3, len(V)); col = f"300px repeat({len(J2)},1fr)"
     tete = f'<div style="display:grid;grid-template-columns:{col};align-items:end;padding-bottom:16px"><span></span>' + "".join(f'<div><div class=g style="font-size:52px">{e(n)}</div><div style="font-size:27px;margin-top:4px;white-space:nowrap">{e(date_fr(j))}</div></div>' for n, j, _ in J2) + "</div>"
-    def case(c, t): return f'<div style="display:flex;align-items:center;gap:14px"><div style="position:relative;width:92px;height:96px;flex:none">{Y.ciel(c, 92, "left:0;top:0", "#8FA9BA")}</div><div><b class=k style="font-size:74px">{t}°</b><div style="font-size:25px;white-space:nowrap">{e(M.MOTS[c])}</div></div></div>'
-    lig = "".join(f'<div style="display:grid;grid-template-columns:{col};align-items:center;height:{h}px;border-top:2px solid {Y.N}30"><div class=k style="font-size:{58 if v == "Djerba" else 48}px">{e(v)}</div>{"".join(case(*x) for x in X)}</div>' for v, X in V.items())
-    return page(Y.dehors(J2[0][2]["ciel"], ph, 470) + bloc("", f"left:0;right:0;bottom:0;height:40px;background:{Y.N}") + bloc(tete + lig, "left:64px;right:48px;top:508px") + Y.logo("right:56px;top:48px", 140), Y.I)
+    def case(c, t): return f'<div style="display:flex;align-items:center;gap:14px"><div style="position:relative;width:92px;height:96px;flex:none">{Y.ciel(c, 92, "left:0;top:0", Y.I)}</div><div><b class=k style="font-size:74px">{t}°</b><div style="font-size:25px;white-space:nowrap">{e(M.MOTS[c])}</div></div></div>'
+    lig = "".join(f'<div style="display:grid;grid-template-columns:{col};align-items:center;height:{h}px;border-top:2px solid {Y.I}30"><div class=k style="font-size:{58 if v == "Djerba" else 48}px">{e(v)}</div>{"".join(case(*x) for x in X)}</div>' for v, X in V.items())
+    return page(F.plein(F.du_jour("meteo" if J2[0][2]["ciel"] in Y.BEAU else "gris", J2[0][1], 3), 508, 1350) + bloc(tete + lig, f"left:64px;right:48px;top:508px;color:{Y.I}") + Y.logo("right:56px;top:48px", 140), Y.N)
 def a_venir(V, t):
     """Garde les vols pas encore passes a l'heure t (HH:MM), en tenant compte d'un retard annonce."""
     def h(v):
@@ -37,7 +38,7 @@ def vols(J2):
     def cote(V, c): return f'<div style="flex:1;min-width:0;display:flex;gap:16px">' + "".join(f'<div style="flex:1;min-width:0">{"".join(un(v, c) for v in L)}</div>' for L in rang(V, k)) + "</div>"
     corps = "".join(f'<div style="height:66px;display:flex;align-items:center;gap:14px;font-size:33px"><b style="font-weight:800;background:{Y.I};color:{Y.N};padding:3px 14px">{e(n)}</b>{e(date_fr(j))}{" · à venir" if n != "Demain" else ""}</div><div style="display:flex;gap:36px">{cote(d["arrivees"], Y.J)}{cote(d["departs"], Y.R)}</div>' for n, j, d in J2)
     tetes = f'<div class=k style="flex:1;font-size:62px;color:{Y.J}">Arrivées</div><div class=k style="flex:1;font-size:62px;color:{Y.R}">Départs</div>'
-    return page(Y.titre("Les vols,", "", 44, 48, s1=72, v=Y.R) + bloc(tetes, "left:48px;right:48px;top:148px;display:flex;gap:36px") + bloc(corps, f"left:48px;right:48px;top:212px;color:{Y.I}")
+    return page(F.plein(F.du_jour("vols-djerba", J2[0][1], 2), 60, 1350) + Y.titre("Les vols,", "", 44, 48, s1=72, v=Y.R) + bloc(tetes, "left:48px;right:48px;top:148px;display:flex;gap:36px") + bloc(corps, f"left:48px;right:48px;top:212px;color:{Y.I}")
         + bloc("Un horaire peut changer : vérifie avec ta compagnie.", f"left:48px;bottom:44px;color:{Y.I};font-size:29px") + Y.logo("right:48px;top:36px", 92), Y.N)
 def pages_vols(J2):
     """Une seule image ; une par jour seulement si elle devenait illisible (tres grands departs d'ete)."""
@@ -47,7 +48,7 @@ def pharmacies(d, jour):
     S = d["liste"]; T = [S[i:i+5] for i in range(0, len(S), 5)]; nuit = all(p["garde"] == "nuit" for p in S)
     def rang(p): return Y.ligne(f'<b style="font-weight:700;font-size:44px;line-height:1.15;display:block">{e(p["zone"])}{"" if nuit else " · nuit" if p["garde"] == "nuit" else " · jour"}</b><span style="font-size:{31 if len(p["adresse"]) < 40 and len(p["nom"]) < 40 else 26}px;line-height:1.22;display:block">{e(p["nom"])}<br>{e(p["adresse"])}</span>', e(p["tel"]), 156, 50)
     # Ce qui n'est pas confirme n'apparait pas, et on ne l'ecrit pas (demande du proprietaire, 26/12/2026).
-    return [page(Y.titre("", "Pharmacies<br>" + ("de cette nuit" if nuit else "de garde"), 66, s2=118) + bloc(e(date_fr(jour)), f"left:66px;top:304px;color:{Y.I};font-size:40px")
+    return [page(F.plein(F.du_jour("pharmacies", jour, 1), 60, 1350) + Y.titre("", "Pharmacies<br>" + ("de cette nuit" if nuit else "de garde"), 66, s2=118) + bloc(e(date_fr(jour)), f"left:66px;top:304px;color:{Y.I};font-size:40px")
         + bloc("".join(map(rang, t)), f"left:64px;right:64px;top:382px;color:{Y.I}") + bloc(f'<span style="color:{Y.J}">Mis à jour tous les jours à 18 h, en story.</span><br>Appelle avant de te déplacer.<br>Urgence médicale : 190 (SAMU)', f"left:64px;bottom:48px;color:{Y.I};font-size:34px;font-weight:600") + Y.logo("right:56px;bottom:40px", 98), Y.N) for t in T]
 def composer(D, auj, fond=None):
     """D : rubriques obtenues ; le suffixe 2 designe demain. Une rubrique absente disparait partout, couverture et legende comprises."""

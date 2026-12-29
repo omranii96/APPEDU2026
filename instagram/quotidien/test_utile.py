@@ -27,8 +27,8 @@ class Essais(unittest.TestCase):
     def test_sans_numero(s):
         import re; s.assertFalse(re.search(r"\+216|\b[2-9]\d \d{3} \d{3}\b", (U.ICI / "donnees/idees.json").read_text() + (U.ICI.parent / "veille/reveillon/stories.py").read_text() + (U.ICI.parent / "fetes/guides/contenu.py").read_text()))
     def test_pas_tous_les_jours(s):
-        P = lambda *a: U.prevues(datetime(*a, 11, 28, tzinfo=T)); s.assertEqual([[x for x in P(2027, 1, 4 + k) if x != "bac-soir"] for k in range(7)], [["semaine"], [], [], ["question"], [], ["idees"], []]); s.assertEqual(P(2027, 1, 14), ["pepite", "bac-soir"])
-        s.assertEqual(U.prevues(datetime(2027, 1, 4, 10, 28, tzinfo=T)), []); s.assertEqual(U.prevues(datetime(2027, 1, 5, 16, 28, tzinfo=T)), ["bac-soir"])
+        P = lambda *a: U.prevues(datetime(*a, 11, 28, tzinfo=T)); s.assertEqual([[x for x in P(2027, 1, 4 + k) if x != "bac-soir"] for k in range(7)], [["semaine"], [], [], ["question"], [], ["idees"], []]); s.assertEqual(P(2027, 1, 14), ["pepite"])
+        s.assertEqual(U.prevues(datetime(2027, 1, 4, 10, 28, tzinfo=T)), []); s.assertEqual(U.prevues(datetime(2027, 1, 5, 14, 28, tzinfo=T)), ["bac-soir"])
     def test_pepites(s):
         P = json.loads((U.ICI / "donnees/idees.json").read_text("utf-8"))["pepites"]; s.assertEqual(len(P) % 2, 0)   # sinon les lieux fermes le vendredi glissent sur un vendredi
         for i, p in enumerate(P):

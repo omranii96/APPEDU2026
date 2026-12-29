@@ -3,31 +3,31 @@ python3 idees.py PACKS DEST [ID...]     Ecrit DEST/ID-n.jpg ou .mp4 et idees.csv
 import csv, json, re, subprocess, sys, tempfile
 from pathlib import Path
 import savoir as S, cartes as K
-from savoir import Y, N, I, J, R, CORAIL, H, T, b, bas, ph, ombre, boite, pg, couv, moitie, LOGO, fr, ICI, RAC
+from savoir import Y, N, I, J, R, CORAIL, H, T, b, bas, ph, fp, ombre, boite, pg, couv, moitie, LOGO, fr, ICI, RAC
 C = json.loads((ICI / "cartes.json").read_text("utf-8")); D_ = "djerba/"; TU = "tunisie/"
 def deux(x, y, a, t, sa=84, st=112, c=J, c1=I): return Y.bloc(f'<div class=g style="font-size:{sa}px;color:{c1}">{Y.virgule(fr(a), R, sa)}</div><div class=k style="font-size:{st}px;color:{c};margin-top:8px">{fr(t)}</div>', f"left:{x}px;top:{y}px")
-def etiq(x, y, t, c=N, f=I, s=40, droite=False, st=""): return f'<div class=a style="{"right" if droite else "left"}:{x:.0f}px;top:{y:.0f}px;background:{f};color:{c};border-radius:12px;padding:10px 20px 12px;font:700 {s}px/1.05 A;white-space:nowrap;{st}">{fr(t)}</div>'
+def etiq(x, y, t, c=N, f=I, s=40, droite=False, st=""): return f'<div class=a style="{"right" if droite else "left"}:{x:.0f}px;top:{y:.0f}px;background:{f};color:{c};border-radius:12px;padding:10px 20px 12px;font:700 {s}px/1.05 A;white-space:nowrap;text-shadow:none;{st}">{fr(t)}</div>'
 # --- la carte des vols. Durees moyennes en vol direct, arrondies : ../donnees/idees.csv
 VOLS = [("Paris", 2.35, 48.85, "2 h 50", -150, -34), ("Bruxelles", 4.35, 50.85, "2 h 55", 26, -40), ("Nantes", -1.55, 47.22, "2 h 45", -170, -16), ("Lyon", 4.84, 45.76, "2 h 15", -196, -42), ("Genève", 6.14, 46.2, "2 h 20", 26, -76), ("Toulouse", 1.44, 43.6, "2 h 10", -212, -20), ("Marseille", 5.37, 43.3, "1 h 55", -160, 22), ("Nice", 7.27, 43.7, "1 h 55", 34, -36)]
 def vols():
     q = K.projeter(*K.EUROPE); dx, dy = q(10.86, 33.85); h0 = 250
-    o = "".join(f'<path d="{d}" fill="{J if n == "Tunisia" else "#17394B"}" stroke="{N}" stroke-width="2"/>' for n, d in C["europe"].items())
+    o = "".join(f'<path d="{d}" fill="{J if n == "Tunisia" else I + "3D"}" stroke="{I}80" stroke-width="2"/>' for n, d in C["europe"].items())
     l = ""; e = ""
     for n, lon, lat, t, ex, ey in VOLS:
         x, y = q(lon, lat); mx, my = (x + dx) / 2 + (dy - y) * .10, (y + dy) / 2 - (dx - x) * .10
         o += f'<path d="M{x} {y}Q{mx:.0f} {my:.0f} {dx} {dy}" fill="none" stroke="{R}" stroke-width="4" stroke-linecap="round"/><circle cx="{x}" cy="{y}" r="9" fill="{I}"/>'
         e += Y.bloc(f'<div style="font:600 32px/1 A">{n}</div><div style="font:800 46px/1.05 A;color:{J}">{t.replace(" ", chr(160))}</div>', f"left:{x + ex:.0f}px;top:{y + ey + h0:.0f}px;color:{I};white-space:nowrap;text-shadow:0 0 12px {N},0 0 12px {N}")
     o += f'<circle cx="{dx}" cy="{dy}" r="20" fill="{CORAIL}" stroke="{I}" stroke-width="6"/>'
-    return pg(f'<svg class=a style="left:0;top:{h0}px" width=1080 height=1100 viewBox="0 0 1080 1100">{o}</svg>' + e + deux(72, 62, "Djerba,", "Plus près que tu crois", st=74) + etiq(dx + 34, dy + h0 - 30, "Djerba", N, I, 44) + bas(226, 72, 330, "Vol direct, durée moyenne", "p", I) + Y.logo("left:72px;bottom:58px", 116))
+    return pg(fp(D_ + "lagune-et-ras-rmel/lagune-et-ras-rmel-08") + f'<svg class=a style="left:0;top:{h0}px" width=1080 height=1100 viewBox="0 0 1080 1100">{o}</svg>' + e + deux(72, 62, "Djerba,", "Plus près que tu crois", st=74) + etiq(dx + 34, dy + h0 - 30, "Djerba", N, I, 44) + bas(226, 72, 330, "Vol direct, durée moyenne", "p", I) + Y.logo("left:72px;bottom:58px", 116))
 # --- la carte de l'UNESCO
 UN = [("Tunis, la médina", 10.171, 36.799, 30, 62), ("Carthage", 10.323, 36.853, 92, 48), ("Sidi Bou Saïd", 10.341, 36.871, 34, -84), ("El Jem", 10.707, 35.296, 66, 26), ("Ichkeul", 9.67, 37.16, -80, -30), ("Kerkouane", 11.1, 36.946, 62, -12), ("Kairouan", 10.1, 35.678, -80, 8), ("Sousse", 10.638, 35.827, 72, -14), ("Dougga", 9.22, 36.42, -76, 14), ("Djerba", 10.86, 33.85, 80, 10)]
 def unesco():
     q = K.projeter(*K.TUNISIE); x0, y0 = 40, 330; o = f'<path d="{C["tunisie"]}" fill="{I}"/>'; l = ""
     for i, (n, lon, lat, ex, ey) in enumerate(UN, 1):
-        x, y = q(lon, lat); c = CORAIL if n == "Djerba" else N
-        o += f'<path d="M{x} {y}L{x + ex} {y + ey}" stroke="{c}" stroke-width="4"/><circle cx="{x}" cy="{y}" r="7" fill="{c}"/><circle cx="{x + ex}" cy="{y + ey}" r="25" fill="{c}" stroke="{J}" stroke-width="4"/><text x="{x + ex}" y="{y + ey + 11}" text-anchor="middle" font-size="31" font-weight="800" fill="{I}">{i}</text>'
-        l += Y.bloc(f'<b style="display:inline-block;width:76px;color:{c}">{i}</b>{fr(n)}', f"left:632px;top:{372 + (i - 1) * 74}px;color:{c};font:{800 if n == 'Djerba' else 600} {44 if n == 'Djerba' else 40}px/1 A;white-space:nowrap")
-    return pg(f'<svg class=a style="left:{x0}px;top:{y0}px;overflow:visible;font-family:A" width=560 height=960 viewBox="0 0 560 960">{o}</svg>' + deux(72, 66, "Un petit pays,", "Dix trésors classés", st=82, c=N, c1=N).replace(R, CORAIL) + l + LOGO(False), J)
+        x, y = q(lon, lat); c = CORAIL if n == "Djerba" else N; k = J if n == "Djerba" else I
+        o += f'<path d="M{x} {y}L{x + ex} {y + ey}" stroke="{c}" stroke-width="4"/><circle cx="{x}" cy="{y}" r="7" fill="{c}"/><circle cx="{x + ex}" cy="{y + ey}" r="25" fill="{c}" stroke="{I}" stroke-width="4"/><text x="{x + ex}" y="{y + ey + 11}" text-anchor="middle" font-size="31" font-weight="800" fill="{I}">{i}</text>'
+        l += Y.bloc(f'<b style="display:inline-block;width:76px;color:{J}">{i}</b>{fr(n)}', f"left:632px;top:{372 + (i - 1) * 74}px;color:{k};font:{800 if n == 'Djerba' else 600} {44 if n == 'Djerba' else 40}px/1 A;white-space:nowrap")
+    return pg(fp(D_ + "mosquees/mosquees-42", 60, "40% 50%") + f'<svg class=a style="left:{x0}px;top:{y0}px;overflow:visible;font-family:A" width=560 height=960 viewBox="0 0 560 960">{o}</svg>' + deux(72, 66, "Un petit pays,", "Dix trésors classés", st=82) + l + LOGO())
 # --- la valise
 def valise():
     A = [("Le couffin", D_ + "souks-et-marches/souks-et-marches-01", "20% 50%"), ("La poterie", D_ + "poterie-de-guellala/poterie-de-guellala-09", "50% 50%"), ("Les babouches", TU + "tapis-et-artisanat/tapis-et-artisanat-02", "50% 80%"),
@@ -36,12 +36,12 @@ def valise():
     w, h, g, y0 = 336, 336, 12, 276; o = ""
     for i, (n, f, pos) in enumerate(A):
         x, y = 24 + i % 3 * (w + g), y0 + i // 3 * (h + g); o += ph(f, pos, f"left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:14px") + etiq(x + 14, y + h - 72, n, s=36)
-    return pg(o + deux(72, 52, "Dans ta valise,", "Tu mets quoi ?", st=104))
+    return pg(fp(D_ + "souks-et-marches/souks-et-marches-10") + o + deux(72, 52, "Dans ta valise,", "Tu mets quoi ?", st=104))
 def choix(L, a, t):
     o = ""
     for i, (n, f, pos) in enumerate(L):
         x, y = i % 2 * 544, 270 + i // 2 * 544; o += ph(f, pos, f"left:{x}px;top:{y}px;width:536px;height:536px") + f'<div class=a style="left:{x + 20}px;top:{y + 20}px;width:92px;height:92px;border-radius:99px;background:{J};color:{N};font:800 58px/92px A;text-align:center">{i + 1}</div>' + etiq(x + 20, y + 446, n, s=42)
-    return pg(o + deux(72, 50, a, t, st=84))
+    return pg(fp(TU + "epices/epices-03") + o + deux(72, 50, a, t, st=84))
 def mot(f, ar, m, t, pos="50% 50%"): return pg(ph(f, pos) + ombre(900) + Y.bloc(ar, f"right:64px;top:40px;font-size:190px;line-height:1.25;color:{J};direction:rtl;text-shadow:0 0 40px {N}", "g") + bas(72, 270, 940, m, "k", J).replace('class="', 'class="') + bas(72, 150, 780, t, "f") + LOGO())
 def plein(f, a="", t="", pos="50% 50%", st=112): return pg(ph(f, pos) + (ombre(620) + Y.bloc(f'<div class=g style="font-size:84px;color:{I}">{Y.virgule(fr(a), R, 84)}</div><div class=k style="font-size:{st}px;color:{J};margin-top:8px">{fr(t)}</div>', "left:72px;bottom:72px") if a else "") + (Y.logo("right:60px;top:58px;filter:drop-shadow(0 0 10px #051F2FCC) drop-shadow(0 0 26px #051F2F99)", 116) if a else ""))
 def video(f, deb, dur, texte="", haut=.5, zoom=1): return dict(f=f, deb=deb, dur=dur, texte=texte, haut=haut, zoom=zoom)

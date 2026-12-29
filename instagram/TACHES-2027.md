@@ -17,9 +17,19 @@ Le propriétaire a demandé : « alleger le reste pas tous les jours », « pass
 - Un jeu tous les quatre jours environ, à 10 h 10 ; la réponse d'un quiz le même jour à 21 h 10. 20 h 10 ne sert plus après le 29 décembre 2026.
 - « STOCK BIENTÔT VIDE » : préparer la suite au même rythme, jamais un jeu par jour.
 
-## Stories utiles (`trig_01WDdAknodUTvMT2bA3SWXrG`, 11 h 28 et 16 h 28)
+## Stories utiles (`trig_01WDdAknodUTvMT2bA3SWXrG`, 11 h 28 et 14 h 28)
 - Lundi la semaine pratique, jeudi la pépite ou une question (une semaine sur deux), samedi enfants ou gratuit (une semaine sur deux). Les autres jours, rien.
 - Le bac seulement s'il y a une heure d'attente ou plus.
 
 ## Rappel du 1er janvier, guide FAMILLE (`trig_01M9yBEKd2VBLVm3x7kGLsnD`)
 - Le guide part le 2 janvier à 15 h, plus à 19 h.
+
+## Stories du jour, horaires du 29 décembre 2026
+Le propriétaire a demandé : « tous les jours à 16h30 », « jamais des stories trop rapprochées », et pas de fond uni : « je préfère les images de qualité suprême en arrière-plan, même pour les stories quotidiennes ».
+- Ce soir à Djerba (`trig_0154tztBFVxEtDKVnioTzph5`) : tous les jours à 16 h 30. Le 31 décembre, garder seulement les soirées confirmées.
+- Week-end (`trig_01XZDvrG63xCuYr4J9vEGLCP`) : le jeudi à 13 h 30.
+- Pharmacies de garde (`trig_01AmYgRgMNiKttidECTbgMj4`) : 7 h 40, dimanches et jours fériés.
+- Vols de Tunis (`trig_01A5WbEd8LnxkggeiGQZ54ik`) : 0 h 36. Vols de Djerba : 0 h 02.
+- Réveillon (`trig_01J54aduMwqmibw5kG9c7gDE`) : 12, 13, 14, 15, 17, 19, 20, 21 et 22 h 10, les 29 et 30 décembre.
+- Jamais deux stories à moins de 25 minutes. En retard, ne pas rattraper une story juste avant ou après une autre. Seules exceptions : une alerte météo, et les vœux du 1er janvier.
+- Le fond est une photo différente chaque jour (`quotidien/fonds.py`, dépôt privé `fonds/`). « photo de secours » dans le résultat : publier quand même et le signaler. Ouvrir l'image avant de publier : photo visible, tableau lisible.

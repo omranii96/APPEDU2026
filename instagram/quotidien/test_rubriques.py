@@ -12,7 +12,7 @@ class T(unittest.TestCase):
         d = dict(meteo=dict(ciel="soleil", max=17, moments=[], infos=[("Vent", "20 km/h, nord")]), ailleurs={"Tunis": ("pluie", 11), "Tozeur": ("soleil", 12), "Douz": ("soleil", 13)}, uv=(3, "Modéré", "Moderate"), mer=dict(etat="Agitée", vagues=1.5, avis=[])); d.update(x); return S.r_meteo(a(), d)
     def test_meteo(self):
         h = self.meteo(); [self.assertIn(x, h) for x in (">17°<", ">Tunis<", ">11°<", ">Tozeur<", ">Douz<", "Agitée", "Moderate, 1.5 m", "20 km/h", "Modéré", "Sunset", "Weather today", "Mercredi 30 décembre · Wednesday, December 30")]
-        self.assertIn("c041", h); d = dict(ciel="pluie", max=9, moments=[], infos=[("Vent", "20 km/h, nord")]); self.assertNotIn("c041", self.meteo(meteo=d))   # pas de ciel bleu un jour de pluie
+        self.assertIn(str(S.F.du_jour("meteo", J)), h); d = dict(ciel="pluie", max=9, moments=[], infos=[("Vent", "20 km/h, nord")]); self.assertIn(str(S.F.du_jour("gris", J)), self.meteo(meteo=d))   # pas de ciel bleu un jour de pluie
     def test_meteo_donnee_absente(self):
         d = dict(meteo=dict(ciel="soleil", max=17, moments=[], infos=[("Vent", "20 km/h, nord")]), ailleurs={}); h = S.r_meteo(a(), d); self.assertNotIn("UV", re.sub("(?s)<style.*?</style>|src=.*?>|base64[^\"']*", "", h)); self.assertNotIn(">Mer<", h)
     def test_demain(self):
@@ -62,6 +62,17 @@ class T(unittest.TestCase):
         with patch.object(U, "vigilance", return_value=o), patch.object(U, "mer", side_effect=Q.Absente("x")): h = S.r_alerte(a()); self.assertIn("Orange weather warning", h); self.assertIn("Vent violent · Wind", h); self.assertEqual(S.nom("alerte", a()), "utile-alerte-orange")
         with patch.object(U, "vigilance", return_value=None), self.assertRaises(Q.Absente): S.r_alerte(a())
     def test_traductions(self): self.assertEqual(set(S.MER_EN), set(U.MER_RANG)); self.assertEqual(set(S.CIEL_EN), set(S.M.MOTS))
+class Fonds(unittest.TestCase):
+    def test_jamais_un_aplat(s):
+        """Proprietaire, 29/12/2026 : « evite les modeles ou c'est meme couleur en arriere plan »."""
+        import fonds as F
+        E = {l.split()[1] for l in (F.ICI / "fonds.sha256").read_text().splitlines()}
+        for r, L in F.P.items(): s.assertGreaterEqual(len(set(L)), 3, r); [s.assertIn(n + ".jpg", E) for n in L]; s.assertNotEqual(F.P[r][0], F.P[r][1])
+        s.assertFalse([n for r in F.P if r != "vols-tunis" for n in F.P[r] if n.startswith(("tunis", "carthage"))])   # jamais un autre lieu montre comme Djerba
+        s.assertEqual(len({F.du_jour("meteo", J + S.timedelta(days=k)) for k in range(4)}), 4); s.assertIn(str(F.du_jour("devises", J)), S.gabarit("a", "b", J, "", rub="devises"))
+    def test_secours(s):
+        import fonds as F
+        with patch.object(F, "CACHE", F.ICI / "absent"), patch.object(F.subprocess, "run", side_effect=OSError): s.assertEqual(F.prendre("paddle-01"), F.SECOURS); s.assertTrue(F.SECOURS.exists())
 class Devises(unittest.TestCase):
     T = [dict(code=c, drapeau="eu", nom="Euro", en="Euro", unite=u, achat=3.265, vente=3.357, jour=S.date(2026, 12, 29), banques=9) for c, u in (("EUR", 1), ("JPY", 1000))]
     def test_devises(s):
