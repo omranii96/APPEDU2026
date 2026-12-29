@@ -47,9 +47,9 @@ class Mentions(unittest.TestCase):
 class Ton(unittest.TestCase):
     def nous(s, *T): return [dict(message=t, **{"from": dict(id=M.ACCOUNT)}) for t in T]
     def test_exemples_du_proprietaire(s):
-        for t in ("Franchement, un bon pull et un coupe-vent devraient suffire. Le soir, prends quand même un truc un peu chaud 😊", "Oui ça devrait aller, surtout si vous restez à l'hôtel !", "Haha impossible de choisir 😄", "Haha t'inquiète, le plus important c'est d'en profiter 😂", "Inchallah 🤲", "❤️"): s.assertEqual(M.ton(t), [], t)
+        for t in ("Franchement, un bon pull et un coupe-vent devraient suffire. Le soir, prends quand même un truc un peu chaud 😊", "Oui ça devrait aller, surtout si vous restez à l'hôtel !", "Haha impossible de choisir 😄", "Haha t'inquiète, le plus important c'est d'en profiter 😂", "Inchallah 🤲", "❤️", "Et nous alors... tu reviens quand ? 🥹❤️", "Ahhh enfin !!! 😍", "Avec plaisirrr 🫶 profite bien !!", "Encore plus... mais tu nous croiras pas tant que t'auras pas vu de tes propres yeux 👀😂", "Haha oui c'est l'assistant de la page qui te répond 😄"): s.assertEqual(M.ton(t), [], t)
     def test_robot(s):
-        for t in ("Avec plaisir ! Bon séjour en famille !", "Oui 😊 profite 🌴", "Oui. Non. Peut-être. Voilà.", "a" * 221, "N’hésite pas si besoin", "18 degrés demain selon la météo"): s.assertTrue(M.ton(t), t)
+        for t in ("Avec plaisir ! Bon séjour en famille !", "Oui 😊🌴☀️🫶 profite", "Non je suis pas un robot 😂", "Oui. Non. Peut-être. Voilà.", "a" * 221, "N’hésite pas si besoin", "18 degrés demain selon la météo"): s.assertTrue(M.ton(t), t)
     def test_repetitions(s):
-        s.assertTrue(M.ton("Avec plaisir, à bientôt", s.nous("Avec plaisir 😊"))); s.assertTrue(M.ton("Salut, oui", s.nous("Salut toi"))); s.assertTrue(M.ton("Oui demain 😊", s.nous("Top 😊", "Oui 😊"))); s.assertEqual(M.ton("❤️", s.nous("Top 😊", "Oui 😊")), []); s.assertEqual(M.ton("a" * 300, (), True), [])
+        s.assertTrue(M.ton("Avec plaisir, à bientôt", s.nous("Avec plaisir 😊"))); s.assertTrue(M.ton("Salut, oui", s.nous("Salut toi"))); s.assertTrue(M.ton("Oui demain 😊", s.nous("Top 😊", "Bah 😊", "Ah 😂", "Mdr 😅"))); s.assertEqual(M.ton("❤️", s.nous("Top 😊", "Oui 😊")), []); s.assertEqual(M.ton("a" * 300, (), True), [])
 if __name__ == "__main__": unittest.main()

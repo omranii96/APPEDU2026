@@ -36,16 +36,18 @@ def refus(texte):
     if re.search(r"https?://|www\.|\[[^\]]*\]", texte): return "lien ou passage à compléter"
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
 CLICHES = ("n'hésite", "bon séjour", "bon voyage", "belle journée", "bonne journée", "je reste à ta disposition", "à votre disposition", "ravi de", "excellente question", "si tu as d'autres questions", "autre chose")
+ROBOT = re.compile(r"\b(robot|bot|chatbot|ia|chatgpt|vraie personne|vrai humain|humaine?)\b", re.I)
 def ton(texte, M=(), long=False):
-    """Ce qui fait robot (regles du proprietaire, 27/12/2026) : trop long, formule toute faite, emoji a chaque fois, repetition de ce qu'on a deja ecrit."""
+    """Ce qui fait robot (regles du proprietaire, 27 et 29/12/2026, voir TON-MESSAGES.md) : trop long, formule toute faite, emoji a chaque fois, repetition de ce qu'on a deja ecrit."""
     t = texte.lower().replace("’", "'"); nous = [(m.get("message") or "").lower().replace("’", "'") for m in M if m["from"]["id"] == ACCOUNT or m["from"].get("username") == "visitedjerba"]; R = []
-    if not long and (len(texte) > 220 or len(re.findall(r"[.!?…]+(?=\s|$)", texte)) > 3): R.append("trop long, 1 à 3 phrases courtes")
-    if texte.count("!") > 1 or re.search(r"[—;]|!!|\*|\n\s*[-•]", texte): R.append("ponctuation trop soignée")
-    if len(EMOJI.findall(texte)) > 1: R.append("un seul emoji au plus")
+    if not long and (len(texte) > 220 or len(re.findall(r"(?<!\.)[.!?](?=\s|$)", texte)) > 3): R.append("trop long, 1 à 3 phrases courtes")
+    if texte.count("!") > 4 or re.search(r"[—;]|\*|\n\s*[-•]", texte): R.append("ponctuation trop soignée")
+    if len(EMOJI.findall(texte.replace("\ufe0f", ""))) > 3: R.append("trois emojis au plus")
+    if ROBOT.search(t) and re.search(r"\b(pas|non|jamais|vrai|vraie|humain|humaine)\b", t): R.append("ne jamais nier etre un robot")
     R += [f"formule toute faite : {c}" for c in CLICHES if c in t]
     if re.search(r"\b(source|selon|d'après|site officiel|trouvé sur)\b", t): R.append("ne cite pas les sources")
     seul = not EMOJI.sub("", texte).strip("\ufe0f \u200d")
-    if not seul and len(nous) > 1 and EMOJI.search(texte) and all(EMOJI.search(x) for x in nous[-2:]): R.append("pas d'emoji cette fois, les deux derniers messages en ont déjà")
+    if not seul and len(nous) > 3 and EMOJI.search(texte) and all(EMOJI.search(x) for x in nous[-4:]): R.append("pas d'emoji cette fois, les quatre derniers messages en ont déjà")
     if nous and (d := re.findall(r"\w+", t)[:2]) and len(d) == 2 and any(re.findall(r"\w+", x)[:2] == d for x in nous[-4:]): R.append("même début qu'un message déjà envoyé")
     if any(x.startswith(("salut", "bonjour", "coucou", "hello", "aslema")) for x in nous) and t.startswith(("salut", "bonjour", "coucou", "hello", "aslema")): R.append("déjà salué dans cette conversation")
     return R
@@ -114,7 +116,8 @@ def veiller(minutes=115, pause=40):
     print("Veille terminée, aucun nouveau message."); return 0
 def montrer(L):
     print(f"{len(L)} message(s) à traiter")
-    if L: print("TON (proprietaire, 29/12/2026) : comme un mec sur Insta, chill et sympa. Court, detendu, un peu d'humour ; jamais lourd ni dragueur, et ne jamais pretendre etre quelqu'un.")
+    if L: print("TON : relis TON-MESSAGES.md avant d'ecrire (un pote djerbien, depuis son canape).")
+    if any(ROBOT.search(M[-1].get("message") or "") for M in L): print("ATTENTION : on demande peut-etre si c'est un robot. Dire vrai, simplement, et prevenir le proprietaire.")
     for M in L:
         print(f"\n== {M[-1]['from'].get('username')}   ID_MESSAGE {M[-1]['id']}")
         for m in M[-8:]: print("  ", m["created_time"][:16], "nous" if m["from"].get("username") == "visitedjerba" else "eux ", "|", m.get("message") or "(sans texte)", "| pièce jointe" if m.get("attachments") else "", "| nous mentionne en story" if "mention" in (m.get("story") or {}) else "| répond à une story" if m.get("story") else "")
