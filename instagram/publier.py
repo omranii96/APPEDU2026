@@ -82,6 +82,7 @@ def contact(l):
     if not quoi or "Contacte-nous" in l or "Aïd mabrouk" in l: return l
     P = l.split("\n\n"); i = next((k for k, p in enumerate(P) if p.startswith("Djerba en ")), len(P)); return "\n\n".join(P[:max(1, i - 1)] + [f"Contacte-nous en message privé pour réserver {quoi}."] + P[max(1, i - 1):])
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+VOEUX = {"0208P": "ramadan", "0310C": "aid"}   # deja annonces la veille par ramadan/publication.py : pas de deuxieme publication
 def annee(now, stock=None, retires=()):
     L = []; av = ICI / "v3/annee/avances.csv"   # avances.csv : publications avancees, leur date d'origine reste vide
     A = {x["id"]: x for x in csv.DictReader(av.read_text("utf-8").splitlines(), delimiter=";")} if av.exists() else {}
@@ -89,7 +90,7 @@ def annee(now, stock=None, retires=()):
     PLUS = [r for f in ("carrousels-photo.csv", "savoir.csv", "motion.csv", "participatif.csv", "idees.csv") for r in lire_(f)]; pris = {r["remplace"] for r in PLUS if r["remplace"] and r["id"] not in A}   # chacun prend la place d'une photo seule, qui revient a sa date si le carrousel est avance
     for r in [r for r in lire_("calendrier-2027.csv") if r["id"] not in pris] + PLUS:
         o = int(r["date"][5:7]); r = {**r, **A.get(r["id"], {})}; r["legende"] = r["legende"].replace(f"Djerba en {MOIS[o - 1]},", f"Djerba en {MOIS[int(r['date'][5:7]) - 1]},"); t = datetime.fromisoformat(f"{r['date']}T{r['heure']}").replace(tzinfo=TUNIS); limite = timedelta(minutes=90) if r["id"] == "0802P" else RETARD
-        if not t - AVANCE <= now < t + limite or r["id"] in retires: continue
+        if not t - AVANCE <= now < t + limite or r["id"] in retires or r["id"] in VOEUX and any(re.fullmatch(rf"ramadan-{r['date'][:4]}-\d\d-\d\d-{VOEUX[r['id']]}-post", k) for k in journal()): continue
         N = [f"{r['id']}.mp4"] if r["format"] == "Reel" else [f"{r['id']}-{i+1}." + ("mp4" if str(i + 1) in (r.get("videos") or "").split(",") else "jpg") for i in range(int(r["images"]))]
         s = Path(stock) if stock else rapatrier(N); F = [s / n for n in N]
         if abs_ := [f.name for f in F if not f.exists()]: raise Stop(f"{r['id']} : fichiers absents {abs_}")
