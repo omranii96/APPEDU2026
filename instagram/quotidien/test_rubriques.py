@@ -55,4 +55,11 @@ class T(unittest.TestCase):
         with patch.object(U, "vigilance", return_value=o), patch.object(U, "mer", side_effect=Q.Absente("x")): h = S.r_alerte(a()); self.assertIn("Orange weather warning", h); self.assertIn("Vent violent · Wind", h); self.assertEqual(S.nom("alerte", a()), "utile-alerte-orange")
         with patch.object(U, "vigilance", return_value=None), self.assertRaises(Q.Absente): S.r_alerte(a())
     def test_traductions(self): self.assertEqual(set(S.MER_EN), set(U.MER_RANG)); self.assertEqual(set(S.CIEL_EN), set(S.M.MOTS))
+class Devises(unittest.TestCase):
+    T = [dict(code=c, drapeau="eu", nom="Euro", en="Euro", unite=u, achat=3.265, vente=3.357, jour=S.date(2026, 12, 29), banques=9) for c, u in (("EUR", 1), ("JPY", 1000))]
+    def test_devises(s):
+        n = S.datetime(2026, 12, 29, 9, 0, tzinfo=S.Q.TUNIS); h = S.r_devises(n, s.T, ("hausse", S.date(2026, 12, 28)))
+        for x in ("Achat", "Vente", "3,265", "3,357", "1 000 JPY", "hausse.png", "depuis lundi", "since Monday"): s.assertIn(x, h)
+        h = S.r_devises(n, s.T, None); s.assertIn("echange.png", h); s.assertNotIn("depuis", h); s.assertNotIn("dinartunisien", h)
+        s.assertIn("1 632 dinars", S.r_euros(n, s.T))
 if __name__ == "__main__": unittest.main()

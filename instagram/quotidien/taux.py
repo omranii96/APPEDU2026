@@ -4,6 +4,7 @@ Demande du proprietaire, 29/12/2026 : il a l'accord pour reprendre ces cours ; a
 import re, statistics
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
+from pathlib import Path
 import sources as Q
 Absente = Q.Absente; SITE = "https://www.dinartunisien.com/fr/devise/"; AGE = timedelta(days=4)   # un week-end et un jour ferie
 DEVISES = [("eur", "eu", "Euro", "Euro", 1), ("usd", "us", "Dollar américain", "US dollar", 1), ("gbp", "gb", "Livre sterling", "Pound sterling", 1), ("chf", "ch", "Franc suisse", "Swiss franc", 10), ("cad", "ca", "Dollar canadien", "Canadian dollar", 1),
@@ -25,6 +26,15 @@ def cours(brut, code, unite, j):
     a, v = statistics.median_low(x[2] for x in L), statistics.median_low(x[3] for x in L)
     if not (ref * .93 <= a <= ref * 1.01 and ref * .99 <= v <= ref * 1.07 and a < v): raise Absente(f"{code} : achat {a}, vente {v} loin de la référence {ref}")
     return dict(achat=a, vente=v, jour=jour, banques=len(L))
+HISTO = Path(__file__).resolve().parent / "taux-historique.csv"
+def tendance(jour, achat, f=None):
+    """Compare l'achat de l'euro au dernier jour releve avant celui-ci : (hausse, baisse ou stable, ce jour). Rien si le dernier releve a plus de cinq jours. Sous 0,2 %, il ne bouge pas."""
+    f = f or HISTO; H = {}
+    if f.exists(): H = {date.fromisoformat(a): float(b) for a, b in (l.split(";") for l in f.read_text("utf-8").split())}
+    avant = [d for d in H if jour - timedelta(days=5) <= d < jour]
+    if jour not in H: H[jour] = achat; f.write_text("".join(f"{d};{v:.4f}\n" for d, v in sorted(H.items())), "utf-8")
+    if not avant: return None
+    x = achat / H[max(avant)] - 1; return ("hausse" if x >= .002 else "baisse" if x <= -.002 else "stable"), max(avant)
 def tableau(j, lire=None):
     lire = lire or (lambda u: Q.lire(u, **{"User-Agent": "Mozilla/5.0"}).decode("utf-8", "replace")); R = []
     def un(x):

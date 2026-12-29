@@ -46,9 +46,8 @@
 2027-01-01 21 carte 338 | Le premier « oui » / décide | Demande « on part ? » à trois personnes. La plus rapide choisit les dates.
 2027-01-02 8 nom 595@60,50 | Bonne fête, / Basile | Et non, pas le basilic. Envoie-la à celui que tu connais.
 2027-01-02 9 duo 1318 1367 | Tu prends quoi ? | Couscous | Brik
-2027-01-02 12 info pratique - | Le Bardo, / nouveau tarif | 45 dinars | C’est le prix pour les visiteurs étrangers. Avant, c’était 30.; Avec Carthage, le billet commun est à 70 dinars. | Depuis janvier | Musée du Bardo, à Tunis
+2027-01-02 12 ph 394 | Cherche / la caravane
 2027-01-02 13 quiz 5@50,50,500 | Et ça, / c’est quoi ? | Harissa | Ketchup
-2027-01-02 16 ph 394 | Cherche / la caravane
 2027-01-02 20 sol 5 | Harissa | Des piments rouges, de l’ail, des épices et de l’huile d’olive.
 2027-01-02 21 carte 70 | Qui fait / 200 photos ? | Envoie-la à la personne qui photographie la porte, puis le chat, puis encore la porte.
 2027-01-03 8 nom 85 | Bonne fête, / Geneviève | Envoie-lui un peu de Houmt Souk ce matin.

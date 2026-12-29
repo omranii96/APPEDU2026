@@ -96,6 +96,12 @@ class Guides(unittest.TestCase):
             with mock.patch.object(P, "JOURNAL", j):
                 with mock.patch.object(P, "associer_ou_stop", side_effect=P.Stop("panne")): s.assertEqual(P.associer_en_attente(), 1)
                 with mock.patch.object(P, "associer_ou_stop") as a: s.assertEqual(P.associer_en_attente(), 0); a.assert_called_once_with("A", "12"); s.assertEqual(P.associer_en_attente(), 0); a.assert_called_once()
+class Anglais(unittest.TestCase):
+    def test_ligne_anglaise(s):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "e.json"; f.write_text('[{"mot":"WEEK","fr":"SEMAINE"},{"mot":"NOCOST","fr":"ZERO"}]')
+            s.assertEqual(P.en_anglais("SEMAINE", "Commente SEMAINE\n\n#Djerba #Tunisie", f), "Commente SEMAINE\n\n🇬🇧 Comment WEEK and we’ll send you the guide in English.\n\n#Djerba #Tunisie")
+            for m in ("ZERO", "INCONNU"): s.assertEqual(P.en_anglais(m, "x", f), "x")
 class Fetes(unittest.TestCase):
     def ids(s, now):
         with tempfile.TemporaryDirectory() as t:

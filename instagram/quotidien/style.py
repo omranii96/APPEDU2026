@@ -23,3 +23,8 @@ def dehors(k, ph, h, ombre=True):
     """Une photo de ciel bleu un jour de pluie mentirait : le dessin du ciel sur fond nuit la remplace."""
     return photo(*ph, f"left:0;right:0;top:0;height:{h}px") + f'<div class=a style="right:0;top:0;width:620px;height:420px;background:radial-gradient(ellipse at 100% 0,{N}B8,{N}80 38%,{N}00 72%)"></div>' * ombre if k in BEAU and ph else f'<div class=a style="left:0;right:0;top:0;height:{h}px;background:{N}"></div>' + ciel(k, h * .56, f"left:{540 - h * .28:.0f}px;top:{h * .24:.0f}px")
 def ligne(g, d, h, z=44, filet=I): return f'<div style="display:flex;align-items:center;justify-content:space-between;gap:24px;height:{h}px;border-top:2px solid {filet}38"><div style="min-width:0">{g}</div><b style="font-weight:700;font-size:{z}px;white-space:nowrap">{d}</b></div>'
+MASCOTTE = V2 / "mascotte"
+def mascotte(pose, st): return f'<img class=a src="file://{MASCOTTE}/{pose}.png" style="{st}">'
+def pose_meteo(ciel, maxi, vent):
+    """Le temps du jour decide de la pose : pluie, vent fort, chaleur, froid, sinon la joie du soleil."""
+    return "pluie" if ciel in ("pluie", "averses", "orage") else "vent" if vent >= 35 else "chaud" if maxi >= 31 else "froid" if maxi <= 13 else "joie" if ciel in BEAU else "montre"

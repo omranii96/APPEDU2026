@@ -3,12 +3,13 @@ python3 rubriques.py meteo            8 h      meteo de Djerba, Tunis, Tozeur et
 python3 rubriques.py vols-djerba      8 h 15   python3 rubriques.py vols-tunis   8 h 30
 python3 rubriques.py garde            8 h 45   dimanches et jours feries seulement
 python3 rubriques.py ce-soir          17 h 30  python3 rubriques.py week-end     18 h, le jeudi
+python3 rubriques.py devises          9 h      devise, achat, vente ; python3 rubriques.py euros : mardi et samedi
 python3 rubriques.py pharmacies       19 h     python3 rubriques.py alerte       a chaque passage, ne sort que s'il y a une alerte
 Une donnee absente ou perimee fait sauter sa ligne, ou la rubrique. Rien d'important dans les 250 px du haut ni les 300 px du bas (boutons d'Instagram) : la mascotte peut y deborder."""
 import json, subprocess, sys, tempfile
 from datetime import date, datetime, timedelta
 from pathlib import Path
-import carrousel as K, collecte as C, modeles as M, sources as Q, style as Y, utile as U
+import carrousel as K, collecte as C, modeles as M, sources as Q, style as Y, taux as X, utile as U
 from modeles import date_fr, e
 ICI = Path(__file__).resolve().parent; Absente = Q.Absente; MASC = Y.V2 / "mascotte"
 JOURS_EN = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split(); MOIS_EN = "January February March April May June July August September October November December".split()
@@ -19,7 +20,7 @@ def date_en(j): return f"{JOURS_EN[j.weekday()]}, {MOIS_EN[j.month - 1]} {j.day}
 def mascotte(nom, st, w):
     """L'image officielle fournie par le proprietaire, jamais redessinee. Absente : la story sort sans elle."""
     f = MASC / f"{nom}.png"; return f'<img class=a src="file://{f}" style="width:{w}px;{st}">' if f.exists() else ""
-def gabarit(fr, en, j, corps, haut=500, fond=Y.N, photo="", masc="salut", mst="right:24px;bottom:0", mw=330, pied=("", ""), titre=112, tete=250):
+def gabarit(fr, en, j, corps, haut=500, fond=Y.N, photo="", masc="salue", mst="right:24px;bottom:0", mw=330, pied=("", ""), titre=112, tete=250):
     """Commun a toutes : titre francais, titre anglais, date dans les deux langues, logo en haut a droite, mascotte en bas a droite."""
     clair = fond == Y.I; c = Y.N if clair else Y.I; t = min(titre, int(800 / (.68 * len(fr))))
     return Y.page(photo + U.bloc(f'<div class=k style="font-size:{t}px;color:{c if clair else Y.J}">{e(fr)}</div><div class=g style="font-size:58px;margin-top:12px">{e(en)}</div><div style="font-size:31px;margin-top:14px">{e(date_fr(j).capitalize())} · {e(date_en(j))}</div>', f"left:56px;top:{tete}px;color:{c}")
@@ -46,7 +47,7 @@ def r_meteo(n, d=None):
     ville = lambda v, c, t: f'<div style="flex:1"><div style="font-size:36px;font-weight:700">{e(v)}</div><div style="display:flex;align-items:center;gap:8px"><div style="position:relative;width:78px;height:84px">{Y.ciel(c, 78, "left:0;top:0", "#8FA9BA")}</div><b class=k style="font-size:62px">{t}°</b></div></div>'
     ph = K.JOUR if m["ciel"] in Y.BEAU else None
     corps = f'<div style="display:flex;align-items:center;gap:24px"><b class=k style="font-size:210px;letter-spacing:-.05em">{m["max"]}°</b><div><div style="font-size:42px;font-weight:700">Djerba</div><div style="font-size:42px;font-weight:700">{e(M.MOTS[m["ciel"]])}</div><div style="font-size:36px">{e(CIEL_EN[m["ciel"]])}</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin-top:14px">{"".join(case(*x) for x in L)}</div><div style="display:flex;gap:20px;border-top:2px solid {Y.N}40;padding-top:16px">{"".join(ville(v, *x) for v, x in d["ailleurs"].items())}</div>'
-    return gabarit("Météo", "Weather today", j, corps, 820, Y.I, Y.dehors(m["ciel"], ph, 560, False), "meteo", mw=290, tete=596, titre=96)
+    return gabarit("Météo", "Weather today", j, corps, 820, Y.I, Y.dehors(m["ciel"], ph, 560, False), Y.pose_meteo(m["ciel"], m["max"], int(vent.split()[0])), "right:30px;bottom:0", mw=270, tete=596, titre=96)
 # --- vols ------------------------------------------------------------------------------------------------------
 def tableau(arr, dep, haut):
     """Une seule image, autant de colonnes qu'il faut. Aucun vol n'est laisse de cote : trop de vols pour rester lisible, la story ne sort pas."""
@@ -63,15 +64,16 @@ def tableau(arr, dep, haut):
 def r_vols(n, aeroport, fr, en):
     j = n.date(); A, D = (K.a_venir(C.vols(j, s, *(() if aeroport == "DJERBA" else (aeroport,)))["vols"], f"{n:%H:%M}") for s in ("arrivees", "departs"))
     if not A and not D: raise Absente("plus aucun vol aujourd’hui")
+    G = [v.get("statut") or "" for v in A + D]; pose = "annule" if "Annulé" in G else "retard" if sum("Prévu" in x or x == "Retardé" for x in G) > len(G) * .15 else "decolle"
     corps = tableau(A, D, 930); foule = max(len(A), len(D)) * 34 > 930
-    return gabarit(fr, en, j, corps, 486, masc="vols", mw=250, pied=("Vérifie avec ta compagnie.", "Check with your airline." + (" +35 = 35 min late" if foule else "")), titre=84)
+    return gabarit(fr, en, j, corps, 486, masc=pose, mw=310, pied=("Vérifie avec ta compagnie.", "Check with your airline." + (" +35 = 35 min late" if foule else "")), titre=84)
 # --- pharmacies ------------------------------------------------------------------------------------------------
 def r_pharma(n, garde):
     j = n.date(); S = [p for p in C.pharmacies(j)["liste"] if p["garde"] == garde][:6]
     if not S: raise Absente("aucune pharmacie confirmée")
     lig = "".join(Y.ligne(f'<b style="font-weight:700;font-size:46px;line-height:1.1;display:block">{e(p["zone"])}</b><span style="font-size:30px;line-height:1.22;display:block;margin-top:3px">{e(p["nom"])}<br>{e(p["adresse"])}</span>', e(p["tel"]), 165, 54) for p in S)
     nuit = garde == "nuit"
-    return gabarit("Pharmacies", "de nuit · Night pharmacies" if nuit else "de garde · Open today", j, ('<div style="font-size:36px;font-weight:700;margin-bottom:14px">19 h 30 → 8 h 30 · 7:30 pm → 8:30 am</div>' if nuit else "") + lig, 506, masc="pharmacies", mw=270, pied=("Appelle avant d’y aller. Urgence : 190", "Call before you go. Emergency: 190"))
+    return gabarit("Pharmacies", "de nuit · Night pharmacies" if nuit else "de garde · Open today", j, ('<div style="font-size:36px;font-weight:700;margin-bottom:14px">19 h 30 → 8 h 30 · 7:30 pm → 8:30 am</div>' if nuit else "") + lig, 506, masc="merci" if nuit else "montre", mw=290, pied=("Appelle avant d’y aller. Urgence : 190", "Call before you go. Emergency: 190"))
 FERIES = {(1, 1), (20, 3), (9, 4), (1, 5), (25, 7), (13, 8), (15, 10), (17, 12)}   # feries tunisiens a date fixe ; les fetes lunaires viennent de l'agenda
 def ferie(j):
     import csv
@@ -97,11 +99,27 @@ def rang(t, l, d, z=44): return f'<div style="display:flex;align-items:center;ju
 def r_cesoir(n):
     S = sorties(n.date(), n.date(), max("17:30", f"{n + timedelta(minutes=20):%H:%M}"))[:4]
     if not S: raise Absente("aucune sortie sûre ce soir")
-    return gabarit("Ce soir", "Tonight in Djerba", n.date(), "".join(rang(t, l, U.h(h) if K.re.match(r"\d", h) else "Ce soir") for _, h, t, l in S), 860, photo=photo("c066.jpg", "50% 60%"), tete=596, masc="soir", mw=300)
+    return gabarit("Ce soir", "Tonight in Djerba", n.date(), "".join(rang(t, l, U.h(h) if K.re.match(r"\d", h) else "Ce soir") for _, h, t, l in S), 860, photo=photo("c066.jpg", "50% 60%"), tete=596, masc="joie", mw=370)
 def r_weekend(n):
     j = n.date(); v = j + timedelta(days=(4 - j.weekday()) % 7); S = [x for x in sorties(v, v + timedelta(days=2)) if not x[3].startswith("Cinéma")][:5]
     if len(S) < 2: raise Absente("moins de deux sorties sûres ce week-end")
-    return gabarit("Week-end", "This weekend in Djerba", v, "".join(rang(t, l, f"{M.JOURS[d.weekday()][:3].capitalize()} · {JOURS_EN[d.weekday()][:3]}", 40) for d, _, t, l in S), 860, photo=photo("c056.jpg", "50% 60%"), tete=596, masc="soir", mw=300)
+    return gabarit("Week-end", "This weekend in Djerba", v, "".join(rang(t, l, f"{M.JOURS[d.weekday()][:3].capitalize()} · {JOURS_EN[d.weekday()][:3]}", 40) for d, _, t, l in S), 860, photo=photo("c056.jpg", "50% 60%"), tete=596, masc="accueille", mw=400)
+# --- devises ---------------------------------------------------------------------------------------------------
+def nb(v): return f"{v:.3f}".replace(".", ",")
+TENDANCE = {"hausse": ("L’euro monte", "The euro is up"), "baisse": ("L’euro baisse", "The euro is down"), "stable": ("L’euro ne bouge pas", "The euro is steady")}
+def r_devises(n, T=None, t=0):
+    """Devise, achat, vente. Une seule date sur l'image, celle des cours : le week-end, ce sont les derniers cours affiches."""
+    T = T or X.tableau(n.date()); t = X.tendance(T[0]["jour"], T[0]["achat"]) if t == 0 else t; z = min(76, 780 // len(T)); col = "display:grid;grid-template-columns:58px 1fr 190px 190px;align-items:center"
+    tete = f'<div style="{col};align-items:end;padding-bottom:12px;font-size:31px;font-weight:700;line-height:1.1"><span style="grid-column:1/3">Devise<br><i>Currency</i></span><span style="text-align:right;color:{Y.J}">Achat<br><i>Buy</i></span><span style="text-align:right">Vente<br><i>Sell</i></span></div>'
+    L = "".join(f'<div style="{col};height:{z}px;border-top:2px solid {Y.I}30"><img src="file://{U.DRAPEAUX}/{r["drapeau"]}.svg" style="width:42px;height:42px"><span style="font-size:33px;white-space:nowrap"><b style="font-weight:700">{f"{r['unite']:,}".replace(",", " ")} {r["code"]}</b> <span style="font-size:27px">{e(r["nom"])}</span></span><b class=n style="color:{Y.J}">{nb(r["achat"])}</b><b class=n>{nb(r["vente"])}</b></div>' for r in T)
+    bas = f'<div style="margin-top:14px;font-size:27px">En dinars tunisiens · In Tunisian dinars{" · " + U.h(f"{n:%H:%M}") if T[0]["jour"] == n.date() else ""}</div>' + (f'<div style="margin-top:16px;font-size:36px;font-weight:700;color:{Y.J}">{TENDANCE[t[0]][0]} depuis {M.JOURS[t[1].weekday()]}<br><i style="font-size:28px">{TENDANCE[t[0]][1]} since {JOURS_EN[t[1].weekday()]}</i></div>' if t else "")
+    return gabarit("Devises", "Exchange rates", T[0]["jour"], f'<style>.n{{font-weight:700;font-size:38px;text-align:right;font-variant-numeric:tabular-nums}}i{{font-style:normal;font-weight:500;font-size:26px;color:{Y.I}}}</style>{tete}{L}{bas}', 506, masc=t[0] if t else "echange", mw=330, pied=("Tu donnes des euros ? Regarde Achat.", "Exchanging euros? Check Buy. Indicative rates."))
+def r_euros(n, T=None):
+    """Mardi et samedi : ce que valent quelques billets, au cours d'achat du jour, arrondi au dinar."""
+    if not T and n.weekday() not in (1, 5): raise Absente("seulement le mardi et le samedi")
+    T = T or X.tableau(n.date()); a = T[0]["achat"]
+    L = "".join(f'<div style="display:grid;grid-template-columns:260px 1fr auto;align-items:center;height:136px;border-top:2px solid {Y.I}30"><b style="font-weight:700;font-size:58px">{m} €</b><span style="font-size:30px">environ · about</span><b style="font-weight:700;font-size:62px;color:{Y.J}">{f"{round(m * a):,}".replace(",", " ")} dinars</b></div>' for m in (10, 20, 50, 100, 200, 500))
+    return gabarit("Tes euros en dinars", "What are your euros worth?", T[0]["jour"], L, 500, masc="echange", mw=350, pied=("Garde ton reçu de change jusqu’au départ.", "Keep your exchange receipt until you leave."))
 # --- alerte ----------------------------------------------------------------------------------------------------
 NIV_EN = {"Jaune": "Yellow", "Orange": "Orange", "Rouge": "Red"}
 QUOI_EN = {"vent": "Wind", "pluie": "Rain", "orages": "Storms", "orage": "Storms", "neige": "Snow", "canicule": "Heatwave", "vagues": "Waves", "brouillard": "Fog"}
@@ -112,8 +130,8 @@ def r_alerte(n):
     L = [rang(f"Vigilance {v['niveau'].lower()}", f"{NIV_EN[v['niveau']]} weather warning", v["quoi"] + (f" · {q}" if q else "")), rang("Jusqu’au", "Until", f"{date_fr(v['fin'].date())}, {U.h(f'{v['fin']:%H:%M}')}", 40)]
     try: m = U.mer(n.date()); L.append(rang(f"Mer : {m['etat'].lower()}", f"Sea: {MER_EN[m['etat']].lower()}", f"{m['vagues']:.1f} m".replace(".", ",")))
     except Exception as x: print("  mer sautée :", x)
-    return gabarit("Alerte", "Weather warning", n.date(), "".join(L), 860, photo=photo("c136.jpg", "50% 50%"), tete=596, masc="alerte", mw=280, pied=("Bac et sorties en mer : demande avant de partir.", "Ferry and boat trips: ask before you go."))
-R = {"meteo": r_meteo, "vols-djerba": lambda n: r_vols(n, "DJERBA", "Vols Djerba", "Djerba flights today"), "vols-tunis": lambda n: r_vols(n, "TUNIS", "Vols Tunis", "Tunis-Carthage flights"), "garde": r_garde, "ce-soir": r_cesoir, "week-end": r_weekend, "pharmacies": lambda n: r_pharma(n, "nuit"), "alerte": r_alerte}
+    return gabarit("Alerte", "Weather warning", n.date(), "".join(L), 860, photo=photo("c136.jpg", "50% 50%"), tete=596, masc="pluie" if "pluie" in v["quoi"].lower() or "orage" in v["quoi"].lower() else "vent" if "vent" in v["quoi"].lower() else "surprise", mw=320, pied=("Bac et sorties en mer : demande avant de partir.", "Ferry and boat trips: ask before you go."))
+R = {"meteo": r_meteo, "vols-djerba": lambda n: r_vols(n, "DJERBA", "Vols Djerba", "Djerba flights today"), "vols-tunis": lambda n: r_vols(n, "TUNIS", "Vols Tunis", "Tunis-Carthage flights"), "garde": r_garde, "ce-soir": r_cesoir, "week-end": r_weekend, "devises": r_devises, "euros": r_euros, "pharmacies": lambda n: r_pharma(n, "nuit"), "alerte": r_alerte}
 def nom(x, n): return f"utile-alerte-{U.vigilance(n)['niveau'].lower()}" if x == "alerte" else f"utile-{x}"   # une alerte qui monte d'un niveau ressort, la meme jamais deux fois
 def main(N):
     n = datetime.now(Q.TUNIS); out = ICI / "sortie" / f"{n.date()}-stories"; out.mkdir(parents=True, exist_ok=True); F = []

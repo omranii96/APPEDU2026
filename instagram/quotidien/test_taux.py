@@ -1,5 +1,6 @@
 """Cours de change : mediane, dates, refus. Aucun acces au reseau."""
-import unittest
+import tempfile, unittest
+from pathlib import Path
 from datetime import date
 import taux as X
 J = date(2026, 12, 29)
@@ -12,4 +13,8 @@ class Taux(unittest.TestCase):
             with s.assertRaises(X.Absente): X.cours(page(L, ref, u), "eur", 1, j)
     def test_sans_euro_pas_de_tableau(s):
         with s.assertRaises(X.Absente): X.tableau(J, lambda u: "")
+    def test_tendance(s):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "h.csv"; g = lambda k, v: X.tendance(date(2026, 12, k), v, f)
+            s.assertIsNone(g(10, 3.0)); s.assertEqual(g(11, 3.02), ("hausse", date(2026, 12, 10))); s.assertEqual(g(11, 3.02)[1], date(2026, 12, 10)); s.assertEqual(g(12, 3.021)[0], "stable"); s.assertEqual(g(14, 3.0), ("baisse", date(2026, 12, 12))); s.assertIsNone(g(25, 3.1))
 if __name__ == "__main__": unittest.main()

@@ -24,8 +24,8 @@ class Stop(Exception): pass
 def git(*c): return subprocess.run(["git", "-C", str(ICI), *c], check=True, capture_output=True, text=True).stdout.strip()
 def journal(): return json.loads(JOURNAL.read_text("utf-8")) if JOURNAL.exists() else {}
 def pousser(msg):
-    if git("status", "--porcelain", "--ignored", "--", "journal.json", "diffusion"):   # --ignored : .gitignore ecarte les .mp4, une video seule passait inapercue
-        git("add", "-A", "-f", "--", *[p for p in ("journal.json", "diffusion") if (ICI / p).exists() or git("ls-files", p)]); git("commit", "-qm", msg)
+    if git("status", "--porcelain", "--ignored", "--", "journal.json", "diffusion", "quotidien/taux-historique.csv"):   # --ignored : .gitignore ecarte les .mp4, une video seule passait inapercue
+        git("add", "-A", "-f", "--", *[p for p in ("journal.json", "diffusion", "quotidien/taux-historique.csv") if (ICI / p).exists() or git("ls-files", p)]); git("commit", "-qm", msg)
     for k in range(4):
         try: git("push", "-q", "origin", f"HEAD:{BRANCHE}"); return git("rev-parse", "HEAD")
         except subprocess.CalledProcessError: time.sleep(3 * 2 ** k); git("pull", "-q", "--no-rebase", "--no-edit", "origin", BRANCHE)
@@ -108,6 +108,13 @@ def associer_en_attente():
         try: associer_ou_stop(v["guide"], v["media"]); v["associe"] = True; JOURNAL.write_text(json.dumps(J, ensure_ascii=False, indent=1), "utf-8"); print("ASSOCIÉ ", i, v["guide"])
         except Stop as e: print("À ASSOCIER ", i, ":", e); code = code or int(bool(v.get("libre")))   # avec le mot dans la legende, l'automate repond deja
     return code
+SANS_ANGLAIS = {"ZERO"}   # le PDF anglais NOCOST ne s'ouvre pas : ne pas l'annoncer
+def en_anglais(mot, legende, f=None):
+    """Ajoute l'invitation anglaise juste avant les hashtags, quand le guide anglais de ce mot est en ligne."""
+    f = f or ICI / "guides/guides-en.json"; m = next((g["mot"] for g in json.loads(f.read_text("utf-8")) if g["fr"] == mot), None) if f.exists() and mot not in SANS_ANGLAIS else None
+    if not m or m in legende: return legende
+    corps, sep, tags = legende.rpartition("\n\n#"); l = f"🇬🇧 Comment {m} and we’ll send you the guide in English."
+    return f"{corps}\n\n{l}{sep}{tags}" if sep else f"{legende}\n\n{l}"
 def guides(now, dossier=None):
     """Une publication « Commente MOT » ne part que si le guide promis est complet : le texte et son PDF."""
     d = Path(dossier) if dossier else ICI / "guides"; L = []
@@ -120,7 +127,7 @@ def guides(now, dossier=None):
         if f"Commente {g['mot']}" not in g["legende"]:   # accroche libre : D1 dit quel guide envoyer, la legende dit ce que le commentaire declenche
             if manque := [m for m in ("comment", "guide", "gratuit", "abonn") if m not in g["legende"].lower()]: raise Stop(f"guide {g['mot']} : la legende doit dire que commenter envoie le guide gratuit aux abonnes, il manque {manque}")
             associer_ou_stop(g["mot"])
-        L.append(dict(id=f"guide-{g['mot']}", format="Carrousel" if len(F) > 1 else "Photo", legende=g["legende"], fichiers=F, alt=g["alt"][:900], guide=g["mot"]))
+        L.append(dict(id=f"guide-{g['mot']}", format="Carrousel" if len(F) > 1 else "Photo", legende=en_anglais(g["mot"], g["legende"]), fichiers=F, alt=g["alt"][:900], guide=g["mot"]))
     return L
 def fetes(now, stock=None):
     """Seulement les dates fixes : Ramadan, Aid, Hegire et Mouled attendent l'annonce officielle et ne sont pas dans la liste."""
