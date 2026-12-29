@@ -73,6 +73,7 @@ def carrousel(auj):
         try: D[nom] = f()
         except Q.Absente as x: manque[nom] = str(x)
         except Exception as x: manque[nom] = f"source modifiée ou illisible, rubrique écartée par prudence ({type(x).__name__}: {x})"
+    if {"meteo", "meteo2"} <= set(D): D["ailleurs"] = Q.ailleurs(auj, dem)   # Tunis, Tozeur, Douz
     n = 0
     try:
         try: s = Q.fiche("spot", auj); fond = dict(chemin=photo(s), cadrage=s["cadrage"], credit=s["credit"])

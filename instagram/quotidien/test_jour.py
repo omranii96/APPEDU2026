@@ -31,6 +31,14 @@ class T(unittest.TestCase):
         with le(V): self.assertEqual([p["tel"] for p in C.pharmacies(V, tete, GARDE, page)["liste"]], ["75 650 707"])
         for faux in (lambda u: page(u, 2), lambda u: page(u, 1, "75 650 708")):
             with le(V), self.assertRaises(Q.Absente): C.pharmacies(V, tete, GARDE, faux)
+    def test_page_locale_nouvelle_ecriture(self):
+        """29/12/2026 : les pages de localite ecrivent la date et le releve autrement ; memes exigences (jour meme, moins de 24 h)."""
+        def p(d="Vendredi 25 décembre 2026", r="25 décembre 2026 à 10:16"): return f'<p class="lieu-infos">{d} · 19 pharmacies de jour · 1 pharmacie de nuit</p><p class="lieu-infos">Dernière ouverture relevée à Djerba Midoun le {r}.\n<a></a></p><details class="replie" id="nuit"><span class="nb">1</span><li class="ph" id="nuit-1"><h3>Pharmacie X</h3><p>Avenue</p> <b>75 731 376</b></li></details>'
+        with le(V): self.assertEqual([x["tel"] for x in C.lire_local(p(), V, "Midoun")], ["75731376"])
+        sans = p().replace('nb">1', 'nb">2').replace('<li class="ph" id="nuit-1">', '<li class="ph" id="nuit-9"><h3>Pharmacie Sans Numéro</h3><p>Rue</p><p><a>Proposer un numéro</a></p></li><li class="ph" id="nuit-1">')
+        with le(V): self.assertEqual([(x["nom"], x["tel"]) for x in C.lire_local(sans, V, "Midoun")], [("Pharmacie X", "75731376")])
+        for faux in (p("Jeudi 24 décembre 2026"), p(r="24 décembre 2026 à 10:16"), p(r="26 décembre 2026 à 10:16"), p("Bientôt")):
+            with le(V), self.assertRaises(Q.Absente): C.lire_local(faux, V, "Midoun")
     def test_pharmacies_perimees(self):
         for quand, j in ((le(J), J), (le(J, 23), V)):
             with quand, self.assertRaises(Q.Absente): C.pharmacies(j, NUIT, GARDE)
@@ -57,14 +65,27 @@ class T(unittest.TestCase):
         v = lambda n: dict(vols=[dict(heure="08:00", ville="Lyon", compagnie="c", vol=f"AB{i}Z", statut="") for i in range(n)], source="s", releve="r")
         with le(V): ph = C.pharmacies(V, NUIT, GARDE)
         me = dict(ciel="pluie", max=17, moments=[], infos=[("Vent", "20 km/h, nord")], conseil="c"); D = dict(meteo=me, arrivees=v(20), departs=v(21), pharmacies=ph)
-        self.assertEqual(len(K.composer(D, J)), 7); self.assertEqual(len(K.composer({**D, "meteo2": me, "arrivees2": v(30), "departs2": v(16)}, J)), 10)
-        for x in ({**D, "arrivees2": v(60), "departs2": v(60)}, dict(meteo=me)):
-            with self.assertRaises(Q.Absente): K.composer(x, J)
+        self.assertEqual(len(K.composer(D, J)), 4)
+        with self.assertRaises(Q.Absente): K.composer(dict(meteo=me), J)
         sans = {k: x for k, x in D.items() if k != "pharmacies"}; self.assertNotIn("harmacie", "".join(K.composer(sans, J)) + K.legende(sans, J)); self.assertLess(len(K.legende(D, J)), 2200)
         t = "".join(K.composer(D, J)) + K.legende(D, J); [self.assertNotIn(x, t) for x in ("confirmée", "Source", "OACA", "pharmaciedegarde")]
         self.assertTrue(all("height:1350px" in h for h in K.composer(D, J)))
         t = "".join(K.composer(D, J)) + K.legende(D, J); self.assertNotIn("emain", t); self.assertTrue(K.legende(D, J).startswith("Djerba, aujourd’hui : la météo, les vols et les pharmacies de cette nuit."))
-        E = {**D, "meteo2": me, "arrivees2": v(40), "departs2": v(40)}; h = "".join(K.composer(E, J)); self.assertNotIn("arrivees", E); self.assertNotIn("à venir", h); self.assertIn("dimanche 27 décembre", h); self.assertIn("aujourd’hui et demain", K.legende(E, J))   # l'ete : trop d'images, on garde demain
+        E = {**D, "meteo2": me, "arrivees2": v(40), "departs2": v(40), "ailleurs": {"Tunis": [("pluie", 11), ("soleil", 12)]}}; h = "".join(K.composer(E, J)); self.assertIn("dimanche 27 décembre", h); self.assertIn("aujourd’hui et demain", K.legende(E, J)); self.assertIn("Tunis : 11° aujourd’hui, 12° demain.", K.legende(E, J)); [self.assertIn(x, h) for x in (">Tunis<", ">11°<", ">12°<")]
+    def test_vols_une_seule_image(self):
+        """Proprietaire, 29/12/2026 : « les vols dans une seule page ». Aucun vol perdu, arrivees et departs, aujourd'hui et demain."""
+        def jour(n, s): return {k: [dict(heure="08:00", ville=f"V{s}{k[0]}{i}Z", compagnie="c", vol="A1", statut="Annulé" if i == 1 else "") for i in range(n)] for k in ("arrivees", "departs")}
+        for a, b, images in ((0, 3, 1), (10, 16, 1), (17, 17, 1), (25, 40, 1), (60, 60, 2)):
+            J2 = [("Aujourd’hui", J, jour(a, "x")), ("Demain", J + timedelta(days=1), jour(b, "y"))]; P = K.pages_vols([x for x in J2 if x[2]["arrivees"]]); h = "".join(P); self.assertEqual(len(P), images, (a, b))
+            for n, s in ((a, "x"), (b, "y")): self.assertTrue(all(h.count(f">V{s}{k}{i}Z<") == 1 for i in range(n) for k in "ad"), (a, b))
+            self.assertIn("Annulé", h)
+    def test_meteo_ailleurs(self):
+        """Tunis, Tozeur et Douz ont leur propre releve ; une ville en panne disparait, jamais inventee."""
+        vues = []
+        def lire(u): vues.append(u); return (_ for _ in ()).throw(Q.Absente("x")) if "lat=33.9197" in u else brut()
+        with patch.object(Q, "lire", lire): R = Q.ailleurs(J)
+        self.assertEqual((list(R), len(set(vues))), (["Tunis", "Douz"], 3)); self.assertEqual(R["Douz"], [("soleil", Q.meteo(J, brut())["max"])])
+        h = ST.meteo(Q.meteo(J, brut()), J, ailleurs={"Tunis": ("pluie", 9)}); self.assertIn(">9°<", h); self.assertIn("Djerba, samedi", h)
     def test_legende_recherche(self):
         w = lambda *n: dict(vols=[dict(heure="08:00", ville=x, compagnie="c", vol="A1", statut=t) for x, t in n]); me = dict(ciel="pluie", max=17, moments=[], infos=[("Vent", "20 km/h, nord")], conseil="c")
         ph = dict(liste=[dict(nom="Pharmacie X", zone="Midoun", tel="75 000 000", garde="nuit")]); t = K.legende(dict(meteo=me, arrivees=w(("Lyon", ""), ("Nice", "Annulé"), ("Lyon", "")), pharmacies=ph), J)
