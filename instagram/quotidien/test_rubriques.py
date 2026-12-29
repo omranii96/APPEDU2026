@@ -72,7 +72,7 @@ class Fonds(unittest.TestCase):
         s.assertEqual(len({F.du_jour("meteo", J + S.timedelta(days=k)) for k in range(4)}), 4); s.assertIn(str(F.du_jour("devises", J)), S.gabarit("a", "b", J, "", rub="devises"))
     def test_secours(s):
         import fonds as F
-        with patch.object(F, "CACHE", F.ICI / "absent"), patch.object(F.subprocess, "run", side_effect=OSError): s.assertEqual(F.prendre("paddle-01"), F.SECOURS); s.assertTrue(F.SECOURS.exists())
+        with patch.object(F, "CACHE", F.ICI / "absent"), patch.object(F.subprocess, "run", side_effect=OSError): s.assertEqual(F.prendre("couchers-de-soleil-12"), F.SECOURS); s.assertTrue(F.SECOURS.exists())
 class Devises(unittest.TestCase):
     T = [dict(code=c, drapeau="eu", nom="Euro", en="Euro", unite=u, achat=3.265, vente=3.357, jour=S.date(2026, 12, 29), banques=9) for c, u in (("EUR", 1), ("JPY", 1000))]
     def test_devises(s):

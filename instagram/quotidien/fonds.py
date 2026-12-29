@@ -13,7 +13,7 @@ P = {
  "meteo-semaine": "hotels-08 lagune-et-ras-rmel-02 mosquees-18 bateau-pirate-03 djerbahood-13 mosquees-02",
  "meteo-demain": "barques-et-peche-20 couchers-de-soleil-10 couchers-de-soleil-09",
  "gris": "cheval-et-caleche-06 mosquees-30 cheval-et-caleche-05 dromadaires-13 mosquees-17",
- "pharmacies": "couchers-de-soleil-12 couchers-de-soleil-11",
+ "pharmacies": "couchers-de-soleil-12 couchers-de-soleil-11 couchers-de-soleil-10",
  "garde": "portes-05 mosquees-29 oukalas-et-fondouks-02 oukalas-et-fondouks-07",
  "devises": "houmt-souk-08 souks-et-marches-13 houmt-souk-12 souks-et-marches-08 houmt-souk-07 souks-et-marches-14",
  "bac": "bac-d-ajim-02 bac-d-ajim-01 bac-d-ajim-07 bac-d-ajim-06",
