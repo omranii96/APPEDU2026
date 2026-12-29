@@ -11,7 +11,7 @@ P = {
  "vols-tunis": "tunis-07 carthage-04 tunis-08",
  "meteo": "lagune-et-ras-rmel-03 dromadaires-01 catamaran-02 lagune-et-ras-rmel-01 barques-et-peche-22 bateau-pirate-09 bac-d-ajim-07",
  "meteo-semaine": "hotels-08 lagune-et-ras-rmel-02 mosquees-18 bateau-pirate-03 djerbahood-13 mosquees-02",
- "meteo-demain": "paddle-02 barques-et-peche-20 swincar-01 couchers-de-soleil-09",
+ "meteo-demain": "barques-et-peche-20 couchers-de-soleil-09 lagune-et-ras-rmel-06",
  "gris": "cheval-et-caleche-06 mosquees-30 cheval-et-caleche-05 dromadaires-13 mosquees-17",
  "pharmacies": "paddle-01 swincar-02 lagune-et-ras-rmel-06",
  "garde": "portes-05 mosquees-29 oukalas-et-fondouks-02 oukalas-et-fondouks-07",
