@@ -15,6 +15,13 @@ class T(unittest.TestCase):
         self.assertIn("c041", h); d = dict(ciel="pluie", max=9, moments=[], infos=[("Vent", "20 km/h, nord")]); self.assertNotIn("c041", self.meteo(meteo=d))   # pas de ciel bleu un jour de pluie
     def test_meteo_donnee_absente(self):
         d = dict(meteo=dict(ciel="soleil", max=17, moments=[], infos=[("Vent", "20 km/h, nord")]), ailleurs={}); h = S.r_meteo(a(), d); self.assertNotIn("UV", re.sub("(?s)<style.*?</style>|src=.*?>|base64[^\"']*", "", h)); self.assertNotIn(">Mer<", h)
+    def test_demain(self):
+        d = dict(meteo=dict(ciel="soleil", max=19, moments=[], infos=[("Vent", "10 km/h, sud")]), ailleurs={}); h = S.r_meteo(a(20), d, 1); self.assertIn("Jeudi 31 décembre · Thursday, December 31", h); self.assertIn("Tomorrow", h); self.assertNotIn("Weather today", h)
+        with patch.object(S, "d_meteo", return_value=d) as m: S.R["meteo-demain"](a(20)); self.assertEqual(m.call_args[0][1], date(2026, 12, 31))   # les donnees de demain, pas d'aujourd'hui
+    def test_semaine(self):
+        L = [(J + timedelta(days=k), "pluie" if k == 3 else "soleil", 14 + k) for k in range(7)]; h = S.r_semaine(a(9), L); [self.assertIn(f">{14 + k}°<", h) for k in range(7)]; self.assertEqual(h.count(">Some rain<"), 1); self.assertIn(">Saturday<", h)
+        for F in (L[:6], [(x + timedelta(days=1), c, t) for x, c, t in L]):
+            with self.assertRaises(Q.Absente): S.r_semaine(a(9), F)
     def test_uv(self):
         def b(V): return json.dumps(dict(properties=dict(timeseries=[dict(time=(datetime(2026, 12, 30, 6, tzinfo=timezone.utc) + timedelta(hours=i)).isoformat().replace("+00:00", "Z"), data=dict(instant=dict(details=dict(ultraviolet_index_clear_sky=x)))) for i, x in enumerate(V)])))
         self.assertEqual(S.uv(J, b([0, 1, 5.6, 4, 2, 0])), (6, "Fort", "High")); self.assertEqual(S.uv(J, b([0, 1, 11, 4, 2, 0]))[1], "Extrême")
