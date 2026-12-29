@@ -32,7 +32,7 @@ def main(photos, dest):
             Path(t, f"{i}-1.html").write_text(image(Path(photos).resolve() / f"{ph}.jpg", pos, pose, a, b, en), "utf-8")
             leg = fr(T.join([acc, txt, f"🇬🇧 {en}.", AIDE, ACCORD, f"Djerba en {MOIS[d[5:7]]}, {cles}, visiter Djerba, île de Djerba. Djerba island, Tunisia, travel guide. جربة تونس", tags]))
             assert not re.search(r"(?i)\bcommentez?\b|[—–]", leg) and len(set(tags.split())) == 5 and "en commentaire" in leg, i
-            L.append([d, "13:00", i, "Photo", f"{a} {b}, en commentaire", leg, "", 1, "produit", alt, ""])
+            L.append([d, "15:00", i, "Photo", f"{a} {b}, en commentaire", leg, "", 1, "produit", alt, ""])
         subprocess.run(["node", str(RAC / "quotidien/rendu.js"), t, str(D), "1350"], check=True)
     with (ICI / "participatif.csv").open("w", encoding="utf-8", newline="") as h: w = csv.writer(h, delimiter=";"); w.writerow("date heure id format mots_a_l_image legende cadre images statut texte_alternatif remplace".split()); w.writerows(L)
     print(len(L), "publications")

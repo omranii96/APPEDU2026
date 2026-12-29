@@ -86,11 +86,11 @@ def annee(now, stock=None, retires=()):
     L = []; av = ICI / "v3/annee/avances.csv"   # avances.csv : publications avancees, leur date d'origine reste vide
     A = {x["id"]: x for x in csv.DictReader(av.read_text("utf-8").splitlines(), delimiter=";")} if av.exists() else {}
     lire_ = lambda f: list(csv.DictReader((ICI / "v3/annee" / f).open(encoding="utf-8-sig"), delimiter=";")) if (ICI / "v3/annee" / f).exists() else []
-    PLUS = [r for f in ("carrousels-photo.csv", "savoir.csv", "motion.csv", "participatif.csv") for r in lire_(f)]; pris = {r["remplace"] for r in PLUS if r["remplace"] and r["id"] not in A}   # chacun prend la place d'une photo seule, qui revient a sa date si le carrousel est avance
+    PLUS = [r for f in ("carrousels-photo.csv", "savoir.csv", "motion.csv", "participatif.csv", "idees.csv") for r in lire_(f)]; pris = {r["remplace"] for r in PLUS if r["remplace"] and r["id"] not in A}   # chacun prend la place d'une photo seule, qui revient a sa date si le carrousel est avance
     for r in [r for r in lire_("calendrier-2027.csv") if r["id"] not in pris] + PLUS:
         o = int(r["date"][5:7]); r = {**r, **A.get(r["id"], {})}; r["legende"] = r["legende"].replace(f"Djerba en {MOIS[o - 1]},", f"Djerba en {MOIS[int(r['date'][5:7]) - 1]},"); t = datetime.fromisoformat(f"{r['date']}T{r['heure']}").replace(tzinfo=TUNIS); limite = timedelta(minutes=90) if r["id"] == "0802P" else RETARD
         if not t - AVANCE <= now < t + limite or r["id"] in retires: continue
-        N = [f"{r['id']}.mp4"] if r["format"] == "Reel" else [f"{r['id']}-{i+1}.jpg" for i in range(int(r["images"]))]
+        N = [f"{r['id']}.mp4"] if r["format"] == "Reel" else [f"{r['id']}-{i+1}." + ("mp4" if str(i + 1) in (r.get("videos") or "").split(",") else "jpg") for i in range(int(r["images"]))]
         s = Path(stock) if stock else rapatrier(N); F = [s / n for n in N]
         if abs_ := [f.name for f in F if not f.exists()]: raise Stop(f"{r['id']} : fichiers absents {abs_}")
         L.append(dict(id=r["id"], format=r["format"], legende=contact(r["legende"]), fichiers=F, alt=(r.get("texte_alternatif") or "Djerba. " + r["mots_a_l_image"]).strip()[:900]))
@@ -144,8 +144,9 @@ def conteneur(p, U):
     if p["format"] == "Reel": return call(m, post=True, media_type="REELS", video_url=U[0], caption=p["legende"], share_to_feed="true", thumb_offset="1200", trial_params=ESSAI)["id"]
     if p["format"] == "Story": return call(m, post=True, media_type="STORIES", **{"video_url" if U[0].endswith(".mp4") else "image_url": U[0]})["id"]
     if len(U) == 1: return call(m, post=True, image_url=U[0], caption=p["legende"], alt_text=p["alt"])["id"]
-    K = [call(m, post=True, image_url=u, is_carousel_item="true", alt_text=p["alt"])["id"] for u in U]
-    for k in K: wait_ready(k)
+    # photos et videos peuvent se melanger dans un carrousel ; la premiere, une photo, donne le format 4:5
+    K = [call(m, post=True, is_carousel_item="true", **(dict(media_type="VIDEO", video_url=u) if u.endswith(".mp4") else dict(image_url=u, alt_text=p["alt"])))["id"] for u in U]
+    for k, u in zip(K, U): wait_ready(k, tries=60, pause=8) if u.endswith(".mp4") else wait_ready(k)
     return call(m, post=True, media_type="CAROUSEL", children=",".join(K), caption=p["legende"])["id"]
 def publier(p, now):
     d = DIFF / p["id"]; d.mkdir(parents=True, exist_ok=True); [shutil.copy(f, d / f.name) for f in p["fichiers"]]

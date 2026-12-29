@@ -21,6 +21,20 @@ class T_(unittest.TestCase):
     def test_le_mois_de_la_legende_suit(s):
         for n in range(1, 7): (s.d / f"0131C-{n}.jpg").write_bytes(b"x")
         p, = P.annee(T("2027-02-16T14:50"), s.d); s.assertEqual(p["id"], "0131C"); s.assertIn("Djerba en février,", p["legende"]); s.assertNotIn("Djerba en janvier,", p["legende"])
+    def test_carrousel_photos_et_videos(s):
+        with mock.patch.object(P, "call", return_value={"id": "1"}) as c, mock.patch.object(P, "wait_ready"):
+            P.conteneur(dict(format="Carrousel", legende="a", alt="t"), ["https://x/1.jpg", "https://x/2.mp4"]); k = [x.kwargs for x in c.call_args_list]
+        s.assertEqual(k[0], dict(post=True, is_carousel_item="true", image_url="https://x/1.jpg", alt_text="t"))
+        s.assertEqual(k[1], dict(post=True, is_carousel_item="true", media_type="VIDEO", video_url="https://x/2.mp4")); s.assertEqual(k[2]["media_type"], "CAROUSEL")
+    def test_idees_au_calendrier(s):
+        import csv
+        """Chaque idee part a 15 h a la place d'une photo seule, avec ses videos, et tous ses fichiers ont une empreinte."""
+        lire = lambda f: list(csv.DictReader((P.ICI / f).open(encoding="utf-8-sig"), delimiter=";")); S = (P.ICI / "v3/annee/2027.sha256").read_text(); A = {a["id"]: a for a in lire("v3/annee/avances.csv")}; vus = []
+        with mock.patch.object(P, "rapatrier", side_effect=lambda N, *a: (vus.append(N), Path("/"))[1]), mock.patch.object(Path, "exists", return_value=True):
+            for r in lire("v3/annee/idees.csv"):
+                s.assertEqual((A[r["remplace"]]["date"], A[r["remplace"]]["heure"]), (r["date"], "15:00")); L = P.annee(datetime.fromisoformat(r["date"] + "T14:43").replace(tzinfo=P.TUNIS)); s.assertEqual([x["id"] for x in L], [r["id"]])
+                for n in vus[-1]: s.assertIn("  " + n, S)
+        s.assertIn(["0108I-1.jpg", "0108I-2.mp4", "0108I-3.jpg", "0108I-4.mp4", "0108I-5.jpg", "0108I-6.jpg"], vus)
     def test_quinze_heures_un_jour_sur_deux(s):
         """15 h : une seule publication, un jour sur deux, sans trou jusqu'a fin decembre 2027 ; jamais deux fois le meme visuel."""
         A, Q, G = s.annee_reelle(); D = [r["date"] for r in A + Q + G if r["heure"] == "15:00" and r["date"] < "2028"]; J = [datetime.fromisoformat(x) for x in sorted(D)]
