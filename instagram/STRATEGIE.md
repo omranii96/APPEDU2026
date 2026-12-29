@@ -20,11 +20,13 @@ Depuis la reprise : « Djerba en chiffres » 25 j'aime, les autres entre 0 et 12
 Sur 28 jours : 2 577 personnes touchées pour 25 551 abonnés, 281 interactions, 66 arrivées et 81 départs.
 | Constat | Chiffre | Décision |
 |---|---|---|
-| Ce qui fait connaître le compte : le Reel complice sur l'envie de partir, une phrase et une image d'avion ou de mer | « Quand la date de ton prochain voyage approche » : 329 102 personnes, 12 367 partages. Deuxième, « Et maintenant tu aimerais voyager où ? » : 17 049 | Un Reel de cette famille par semaine, en priorité sur les autres Reels. Situation drôle ou tendre que l'on envoie à quelqu'un. Jamais de guerre ni d'actualité grave |
+| Ce qui fait connaître le compte : le Reel complice sur l'envie de partir, une phrase et une image d'avion ou de mer | « Quand la date de ton prochain voyage approche » : 329 102 personnes, 12 367 partages. Deuxième, « Et maintenant tu aimerais voyager où ? » : 17 049 | Un Reel de cette famille par semaine, **toujours ancré à Djerba** (image et phrase) : en mars, 151 267 personnes touchées en 30 jours mais 118 arrivées et 127 départs. Sans Djerba, des vues et aucun abonné. Situation drôle ou tendre que l'on envoie à quelqu'un. Jamais de guerre ni d'actualité grave |
 | Le Reel utile se garde | « Les 3 plus belles plages » : 24 445 personnes, 395 enregistrements. « Que faire en hiver » : 10 598 et 210 | Un sur deux en alternance, une idée simple par Reel |
 | Les stories touchent très peu de monde | 8 à 44 personnes par story le 29 décembre, la première vue le plus, les suivantes de moins en moins | Horaires du propriétaire gardés. Ne rien ajouter. Jamais plusieurs à la suite. Après sept jours de relevés, les rubriques facultatives les plus faibles s'arrêtent |
 | Meilleure publication récente | infographie « Djerba en chiffres » : 576 personnes ; carrousel de midi 199 à 453 ; guide SEMAINE 165 en cinq heures | Davantage d'infographies |
 | Abonnés en ligne | plus haut vers 21 h (environ 6 500), 15 h à 5 800, creux vers 4 h | L'essai 15 h / 21 h reste utile ; écart attendu faible |
+| Sur un an | 1 090 arrivées, 1 662 départs. Seuls 1 074 abonnés touchés en 28 jours (4 %) | Réveiller les abonnés d'abord. Les 20 000 de plus en mars ne sont pas atteignables à ce rythme : le dire franchement |
+| Langue (estimée d'après le pays, Meta ne la donne plus) | environ deux sur trois lisent sans doute le français | Français d'abord, anglais ensuite |
 | Qui suit le compte | Tunisie 7 611, France 4 084 ; 25-44 ans surtout ; Djerba première ville (2 648) | Garder les deux publics : ceux qui rêvent et ceux qui y vivent |
 | Qui réagit ce mois-ci | France 26, Tunisie 9 (petit nombre) | Tendance à confirmer |
 Heures en ligne : Meta les donne à l'heure du Pacifique, converties ici (le creux tombe bien la nuit).
