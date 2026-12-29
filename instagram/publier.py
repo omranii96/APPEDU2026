@@ -44,7 +44,7 @@ def stories(now, noms=("meteo", "meteo-demain", "meteo-semaine")):
     if not F: raise Stop("les stories d'aujourd'hui n'existent pas : lance d'abord quotidien/stories.py")
     if any(now - datetime.fromtimestamp(f.stat().st_mtime, TUNIS) > AGE_MIDI for f in F): raise Stop("stories trop anciennes : relance quotidien/stories.py")
     return [dict(id=f"story-{now.date()}-{f.stem}", format="Story", legende="", fichiers=[f], alt="") for f in F]
-FRAIS = {"utile-bac": 20, "utile-bac-soir": 20, "utile-vols": 45, "utile-alerte": 60}   # minutes ; les autres stories utiles : 90
+FRAIS = {"utile-bac": 20, "utile-bac-soir": 20, "utile-vols": 45, "utile-vols-djerba": 45, "utile-vols-tunis": 45, "utile-alerte": 60}   # minutes ; les autres stories utiles : 90
 def utile(now):
     """Les stories utiles dessinees a l'instant par quotidien/utile.py. Trop vieille, une info saute sans bruit : elle ne sert plus a rien."""
     L = []
