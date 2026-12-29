@@ -1,0 +1,1632 @@
+[
+ {
+  "id": "S01",
+  "titre": "Sous la surface",
+  "son": "rivage.mp3",
+  "bpm": 120.05,
+  "phase": 0.089,
+  "debut": 8,
+  "credit_son": "Tropical shore, freesound.org/s/594201, CC0",
+  "scenes": [
+   {
+    "forme": "plein",
+    "n": 2,
+    "plans": [
+     [
+      "u/DbRO19ORdod",
+      3.03,
+      {
+       "haut": 0.1,
+       "cam": "pousse",
+       "v": 0.635
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DZ_Cpd7teVJ",
+      4.8,
+      {
+       "haut": 0.12,
+       "v": 0.709
+      }
+     ]
+    ],
+    "transition": "balai-g"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "djerba/parachute-ascensionnel/parachute-vu-du-ciel-127",
+      1.8,
+      {
+       "cam": "pousse",
+       "v": 0.709
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "trois",
+    "n": 4,
+    "plans": [
+     [
+      "u/C-vT46Et0hX",
+      3.0,
+      {
+       "tourne": 1,
+       "gauche": 0.1,
+       "y": 0.28,
+       "v": 0.846
+      }
+     ],
+     [
+      "djerba/plages/eau-verte-transparente-c083",
+      0.5,
+      {
+       "y": 0.7
+      }
+     ],
+     [
+      "u/DbRO19ORdod",
+      12.47,
+      {
+       "y": 0.45,
+       "v": 0.745
+      }
+     ]
+    ],
+    "transition": "coupe",
+    "vers": 2
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "djerba/ambiances/palmiers-bateau-et-poterie-116",
+      11.23,
+      {
+       "v": 0.8
+      }
+     ]
+    ],
+    "transition": "balai-d"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "djerba/bateau/catamaran-sur-l-eau-verte-331",
+      2.93,
+      {
+       "cam": "pousse",
+       "v": 0.709
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "u/CxdoYJStsoA",
+      16.13,
+      {
+       "cam": "tire",
+       "v": 0.7
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DehmAkiRV8T",
+      0.6,
+      {
+       "haut": 0.17,
+       "v": 0.9
+      }
+     ]
+    ],
+    "transition": "zoom"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DZ_Cpd7teVJ",
+      5.95,
+      {
+       "haut": 0.08,
+       "v": 0.79
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/Dd_tZ0Kuod8",
+      5.13,
+      {
+       "v": 0.7,
+       "haut": 0.2
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "trois",
+    "n": 4,
+    "plans": [
+     [
+      "u/CxdoYJStsoA",
+      3.25,
+      {
+       "v": 0.403
+      }
+     ],
+     [
+      "u/DfIMeMXxbyD",
+      10.32,
+      {
+       "y": 0.38,
+       "v": 0.569
+      }
+     ],
+     [
+      "u/C07BvMUtEul",
+      7.39,
+      {
+       "y": 0.5
+      }
+     ]
+    ],
+    "transition": "coupe",
+    "decale": 6
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DbRO19ORdod",
+      8.65,
+      {
+       "v": 0.8
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "boucle": true,
+    "forme": "plein",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "id": "S02",
+  "titre": "Au galop",
+  "son": "sahara.mp3",
+  "bpm": 119.95,
+  "phase": 0.09,
+  "debut": 0,
+  "credit_son": "Sahara dance, freesound.org/s/593834, CC0",
+  "scenes": [
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "u/DXudhr3jSvs",
+      3,
+      {
+       "haut": 0.27,
+       "cam": "pousse"
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DZlAFs7x-P0",
+      8.37,
+      {
+       "haut": 0.2,
+       "v": [
+        1.453,
+        0.775
+       ]
+      }
+     ]
+    ],
+    "transition": "balai-g"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/C-xa-Xat2I3",
+      7.23,
+      {}
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DZsiD1MtTRm",
+      3.1,
+      {
+       "haut": 0.1
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "trois",
+    "n": 6,
+    "plans": [
+     [
+      "u/DZlAFs7x-P0",
+      4.08,
+      {
+       "y": 0.66,
+       "v": 0.447
+      }
+     ],
+     [
+      "u/C-xa-Xat2I3",
+      1,
+      {
+       "y": 0.5
+      }
+     ],
+     [
+      "u/DY7vMbFxLgo",
+      1.3,
+      {
+       "y": 0.62
+      }
+     ]
+    ],
+    "transition": "coupe",
+    "vers": 1
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "djerba/cheval/cheval-dans-la-mer-286",
+      16.97,
+      {
+       "v": 0.979
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DfIMeMXxbyD",
+      14.82,
+      {
+       "haut": 0.24,
+       "v": 0.783
+      }
+     ]
+    ],
+    "transition": "volet-g"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DYFoYP0u1m9",
+      9.48,
+      {
+       "haut": 0.15,
+       "v": 0.6
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DYFoYP0u1m9",
+      13.87,
+      {
+       "haut": 0.15,
+       "v": 0.7
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/C69ZH-wtX7n",
+      12.04,
+      {
+       "cam": "tire"
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "colonnes",
+    "n": 4,
+    "plans": [
+     [
+      "u/DZsiD1MtTRm",
+      9.33,
+      {
+       "x": 0.5,
+       "haut": 0.17,
+       "v": 0.901
+      }
+     ],
+     [
+      "u/DXPkrfMjesk",
+      1.88,
+      {
+       "x": 0.52,
+       "haut": 0.24,
+       "v": 0.589
+      }
+     ],
+     [
+      "u/DdetCDrxUcZ",
+      4.92,
+      {
+       "x": 0.45,
+       "haut": 0.17,
+       "v": 0.604
+      }
+     ]
+    ],
+    "transition": "coupe",
+    "decale": 5
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DdetCDrxUcZ",
+      2.37,
+      {
+       "haut": 0.13,
+       "v": 0.7
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "boucle": true,
+    "forme": "plein",
+    "n": 3
+   }
+  ]
+ },
+ {
+  "id": "S03",
+  "titre": "L'heure rose",
+  "son": "emotion.mp3",
+  "bpm": 110.05,
+  "phase": 0.004,
+  "debut": 96,
+  "credit_son": "Emotional Uplifting Soundtrack - For Her, freesound.org/s/596510, CC0",
+  "scenes": [
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "u/C9f_zcFNwmv_4",
+      3,
+      {
+       "cam": "pousse"
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "u/DW9ooDIDn7x",
+      3.82,
+      {
+       "haut": 0.2,
+       "v": 0.425
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "u/DNv2HNkWlll",
+      18.67,
+      {
+       "gauche": 0.17,
+       "v": 0.8
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "djerba/couchers-de-soleil/ciel-rose-a-maree-basse-c064",
+      1,
+      {
+       "cam": "tire"
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "trois",
+    "n": 6,
+    "plans": [
+     [
+      "u/C-vT46Et0hX",
+      6.63,
+      {
+       "tourne": 1,
+       "bas": 0.88,
+       "v": 0.762
+      }
+     ],
+     [
+      "u/DhDtBDKo111",
+      1,
+      {}
+     ],
+     [
+      "djerba/couchers-de-soleil/ciel-de-feu-sur-le-ponton-c088",
+      1,
+      {
+       "y": 0.6
+      }
+     ]
+    ],
+    "transition": "coupe",
+    "decale": 7
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "u/DYK1sQ0uxoq",
+      8.08,
+      {
+       "haut": 0.17,
+       "v": 0.534,
+       "cam": "gauche"
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "djerba/couchers-de-soleil/barques-et-ciel-dore-c079",
+      1.13,
+      {
+       "cam": "droite"
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "u/DbjOBs1x2Am",
+      4.63,
+      {
+       "haut": 0.1,
+       "v": 0.52
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "u/DZImv4PRokP",
+      5.02,
+      {
+       "haut": 0.2,
+       "v": 0.302,
+       "cam": "pousse"
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "djerba/couchers-de-soleil/coucher-de-soleil-a-deux-037",
+      2,
+      {
+       "cam": "tire"
+      }
+     ]
+    ],
+    "transition": "volet-d"
+   },
+   {
+    "boucle": true,
+    "forme": "plein",
+    "n": 4
+   }
+  ]
+ },
+ {
+  "id": "S04",
+  "titre": "Les mains",
+  "son": "pure.mp3",
+  "bpm": 118.55,
+  "phase": 0.268,
+  "debut": 0,
+  "credit_son": "Something Pure, freesound.org/s/653487, CC0",
+  "scenes": [
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DDuyI05tzNL",
+      7.87,
+      {
+       "haut": 0.165,
+       "bas": 0.86,
+       "cam": "pousse",
+       "v": 0.6
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "djerba/poterie/potier-au-tour-p3",
+      3.95,
+      {
+       "x": 0.5,
+       "cam": "fixe",
+       "v": 0.95
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "djerba/djerba-explore/village-et-artisans-de-djerba-explore-explore",
+      18.07,
+      {
+       "cam": "pousse",
+       "v": 0.9
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "u/C-VDtWbocDH_8",
+      1,
+      {
+       "cam": "droite"
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "trois",
+    "n": 6,
+    "plans": [
+     [
+      "u/C-VDtWbocDH_5",
+      1,
+      {}
+     ],
+     [
+      "djerba/djerba-explore/village-et-artisans-de-djerba-explore-explore",
+      24.3,
+      {}
+     ],
+     [
+      "djerba/ambiances/palmiers-bateau-et-poterie-116",
+      32.47,
+      {
+       "y": 0.8,
+       "v": 0.564
+      }
+     ]
+    ],
+    "transition": "coupe",
+    "decale": 6
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "u/DehmAkiRV8T",
+      5.45,
+      {
+       "haut": 0.2,
+       "v": 0.8
+      }
+     ]
+    ],
+    "transition": "volet-g"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "u/C-VDtWbocDH_4",
+      2,
+      {
+       "cam": "monte"
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "djerba/cuisine/poisson-grille-et-coucher-de-soleil-006",
+      22.17,
+      {
+       "cam": "pousse",
+       "v": 0.7
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "deux",
+    "n": 4,
+    "plans": [
+     [
+      "djerba/cuisine/poisson-grille-et-coucher-de-soleil-006",
+      8.85,
+      {
+       "v": 0.495
+      }
+     ],
+     [
+      "djerba/cuisine/poisson-grille-et-coucher-de-soleil-006",
+      17.13,
+      {
+       "v": 0.985
+      }
+     ]
+    ],
+    "transition": "coupe",
+    "decale": 5
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "u/DcoDbBos2GI",
+      1.92,
+      {
+       "v": 0.8
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "u/C-VDtWbocDH_1",
+      1,
+      {
+       "cam": "pousse"
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "boucle": true,
+    "forme": "plein",
+    "n": 3
+   }
+  ]
+ },
+ {
+  "id": "S05",
+  "titre": "La nuit commence",
+  "son": "darbuka.mp3",
+  "bpm": 95.5,
+  "phase": 0,
+  "debut": 0,
+  "credit_son": "Darbuka Drum Percussion, freesound.org/s/538253, CC0",
+  "scenes": [
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DcoDbBos2GI",
+      22.97,
+      {
+       "cam": "pousse"
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 2,
+    "plans": [
+     [
+      "u/DcoDbBos2GI",
+      40.02,
+      {}
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DcoDbBos2GI",
+      37.4,
+      {
+       "droite": 0.84
+      }
+     ]
+    ],
+    "transition": "balai-g"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "djerba/cuisine/poisson-grille-et-coucher-de-soleil-006",
+      0.8,
+      {
+       "v": 0.8
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "forme": "plein",
+    "n": 2,
+    "plans": [
+     [
+      "u/DaOOJoHxKo0",
+      10.36,
+      {
+       "haut": 0.17
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "trois",
+    "n": 4,
+    "plans": [
+     [
+      "u/DgoImkQoAJA",
+      19.28,
+      {
+       "x": 0.2
+      }
+     ],
+     [
+      "u/DcoDbBos2GI",
+      41.5,
+      {
+       "y": 0.6,
+       "v": 0.851
+      }
+     ],
+     [
+      "u/Cwc-LsOs9Fd",
+      15.85,
+      {
+       "y": 0.55
+      }
+     ]
+    ],
+    "transition": "coupe",
+    "vers": 1
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DN0v3hXWC6q",
+      13.09,
+      {
+       "haut": 0.2
+      }
+     ]
+    ],
+    "transition": "balai-d"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/CfPclgmFaKW",
+      19.28,
+      {
+       "haut": 0.0,
+       "x": 0.4,
+       "v": 0.477
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DcoDbBos2GI",
+      35.55,
+      {
+       "v": 0.8
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "djerba/ambiances/palmiers-bateau-et-poterie-116",
+      26.38,
+      {
+       "v": 0.7
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "djerba/ambiances/palmiers-bateau-et-poterie-116",
+      29.35,
+      {
+       "v": 0.486
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DcoDbBos2GI",
+      5.37,
+      {
+       "v": 0.8
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DcoDbBos2GI",
+      17.37,
+      {}
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "boucle": true,
+    "forme": "plein",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "id": "S06",
+  "titre": "Terrain de jeu",
+  "son": "rue.mp3",
+  "bpm": 120.8,
+  "phase": 0.016,
+  "debut": 0,
+  "credit_son": "Deep Street Beat, freesound.org/s/563162, CC0",
+  "scenes": [
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "djerba/buggy/swincar-sur-les-pistes-dswincar-in-",
+      17.6,
+      {
+       "cam": "tire",
+       "v": 1
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 2,
+    "plans": [
+     [
+      "djerba/buggy/swincar-sur-les-pistes-dswincar-in-",
+      38.9,
+      {}
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DbRO19ORdod",
+      10.75,
+      {
+       "v": 0.75
+      }
+     ]
+    ],
+    "transition": "balai-g"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "u/DbRO19ORdod",
+      4.53,
+      {
+       "haut": 0.05,
+       "bas": 0.92,
+       "v": 0.614
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "trois",
+    "n": 6,
+    "plans": [
+     [
+      "djerba/quad/journee-quad-en-groupe-quad-groupe",
+      6.28,
+      {
+       "v": 0.53
+      }
+     ],
+     [
+      "djerba/buggy/swincar-sur-les-pistes-dswincar-in-",
+      11.8,
+      {}
+     ],
+     [
+      "u/C07BvMUtEul",
+      9.39,
+      {}
+     ]
+    ],
+    "transition": "coupe",
+    "vers": 1,
+    "vers_quand": 0.5
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "djerba/quad/journee-quad-en-groupe-quad-groupe",
+      14.1,
+      {
+       "cam": "monte",
+       "v": 1.2
+      }
+     ]
+    ],
+    "transition": "balai-h"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "djerba/dauphins/sortie-dauphins-et-jet-ski-sortie-mer",
+      0.3,
+      {
+       "cam": "monte",
+       "v": 0.8
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/C07BvMUtEul",
+      2.93,
+      {
+       "cam": "pousse",
+       "v": 0.725
+      }
+     ]
+    ],
+    "transition": "zoom"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "u/C69ZH-wtX7n",
+      15.34,
+      {}
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "mosaique",
+    "n": 4,
+    "plans": [
+     [
+      "djerba/parachute-ascensionnel/parachute-vu-du-ciel-127",
+      6.03,
+      {
+       "v": 0.529
+      }
+     ],
+     [
+      "djerba/caleche/caleches-au-soleil-couchant-068",
+      3,
+      {}
+     ],
+     [
+      "u/DRkoE3qDbTQ_14",
+      8.83,
+      {
+       "bas": 0.8
+      }
+     ],
+     [
+      "u/C69ZH-wtX7n",
+      4.87,
+      {}
+     ],
+     [
+      "u/DZlAFs7x-P0",
+      6.57,
+      {
+       "y": 0.45,
+       "v": 0.831
+      }
+     ]
+    ],
+    "transition": "coupe",
+    "decale": 3
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/C-xa-Xat2I3",
+      10.23,
+      {
+       "v": [
+        1.6,
+        0.9
+       ]
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "boucle": true,
+    "forme": "plein",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "id": "S07",
+  "titre": "Blanc, bleu, pierre",
+  "son": "colline.mp3",
+  "bpm": 124.34,
+  "phase": 0.376,
+  "debut": 0,
+  "credit_son": "Flying over the hill, freesound.org/s/548026, CC0",
+  "scenes": [
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DhcjoZozA3R",
+      11.33,
+      {
+       "cam": "pousse",
+       "v": 0.742
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DhcjoZozA3R",
+      15.65,
+      {
+       "v": 0.9,
+       "cam": "pousse"
+      }
+     ]
+    ],
+    "transition": "volet-g"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "djerba/djerba-explore/village-et-artisans-de-djerba-explore-explore",
+      8.15,
+      {
+       "v": 0.8
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "djerba/djerba-explore/village-et-artisans-de-djerba-explore-explore",
+      10.5,
+      {
+       "cam": "monte"
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "colonnes",
+    "n": 6,
+    "plans": [
+     [
+      "djerba/djerba-explore/village-et-artisans-de-djerba-explore-explore",
+      13.55,
+      {
+       "v": 0.853
+      }
+     ],
+     [
+      "djerba/ambiances/cafe-bleu-et-bord-de-mer-c063",
+      8.02,
+      {
+       "v": 0.487
+      }
+     ],
+     [
+      "u/DXFJOIxgnHb_9",
+      1,
+      {}
+     ]
+    ],
+    "transition": "coupe",
+    "vers": 0,
+    "decale": 6
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "u/DDuyI05tzNL",
+      9.07,
+      {
+       "cam": "droite",
+       "v": 0.9,
+       "haut": 0.18,
+       "bas": 0.86
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "u/DYXvNhpu8Qu",
+      18.38,
+      {
+       "bas": 0.72,
+       "cam": "monte",
+       "v": 0.802
+      }
+     ]
+    ],
+    "transition": "volet-d"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "u/DhcjoZozA3R",
+      20.55,
+      {
+       "v": 0.8
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "djerba/djerba-explore/village-et-artisans-de-djerba-explore-explore",
+      22.42,
+      {
+       "v": 0.8
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "djerba/ambiances/un-sejour-a-djerba-en-images-016",
+      2.1,
+      {
+       "cam": "pousse",
+       "v": 0.86
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "djerba/hebergements/terrasse-et-jacuzzi-a8",
+      2,
+      {
+       "cam": "droite"
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "forme": "plein",
+    "n": 4,
+    "plans": [
+     [
+      "u/DhcjoZozA3R",
+      25.53,
+      {
+       "cam": "monte"
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "boucle": true,
+    "forme": "plein",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "id": "S08",
+  "titre": "Ne rien faire",
+  "son": "memento.mp3",
+  "bpm": 80,
+  "phase": 0.746,
+  "debut": 8,
+  "credit_son": "Memento vivere, freesound.org/s/814810, CC0",
+  "scenes": [
+   {
+    "forme": "plein",
+    "n": 2,
+    "plans": [
+     [
+      "u/C9f_zcFNwmv_5",
+      10.89,
+      {
+       "cam": "pousse"
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "djerba/plages/djerba-la-douce-044",
+      2,
+      {
+       "cam": "pousse"
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "djerba/plages/cabanes-bleues-sur-la-plage-c080",
+      6,
+      {
+       "cam": "droite"
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "djerba/bateau/catamaran-sur-l-eau-verte-331",
+      12.7,
+      {
+       "cam": "tire",
+       "v": 0.776
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "trois",
+    "n": 5,
+    "plans": [
+     [
+      "djerba/plages/transats-et-parasol-de-paille-c077",
+      3,
+      {}
+     ],
+     [
+      "djerba/plages/mer-turquoise-et-baigneurs-c089",
+      4,
+      {}
+     ],
+     [
+      "djerba/plages/bar-de-plage-041",
+      2,
+      {}
+     ]
+    ],
+    "transition": "coupe",
+    "decale": 8,
+    "vers": 1
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "djerba/plages/club-de-plage-et-baignade-327",
+      25.05,
+      {
+       "v": 0.65
+      }
+     ]
+    ],
+    "transition": "volet-g"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "djerba/ambiances/palmiers-bateau-et-poterie-116",
+      4.18,
+      {
+       "v": 0.65
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "djerba/plages/vagues-sur-le-sable-clair-c085",
+      2,
+      {
+       "cam": "descend"
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "djerba/couchers-de-soleil/ponton-au-couchant-a83",
+      0.6,
+      {
+       "cam": "tire"
+      }
+     ]
+    ],
+    "transition": "fondu"
+   },
+   {
+    "forme": "plein",
+    "n": 3,
+    "plans": [
+     [
+      "djerba/couchers-de-soleil/paillote-et-ponton-au-couchant-c076",
+      3,
+      {
+       "cam": "pousse"
+      }
+     ]
+    ],
+    "transition": "coupe"
+   },
+   {
+    "boucle": true,
+    "forme": "plein",
+    "n": 2
+   }
+  ]
+ }
+]
