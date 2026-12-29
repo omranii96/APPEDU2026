@@ -36,16 +36,22 @@ class T_(unittest.TestCase):
                 for n in vus[-1]: s.assertIn("  " + n, S)
         s.assertIn(["0108I-1.jpg", "0108I-2.mp4", "0108I-3.jpg", "0108I-4.mp4", "0108I-5.jpg", "0108I-6.jpg"], vus)
     def test_quinze_heures_un_jour_sur_deux(s):
-        """15 h : une seule publication, un jour sur deux, sans trou jusqu'a fin decembre 2027 ; jamais deux fois le meme visuel."""
-        A, Q, G = s.annee_reelle(); D = [r["date"] for r in A + Q + G if r["heure"] == "15:00" and r["date"] < "2028"]; J = [datetime.fromisoformat(x) for x in sorted(D)]
+        """15 h, ou 21 h pour l'essai du 12 janvier au 31 mars 2027 : une seule publication, un jour sur deux, sans trou jusqu'a fin decembre 2027 ; jamais deux fois le meme visuel."""
+        A, Q, G = s.annee_reelle(); D = [r["date"] for r in A + Q + G if r["heure"] in ("15:00", "21:00") and r["date"] < "2028"]; J = [datetime.fromisoformat(x) for x in sorted(D)]
         s.assertEqual(len(D), len(set(D))); s.assertEqual((min(D), max(D)), ("2026-12-31", "2027-12-31")); s.assertLessEqual({(b - a).days for a, b in zip(J, J[1:])}, {2, 3}); s.assertEqual(len(A), len({r["id"] for r in A}))
         E = {r["id"]: r["date"] for r in A}; s.assertEqual([E[k] for k in ("0208P", "0310C", "0517P", "0728C", "1229C")], ["2027-02-08", "2027-03-10", "2027-05-17", "2027-07-28", "2027-12-29"]); s.assertNotIn("0802P", E)
+    def test_essai_du_soir(s):   # 21 h : seulement pendant l'essai, jamais un jour de Reel (vendredi, dimanche)
+        A, Q, G = s.annee_reelle(); V = [r for r in A + Q + G if r["heure"] == "21:00"]; s.assertEqual(len(V), 7)
+        for r in V: s.assertTrue("2027-01-12" <= r["date"] <= "2027-03-31"); s.assertNotIn(datetime.fromisoformat(r["date"]).weekday(), (4, 6))
+        s.assertEqual([p["id"] for p in P.annee(T("2027-02-20T20:43"), s.fichiers("0203C"))], ["0203C"]); s.assertEqual(P.annee(T("2027-02-20T14:43"), s.d), [])
+    def fichiers(s, i):
+        [(s.d / f"{i}-{n}.jpg").write_bytes(b"x") for n in range(1, 11)]; return s.d
     def test_soir_leger(s):   # 19 h : les Reels seulement, vendredi et dimanche
         import csv
         A, *_ = s.annee_reelle(); E = {r["id"]: r for r in A}; C = list(csv.DictReader((P.ICI / "v3/annee/calendrier-2027.csv").open(encoding="utf-8-sig"), delimiter=";"))
         X = [r | E.get(r["id"], {}) for r in C]; s.assertEqual({r["id"] for r in X if r["heure"] == "19:00" and r["format"] != "Reel"}, {"0102P"}); s.assertLessEqual({datetime.fromisoformat(r["date"]).weekday() for r in X if r["heure"] == "19:00" and r["date"] > "2026-12-30"}, {4, 6})
     def test_participatif(s):   # une sur cinq, aucun guide promis
-        A, Q, G = s.annee_reelle(); D = sorted(["2026-12-29"] + [r["date"] for r in A + Q + G if r["heure"] == "15:00"]); s.assertEqual([D[i] for i in (4, 9, 14, 19)], [r["date"] for r in Q])
+        A, Q, G = s.annee_reelle(); D = sorted(["2026-12-29"] + [r["date"] for r in A + Q + G if r["heure"] in ("15:00", "21:00")]); s.assertEqual([D[i] for i in (4, 9, 14, 19)], [r["date"] for r in Q])
         for r in Q:
             (s.d / f"{r['id']}-1.jpg").write_bytes(b"x"); s.assertEqual([(p["id"], p["format"]) for p in P.annee(T(r["date"] + "T14:43"), s.d)], [(r["id"], "Photo")]); s.assertNotRegex(r["legende"], r"(?i)\bcommentez?\b")
     def test_absente(s):
