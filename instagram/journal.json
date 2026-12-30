@@ -405,5 +405,16 @@
   "a": "2026-12-30T19:12+01:00",
   "sceau": "3236a9b686f6bced6d5865eb9b3f9bad49c85c0183b8354a955bcd5b3bd3f97f",
   "lien": "https://www.instagram.com/stories/visitedjerba/4063729230405883602"
+ },
+ "story-2026-12-30-utile-meteo-demain": {
+  "media": "17901816378617203",
+  "a": "2026-12-30T19:58+01:00",
+  "sceau": "fc4808d206cb4d252e2d00c581454bb6b8f60eb4255bbe7e463fc4b18370f63a",
+  "preuve": {
+   "lu": "2026-12-30T19:57:26+01:00",
+   "observe": "2026-12-30T14:34:00+01:00",
+   "source": "https://api.met.no/weatherapi/locationforecast/2.0"
+  },
+  "lien": "https://www.instagram.com/stories/visitedjerba/4063752674333914243"
  }
 }
