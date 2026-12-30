@@ -2,9 +2,8 @@
 CH[mot] = (phrase de couverture, [(etiquette, [noms])]) ; {0}, {1}... dans la phrase = les nombres, dans l'ordre."""
 import re, subprocess, unicodedata
 CH = {
- "FAMILLE": ("{0} activités, {1} endroits pour jouer, {2} adresses où manger", [
+ "FAMILLE": ("{0} activités, {1} adresses où manger, {2} hôtels", [
   ("activités, avec l’âge pour chacune", ["Bateau pirate", "Dauphins", "Dromadaire", "Calèche", "Poterie", "Kayak à deux", "Poney", "Cheval", "Calligraphie", "Cuisine", "Bouée tractée", "Baptême de plongée", "Kitesurf", "Quad, jet-ski"]),
-  ("endroits pour sauter et jouer", ["Twin Park", "Jump Zone", "Bourgo Arena", "Aqua Park Le Pirate"]),
   ("adresses où ils vont bien manger", ["Baba Slim Burger", "Good Times", "Chicky’s", "Pappagallo", "Essofra", "Fresco", "ZigZag", "Finesse", "Gaïa"]),
   ("hôtels avec des jeux ou un club", ["Club Med La Douce", "Iberostar Waves Mehari", "Djerba Aqua Resort", "Fiesta Beach", "Djerba Plaza"]),
   ("chasses au trésor prêtes à jouer", ["Une porte bleue", "Une porte à clous"])]),
