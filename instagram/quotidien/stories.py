@@ -32,7 +32,7 @@ def pharmacies(d, jour):
         + bloc("".join(map(rang, S)), f"left:72px;right:72px;top:580px;color:{Y.I}") + bloc(f'<span style="color:{Y.J}">Mis à jour tous les jours à 18 h, ici.</span><br>Appelle avant de te déplacer.<br>Urgence médicale : 190 (SAMU)', f"left:72px;top:{1494 if len(S) < 5 else 1544}px;color:{Y.I};font-size:38px;font-weight:600") + (Y.logo("right:72px;top:1536px", 98) if len(S) > 4 else Y.logo("right:72px;top:1460px", 130)), Y.N)
 def main(voulues=()):
     voulues = voulues or MIDI
-    j = datetime.now(Q.TUNIS).date(); out = ICI / "sortie" / f"{j}-stories"; out.mkdir(parents=True, exist_ok=True); code = 0
+    lu = datetime.now(Q.TUNIS); j = lu.date(); out = ICI / "sortie" / f"{j}-stories"; out.mkdir(parents=True, exist_ok=True); code = 0
     for n in voulues: (out / f"{n}.jpg").unlink(missing_ok=True)
     with tempfile.TemporaryDirectory() as t:
         for nom, lire, dessin in (("meteo", Q.meteo, lambda d, j: meteo(d, j, ailleurs=autres(j))), ("meteo-demain", lambda j: Q.meteo(j + timedelta(days=1)), lambda d, j: meteo(d, j + timedelta(days=1), "Demain", PHOTO2, autres(j + timedelta(days=1)))), ("meteo-semaine", Q.semaine, semaine), ("pharmacies", C.pharmacies, pharmacies)):
@@ -40,7 +40,7 @@ def main(voulues=()):
             try: Path(t, nom + ".html").write_text(dessin(lire(j), j), "utf-8")
             except Exception as x: code = 1; print("  sautée :", nom, "—", x)
         subprocess.run(["node", str(ICI / "rendu.js"), t, str(out)], check=True)
-    print("Stories :", *[str(f) for n in voulues if (f := out / f"{n}.jpg").exists()]); return code
+    sys.path.append(str(ICI.parent)); from publier import sceller; sceller([out / f"{n}.jpg" for n in voulues], lu); print("Stories :", *[str(f) for n in voulues if (f := out / f"{n}.jpg").exists()]); return code
 if __name__ == "__main__":
     if set(sys.argv[1:]) - {*MIDI, "pharmacies"}: sys.exit("nom inconnu : " + " ".join(sys.argv[1:]))
     sys.exit(main(sys.argv[1:]))

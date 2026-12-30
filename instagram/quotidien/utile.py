@@ -184,7 +184,7 @@ def main(voulues=()):
             try: Path(t, f"utile-{x}.html").write_text(R[x](n), "utf-8"); F += 1
             except Exception as k: print("  sautée :", x, "—", k)
         if F: subprocess.run(["node", str(ICI / "rendu.js"), t, str(out)], check=True)
-    print("Stories utiles :", *[str(f) for x in N if (f := out / f"utile-{x}.jpg").exists()] or ["aucune maintenant"]); return 0
+    sys.path.append(str(ICI.parent)); from publier import sceller; sceller([out / f"utile-{x}.jpg" for x in N], n); print("Stories utiles :", *[str(f) for x in N if (f := out / f"utile-{x}.jpg").exists()] or ["aucune maintenant"]); return 0
 if __name__ == "__main__":
     if set(sys.argv[1:]) - set(R): sys.exit("nom inconnu : " + " ".join(sys.argv[1:]))
     sys.exit(main(sys.argv[1:]))

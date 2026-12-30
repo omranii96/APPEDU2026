@@ -12,7 +12,7 @@ DEBUT = datetime(2026, 12, 26, tzinfo=timezone.utc)
 def score(l, c, e=0, p=0): return l + 3 * c + 4 * e + 5 * p   # commentaire, enregistrement, partage : le partage est ce qui fait connaitre le compte
 def mesures(mid, noms, **k):
     """{} si Instagram refuse ou n'a pas encore le chiffre : inconnu, jamais zero."""
-    try: return {d["name"]: v for d in call(f"{mid}/insights", metric=noms, **k)["data"] if (v := (d.get("values") or [{}])[0].get("value", (d.get("total_value") or {}).get("value"))) is not None}
+    try: return {d["name"]: v for d in call(f"{mid}/insights", metric=noms, **k)["data"] if (v := (d.get("values") or [{}])[0].get("value", (d.get("total_value") or {}).get("value"))) is not None and not (isinstance(v, (int, float)) and v < 0)}   # un -1 de Meta veut dire « pas de chiffre »
     except RuntimeError as x: print("chiffres illisibles", mid, str(x)[:120]); return {}
 STORIES = ICI / "stories.csv"
 def stories():

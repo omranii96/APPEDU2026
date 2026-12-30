@@ -31,5 +31,5 @@ with tempfile.TemporaryDirectory() as t:
             try: X.adhan(T(h), t, False); raise AssertionError(h)
             except P.Stop: pass
         (t / "confirmation.csv").write_text("evenement;jour;source\n"); assert X.adhan(T("2026-02-19T18:00"), t, True) == 0 and n(X.veille, "2026-02-18T20:00") == []   # sans le Mufti : rien
-    with mock.patch.object(P, "journal", lambda: {"ramadan-2027-02-07-ramadan-post": {}}), mock.patch.object(P, "contact", lambda l: l):
+    with mock.patch.object(P, "journal", lambda: {"ramadan-2027-02-07-ramadan-post": {}}):
         assert "0208P" not in [p["id"] for p in P.annee(T("2027-02-08T15:00"), t)]

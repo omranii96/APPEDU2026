@@ -40,6 +40,7 @@ def adhan(now, S, apply):
     if not reste: print("DÉJÀ PUBLIÉ ", d); return 0
     if not t - timedelta(minutes=AVANT) <= now < fin: raise P.Stop(f"l'adhan part à {t:%H:%M}, pas maintenant")
     controle(d, p); base = P.rapatrier([f"adhan-{k}.mp4" for k in (1, 2, 3)], "ramadan", "ramadan/films.sha256"); R.rendre({"calque": R.maghrib(T, p, d)}, S, png=True); F.jour(base, S / "calque.png", S)
+    if apply: P.arret()
     if not apply: print(f"SIMULATION  {t:%H:%M}", reste, [f"{(S / f'maghrib-{k}.mp4').stat().st_size / 1e6:.0f} Mo" for k in (1, 2, 3)]); return 0
     D = P.DIFF / f"ramadan-{d}"; D.mkdir(parents=True, exist_ok=True)
     try:
@@ -57,7 +58,7 @@ def enchainer(I, C, t, fin):
     while (s := (t - maintenant()).total_seconds()) > 0: time.sleep(min(s, 30))
     for i in I:
         if maintenant() >= fin: raise P.Stop("trop tard après le maghrib, on n'envoie pas la suite")
-        m = P.call(f"{P.ACCOUNT}/media_publish", post=True, creation_id=C[i])["id"]
+        with P.verrou(20): P.arret(); m = P.call(f"{P.ACCOUNT}/media_publish", post=True, creation_id=C[i])["id"]
         J = P.journal(); J[i] = dict(media=m, a=maintenant().isoformat(timespec="minutes")); P.JOURNAL.write_text(json.dumps(J, ensure_ascii=False, indent=1), "utf-8"); print("PUBLIÉ ", i)
     return 0
 def main():

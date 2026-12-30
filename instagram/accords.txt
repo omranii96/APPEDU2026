@@ -1,0 +1,1 @@
+# Une ligne par publication sensible : identifiant;preuve (annonce officielle datee, relecture d'un expert). Sans preuve, publier.py refuse 0208P, 0310C, 0517P, 0802P et guide-ECLIPSE.

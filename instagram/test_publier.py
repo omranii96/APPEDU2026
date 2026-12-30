@@ -115,7 +115,7 @@ class Guides(unittest.TestCase):
     def faire(s, now, **x):
         import json
         with tempfile.TemporaryDirectory() as t:
-            d = Path(t); (d / "images").mkdir(); (d / "pdf").mkdir(); (d / "pdf/A.pdf").write_bytes(b"%PDF-1.4"); (d / "pdf/F.pdf").write_bytes(b"faux"); [(d / "images" / n).write_bytes(b"x") for n in ("A-post-1.jpg", "A-post-2.jpg", "A-1.jpg")]
+            d = Path(t); (d / "images").mkdir(); (d / "pdf").mkdir(); (d / "pdf/A.pdf").write_bytes((P.ICI / "guides/pdf/Visit-Djerba-SORTIES.pdf").read_bytes()); (d / "pdf/F.pdf").write_bytes(b"%PDF-1.7 x %%EOF"); [(d / "images" / n).write_bytes(b"x") for n in ("A-post-1.jpg", "A-post-2.jpg", "A-1.jpg")]
             g = dict(mot="A", legende="Commente A et on t'envoie", alt="a", post=["A-post-1.jpg", "A-post-2.jpg"], pages=[], pdf="A.pdf", reponse="ok", date="2026-12-29", heure="19:00"); (d / "guides.json").write_text(json.dumps([{**g, **x}])); return [p["id"] for p in P.guides(T(now), d)]
     def test_heure(s): s.assertEqual(s.faire("2026-12-29T18:50"), ["guide-A"]); s.assertEqual(s.faire("2026-12-29T12:00"), []); s.assertEqual(s.faire("2026-12-30T00:10"), [])
     def test_incomplet(s):

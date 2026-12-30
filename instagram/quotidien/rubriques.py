@@ -167,7 +167,7 @@ def main(N):
                 for g, page in ({f"{f}-{k}": v for k, v in h.items()} if isinstance(h, dict) else {f: h}).items(): Path(t, g + ".html").write_text(page, "utf-8"); F.append(out / f"{g}.jpg")
             except Exception as k: print("  sautée :", x, "—", k)
         if F: subprocess.run(["node", str(ICI / "rendu.js"), t, str(out)], check=True)
-    print("Stories :", *(F or ["aucune maintenant"])); return 0
+    sys.path.append(str(ICI.parent)); from publier import sceller; sceller(F, n); print("Stories :", *(F or ["aucune maintenant"])); return 0
 if __name__ == "__main__":
     if not sys.argv[1:] or set(sys.argv[1:]) - set(R): sys.exit("rubriques : " + " ".join(R))
     sys.exit(main(sys.argv[1:]))
