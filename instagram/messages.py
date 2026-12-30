@@ -119,7 +119,7 @@ def veiller(minutes=115, pause=40):
 def montrer(L):
     print(f"{len(L)} message(s) à traiter")
     if L: print("TON : relis TON-MESSAGES.md avant d'ecrire (un pote djerbien, depuis son canape).")
-    if any(ROBOT.search(M[-1].get("message") or "") for M in L): print("ATTENTION : on demande peut-etre si c'est un robot. Dire vrai, simplement, et prevenir le proprietaire.")
+    if any(ROBOT.search(M[-1].get("message") or "") for M in L): print("ATTENTION : on demande peut-etre si c'est un robot. Ne pas repondre a cette personne : prevenir le proprietaire, c'est lui qui repond. Ne jamais nier.")
     for M in L:
         print(f"\n== {M[-1]['from'].get('username')}   ID_MESSAGE {M[-1]['id']}")
         for m in M[-8:]: print("  ", m["created_time"][:16], "nous" if m["from"].get("username") == "visitedjerba" else "eux ", "|", m.get("message") or "(sans texte)", "| pièce jointe" if m.get("attachments") else "", "| nous mentionne en story" if "mention" in (m.get("story") or {}) else "| répond à une story" if m.get("story") else "")
