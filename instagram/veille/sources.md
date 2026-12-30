@@ -27,7 +27,6 @@ Pour ces sites, seul le résumé du moteur de recherche est lisible. Les autoris
 | www.education.gouv.fr | vacances scolaires françaises |
 | www.service-public.gouv.fr | mineurs, papiers |
 | www.douane.gov.tn | argent, bagages |
-| www.lapresse.tn | Ramadan, fêtes, annonces officielles |
 | kapitalis.com, businessnews.com.tn, www.tuniscope.com | deuxième source tunisienne |
 | www.meteo.tn | alertes météo tunisiennes |
 | www.discovertunisia.com | office du tourisme |
@@ -77,3 +76,15 @@ Dates lues sur les pages de sortiradjerba.com, une seule source. Une annonce ne 
 | Flamingo | aucune | bar du Radisson Blu, orthographe confirmée par le propriétaire |
 
 À savoir (transmis par la discussion principale le 27 décembre 2026) : d'après le propriétaire, Cyclone n'existe plus, ne jamais le citer. Nouvelles adresses à suivre : Ferme de Lotos (Temlel), Valera Farm (Oued Zbib, Ajim), Dar Jilani, Dar Bibine. Réveillon du Grand Bowling : affiche de l'agenda, confirmé par le propriétaire le 27 décembre 2026.
+
+## Le radar éditorial (demande du propriétaire, 30 décembre 2026)
+
+Une fois par semaine, le lundi : Tunisie.co, Tunez Magazine, TunisiaMag et les chroniques de Webdo. Chaque jour : La Presse, page du mot-clé Djerba. Lire en français, en anglais et en arabe. Les adresses sont dans `sources-registre.csv`, les idées dans `radar.csv`.
+
+1. Garder ce qui touche Djerba : lieux, personnes, archives, culture d'aujourd'hui, transports, initiatives locales. Laisser politique et faits divers.
+2. Chercher d'abord le sujet dans notre stock : calendrier, guides et catalogue de photos. Un doublon enrichit l'existant.
+3. Noter de 0 à 4 : intérêt, partage, saison, utilité, preuve. Une reprise du même article ne compte pas comme deuxième source.
+4. Un fait n'est publié qu'avec une source officielle ou deux sources indépendantes. Deux chiffres différents : ne rien publier.
+5. Réécrire entièrement. Jamais leurs textes, leurs images ou leur style. Aucune source citée dans la publication, sauf un crédit photo imposé par une licence.
+6. Une bonne idée remplace une publication plus faible. Elle ne s'ajoute pas. Rien ne bouge au calendrier sans l'accord du propriétaire.
+7. Un témoignage est réel et publié avec l'accord de son auteur, jamais inventé.
