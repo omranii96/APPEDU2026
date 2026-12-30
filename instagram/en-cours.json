@@ -1,6 +1,6 @@
 {
  "fete-2026-12-30-reveillon-hasdrubal-prestige-story": {
-  "a": "2026-12-30T19:11:28+01:00",
+  "a": "2026-12-30T19:12:00+01:00",
   "sommes": [
    "714d0cfbb15acebb782f5ba99bc2a235a51baefc3337e1e022c8339f97368149"
   ],
@@ -8,7 +8,7 @@
   "preuve": null,
   "format": "Story",
   "legende": "",
-  "conteneur": null,
+  "conteneur": "18139189387839775",
   "qui": "925cae81fc644befb47ec61970fa8143"
  }
 }
