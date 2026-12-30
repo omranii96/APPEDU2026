@@ -13,7 +13,7 @@ C = {
   s=("« On fait quoi aujourd’hui ? »", "Il est 8 h. Tu n’as pas encore bu ton café."),
   u=("À quel âge, quoi ?", "k:djerba-explore-10@50,50", ["Le poney dès 4 ans", "Le cheval dès 6 ans", "Son prénom en arabe dès 7 ans", "Le kitesurf dès 12 ans"], "Des repères : demande toujours à l’équipe avant."),
   d=(["Une page par âge, du bébé à l’ado", "Deux chasses au trésor prêtes à jouer", "Où manger, où dormir, où aller s’il pleut", "Une semaine déjà organisée", "Un diplôme à leur prénom"], "k:poterie-de-guellala-16@50,50"), p=(2, 4, 15, 30),
-  l="32 pages pour tes prochaines vacances à Djerba avec tes enfants. Elles sont gratuites 😍\n\nDedans : 14 activités avec l’âge pour chacune, 9 adresses où ils vont bien manger, 5 hôtels et 2 chasses au trésor. Et quoi faire quand il pleut. Tout est rangé par âge, avec les cartes.\n\nTu veux le guide ? Commente FAMILLE\nC’est gratuit pour nos abonnés : suis @visitedjerba.",
+  l="32 pages pour tes prochaines vacances à Djerba avec tes enfants. Elles sont gratuites 😍\n\nDedans : 14 activités avec l’âge pour chacune, 3 endroits pour sauter et jouer, 9 adresses où ils vont bien manger, 5 hôtels et 2 chasses au trésor. Et quoi faire quand il pleut. Tout est rangé par âge, avec les cartes.\n\nTu veux le guide ? Commente FAMILLE\nC’est gratuit pour nos abonnés : suis @visitedjerba.",
   e="Écris FAMILLE ici, et le guide est pour toi 👇", t="#Djerba #DjerbaEnFamille #VacancesEnFamille #VoyageAvecEnfants #QueFaireADjerba"),
  "ACTIVITES": dict(n=26, c=("Tu ne sais pas", "Quoi faire à Djerba ?", "17 activités, avec la durée, l’âge et la saison", "k:cheval-et-caleche-15@50,60"),
   s=("« On verra sur place. »", "Et le dernier jour, tu découvres tout ce que tu as raté."),

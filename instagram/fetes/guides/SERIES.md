@@ -76,5 +76,5 @@ Légende : « Une journée, cinq endroits, zéro transat. Envoie ça à celui qu
 - Voitures sans permis, aquaparks ouverts à tous, anniversaires : aucune équipe confirmée.
 - Tout-terrain électrique : photos de l'agence, mais aucune fiche. Pas cité dans le guide.
 - Ferme de Lotos et Valera Farm : visite des familles à confirmer, photos à fournir.
-- Jump Zone : ouverture à confirmer.
+- Jump Zone : ouvert, confirmé par le propriétaire le 30/12/2026.
 - Âge pour le parachute et le paddle : à demander aux équipes.
