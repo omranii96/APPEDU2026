@@ -81,3 +81,4 @@ if __name__ == "__main__":
         t = texte(lire(TOUMANA)); T = toumana(t)
         if "events" not in t.lower(): print("ILLISIBLE", TOUMANA)
         for d, x in T: print("A VENIR " if str(d) in base and "Toumana" in base else "NOUVEAU ", d, "|", x[:110], "|", TOUMANA)
+    import comptes; comptes.radar()   # comptes Instagram des lieux, demande du proprietaire, 30/12/2026

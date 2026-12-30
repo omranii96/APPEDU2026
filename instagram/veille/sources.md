@@ -53,7 +53,13 @@ Visit Djerba doit devenir le réflexe pour savoir où sortir, quoi faire et ce q
 
 - `python3 veille/soirees.py 14` lit l'agenda, les recherches et les pages officielles des lieux, puis montre les nouveautés et les soirées complètes. Ajouter à `LIEUX` chaque nouvelle page officielle trouvée.
 - Chaque jour, compléter par des recherches web : hôtels, restaurants, bars, clubs, désert, presse, blogs, et ce que Google montre de Facebook, Instagram et TikTok.
-- Instagram ne peut pas être lu directement : la connexion Meta n'a pas le droit de consulter d'autres comptes (`instagram_manage_insights`). Ne pas contourner.
+- **Comptes Instagram des lieux (demande du propriétaire, 30 décembre 2026 : « systématique »).** L'accès officiel de Meta permet maintenant de lire les publications des comptes professionnels. `soirees.py` les lit donc chaque jour, avec `comptes.py` : Bach Hamba, El Fondouk, L'Agora, Grand Casino, Radisson Blu, Djerba Resort, Sunset Beach.
+  1. Ouvrir **toutes** les images des lignes NOUVEAU : beaucoup d'affiches n'ont aucun texte.
+  2. Une date, une heure ou un programme lu sur le compte du lieu est officiel : l'ajouter à `agenda.csv`, avec le lien de la publication. Vérifier l'année et le jour de la semaine. Aucun prix.
+  3. Ensuite seulement : `python3 veille/comptes.py vu`, puis enregistrer `comptes-lus.json`. ILLISIBLE ne veut pas dire « rien de nouveau ».
+  4. Leurs images servent à lire l'information. Jamais republiées sans leur accord.
+  5. Les stories des autres comptes ne sont pas lisibles par cet accès. Ne pas contourner.
+  6. Un compte de plus : une ligne dans `sources-registre.csv`, lien instagram.com et `lecture_automatique` à « oui ».
 - « Ce soir à Djerba » : une story par jour, un seul lieu, vers 16 h 10. Images : `python3 veille/reveillon/stories.py SORTIE liste.json`, dix-neuf décors, un différent chaque jour.
 - « Ce week-end à Djerba » : le jeudi, une image par sortie, jamais deux lieux sur la même.
 - Une heure ou un numéro n'est publié que s'il est sur l'affiche, dans le texte, ou recoupé ailleurs. Le champ « Heure de début » de l'agenda est souvent une valeur par défaut (vu : 23 h au Radisson, alors que l'affiche dit 19 h).
