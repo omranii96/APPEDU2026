@@ -247,7 +247,7 @@
 0215P | nature | Un pavot orange en fleur devant les palmiers, dans la campagne de Djerba.
 0217C | epices | Les étals d'épices, de fruits secs et de couleurs, au marché de Djerba : cumin, curcuma, piment et harissa.
 0219R | resto | Du poisson frais grillé sur la braise, au bord de la mer à Djerba.
-0221R | coucher | Le coucher du soleil à Djerba : un ponton, des chevaux au bord de l'eau, et deux amis assis face à la mer.
+0221R | coucher | Le coucher du soleil à Djerba : un ponton, des barques, des calèches, des chevaux au bord de l'eau et deux amis assis face à la mer.
 0222P | nature | Une fleur jaune de printemps, au milieu d'un champ entier à Djerba.
 0224C | soir | Une rue illuminée après le repas, une mosquée de Midoun la nuit et une ruelle au crépuscule : Djerba le soir.
 0226R | dromadaire | Un dromadaire blanc et l'ancien système pour tirer l'eau du puits, comme autrefois dans les jardins de Djerba.
@@ -255,7 +255,7 @@
 0301P | maison | Une tour blanche à la porte bleue, au musée de Guellala, sous le ciel de Djerba.
 0303C | fort | Le fort de Houmt Souk à Djerba, Borj Ghazi Mustapha : ses remparts, ses palmiers et la mer juste derrière.
 0305R | maison | L'architecture d'une maison de Djerba : une entrée voûtée, des arcades blanches et la cour au soleil.
-0307R | bateau | Djerba vue du ciel : des eaux turquoise, des bateaux, deux chevaux dans la mer et un voilier au large.
+0307R | bateau | Djerba vue du ciel : des eaux turquoise, un catamaran, des chevaux dans la mer, des dauphins et des plages de sable clair.
 0308P | maison | Un salon traditionnel à Djerba : murs blancs, arcades bleues, coussins, tapis et masques de terre cuite.
 0310C | aid | Une grande table de fête à Djerba : couscous, poisson grillé, salades et plats en céramique.
 0312R | coucher | Un coucher de soleil orange et violet au bord de la route, face à la mer à Djerba.

@@ -110,7 +110,7 @@ def lettre(L, x):
     if len(g) != 1 or q["medias"][0].split("@")[0] != x["medias"][0].split("@")[0]: raise SystemExit(f"{x['id']} : la reponse ne correspond pas au quiz")
     return g[0]
 def main(racine, sortie, jours=()):
-    M = Medias(racine); out = Path(sortie); out.mkdir(parents=True, exist_ok=True); L = [x for x in lire() if not jours or any(x["id"].startswith(j) for j in jours)]
+    M = Medias(racine); out = Path(sortie); out.mkdir(parents=True, exist_ok=True); L = [x for x in lire() if not jours or any(x["id"].startswith(j) for j in jours)]; L = [x for x in L if x["type"] != "court"]   # deja montes, rien a rendre
     with tempfile.TemporaryDirectory() as t:
         pages = Path(t, "p"); pages.mkdir()
         for x in L:

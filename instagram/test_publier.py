@@ -79,10 +79,12 @@ class T_(unittest.TestCase):
         """Propriétaire, 30/12/2026 : « les reels sont TROP courts »"""
         import subprocess, tempfile
         with tempfile.TemporaryDirectory() as d:
-            for t in (10, 25): subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"color=s=64x64:r=5:d={t}", f"{d}/{t}.mp4"], check=True)
-            with s.assertRaises(P.Stop): P.assez_long(dict(id="x", format="Reel", fichiers=[f"{d}/10.mp4"]))
-            P.assez_long(dict(id="x", format="Reel", fichiers=[f"{d}/25.mp4"])); P.assez_long(dict(id="x", format="Story", fichiers=[f"{d}/10.mp4"]))
+            for t in (28, 32): subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"color=s=64x64:r=5:d={t}", f"{d}/{t}.mp4"], check=True)
+            with s.assertRaises(P.Stop): P.assez_long(dict(id="x", format="Reel", fichiers=[f"{d}/28.mp4"]))
+            P.assez_long(dict(id="x", format="Reel", fichiers=[f"{d}/32.mp4"])); P.assez_long(dict(id="x", format="Story", fichiers=[f"{d}/28.mp4"]))
             with s.assertRaises(P.Stop): P.assez_long(dict(id="x", format="Reel", fichiers=[f"{d}/absent.mp4"]))
+    def test_contact(s):
+        a = P.contact("Bonjour.\n\n#djerba #tunisie"); s.assertEqual(a, "Bonjour.\n\n" + P.CONTACT + "\n\n#djerba #tunisie"); s.assertEqual(P.contact(a), a); s.assertTrue(P.contact("Bonjour.").endswith(P.CONTACT))
     def test_musique_obligatoire(s):
         """Propriétaire, 30/12/2026 : « pour tous les reels je veux systématiquement des chansons / musiques d'autres réels »"""
         import json
@@ -136,8 +138,9 @@ class Jeux(unittest.TestCase):
     def test_stock_complet(s):
         """Chaque ligne de jeux.txt a son fichier, et le stock va jusqu'a fin decembre 2027 sans etre quotidien."""
         import sys; sys.path.insert(0, str(P.ICI / "quotidien")); L = [l.split() for l in (P.ICI / "quotidien/jeux.txt").read_text("utf-8").splitlines() if l[:2] == "20"]
-        a = sorted(f"{d}-{int(h):02d}10" + (".mp4" if t == "vid" else ".jpg") for d, h, t, *_ in L); b = sorted(l.split()[1] for l in (P.ICI / "quotidien/jeux.sha256").read_text().splitlines()); s.assertEqual(a, b)
-        J = sorted({x[:10] for x in a if "2027-01-01" <= x < "2028"}); E = [(datetime.fromisoformat(y) - datetime.fromisoformat(x)).days for x, y in zip(J, J[1:])]; s.assertLessEqual(max(E), 8); s.assertLess(len(J), 100); s.assertGreaterEqual(J[-1], "2027-12-30")
+        a = sorted(f"{d}-{int(h):02d}10" + (".mp4" if t in ("vid", "court") else ".jpg") for d, h, t, *_ in L); b = sorted(l.split()[1] for l in (P.ICI / "quotidien/jeux.sha256").read_text().splitlines()); s.assertEqual(a, b)
+        C = {l[0] for l in L if l[2] == "court"}; J = sorted({x[:10] for x in a if "2027-01-01" <= x < "2028"} - C); E = [(datetime.fromisoformat(y) - datetime.fromisoformat(x)).days for x, y in zip(J, J[1:])]; s.assertLessEqual(max(E), 8); s.assertLess(len(J), 100); s.assertGreaterEqual(J[-1], "2027-12-30")
+        for c in C: s.assertFalse({str((datetime.fromisoformat(c) + timedelta(days=k)).date()) for k in (-1, 0, 1)} & set(J), c)   # une video courte ne colle jamais une story jeu
         R = {l[0] for l in L if l[2] == "sol"}; s.assertLessEqual(R, {l[0] for l in L if l[2] == "quiz"})
     def test_stock_vide(s):
         import contextlib, io

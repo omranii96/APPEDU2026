@@ -152,7 +152,7 @@ def annee(now, stock=None, retires=()):
         N = [f"{r['id']}.mp4"] if r["format"] == "Reel" else [f"{r['id']}-{i+1}." + ("mp4" if str(i + 1) in (r.get("videos") or "").split(",") else "jpg") for i in range(int(r["images"]))]
         s = Path(stock) if stock else rapatrier(N); F = [s / n for n in N]
         if abs_ := [f.name for f in F if not f.exists()]: raise Stop(f"{r['id']} : fichiers absents {abs_}")
-        L.append(dict(id=r["id"], format=r["format"], legende=r["legende"], fichiers=F, fin=t + limite, alt=(r.get("texte_alternatif") or "Djerba. " + r["mots_a_l_image"]).strip()[:900]))
+        L.append(dict(id=r["id"], format=r["format"], legende=contact(r["legende"]) if r["format"] == "Reel" else r["legende"], fichiers=F, fin=t + limite, alt=(r.get("texte_alternatif") or "Djerba. " + r["mots_a_l_image"]).strip()[:900]))
     return L
 def associer_ou_stop(mot, media=None):
     """Sans media : D1 repond et le guide existe. Avec : ecrit l'association et la relit."""
@@ -222,7 +222,12 @@ def musique(i):
     except RuntimeError as x: raise Stop(f"{i} : la musique « {r['titre']} » n'est plus proposée par Instagram, en choisir une autre (python3 musique.py) : {str(x)[:120]}")
     if not ok: raise Stop(f"{i} : musique « {r['titre']} » introuvable, en choisir une autre (python3 musique.py)")
     return json.dumps(dict(audio_id=r["audio_id"], audio_volume=100, video_volume=int(r["son_video"])))
-REEL_COURT = 20
+REEL_COURT = 30   # « les reels de moins de 30 secondes uniquement en story ! » (proprietaire, 30/12/2026)
+CONTACT = "📩 Envie de venir ? Contacte-nous en message privé."
+def contact(legende):
+    """« ajouter mention pour dire contactez nous » (proprietaire, 30/12/2026) : dans la legende de chaque Reel, juste avant les hashtags."""
+    if CONTACT in legende: return legende
+    corps, sep, tags = legende.rpartition("\n\n#"); return f"{corps}\n\n{CONTACT}{sep}{tags}" if sep else f"{legende}\n\n{CONTACT}"
 def assez_long(p):
     """« les reels sont TROP courts.. ça passe en story mais jamais en réel » (proprietaire, 30/12/2026) : v3/annee/longs.py monte les versions longues."""
     if p["format"] != "Reel": return

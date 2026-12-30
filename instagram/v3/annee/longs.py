@@ -6,7 +6,7 @@ import argparse, json, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 ICI = Path(__file__).resolve().parent; sys.path.insert(0, str(ICI.parent / "montage")); import montage as M
-COURT, LONG = 20, 35   # secondes
+COURT, LONG = 30, 180   # secondes : moins de 30, c est une story (propriétaire, 30/12/2026)
 def preparer(r):
     P, bornes, n = [], [0], 0
     for v, a, k, *o in r["plans"]:
