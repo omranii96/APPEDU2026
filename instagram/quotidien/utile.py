@@ -5,7 +5,7 @@ import csv, html, json, re, subprocess, sys, tempfile, urllib.parse
 from datetime import date, datetime, timedelta
 from pathlib import Path
 import collecte as C, sources as Q, style as Y
-import fonds as F
+import fonds as F, habit as H_
 from modeles import JOURS, MOIS, bloc, date_fr, e
 ICI = Path(__file__).resolve().parent; Absente = Q.Absente; PH = ICI / "photos-libres"; LIEUX = ICI.parents[2] / "media/prive/sources-2027/lieux"   # photos des lieux, depot prive
 PEREMPTION = dict(bac=timedelta(minutes=30), mer=timedelta(hours=24), euro=timedelta(days=5))   # age maximal de l'observation au moment du dessin
@@ -89,7 +89,7 @@ def agenda(a, b):
     """Les sorties sures de veille/agenda.csv, page du lieu ouverte. Ni complet, ni a confirmer."""
     R = []
     for r in csv.DictReader((ICI.parent / "veille/agenda.csv").open(encoding="utf-8")):
-        if r["statut"] != "sûr" or r["lecture"] != "page ouverte" or r["type"] not in ("soirée", "concert", "évènement", "spectacle", "cinéma", "sport", "fête"): continue
+        if r["statut"] != "sûr" or r["lecture"] not in ("page ouverte", "affiche envoyée par le propriétaire") or r["type"] not in ("soirée", "concert", "évènement", "spectacle", "cinéma", "sport", "fête"): continue
         try: d, f = date.fromisoformat(r["date_debut"]), date.fromisoformat(r["date_fin"] or r["date_debut"])
         except ValueError: continue
         if d <= b and f >= a and not (r["titre"].startswith("Réveillon") and a > d): R.append(dict(r, jour=max(d, a)))
@@ -100,10 +100,11 @@ FERMES = {0: "Djerba Explore et l’huilerie Fsili", 4: "Le fort et le musée de
 def ligne(g, sous, d, taille=52, haut=0): return f'<div style="display:flex;align-items:center;justify-content:space-between;gap:30px;border-top:2px solid {Y.I}38;padding:{haut or 24}px 0"><div style="min-width:0"><b style="display:block;font-weight:700;font-size:44px;line-height:1.14">{e(g)}</b>' + (f'<span style="display:block;font-size:35px;line-height:1.25;margin-top:5px">{e(sous)}</span>' if sous else "") + f'</div><b style="font-weight:700;font-size:{taille}px;color:{Y.J};white-space:nowrap;text-align:right">{e(d)}</b></div>'
 def carte(ph, petit, grand, lignes, pied="", pose=""):
     """Texte ancre en bas, vraie photo sur tout le reste : jamais de grand vide."""
-    f, cadre = ph; s2 = min(124, int(930 / (.66 * len(grand)))); haut = 262 + sum(212 if "font-size:72px" in l else 152 if "display:block;font-size:35px" in l else 116 for l in lignes) + (110 if pied else 0); p = 1920 - 312 - haut
-    return Y.page(F.plein(LIEUX / f[2:] if f.startswith("l:") else PH / f, p, cadre=cadre, bas=False) + Y.logo("right:68px;top:258px", 128)
+    f, cadre = ph; s2 = min(92, int(930 / (.90 * len(grand)))); haut = 262 + sum(212 if "font-size:72px" in l else 152 if "display:block;font-size:35px" in l else 116 for l in lignes) + (110 if pied else 0); p = 1920 - 312 - haut
+    g = LIEUX / f[2:] if f.startswith("l:") else PH / f   # la photo garde ses couleurs en haut ; sous le texte, la meme, floue et bleutee
+    return Y.page(H_.CSS + Y.photo(g, cadre) + f'<div class=a style="left:0;right:0;top:0;height:460px;background:linear-gradient({Y.N}B0,{Y.N}00)"></div><div class=a style="inset:0;-webkit-mask-image:linear-gradient(#0000 {p - 190}px,#000 {p + 30}px)"><div class=a style="inset:-50px;background:url(file://{g}) {cadre}/cover;filter:blur(18px) saturate(1.4)"></div><div class=a style="inset:0;background:{Y.N}B8"></div></div><style>.g,.t,b,span,p{{text-shadow:0 1px 8px #051F2F99}}</style>' + Y.logo("left:480px;top:240px", 120)
         + (f'<img class=a src="file://{MASCOTTE}/{pose}.png" style="right:30px;top:{p - 478}px;height:530px;-webkit-mask:linear-gradient(#000 74%,#0000 97%)">' if pose and p > 920 else "")
-        + f'<div class=a style="left:68px;right:68px;bottom:312px;color:{Y.I}"><div class=g style="font-size:72px;text-shadow:0 0 26px {Y.N}">{Y.virgule(e(petit), Y.R, 72)}</div><div class=k style="font-size:{s2}px;color:{Y.J};margin-top:4px;line-height:.95">{e(grand)}</div><div style="margin-top:34px;border-bottom:2px solid {Y.I}38">{"".join(lignes)}</div>'
+        + f'<div class=a style="left:68px;right:68px;bottom:312px;color:{Y.I}"><div class=g style="font-size:60px">{Y.virgule(e(petit), Y.R, 60)}</div><div class=t style="font-size:{s2}px;margin-top:14px">{e(grand)}</div><div style="margin-top:34px;border-bottom:2px solid {Y.I}38">{"".join(lignes)}</div>'
         + (f'<p style="margin:26px 0 0;font-size:35px;line-height:1.3;text-wrap:pretty">{e(pied)}</p>' if pied else "") + "</div>", Y.N)
 def r_bac(n):
     B = bac(n); vu = min(b["vu"] for b in B); FICHES["bac"] = FICHES["bac-soir"] = dict(observe=vu, fin=vu + PEREMPTION["bac"], source="https://api2.rntt.tn/bac")

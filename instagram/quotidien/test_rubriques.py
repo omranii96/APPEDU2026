@@ -11,12 +11,12 @@ class T(unittest.TestCase):
     def meteo(self, **x):
         d = dict(meteo=dict(ciel="soleil", max=17, moments=[], infos=[("Vent", "20 km/h, nord")]), ailleurs={"Tunis": ("pluie", 11), "Tozeur": ("soleil", 12), "Douz": ("soleil", 13)}, uv=(3, "Modéré", "Moderate"), mer=dict(etat="Agitée", vagues=1.5, avis=[])); d.update(x); return S.r_meteo(a(), d)
     def test_meteo(self):
-        h = self.meteo(); [self.assertIn(x, h) for x in (">17°<", ">Tunis<", ">11°<", ">Tozeur<", ">Douz<", "Agitée", "Moderate, 1.5 m", "20 km/h", "Modéré", "Sunset", "Weather today", "Mercredi 30 décembre · Wednesday, December 30")]
+        h = self.meteo(); [self.assertIn(x, h) for x in (">17°<", ">Tunis<", ">11°<", ">Tozeur<", ">Douz<", "Mer agitée", "Sea: moderate", "1,5 m", "20 km/h", "UV modéré", "Moderate", "Sunset", "Weather today", ">30</b>", ">Mercredi</b>", "décembre 2026", "Wednesday, December 30")]
         self.assertIn(str(S.F.du_jour("meteo", J)), h); d = dict(ciel="pluie", max=9, moments=[], infos=[("Vent", "20 km/h, nord")]); self.assertIn(str(S.F.du_jour("gris", J)), self.meteo(meteo=d))   # pas de ciel bleu un jour de pluie
     def test_meteo_donnee_absente(self):
         d = dict(meteo=dict(ciel="soleil", max=17, moments=[], infos=[("Vent", "20 km/h, nord")]), ailleurs={}); h = S.r_meteo(a(), d); self.assertNotIn("UV", re.sub("(?s)<style.*?</style>|src=.*?>|base64[^\"']*", "", h)); self.assertNotIn(">Mer<", h)
     def test_demain(self):
-        d = dict(meteo=dict(ciel="soleil", max=19, moments=[], infos=[("Vent", "10 km/h, sud")]), ailleurs={}); h = S.r_meteo(a(20), d, 1); self.assertIn("Jeudi 31 décembre · Thursday, December 31", h); self.assertIn("Tomorrow", h); self.assertNotIn("Weather today", h)
+        d = dict(meteo=dict(ciel="soleil", max=19, moments=[], infos=[("Vent", "10 km/h, sud")]), ailleurs={}); h = S.r_meteo(a(20), d, 1); [self.assertIn(x, h) for x in (">31</b>", ">Jeudi</b>", "décembre 2026", "Thursday, December 31")]; self.assertIn("Tomorrow", h); self.assertNotIn("Weather today", h)
         with patch.object(S, "d_meteo", return_value=d) as m: S.R["meteo-demain"](a(20)); self.assertEqual(m.call_args[0][1], date(2026, 12, 31))   # les donnees de demain, pas d'aujourd'hui
     def test_semaine(self):
         L = [(J + timedelta(days=k), "pluie" if k == 3 else "soleil", 14 + k) for k in range(7)]; h = S.r_semaine(a(9), L); [self.assertIn(f">{14 + k}°<", h) for k in range(7)]; self.assertEqual(h.count(">Some rain<"), 1); self.assertIn(">Saturday<", h)
@@ -47,10 +47,26 @@ class T(unittest.TestCase):
         with self.pharma("jour"): self.assertIn("Open today", S.r_garde(dim)); self.assertIn("75 000 000", S.r_garde(a(j=date(2027, 3, 20))))
         for g, n in (("jour", a()), ("nuit", dim)):
             with self.pharma(g), self.assertRaises(Q.Absente): S.r_garde(n)
+    def test_pharmacies_par_ville(self):
+        """Regroupees par ville, avec le nombre : aucune ne se perd."""
+        P = [dict(nom=f"Pharmacie Essai{i}", zone=z, adresse="Rue", tel=f"75 000 00{i}", garde="nuit") for i, z in enumerate(["Ajim", "Midoun", "Houmt Souk", "Midoun", "Midoun", "Erriadh", "Mellita", "El May"])]
+        with patch.object(S.C, "pharmacies", return_value=dict(liste=P)): h = S.R["pharmacies"](a(19))
+        for p in P: self.assertEqual((h.count(p["tel"]), h.count(p["nom"].split()[1])), (1, 1))
+        self.assertEqual(h.count(">Midoun</b>"), 1); self.assertRegex(h, r">Midoun</b><span[^>]*>3<"); self.assertRegex(h, r">Ajim</b><span[^>]*>1<"); self.assertLess(h.index("Midoun"), h.index("Ajim"))
+    def test_drapeaux(self):
+        """Un drapeau faux serait pire que pas de drapeau : ville inconnue, rien."""
+        for v, c in (("Paris Orly", "fr"), ("Tripoli", "ly"), ("Alger", "dz"), ("Genève", "ch"), ("Dakar / Conakry", "sn")): self.assertEqual(S.H_.pays(v).stem, c)
+        self.assertIsNone(S.H_.pays("Ville inconnue")); [self.assertTrue((S.H_.PAYS / f"{c}.svg").exists(), c) for c in S.H_.VILLES]
+    def test_reveillon(self):
+        """Les 18 soirees tiennent, chacune une fois."""
+        L = [r for r in U.agenda(date(2026, 12, 31), date(2026, 12, 31)) if r["titre"].startswith("Réveillon")]
+        with patch.object(U, "cinema", return_value=[]): h = S.r_cesoir(datetime(2026, 12, 31, 13, 28, tzinfo=S.Q.TUNIS))
+        self.assertGreaterEqual(len(L), 18)
+        for x in ("Djerba Resort", "Club Palm Azur", "The Moon Club"): self.assertEqual(h.count(f">{x}</b>"), 1)
     def test_ce_soir(self):
         cine = [dict(heure=h, titre="Film", lieu="L’Agora") for h in ("15:00", "18:00", "21:30")]; ag = [dict(jour=J, heure="20:00", titre="Concert", lieu="Houmt Souk"), dict(jour=J, heure="20:00", titre="Bivouac", lieu="Sabria"), dict(jour=J, heure="soir", titre="Dîner", lieu="Midoun")]
         with patch.object(U, "cinema", return_value=cine), patch.object(U, "agenda", return_value=ag):
-            h = S.r_cesoir(a(17, 28)); self.assertIn("18 h · 21 h 30", h); self.assertNotIn("15 h", h); self.assertIn("Concert", h); self.assertNotIn("Bivouac", h); self.assertIn(">Ce soir</b>", h)
+            h = S.r_cesoir(a(17, 28)); self.assertIn("18 h<br>21 h 30", h); self.assertNotIn("15 h", h); self.assertIn("Concert", h); self.assertNotIn("Bivouac", h); self.assertIn(">Ce soir</b>", h)
         with patch.object(U, "cinema", side_effect=Q.Absente("x")), patch.object(U, "agenda", return_value=[]), self.assertRaises(Q.Absente): S.r_cesoir(a(17))
     def test_week_end(self):
         jeu = date(2027, 1, 7); vu = []

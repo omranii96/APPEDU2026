@@ -77,12 +77,12 @@ def deja(d, j, dossier):
         if plat(str(t)) == plat(d["titre"]): raise Refus(f"deja passee le {j - timedelta(days=i)}")
 def dessin(d, photo=None):
     """Le modele « Info pratique » : le fait utile en jaune et en grand, le reste se tait. Sans photo sure du lieu, pas de photo."""
-    N, I, J = Y.N, Y.I, Y.J; a, _, b = d["titre"].partition(" / "); s2 = min(118, int(800 / (.70 * len(b.strip())))); F = d["fort"].strip().upper()
-    fiche = "".join(f'<div style="display:grid;grid-template-columns:170px 1fr;align-items:baseline;border-top:2px solid {I}38;padding:20px 0"><span style="font-size:36px;color:{J}">{k}</span><b style="font-size:44px;font-weight:700;line-height:1.15">{e(v)}</b></div>' for k, v in (("Quand", d["quand"]), ("Où", d["ou"])) if v.strip())
-    lig = "".join(f'<p style="margin:0 0 22px;font-size:46px;line-height:1.24;font-weight:600;text-wrap:pretty">{e(x)}</p>' for x in d["lignes"])
-    import fonds as F_; bas = F_.plein(photo[0], 60, cadre=photo[1], bas=False) if photo else F_.plein(F_.du_jour("meteo-semaine", date.today(), 1), 60, bas=False)   # jamais un aplat (proprietaire, 29/12/2026)
-    return Y.page(bas + Y.bloc(ETIQUETTE[d["type"]], f"left:66px;top:256px;color:{I};font-size:40px;font-weight:600") + Y.bloc(f'<div class=g style="font-size:92px;color:{I}">{Y.virgule(e(a.strip()), Y.R, 92)}</div><div class=k style="font-size:{s2}px;color:{J};margin-top:6px;line-height:1">{e(b.strip().upper())}</div>', "left:64px;top:322px;white-space:nowrap")
-        + Y.logo("right:64px;top:256px", 134) + Y.bloc(f'<span class=k style="font-size:{min(150, int(940 / (.70 * len(F))))}px;line-height:1;white-space:nowrap">{e(F)}</span>', f"left:0;right:0;top:590px;height:210px;background:{J};color:{N};padding:10px 64px 0;display:flex;align-items:center") + Y.bloc(lig + f'<div style="margin-top:34px">{fiche}</div>', f"left:64px;right:64px;top:850px;color:{I}"), N)
+    import fonds as F_, habit as H; N, I, J = Y.N, Y.I, Y.J; a, _, b = (x.strip() for x in d["titre"].partition(" / ")); F = d["fort"].strip().upper(); s2 = min(84, int(930 / (.90 * len(b)))); sf = min(104, int(880 / (.84 * len(F))))
+    f, cadre = photo or (F_.du_jour("meteo-semaine", date.today(), 1), "50% 50%")   # jamais un aplat (proprietaire, 29/12/2026)
+    fiche = "".join(f'<div class=f style="display:grid;grid-template-columns:170px 1fr;align-items:baseline;padding:19px 0"><span class=v style="font-size:28px;color:{J}">{k}</span><b style="font-size:40px;font-weight:700;line-height:1.15">{e(v)}</b></div>' for k, v in (("Quand", d["quand"]), ("Où", d["ou"])) if v.strip())
+    lig = "".join(f'<p style="margin:0 0 20px;font-size:41px;line-height:1.3;text-wrap:pretty">{e(x)}</p>' for x in d["lignes"])
+    return Y.page(H.decor(f, 1300, cadre) + H.CSS + Y.logo("left:488px;top:236px", 104) + Y.bloc(f'<span class=p style="display:inline-block;padding:7px 26px 9px;font-size:30px">{ETIQUETTE[d["type"]]}</span><div class=g style="font-size:66px;margin-top:26px;white-space:nowrap">{Y.virgule(e(a), Y.R, 66)}</div><div class=t style="font-size:{s2}px;margin-top:12px">{e(b.upper())}</div>', f"left:0;right:0;top:392px;text-align:center;color:{I}")
+        + Y.bloc(f'<div style="border-left:3px solid {J};padding:2px 0 4px 32px;margin-bottom:38px"><b class=v style="font-size:{sf}px;letter-spacing:.02em;white-space:nowrap">{e(F)}</b></div>{lig}<div style="margin-top:34px">{fiche}</div>', f"left:64px;right:64px;top:690px;color:{I}"), N)
 def main(j, sortie=ICI / "sortie"):
     f = sortie / f"{j}-actu.json"; image = sortie / f"{j}-stories" / "actu.jpg"; image.unlink(missing_ok=True)   # une image d'avant ne doit jamais survivre a un refus
     try:
