@@ -98,12 +98,11 @@ MARCHES = {0: ("Houmt Souk", "toute la matinée"), 3: ("Houmt Souk", "toute la m
 FERMES = {0: "Djerba Explore et l’huilerie Fsili", 4: "Le fort et le musée de Houmt Souk", 5: "La Ghriba"}
 # --- dessin ----------------------------------------------------------------------------------------------------
 def ligne(g, sous, d, taille=52, haut=0): return f'<div style="display:flex;align-items:center;justify-content:space-between;gap:30px;border-top:2px solid {Y.I}38;padding:{haut or 24}px 0"><div style="min-width:0"><b style="display:block;font-weight:700;font-size:44px;line-height:1.14">{e(g)}</b>' + (f'<span style="display:block;font-size:35px;line-height:1.25;margin-top:5px">{e(sous)}</span>' if sous else "") + f'</div><b style="font-weight:700;font-size:{taille}px;color:{Y.J};white-space:nowrap;text-align:right">{e(d)}</b></div>'
-def carte(ph, petit, grand, lignes, pied="", pose=""):
+def carte(ph, petit, grand, lignes, pied=""):
     """Texte ancre en bas, vraie photo sur tout le reste : jamais de grand vide."""
     f, cadre = ph; s2 = min(92, int(930 / (.90 * len(grand)))); haut = 262 + sum(212 if "font-size:72px" in l else 152 if "display:block;font-size:35px" in l else 116 for l in lignes) + (110 if pied else 0); p = 1920 - 312 - haut
     g = LIEUX / f[2:] if f.startswith("l:") else PH / f   # la photo garde ses couleurs en haut ; sous le texte, la meme, floue et bleutee
     return Y.page(H_.CSS + Y.photo(g, cadre) + f'<div class=a style="left:0;right:0;top:0;height:460px;background:linear-gradient({Y.N}B0,{Y.N}00)"></div><div class=a style="inset:0;-webkit-mask-image:linear-gradient(#0000 {p - 190}px,#000 {p + 30}px)"><div class=a style="inset:-50px;background:url(file://{g}) {cadre}/cover;filter:blur(18px) saturate(1.4)"></div><div class=a style="inset:0;background:{Y.N}B8"></div></div><style>.g,.t,b,span,p{{text-shadow:0 1px 8px #051F2F99}}</style>' + Y.logo("left:480px;top:240px", 120)
-        + (f'<img class=a src="file://{MASCOTTE}/{pose}.png" style="right:30px;top:{p - 478}px;height:530px;-webkit-mask:linear-gradient(#000 74%,#0000 97%)">' if pose and p > 920 else "")
         + f'<div class=a style="left:68px;right:68px;bottom:312px;color:{Y.I}"><div class=g style="font-size:60px">{Y.virgule(e(petit), Y.R, 60)}</div><div class=t style="font-size:{s2}px;margin-top:14px">{e(grand)}</div><div style="margin-top:34px;border-bottom:2px solid {Y.I}38">{"".join(lignes)}</div>'
         + (f'<p style="margin:26px 0 0;font-size:35px;line-height:1.3;text-wrap:pretty">{e(pied)}</p>' if pied else "") + "</div>", Y.N)
 def r_bac(n):
@@ -158,7 +157,7 @@ def r_idees(n):
     try: c = Q.meteo(j)["ciel"] in ("pluie", "orage")
     except Exception: c = False
     L = T["abri" if c else k]; f = L[j.toordinal() // 14 % len(L)]
-    return carte((str(F.du_jour("garde" if c else "meteo" if k == "enfants" else "meteo-semaine", j, 2)), "50% 50%"), f["petit"], f["grand"], [ligne(a, b, d, 40) for a, b, d in f["lignes"] if not (d.startswith("Sauf ") and JOURS[j.weekday()] in d)], f.get("pied", ""), "enfants" if k == "enfants" and not c else "")
+    return carte((str(F.du_jour("garde" if c else "meteo" if k == "enfants" else "meteo-semaine", j, 2)), "50% 50%"), f["petit"], f["grand"], [ligne(a, b, d, 40) for a, b, d in f["lignes"] if not (d.startswith("Sauf ") and JOURS[j.weekday()] in d)], f.get("pied", ""))
 def r_question(n):
     """Un jeudi sur deux : une vraie question de voyageur, la reponse vient de nos guides verifies. « fin » : date apres laquelle un prix ne sort plus."""
     j = n.date(); L = json.loads((ICI / "donnees/idees.json").read_text("utf-8"))["questions"]; f = L[j.toordinal() // 14 % len(L)]
@@ -171,7 +170,7 @@ def r_pepite(n):
     if str(j) > f.get("fin", "9999"): raise Absente("horaires ou prix trop anciens, à revérifier")
     if not (LIEUX / f["photo"][2:]).exists(): raise Absente("photo du dépôt privé absente")
     return carte((f["photo"], f["cadre"]), f["petit"], f["grand"], [ligne(a, b, d, 40) for a, b, d in f["lignes"]], f["pied"])
-MASCOTTE = ICI.parent / "charte-v2/mascotte"; DRAPEAUX = ICI.parent / "charte-v2/drapeaux"
+DRAPEAUX = ICI.parent / "charte-v2/drapeaux"
 R = {"pepite": r_pepite, "question": r_question, "bac": r_bac, "bac-soir": r_bac_soir, "aujourdhui": r_aujourdhui, "alerte": r_alerte, "vols": r_vols, "cesoir": r_cesoir, "semaine": r_semaine, "idees": r_idees}
 JOUR = {"semaine": (0,), "idees": (5,), "question": (3,), "pepite": (3,)}   # proprietaire, 29/12/2026 : « pas tous les jours ». Lundi, jeudi, samedi (lundi = 0)
 def prevues(n):

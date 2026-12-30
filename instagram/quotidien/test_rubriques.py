@@ -7,6 +7,11 @@ J = date(2026, 12, 30)
 def a(h=8, m=0, j=J): return datetime(j.year, j.month, j.day, h, m, tzinfo=Q.TUNIS)
 def v(n, h0=9, st=""): return [dict(heure=f"{h0 + i // 6:02}:{i % 6 * 10:02}", ville=f"V{i}Z", compagnie="c", vol=f"TU{i}", statut=st) for i in range(n)]
 def oaca(n, apt="TUNIS", k=0, **x): return [dict(commentaire="", aeroport=apt, direction="LYON", heure=f"{i // 5:02}:{i % 5 * 10:02}", compagnie="TUNISAIR", numVol=f"TU{i + k}") | x for i in range(n)]
+class SansMascotte(unittest.TestCase):
+    def test_nulle_part(s):
+        """Proprietaire, 30/12/2026 : « retire la mascotte de partout j'aime pas ! »"""
+        from pathlib import Path
+        R = Path(__file__).resolve().parents[1]; s.assertEqual([str(f) for f in R.rglob("*.py") if "node_modules" not in f.parts and not f.name.startswith(("test_", "decouper", "vivant")) and re.search(r"(?i)[\"/]mascotte|mascotte\(", f.read_text("utf-8"))], [])
 class T(unittest.TestCase):
     def meteo(self, **x):
         d = dict(meteo=dict(ciel="soleil", max=17, moments=[], infos=[("Vent", "20 km/h, nord")]), ailleurs={"Tunis": ("pluie", 11), "Tozeur": ("soleil", 12), "Douz": ("soleil", 13)}, uv=(3, "Modéré", "Moderate"), mer=dict(etat="Agitée", vagues=1.5, avis=[])); d.update(x); return S.r_meteo(a(), d)
@@ -93,8 +98,8 @@ class Devises(unittest.TestCase):
     T = [dict(code=c, drapeau="eu", nom="Euro", en="Euro", unite=u, achat=3.265, vente=3.357, jour=S.date(2026, 12, 29), banques=9) for c, u in (("EUR", 1), ("JPY", 1000))]
     def test_devises(s):
         n = S.datetime(2026, 12, 29, 9, 0, tzinfo=S.Q.TUNIS); h = S.r_devises(n, s.T, ("hausse", S.date(2026, 12, 28)))
-        for x in ("Achat", "Vente", "3,265", "3,357", "1 000 JPY", "hausse.png", "depuis lundi", "since Monday"): s.assertIn(x, h)
-        h = S.r_devises(n, s.T, None); s.assertIn("echange.png", h); s.assertNotIn("depuis", h); s.assertNotIn("dinartunisien", h)
+        for x in ("Achat", "Vente", "3,265", "3,357", "1 000 JPY", "depuis lundi", "since Monday"): s.assertIn(x, h)
+        h = S.r_devises(n, s.T, None); s.assertNotIn("depuis", h); s.assertNotIn("dinartunisien", h)
         s.assertIn("1 632 dinars", S.r_euros(n, s.T))
 class UneStoryParSujet(unittest.TestCase):
     def test_tunis(s):

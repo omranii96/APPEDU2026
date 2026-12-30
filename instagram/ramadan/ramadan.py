@@ -14,21 +14,20 @@ COURT = {2: "fév.", 3: "mars"}
 EN = "January February March April May June July August September October November December".split()
 def date_en(d): return f"{d.day} {EN[d.month-1]}"
 HAUT = {28: 420, 40: 420}   # photo remontee d'autant de pixels : le minaret reste au-dessus du texte
-FONDU = "-webkit-mask-image:linear-gradient(#000 78%,transparent)"   # le buste de la mascotte se fond au lieu d'etre coupe net
 def fond(M, n, pos, haut=46, h=1920):
     return Y.photo(Path(M) / f"mosquees-{n:02d}.jpg", pos, f"left:0;right:0;top:-{HAUT.get(n, 0) * h // 1920}px;bottom:0") + f'<div class=a style="inset:0;background:linear-gradient({Y.N}00 {haut-14}%,{Y.N}A8 {haut+6}%,{Y.N}D4 {haut+20}%,{Y.N}D4 82%,{Y.N}90),radial-gradient(ellipse 560px 460px at 100% 12%,{Y.N}90,{Y.N}00)"></div>'
 def tampon(ex): return bloc("EXEMPLE", f"left:72px;top:196px;background:{Y.R};color:{Y.N};font-size:34px;font-weight:800;padding:8px 20px") if ex else ""
 def t(s, x, y, z, c=Y.I, p=500, cl="", plus=""): return bloc(s, f"left:{x}px;top:{y}px;font-size:{z}px;color:{c};" + ("" if cl else f"font-weight:{p};line-height:1.15;") + plus, cl)
 def arabe(s, x, y, z, c=Y.R): return bloc(f'<span lang=ar dir=rtl>{s}</span>', f"left:{x}px;top:{y}px;font-size:{z}px;line-height:1.3;color:{c};letter-spacing:0", "g")
-VOEUX = {"ramadan": ("رمضان مبارك", "Ramadan mabrouk", "Premier jour", "Ramadan starts tomorrow", 40, "46% 50%", "merci"), "aid": ("عيدكم مبروك", "Aïd mabrouk", "Aïd el-Fitr", "Eid al-Fitr is tomorrow", 11, "58% 50%", "joie")}
+VOEUX = {"ramadan": ("رمضان مبارك", "Ramadan mabrouk", "Premier jour", "Ramadan starts tomorrow", 40, "46% 50%"), "aid": ("عيدكم مبروك", "Aïd mabrouk", "Aïd el-Fitr", "Eid al-Fitr is tomorrow", 11, "58% 50%")}
 # une formule par soir : arabe, francais ou tunisien, anglais
 FORMULES = [("صحة فطوركم", "Saha ftourkom", "Enjoy your iftar"), ("شهية طيبة", "Chahya tayba", "Enjoy your meal"), ("صحة شريبتكم", "Saha chribetkom", "Time to break the fast"), ("رمضان كريم", "Bon appétit", "Ramadan Kareem"), ("بالشفاء والهناء", "Bechfe wel hne", "Enjoy your iftar"), ("شهية طيبة", "Bon ftour à tous", "Enjoy it with your loved ones"), ("تقبل الله", "Bon appétit, Djerba", "Time to break the fast")]
 def annonce(M, jour, ex=False, h=1920, quoi="ramadan"):
     """La veille a 20 h, une fois la date officielle : on annonce et on souhaite."""
-    ar, titre, fr, en, n, pos, pose = VOEUX[quoi]; b = 1010 if h == 1920 else 640
+    ar, titre, fr, en, n, pos = VOEUX[quoi]; b = 1010 if h == 1920 else 640
     return Y.page(fond(M, n, pos, 44 if h == 1920 else 36, h) + arabe(ar, 72, b - 20, 96) + t(titre, 68, b + 124, 116, cl="g") + t("C’est demain", 68, b + 266, 92, Y.J, cl="k")
         + t(f"{fr} : {e(date_fr(jour))}", 72, b + 386, 44, p=700) + t(f"{en}, {date_en(jour)}", 72, b + 446, 38)
-        + Y.logo("right:68px;top:" + ("258px" if h == 1920 else "64px"), 128) + Y.mascotte(pose, f"right:40px;top:{b+250}px;height:370px;{FONDU}") + (tampon(ex) if h == 1920 else tampon(ex).replace("196px", "64px")), Y.N, h)
+        + Y.logo("right:68px;top:" + ("258px" if h == 1920 else "64px"), 128) + (tampon(ex) if h == 1920 else tampon(ex).replace("196px", "64px")), Y.N, h)
 def ailleurs(T, d, n, y, z=40): return bloc("".join(f'<span style="margin-right:34px">{v} <b style="font-weight:800">{T[v][d][n]}</b></span>' for v in H.AFFICHEES[1:]), f"left:72px;top:{y}px;font-size:{z}px;color:{Y.I};white-space:nowrap")
 def midi(M, T, p, d, ex=False):
     """12 h : l'iftar de ce soir et l'imsak de demain, celui d'aujourd'hui est deja passe. Le 29e jour, demain n'est pas encore connu : pas d'imsak."""
@@ -36,7 +35,7 @@ def midi(M, T, p, d, ex=False):
     c = fond(M, n, pos, 40) + t(f"Ramadan, jour {k+1}", 68, 800, 100, cl="g") + t(f"{e(date_fr(d)).capitalize()}, Houmt Souk", 72, 918, 42)
     c += t("Iftar ce soir", 72, 1006, 50, p=700) + t("Iftar tonight", 72, 1064, 36) + t(X[d][1], 62, 1118, 212, Y.J, cl="k") + ailleurs(T, d, 1, 1330)
     if k < 28 and m in X: c += bloc("", f"left:72px;width:530px;top:1406px;border-top:2px solid {Y.I}50") + t("Imsak demain", 72, 1428, 44, p=700) + t("Imsak tomorrow", 72, 1480, 34) + t(X[m][0], 386, 1432, 92, Y.I, cl="k") + ailleurs(T, m, 0, 1548)
-    return Y.page(c + Y.logo("right:68px;top:258px", 128) + Y.mascotte("repas", f"right:36px;top:1036px;height:470px;{FONDU}") + tampon(ex), Y.N)
+    return Y.page(c + Y.logo("right:68px;top:258px", 128) + tampon(ex), Y.N)
 def mois(M, T, p, ville="Houmt Souk", ex=False):
     """Tout le mois d'une localite sur une story, a garder en capture."""
     L = [(k + 1, d, *T[ville][d]) for k in range(30) if (d := p + timedelta(days=k)) in T[ville]]; n, pos = {"Houmt Souk": (27, "40% 0%"), "Midoun": (19, "50% 0%"), "Ajim": (28, "45% 0%")}[ville]; G = "display:grid;grid-template-columns:62px 142px 1fr 1fr;"
@@ -46,7 +45,7 @@ def mois(M, T, p, ville="Houmt Souk", ex=False):
     return Y.page(Y.photo(Path(M) / f"mosquees-{n:02d}.jpg", pos, "inset:0") + f'<div class=a style="inset:0;background:linear-gradient({Y.N}30,{Y.N}90 16%,{Y.N}DC 32%,{Y.N}DC 85%,{Y.N}B0)"></div>'
         + t("Tout le Ramadan", 68, 330, 100, cl="g") + t(f"à {ville}", 68, 446, 112, Y.J, cl="k") + col(L[:15], 64) + col(L[15:], 564) + t("Le jour 30 dépend de l’annonce de l’Aïd", 72, 1574, 32) + Y.logo("right:68px;top:258px", 128) + tampon(ex), Y.N)
 def maghrib(T, p, d, ex=False):
-    """Calque transparent pose sur le film de l'adhan. Pas de mascotte : c'est l'appel a la priere."""
+    """Calque transparent pose sur le film de l'adhan."""
     ar, fr, en = FORMULES[(d - p).days % len(FORMULES)]
     return Y.page(f'<div class=a style="inset:0;background:linear-gradient({Y.N}70,{Y.N}00 22%,{Y.N}00 38%,{Y.N}B0 52%,{Y.N}D0 66%,{Y.N}E0),radial-gradient(ellipse 560px 460px at 100% 17%,{Y.N}A0,{Y.N}00)"></div>' + arabe(ar, 72, 950, 92) + t(fr, 68, 1084, 108, cl="g") + t(en, 72, 1212, 40) + t(T["Houmt Souk"][d][1], 60, 1282, 220, Y.J, cl="k")
         + t("Maghrib à Houmt Souk", 72, 1502, 44, p=700) + ailleurs(T, d, 1, 1562) + Y.logo("right:68px;top:258px", 128) + tampon(ex), "transparent")
