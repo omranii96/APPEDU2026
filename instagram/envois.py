@@ -44,7 +44,7 @@ def choix(L, i, sauf=""): L = [t for t in L if t != sauf]; return L[zlib.crc32(s
 def phrase(g, i=""): return f"{g['phrase']} {choix(TEXTES['emojis'], i)}" if g.get("phrase") else g["reponse"]
 def parmi(m, g, *familles): t = (m or {}).get("message") or ""; return any(t == x.format(mot=g["mot"]) for L in familles for x in L)
 def avec(texte, lien): return f"{texte}\n\n{TON_PDF}{lien}"
-EN = {"TON_PDF": "Your PDF: ", "FAIT_BOUTON": "Done ✅", "PERIME": "This programme is over, its dates have passed. Here is Djerba in 24 answers instead: taxis, beaches, budget, weather, papers. For what is on right now, see our stories."}
+EN = {"TON_PDF": "Your PDF: ", "FAIT_BOUTON": "Done ✅", "PERIME": "This programme is over, its dates have passed. Here is Djerba in 24 answers instead: taxis, beaches, budget, weather, papers. For what is on right now, see my stories."}
 LANGUE = {"english", "anglais"}
 def textes(g): return TEXTES["en"] if g.get("langue") == "en" else TEXTES
 def en_anglais(g, G):
@@ -62,7 +62,7 @@ def guides_anglais(G):
         vus.add(k); fr.add(g["fr"]); R.append({**g, "cle": k, "langue": "en", "pdf": "en/" + p})
     if any(g.get("fin") for g in R) and "FAQ" not in fr: raise ValueError("un guide anglais daté demande aussi la version anglaise de FAQ, envoyée à la place une fois les dates passées")
     return R
-PERIME = "Ce programme est terminé, les dates sont passées. À la place, voici Djerba en 24 réponses : taxi, plage, budget, météo, papiers. Et pour les sorties du moment, regarde nos stories."
+PERIME = "Ce programme est terminé, les dates sont passées. À la place, voici Djerba en 24 réponses : taxi, plage, budget, météo, papiers. Et pour les sorties du moment, regarde mes stories."
 def guides(f=None):
     L = json.loads(Path(f or GUIDES).read_text("utf-8")); G = {}
     for g in L:
@@ -169,7 +169,7 @@ def inviter(dest, texte, g):
     except Refuse as x: print("Bouton refusé, on envoie le texte seul :", g["mot"], x); return message(dest, text=t)
 def invitation(m, G):
     """Le guide propose par une de nos invitations, sinon None."""
-    t = m.get("message") or ""; x = re.search(r"(?:[éÉ]cris-nous|[mM]essage us) ([^\s,]+)", t)
+    t = m.get("message") or ""; x = re.search(r"(?:[éÉ]cris-(?:nous|moi)|[mM]essage (?:us|me)) ([^\s,]+)", t)
     return G.get("".join(mots(x[1]))) if x and "@visitedjerba" in t else None
 def donner_pdf(qui, g):
     """Le PDF en piece jointe, toujours depuis le depot (un lien Drive /view n'est pas un fichier) ; s'il manque ou si Instagram le refuse nettement, son lien, une seule fois."""

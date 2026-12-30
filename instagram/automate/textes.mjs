@@ -11,12 +11,12 @@ export default {
   "C’est envoyé, bonne lecture 📖",
   "Va jeter un œil à tes messages 👀",
   "Tout est dans tes messages 🧡",
-  "On vient de te l’envoyer ✨",
+  "Je viens de te l’envoyer ✨",
   "Bien envoyé 👍",
   "Le guide est dans tes messages 🗺️",
   "C’est fait, regarde en privé 😊",
   "Et voilà, dans ta messagerie 🌺",
-  "Envoyé, tu nous diras ce que tu en penses 💬",
+  "Envoyé, tu me diras ce que tu en penses 💬",
   "Tu as un message 💛",
   "Il t’attend en privé 🐚",
   "C’est tout bon, regarde tes messages 🙏",
@@ -30,47 +30,47 @@ export default {
   "Voilà pour toi, en message privé 🤗",
   "Bonne lecture, c’est dans tes messages ☕",
   "Envoyé ! Garde-le pour le voyage 🧳",
-  "On te l’a glissé en privé 😌"
+  "Je te l’ai glissé en privé 😌"
  ],
  "ecrit": [
-  "On t’a écrit en privé 😊",
-  "Regarde tes messages, on t’a répondu 💬",
+  "Je t’ai écrit en privé 😊",
+  "Regarde tes messages, je t’ai répondu 💬",
   "Un petit message t’attend 📩",
-  "On t’a laissé un mot en privé 🌴",
-  "Va voir tes messages, on te dit tout 😉",
+  "Je t’ai laissé un mot en privé 🌴",
+  "Va voir tes messages, je te dis tout 😉",
   "Réponse en privé 💛",
-  "On t’a répondu dans tes messages 🌊",
+  "Je t’ai répondu dans tes messages 🌊",
   "Passe voir tes messages ☀️",
   "Coucou, regarde en privé 👀",
-  "On t’attend dans tes messages 🧡",
+  "Je t’attends dans tes messages 🧡",
   "Petit mot pour toi en privé 🐚",
   "Jette un œil à tes messages 🙌",
-  "Tu as un message de notre part 💌",
+  "Tu as un message de ma part 💌",
   "La suite est en privé ✨",
-  "On se retrouve en message 🤗",
-  "On te dit tout en privé 🌺",
+  "Je te retrouve en message 🤗",
+  "Je te dis tout en privé 🌺",
   "Viens voir en message 💙",
   "Regarde ta messagerie 📬",
-  "On continue en privé 🌞",
+  "Je continue en privé 🌞",
   "C’est par ici, dans tes messages 👉",
   "Un mot pour toi en privé 🌸",
-  "On t’explique en message 🙂",
+  "Je t’explique en message 🙂",
   "Ouvre tes messages 🐬",
-  "On t’a fait signe en privé 👋"
+  "Je t’ai fait signe en privé 👋"
  ],
  "rate": [
-  "Écris-nous {mot} en message, on te l’envoie 😊",
-  "Envoie-nous {mot} en privé 🌴",
+  "Écris-moi {mot} en message, je te l’envoie 😊",
+  "Envoie-moi {mot} en privé 🌴",
   "Passe en message avec le mot {mot} 📩",
-  "On t’attend en privé, écris {mot} ☀️",
+  "Je t’attends en privé, écris {mot} ☀️",
   "Un petit {mot} en message et c’est à toi 💛",
   "Viens en privé, écris juste {mot} 😉"
  ],
  "inviter": [
-  "Ton guide {mot} est prêt 😊 Abonne-toi à @visitedjerba, puis touche le bouton ou écris-nous {mot}",
-  "Il est gratuit pour nos abonnés 🌴 Suis @visitedjerba, puis touche le bouton ou écris-nous {mot}",
-  "Une seule chose : suis @visitedjerba 😉 Ensuite, touche le bouton ou écris-nous {mot}",
-  "Tu nous suis déjà ? Parfait 🙌 Sinon, abonne-toi à @visitedjerba, puis touche le bouton ou écris-nous {mot}"
+  "Ton guide {mot} est prêt 😊 Abonne-toi à @visitedjerba, puis touche le bouton ou écris-moi {mot}",
+  "Il est gratuit pour mes abonnés 🌴 Suis @visitedjerba, puis touche le bouton ou écris-moi {mot}",
+  "Une seule chose : suis @visitedjerba 😉 Ensuite, touche le bouton ou écris-moi {mot}",
+  "Tu me suis déjà ? Parfait 🙌 Sinon, abonne-toi à @visitedjerba, puis touche le bouton ou écris-moi {mot}"
  ],
  "confirmer": [
   "Tu veux le guide {mot} ? 😊 Il est gratuit pour ceux qui suivent @visitedjerba, écris-nous {mot}",
@@ -84,7 +84,7 @@ export default {
   "Ce guide est pour ceux qui suivent @visitedjerba, on regarde ça et on revient vers toi 😊",
   "On vérifie que tu suis bien @visitedjerba et on te répond ici 🌴"
  ],
- "perime": "Ces dates sont passées, alors voici nos réponses utiles pour Djerba",
+ "perime": "Ces dates sont passées, alors voici mes réponses utiles pour Djerba",
  "emojis": [
   "😊",
   "🌴",
@@ -100,44 +100,44 @@ export default {
  "en": {
   "ecrit": [
    "Check your DMs 😊",
-   "We just messaged you 💬",
+   "I just messaged you 💬",
    "A little message is waiting for you 📩",
    "Have a look at your messages 🌴",
    "It’s in your DMs 😉",
-   "We wrote to you in private 💛",
+   "I wrote to you in private 💛",
    "Your messages, right now 🌊",
    "Take a peek at your DMs ☀️",
    "Hey, look in your messages 👀",
    "See you in the DMs 🧡",
    "A note for you in private 🐚",
-   "You’ve got a message from us 💌",
+   "You’ve got a message from me 💌",
    "The rest is in your DMs ✨",
    "Let’s chat in private 🤗",
    "Go check your messages 🌺",
    "Your inbox is calling 📬",
-   "We sent you a note 💙",
+   "I sent you a note 💙",
    "Over to your DMs 👉",
    "Private message for you 🌸",
    "Open your messages 🐬",
-   "We said hi in private 👋",
+   "I said hi in private 👋",
    "More in your messages 🙌",
-   "Meet us in the DMs 🌞",
-   "Tap your messages, we’re there 🙂"
+   "Meet me in the DMs 🌞",
+   "Tap your messages, I’m there 🙂"
   ],
   "rate": [
-   "Message us {mot} and we’ll send it over 😊",
-   "Send us {mot} in a private message 🌴",
-   "Drop {mot} in our DMs 📩",
-   "Just DM us the word {mot} ☀️",
-   "One little {mot} in our DMs and it’s yours 💛",
+   "Message me {mot} and I’ll send it over 😊",
+   "Send me {mot} in a private message 🌴",
+   "Drop {mot} in my DMs 📩",
+   "Just DM me the word {mot} ☀️",
+   "One little {mot} in my DMs and it’s yours 💛",
    "Come say {mot} in private 😉"
   ],
   "inviter": [
-   "Your {mot} guide is ready 😊 Follow @visitedjerba, then tap the button or message us {mot}",
-   "It’s free for our followers 🌴 Follow @visitedjerba, then tap the button or message us {mot}",
-   "Just one thing: follow @visitedjerba 😉 Then tap the button or message us {mot}",
-   "Already following us? Perfect 🙌 If not, follow @visitedjerba, then tap the button or message us {mot}"
+   "Your {mot} guide is ready 😊 Follow @visitedjerba, then tap the button or message me {mot}",
+   "It’s free for my followers 🌴 Follow @visitedjerba, then tap the button or message me {mot}",
+   "Just one thing: follow @visitedjerba 😉 Then tap the button or message me {mot}",
+   "Already following me? Perfect 🙌 If not, follow @visitedjerba, then tap the button or message me {mot}"
   ],
-  "perime": "Those dates have passed, so here are our handy answers for Djerba"
+  "perime": "Those dates have passed, so here are my handy answers for Djerba"
  }
 };

@@ -6,10 +6,10 @@ export const COMPTE = "17841425193223119", NOM = "visitedjerba";
 export const A_CONFIRMER = "Ton guide {mot} est prêt, il est réservé aux abonnés de @visitedjerba 😊 Pour le recevoir, touche le bouton ou écris-nous {mot}";
 export const PAS_ABONNE = "Ce guide est réservé aux abonnés 😊 Abonne-toi à @visitedjerba, puis touche le bouton ou écris-nous {mot}, et on te l'envoie";
 export const TOUJOURS_PAS = "On ne voit pas encore ton abonnement. Ouvre le profil @visitedjerba, touche Suivre, puis le bouton ici ou écris-nous {mot}";
-export const PERIME = "Ce programme est terminé, les dates sont passées. À la place, voici Djerba en 24 réponses : taxi, plage, budget, météo, papiers. Et pour les sorties du moment, regarde nos stories.";
+export const PERIME = "Ce programme est terminé, les dates sont passées. À la place, voici Djerba en 24 réponses : taxi, plage, budget, météo, papiers. Et pour les sorties du moment, regarde mes stories.";
 export const TON_PDF = "Ton PDF : ", OUVRIR = "Ouvrir mon guide", FAIT_BOUTON = "C'est fait ✅";
 // Guides en anglais (proprietaire, 28/12/2026) : le mot anglais, le guide anglais, tous les textes en anglais.
-export const EN = { TON_PDF: "Your PDF: ", OUVRIR: "Open my guide", FAIT_BOUTON: "Done ✅", PERIME: "This programme is over, its dates have passed. Here is Djerba in 24 answers instead: taxis, beaches, budget, weather, papers. For what is on right now, see our stories." };
+export const EN = { TON_PDF: "Your PDF: ", OUVRIR: "Open my guide", FAIT_BOUTON: "Done ✅", PERIME: "This programme is over, its dates have passed. Here is Djerba in 24 answers instead: taxis, beaches, budget, weather, papers. For what is on right now, see my stories." };
 export const textes = g => g.langue === "en" ? T.en : T, fixes = g => g.langue === "en" ? EN : { TON_PDF, OUVRIR, FAIT_BOUTON };
 const enAnglais = (g, G) => !g || g.langue === "en" ? g : Object.values(G).find(x => x.fr === g.mot) || null;   // la version anglaise d'un guide, sinon null
 const LANGUE = new Set(["english", "anglais"]);
@@ -74,7 +74,7 @@ export function demande(texte, G) {
 export const ditOui = t => { const L = mots(t); return L.length > 0 && L.length <= 6 && L.some(m => OUI.has(m)) && L.every(m => AVEC_OUI.has(m)); };
 export const nous = o => (o.from || {}).id === COMPTE || o.username === NOM || (o.from || {}).username === NOM;
 export function invitation(m, G) {
-  const t = m.message || "", x = t.match(/(?:[éÉ]cris-nous|[mM]essage us) ([^\s,]+)/), k = x && mots(x[1]).join("");
+  const t = m.message || "", x = t.match(/(?:[éÉ]cris-(?:nous|moi)|[mM]essage (?:us|me)) ([^\s,]+)/), k = x && mots(x[1]).join("");
   return x && t.includes("@visitedjerba") && a(G, k) ? G[k] : null;
 }
 const debute = (m, g) => nous(m) && [g.reponse, g.phrase].some(p => p && mots(m.message).join(" ").startsWith(mots(p).join(" ").slice(0, 80)));

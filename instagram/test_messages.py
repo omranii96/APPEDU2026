@@ -30,6 +30,11 @@ class T(unittest.TestCase):
         P = [dict(data=[dict(updated_time=maintenant, messages=c((maintenant, M.ACCOUNT))["messages"])], paging=dict(cursors=dict(after="s"), next="u")), dict(data=[dict(updated_time=maintenant, **d)])]
         with mock.patch.object(M, "call", side_effect=P) as q: s.assertEqual(len(M.lire()), 1); s.assertEqual(q.call_args.kwargs["after"], "s")
     def test_refus(s): [s.assertTrue(M.refus(t)) for t in ("", "va sur https://x.y", "Prix : [prix]", "a" * 901)]; s.assertIsNone(M.refus("Lundi, 18° ☀️"))
+class Je(unittest.TestCase):
+    """Proprietaire, 30/12/2026 : « quand tu réponds ne réponds pas avec on mais je ! »"""
+    def test_je(s):
+        for t in ("On te dit ça demain", "Merci d'avoir pensé à nous", "passe le bonjour de notre part", "We love it, are you coming?", "send it to us, thanks"): s.assertTrue(any("je" in x for x in M.ton(t)), t)
+        for t in ("Ahhh j'adore, tu viens quand ?", "Non, je regarde et je te dis", "It's on the beach, are you coming?", "Mon île préférée"): s.assertEqual(M.ton(t), [], t)
 class Mentions(unittest.TestCase):
     def m(s, q, t="", quand="2026-12-27T10:00:00+0000", story=None): return dict(id=f"{q}{t}{quand}", created_time=quand, message=t, story=story, **{"from": dict(id=q)})
     def men(s, h="10"): return s.m("9", quand=f"2026-12-27T{h}:00:00+0000", story={"mention": {}})
@@ -47,7 +52,7 @@ class Mentions(unittest.TestCase):
 class Ton(unittest.TestCase):
     def nous(s, *T): return [dict(message=t, **{"from": dict(id=M.ACCOUNT)}) for t in T]
     def test_exemples_du_proprietaire(s):
-        for t in ("Franchement, un bon pull et un coupe-vent devraient suffire. Le soir, prends quand même un truc un peu chaud 😊", "Oui ça devrait aller, surtout si vous restez à l'hôtel !", "Haha impossible de choisir 😄", "Haha t'inquiète, le plus important c'est d'en profiter 😂", "Inchallah 🤲", "❤️", "Et nous alors... tu reviens quand ? 🥹❤️", "Ahhh enfin !!! 😍", "Avec plaisirrr 🫶 profite bien !!", "Encore plus... mais tu nous croiras pas tant que t'auras pas vu de tes propres yeux 👀😂", "Haha oui c'est l'assistant de la page qui te répond 😄"): s.assertEqual(M.ton(t), [], t)
+        for t in ("Franchement, un bon pull et un coupe-vent devraient suffire. Le soir, prends quand même un truc un peu chaud 😊", "Oui ça devrait aller, surtout si vous restez à l'hôtel !", "Haha impossible de choisir 😄", "Haha t'inquiète, le plus important c'est d'en profiter 😂", "Inchallah 🤲", "❤️", "Ahhh j'imagine... alors tu reviens quand ? 🥹❤️", "Ahhh enfin !!! 😍", "Avec plaisirrr 🫶 profite bien !!", "Encore plus... mais tu nous croiras pas tant que t'auras pas vu de tes propres yeux 👀😂", "Haha oui c'est l'assistant de la page qui te répond 😄"): s.assertEqual(M.ton(t), [], t)
     def test_robot(s):
         for t in ("Avec plaisir ! Bon séjour en famille !", "Oui 😊🌴☀️🫶 profite", "Non je suis pas un robot 😂", "Oui. Non. Peut-être. Voilà.", "a" * 221, "N’hésite pas si besoin", "18 degrés demain selon la météo"): s.assertTrue(M.ton(t), t)
     def test_repetitions(s):

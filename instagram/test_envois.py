@@ -141,6 +141,7 @@ class Abonnes(Base):
         with mock.patch.object(E, "GUIDES", Path(E.__file__).parent / "guides/guides.json"): G = E.guides()
         for k, g in G.items():
             s.assertLessEqual(len(E.BOUTON), 20); s.assertEqual(E.analyse([dict(message=E.TEXTES["inviter"][0].format(mot=g["mot"]), **{"from": {"id": E.ACCOUNT}}), dict(message=E.BOUTON, **{"from": {"id": "9"}})], G)[0]["cle"], k)
+            s.assertEqual(E.invitation(dict(message=f"Suis @visitedjerba, puis touche le bouton ou écris-nous {g['mot']}"), G)["cle"], k)   # invitations d'avant le 30/12/2026
             for t in (E.A_CONFIRMER, E.PAS_ABONNE, E.TOUJOURS_PAS, *E.TEXTES["inviter"], *E.TEXTES["confirmer"], *E.TEXTES["toujours_pas"]): s.assertEqual(E.invitation(dict(message=t.format(mot=g["mot"])), G)["cle"], k)
 class Anglais(Base):
     """Guides en anglais (proprietaire, 28/12/2026) : le mot anglais envoie le guide anglais, textes anglais."""

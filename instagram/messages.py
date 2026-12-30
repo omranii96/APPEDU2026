@@ -46,6 +46,8 @@ def ton(texte, M=(), long=False):
     if ROBOT.search(t) and re.search(r"\b(pas|non|jamais|vrai|vraie|humain|humaine)\b", t): R.append("ne jamais nier etre un robot")
     R += [f"formule toute faite : {c}" for c in CLICHES if c in t]
     if re.search(r"\b(source|selon|d'après|site officiel|trouvé sur)\b", t): R.append("ne cite pas les sources")
+    en = re.search(r"\b(the|you|your|and|is|are|it's|thanks)\b", t); pluriel = r"\b(we|us|our|we'(?:re|ll|ve|d))\b" if en else r"\b(on|nous|notre|nos|nôtres?)\b"
+    if re.search(pluriel, t): R.append("dis « je », jamais « on » ni « nous » (propriétaire, 30/12/2026)")
     seul = not EMOJI.sub("", texte).strip("\ufe0f \u200d")
     if not seul and len(nous) > 3 and EMOJI.search(texte) and all(EMOJI.search(x) for x in nous[-4:]): R.append("pas d'emoji cette fois, les quatre derniers messages en ont déjà")
     if nous and (d := re.findall(r"\w+", t)[:2]) and len(d) == 2 and any(re.findall(r"\w+", x)[:2] == d for x in nous[-4:]): R.append("même début qu'un message déjà envoyé")
@@ -59,11 +61,11 @@ def repondre(mid, texte, apply, long=False):
     if not apply: print("SIMULATION :", texte); return 0
     call(f"{ACCOUNT}/messages", post=True, recipient=json.dumps({"id": M[-1]["from"]["id"]}), message=json.dumps({"text": texte})); print("ENVOYÉ :", texte); return 0
 # Demande du proprietaire, 27/12/2026 : remercier, et dire que le nom doit etre visible si la personne veut etre partagee. Jamais de promesse de partage.
-MERCI = {"fr": ("Heeey merci pour la mention, ça fait trop plaisir de voir Djerba à travers tes yeux 😍 Si tu veux qu’on partage ta story, laisse bien @visitedjerba visible dessus",
-                "Oh trop bien, merci d’avoir pensé à nous 🤍 Et si tu veux qu’on la partage, pense à laisser @visitedjerba bien visible sur ta story",
-                "Merci pour la story, ça nous fait super plaisir ☀️ Petit truc si tu veux qu’on la partage, il faut qu’on voie bien @visitedjerba dessus"),
-         "en": ("Heeey thanks for the mention, love seeing Djerba through your eyes 😍 If you’d like us to share your story, just keep @visitedjerba clearly visible on it",
-                "Aww thanks for thinking of us 🤍 If you want us to share it, make sure @visitedjerba is easy to see on your story")}
+MERCI = {"fr": ("Heeey merci pour la mention, ça fait trop plaisir de voir Djerba à travers tes yeux 😍 Si tu veux que je partage ta story, laisse bien @visitedjerba visible dessus",
+                "Oh trop bien, merci d’avoir pensé à moi 🤍 Et si tu veux que je la partage, pense à laisser @visitedjerba bien visible sur ta story",
+                "Merci pour la story, ça me fait super plaisir ☀️ Petit truc si tu veux que je la partage, il faut que je voie bien @visitedjerba dessus"),
+         "en": ("Heeey thanks for the mention, love seeing Djerba through your eyes 😍 If you’d like me to share your story, just keep @visitedjerba clearly visible on it",
+                "Aww thanks for thinking of me 🤍 If you want me to share it, make sure @visitedjerba is easy to see on your story")}
 ENCORE = ("❤️", "Merciii 😍", "Trop beau, merci 🤍")
 def a_nous(m): return m["from"]["id"] == ACCOUNT or m["from"].get("username") == "visitedjerba"
 def est_mention(m): return "mention" in (m.get("story") or {}) and not (m.get("message") or "").strip()

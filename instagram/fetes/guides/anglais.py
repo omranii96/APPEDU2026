@@ -6,7 +6,7 @@ import json, re, subprocess, sys, tempfile, types
 from pathlib import Path
 ICI = Path(__file__).resolve().parent; a_ = sys.argv; GU = ICI.parents[1] / "guides"; sys.path[:0] = [str(GU), str(GU.parent / "quotidien")]
 MOTS = dict(x.split("=") for x in "AGENDA=EVENTS SEMAINE=WEEK SORTIES=NEWYEAR FAMILLE=FAMILY VOYAGE=TRAVEL BUDGET=PRICES ACTIVITES=IDEAS FLAMANTS=FLAMINGOS BEBE=BABY ECLIPSE=SOLAR PREMIER=FIRST HIVER=WINTER ADOS=TEENS SOIR=NIGHT RAMADAN=IFTAR SUD=SAHARA GOURMAND=FOOD COUPLE=ROMANCE PARENTS=KIDS TAXI=CAB FAQ=ANSWERS PRATIQUE=TIPS ZERO=NOCOST HOUMTSOUK=OLDTOWN MER=BEACH TUNISIE=ROADTRIP JOURNEE=ONEDAY WEEKEND=TWODAYS PHOTO=PICTURES MARCHE=MARKET MIDOUN=FRIDAY PATRIMOINE=HERITAGE AMIS=FRIENDS ARTISAN=CRAFTS PLUIE=RAIN SOLO=ALONE SPORT=ACTIVE CALME=SLOW FILM=STARWARS VALISE=PACKING RETOUR=RETURN SAISON=WEATHER TROISJOURS=THREEDAYS DORMIR=HOTELS".split())
-FIN = "The full guide is in the PDF. Has something changed? Tell us here, by message"
+FIN = "The full guide is in the PDF. Has something changed? Tell me here, by message"
 def change(t, L):
     for a, b in L: assert a in t, a; t = t.replace(a, b)
     return t

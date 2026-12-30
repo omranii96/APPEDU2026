@@ -1,5 +1,5 @@
 """Pour les PDF : message court (moins de 700 octets), conseil par page, et fiches communes. Memes regles de preuve que contenu.py."""
-FIN = "Le guide complet est en PDF. Une info a changé ? Dis-nous ici, en message"
+FIN = "Le guide complet est en PDF. Une info a changé ? Dis-moi ici, en message"
 C = {
 "SEMAINE": "Voilà ton programme d’une semaine à Djerba : plage de Sidi Mahrez, Houmt Souk et sa criée, Erriadh avec la Ghriba et Djerbahood, les potiers de Guellala, Midoun, une sortie en mer, puis Ajim et la côte ouest. Dernier jour : le Sud (pas de juin à août) ou la plage. À savoir : marché de Houmt Souk lundi et jeudi, Ghriba fermée le samedi.",
 "PARENTS": "Voilà 8 jours en Tunisie avec des enfants : une base à Djerba (plage peu profonde, crocodiles, poterie, calèche), puis deux jours dans le Sud, avec une nuit à Matmata et ses maisons creusées. Une seule sortie par jour. De juin à août, reste sur l’île, à l’ombre entre 11 h et 16 h.",
@@ -11,14 +11,14 @@ C = {
 "TUNISIE": "Voilà la Tunisie en 10 jours, sans revenir en arrière : Tunis, Carthage, Sidi Bou Saïd, El Jem, Kairouan, Tozeur et ses oasis, Douz, Matmata, puis Djerba. Le bon plan : arrive à Tunis et repars de Djerba. Pas de désert de juin à août. Regarde la carte officielle de ton pays avant de partir.",
 "PREMIER": "Première fois à Djerba, l’essentiel : passeport pour les Français, valable au moins 3 mois. L’aéroport est à 9 km de Houmt Souk, 15 à 20 minutes en taxi au compteur. Marchés : lundi et jeudi à Houmt Souk, vendredi matin à Midoun. Urgence médicale : 190.",
 "TAXI": "Djerba sans voiture, ça se fait. Depuis Houmt Souk, au compteur et de jour : Erriadh environ 5 dinars, Midoun environ 11, Guellala 13 à 15. Bus de l’aéroport : 1 dinar. Le taxi coûte 50 % de plus entre 21 h et 5 h. Prix de décembre 2026.",
-"PLUIE": "Ton plan B à Djerba : le musée de Djerba Explore (fermé le lundi), celui du patrimoine à Houmt Souk (fermé le vendredi), les ateliers de Guellala, en partie sous terre, et les ruelles de Houmt Souk quand le vent souffle. Par grand vent, le bac d’Ajim s’arrête : on passe par El Kantara.",
+"PLUIE": "Ton plan B à Djerba : le musée de Djerba Explore (fermé le lundi), celui du patrimoine à Houmt Souk (fermé le vendredi), les ateliers de Guellala, en partie sous terre, et les ruelles de Houmt Souk quand le vent souffle. Par grand vent, le bac d’Ajim s’arrête : passe par El Kantara.",
 "PHOTO": "Voilà dix photos à faire à Djerba, avec le bon moment : le port d’Ajim et Djerbahood le matin, la Ghriba de 9 h à midi (sauf samedi), les jarres de Guellala en journée, la côte ouest au coucher du soleil. Demande toujours avant de photographier quelqu’un.",
-"FILM": "Les lieux de Star Wars en Tunisie : à Ajim, sur l’île, l’extérieur de la cantina et la maison d’Obi-Wan. À Matmata, l’hôtel Sidi Driss, chez Luke. Près de Tozeur, les décors de Mos Espa. Les bâtiments d’Ajim sont abîmés : on regarde de dehors.",
+"FILM": "Les lieux de Star Wars en Tunisie : à Ajim, sur l’île, l’extérieur de la cantina et la maison d’Obi-Wan. À Matmata, l’hôtel Sidi Driss, chez Luke. Près de Tozeur, les décors de Mos Espa. Les bâtiments d’Ajim sont abîmés : regarde de dehors.",
 "AMIS": "Voilà cinq jours entre amis : plage, sortie en bateau, quad ou buggy, Djerbahood et coucher de soleil, puis le Sud ou le marché. Pour le Sud : pas de juin à août, et regardez la carte officielle de votre pays avant de partir.",
 "SOLO": "Voilà quatre jours en solo à Djerba : dors à Houmt Souk pour tout faire à pied, puis va à Erriadh (7 minutes en taxi) et à Guellala. Donne ton programme à un proche et baigne-toi sur une plage surveillée.",
 "CALME": "Voilà cinq jours sans se presser : une visite par jour, le matin. Sidi Mahrez, Houmt Souk, la Ghriba (fermée le samedi) et Djerbahood, le musée de Guellala, une promenade en calèche. Le meilleur moment : avril, mai et octobre.",
 "SPORT": "Voilà cinq jours qui bougent : kitesurf avec un moniteur, paddle quand le vent est faible, cheval au bord de l’eau, quad ou vélo. Regarde le vent la veille : s’il part vers le large, pas de paddle. Drapeau rouge : personne à l’eau.",
-"RETOUR": "Voilà notre liste pour ton retour au pays : le marché avec les anciens, la criée, un menzel à montrer aux enfants, un potier de Guellala, la recette du rouz jerbi à noter, et dix minutes de souvenirs à enregistrer avec tes grands-parents.",
+"RETOUR": "Voilà ma liste pour ton retour au pays : le marché avec les anciens, la criée, un menzel à montrer aux enfants, un potier de Guellala, la recette du rouz jerbi à noter, et dix minutes de souvenirs à enregistrer avec tes grands-parents.",
 "VALISE": "Ta valise selon le mois : pull et veste en hiver (18 à 19°), couches légères de mars à mai, chapeau et crème de juin à septembre (31 à 34°), maillot et pull à l’automne. Prises comme en France. Pour les Français : passeport valable au moins 3 mois.",
 }
 K = {   # un conseil par page de programme
