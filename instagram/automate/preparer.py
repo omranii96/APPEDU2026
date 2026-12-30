@@ -5,7 +5,7 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent; sys.path.insert(0, str(ICI.parent))
 import envois as E
 PAS_SERVIS = {"NOCOST"}   # jsDelivr refuse ce PDF (28/12/2026 : depot de plus de 50 Mo) ; a retirer quand les PDF seront servis autrement
-VERSION_SURE = {"ONEDAY": "785fba6016d9bc39cdf4c302f7e0e6d1b3eac77f"}   # 29/12/2026 : jsDelivr refuse la derniere version (429, 403) ; celle-ci, meme texte, repond. A retirer quand la derniere repond 200
+VERSION_SURE = {}   # mot : version de secours quand jsDelivr refuse la derniere (429, 403)
 def adresse(mot, url): return re.sub(r"@[0-9a-f]{40}/", f"@{VERSION_SURE[mot]}/", url) if mot in VERSION_SURE else url
 def donnees():
     L = json.loads(E.GUIDES.read_text("utf-8")); R = []
