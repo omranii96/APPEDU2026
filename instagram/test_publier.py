@@ -75,13 +75,23 @@ class T_(unittest.TestCase):
         d = s.d / "quotidien/sortie" / f"{now.date()}-carrousel"; d.mkdir(parents=True, exist_ok=True); (d / "legende.txt").write_text("a")
         for i in range(n): f = d / f"0{i+1}.jpg"; f.write_bytes(b"x"); x = (now - timedelta(hours=age)).timestamp(); os.utime(f, (x, x))
         with mock.patch.object(P, "ICI", s.d): return P.midi(now)
+    def test_musique_obligatoire(s):
+        """Propriétaire, 30/12/2026 : « pour tous les reels je veux systématiquement des chansons / musiques d'autres réels »"""
+        import json
+        with mock.patch.object(P, "call", side_effect=lambda *a, **k: {"id": "1"} if k.get("post") else {"audio_id": a[0]}) as c:
+            P.conteneur(dict(id="0307R", format="Reel", legende="a"), ["https://x/a.mp4"]); s.assertEqual(json.loads(c.call_args.kwargs["audio_configuration"]), dict(audio_id="321199697457914", audio_volume=100, video_volume=15))
+            with s.assertRaises(P.Stop): P.conteneur(dict(id="SANS", format="Reel", legende="a"), ["https://x/a.mp4"])
+        for r in ({"side_effect": RuntimeError("Meta 400 : Not Found")}, {"return_value": {}}):
+            with mock.patch.object(P, "call", **r) as c, s.assertRaises(P.Stop): P.conteneur(dict(id="0307R", format="Reel", legende="a"), ["https://x/a.mp4"])
+            s.assertFalse(any(x.kwargs.get("post") for x in c.call_args_list))
     def test_reel_normal_ou_essai(s):   # choix.json decide ; normal depuis le 30/12/2026
+        m = mock.patch.object(P, "musique", return_value="{}"); m.start(); s.addCleanup(m.stop)
         with mock.patch.object(P, "call", return_value={"id": "1"}) as c:
-            s.assertFalse(P.CHOIX["reels_essai"]); P.conteneur(dict(format="Reel", legende="a"), ["https://x/a.mp4"]); s.assertNotIn("trial_params", c.call_args.kwargs); s.assertEqual(c.call_args.kwargs["share_to_feed"], "true")
-            with mock.patch.dict(P.CHOIX, {"reels_essai": True}): P.conteneur(dict(format="Reel", legende="a"), ["https://x/a.mp4"]); s.assertEqual(c.call_args.kwargs["trial_params"], '{"graduation_strategy": "SS_PERFORMANCE"}')
+            s.assertFalse(P.CHOIX["reels_essai"]); P.conteneur(dict(id="0307R", format="Reel", legende="a"), ["https://x/a.mp4"]); s.assertNotIn("trial_params", c.call_args.kwargs); s.assertEqual(c.call_args.kwargs["share_to_feed"], "true")
+            with mock.patch.dict(P.CHOIX, {"reels_essai": True}): P.conteneur(dict(id="0307R", format="Reel", legende="a"), ["https://x/a.mp4"]); s.assertEqual(c.call_args.kwargs["trial_params"], '{"graduation_strategy": "SS_PERFORMANCE"}')
             P.conteneur(dict(format="Story", legende=""), ["https://x/a.mp4"]); s.assertNotIn("trial_params", c.call_args.kwargs)
         with mock.patch.object(P, "call", side_effect=RuntimeError("refus")) as c:
-            with s.assertRaises(RuntimeError): P.conteneur(dict(format="Reel", legende="a"), ["https://x/a.mp4"])
+            with s.assertRaises(RuntimeError): P.conteneur(dict(id="0307R", format="Reel", legende="a"), ["https://x/a.mp4"])
             s.assertEqual(c.call_count, 1)
     def test_video_seule_envoyee(s):
         import subprocess; g = lambda *c, d: subprocess.run(["git", "-C", str(d), *c], check=True, capture_output=True, text=True).stdout.strip()

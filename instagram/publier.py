@@ -214,9 +214,17 @@ def fetes(now, stock=None):
         L.append(dict(id=f"fete-{Path(n).stem}", format="Photo" if post else "Story", legende=(d / N[1]).read_text("utf-8").strip() if post else "", fichiers=[d / n], alt=f"Visit Djerba, {r['fete']}" if post else "", fin=t + (RETARD if post else timedelta(hours=2)), **({"pages": {C[i][0]: C[i][1]}} if (i := f"fete-{Path(n).stem}") in C else {})))
     return L
 ESSAI = dict(trial_params=json.dumps({"graduation_strategy": "SS_PERFORMANCE"}))   # Reel d'essai : non-abonnes d'abord. choix.json dit si le proprietaire veut des essais ou des Reels normaux ; un essai refuse est un echec, jamais un Reel ordinaire a la place
+def musique(i):
+    """« pour tous les reels je veux systématiquement des chansons / musiques d'autres réels » (proprietaire, 30/12/2026) : v3/annee/musiques.csv, choix fait avec musique.py. Sans chanson choisie et encore disponible, le Reel attend."""
+    r = next((x for x in csv.DictReader((ICI / "v3/annee/musiques.csv").open(encoding="utf-8"), delimiter=";") if x["reel"] == i), None)
+    if not r: raise Stop(f"{i} : pas de musique choisie (python3 musique.py)")
+    try: ok = str(call(r["audio_id"], user_id=ACCOUNT).get("audio_id")) == r["audio_id"]
+    except RuntimeError as x: raise Stop(f"{i} : la musique « {r['titre']} » n'est plus proposée par Instagram, en choisir une autre (python3 musique.py) : {str(x)[:120]}")
+    if not ok: raise Stop(f"{i} : musique « {r['titre']} » introuvable, en choisir une autre (python3 musique.py)")
+    return json.dumps(dict(audio_id=r["audio_id"], audio_volume=100, video_volume=int(r["son_video"])))
 def conteneur(p, U):
     m = f"{ACCOUNT}/media"
-    if p["format"] == "Reel": return call(m, post=True, media_type="REELS", video_url=U[0], caption=p["legende"], share_to_feed="true", thumb_offset="1200", **(ESSAI if CHOIX["reels_essai"] else {}))["id"]
+    if p["format"] == "Reel": return call(m, post=True, media_type="REELS", video_url=U[0], caption=p["legende"], share_to_feed="true", thumb_offset="1200", audio_configuration=musique(p["id"]), **(ESSAI if CHOIX["reels_essai"] else {}))["id"]
     if p["format"] == "Story": return call(m, post=True, media_type="STORIES", **{"video_url" if U[0].endswith(".mp4") else "image_url": U[0]})["id"]
     if len(U) == 1: return call(m, post=True, image_url=U[0], caption=p["legende"], alt_text=p["alt"])["id"]
     # photos et videos peuvent se melanger dans un carrousel ; la premiere, une photo, donne le format 4:5
