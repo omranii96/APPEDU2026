@@ -27,7 +27,7 @@ def tel(s): return re.sub(r"^(00)?216", "", re.sub(r"\D", "", s))
 def bel(t): return f"{t[:2]} {t[2:5]} {t[5:]}" if len(t) == 8 else t
 
 # --- vols : source officielle OACA -----------------------------------------------------------------------------
-VILLES = {"TUNIS CARTHAGE": "Tunis", "PARIS ORLY": "Paris Orly", "PARIS CDG": "Paris CDG", "FRANKFURT": "Francfort", "DUESSELDORF": "Düsseldorf", "GENEVE": "Genève", "MUENCHEN": "Munich", "MEDINE": "Médine", "JEDDAH": "Djeddah", "ZUERICH": "Zurich", "ATHENES": "Athènes", "LIEGE": "Liège", "DUBAI": "Dubaï", "MONTREAL": "Montréal", "DIASS": "Dakar", "MITIGA": "Tripoli", "LONDON LHR.": "Londres", "LONDON GATWICK": "Londres", "BASEL EURO AIRPORT": "Bâle", "CAGLIARI ELMAS": "Cagliari", "TOZEUR - NEFTA": "Tozeur"}
+VILLES = {"NAPOLI CAPODI": "Naples", "TUNIS CARTHAGE": "Tunis", "PARIS ORLY": "Paris Orly", "PARIS CDG": "Paris CDG", "FRANKFURT": "Francfort", "DUESSELDORF": "Düsseldorf", "GENEVE": "Genève", "MUENCHEN": "Munich", "MEDINE": "Médine", "JEDDAH": "Djeddah", "ZUERICH": "Zurich", "ATHENES": "Athènes", "LIEGE": "Liège", "DUBAI": "Dubaï", "MONTREAL": "Montréal", "DIASS": "Dakar", "MITIGA": "Tripoli", "LONDON LHR.": "Londres", "LONDON GATWICK": "Londres", "BASEL EURO AIRPORT": "Bâle", "CAGLIARI ELMAS": "Cagliari", "TOZEUR - NEFTA": "Tozeur"}
 CIES = {"NOUVEL AIR": "Nouvelair", "TUI FLY": "TUI fly", "EASYJET AIRLINES": "easyJet", "TRANSAVIA FRANCE": "Transavia"}
 def propre(s, table):
     s = re.sub(r"\s+", " ", s).strip(); return " / ".join(table.get(x.strip().upper(), x.strip().title()) for x in s.split("/"))
