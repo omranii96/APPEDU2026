@@ -110,14 +110,10 @@ def que_emojis(t): K = [unicodedata.category(x) for x in t or ""]; return "So" i
 def fache(t): return que_emojis(t) and bool(set(t) & set("😠😡🤬👎🤮🤢💩🖕"))
 PLAINTE = re.compile(r"\b(?:arnaques?|arnaqueurs?|escrocs?|escroqueries?|scam|spam|menteurs?|mensonges?|voleurs?|rembours\w*|plaintes?|reclamations?|honte|honteux|(?<!pas )decue?s?|(?:pas|rien|jamais)(?: \w+)? recu|(?:marche|fonctionne|ouvre|repond\w*) (?:pas|plus|jamais)|est nul|liars?|fraud|refunds?|complaints?|(?:never|not|didn t|haven t)(?: \w+)? (?:received?|got|get|gotten|working)|(?:doesn|does|can|won|don|isn)(?: not|not| t) (?:work|open|working)|broken|(?<!not )disappointed|rip off|shame)\b")
 def plainte(t): return bool(PLAINTE.search(" ".join(mots(t))))   # une personne repond
-def demande_commentaire(texte, g, G, libre=False):
-    L = colle(mots(texte), G)
-    if ROBOT & set(L) or REELLE.search(" ".join(mots(texte))) or fache(texte) or libre and plainte(texte): return None
-    dit = lambda g: g and any(proche(m, g["cle"]) and (m == g["cle"] or m not in G) for m in L); e = en_anglais(g, G)
-    if e and LANGUE & set(L) and (dit(g) or all(m in LANGUE | POLI | {"in", "en"} for m in L)): return e   # « the guide in English please »
-    if dit(g): return g
-    if dit(e): return e
-    return seul(texte, G) or (g if libre else None)   # « FAMILLE » ecrit sous la publication SEMAINE
+def demande_commentaire(texte, G):
+    """Le mot du guide et rien d'autre (propriétaire, 30/12/2026 : « juste le mot !!! »). Une phrase qui le contient, une faute, un emoji seul : rien ne part."""
+    L = colle(mots(texte), G); nu = "".join(x for x in unicodedata.normalize("NFD", (texte or "").lower().replace("œ", "oe")) if unicodedata.category(x)[0] in "LN")
+    return G[L[0]] if len(L) == 1 and L[0] in G and nu.isascii() else None
 def seul(texte, G):
     """Le mot du guide, avec au plus des mots de politesse : « SEMAINE svp ». Une vraie phrase (« on a passe une semaine ») revient None : a une personne d'y repondre."""
     L = colle(mots(texte), G); en = LANGUE & set(L); reste = [m for m in L if (m not in POLI or m in G) and not (en and m in LANGUE | {"in", "en"})]
@@ -194,14 +190,14 @@ def commentaires(G, apply, now, vus=None):
     n = reste = 0; deja = tentes(); vus = {} if vus is None else vus
     P = pages(f"{ACCOUNT}/media", lambda D: now - M.quand(D[-1]["timestamp"]) < AGE_PUB, 4, fields="id,caption,timestamp,comments_count", limit=50)
     for p in P:
-        g = annonce(p.get("caption"), G); libre = ouvert(p.get("caption"))
+        g = annonce(p.get("caption"), G)
         if not g or now - M.quand(p["timestamp"]) > AGE_PUB or not p.get("comments_count") or vus.get(p["id"]) == p["comments_count"]: continue
         C = pages(f"{p['id']}/comments", lambda D: any(now - M.quand(c["timestamp"]) < AGE_COM for c in D), 20, fields="id,text,timestamp,from,username,replies.limit(50){id,username,from}", limit=50)
         qui = lambda c: (c.get("from") or {}).get("id") or c.get("username"); servis = [c for c in C if c["id"] in deja or any(nous(r) for r in c.get("replies", {}).get("data", []))]; attente = 0
-        double = lambda c, d: any(qui(s) == qui(c) and (not demande_commentaire(c.get("text"), g, G) or abs(M.quand(s["timestamp"]) - M.quand(c["timestamp"])) < DOUBLON and (demande_commentaire(s.get("text"), g, G, libre) or {}).get("cle") == d["cle"]) for s in servis)   # meme personne, meme mot, dans les 5 minutes
+        double = lambda c, d: any(qui(s) == qui(c) and abs(M.quand(s["timestamp"]) - M.quand(c["timestamp"])) < DOUBLON and (demande_commentaire(s.get("text"), G) or {}).get("cle") == d["cle"] for s in servis)   # meme personne, meme mot, dans les 5 minutes
         for c in sorted(C, key=lambda c: c["timestamp"]):
             if nous(c) or any(nous(r) for r in c.get("replies", {}).get("data", [])) or c["id"] in deja or now - M.quand(c["timestamp"]) > AGE_COM: continue
-            if not (d := demande_commentaire(c.get("text"), g, G, libre)) or double(c, d): continue
+            if not (d := demande_commentaire(c.get("text"), G)) or double(c, d): continue
             if n >= PLAFOND: attente += 1; continue
             if not lien_pdf(d): print("PDF PAS EN LIGNE, commentaire gardé pour plus tard :", d["mot"]); attente += 1; continue
             n += 1; servis.append(c)

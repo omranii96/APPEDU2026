@@ -57,20 +57,22 @@ class Mots(Base):
 class Commentaires(Base):
     def go(s, apply=True, **k): return E.commentaires(s.G, apply, N, **k)
     def test_envoi(s):
-        s.C = [com("1", "Semaine svp !")]; s.assertEqual(s.go().envoyes, 1); c, k = s.posts[0]; s.assertEqual(json.loads(k["recipient"]), {"comment_id": "1"}); s.assertIn(s.prives()[0]["text"], [x.format(mot="SEMAINE") for x in E.TEXTES["inviter"]]); s.assertIn(s.publics()[0], E.ECRIT); s.assertNotIn("u9", s.sortie.getvalue())
+        s.C = [com("1", "Semaine !")]; s.assertEqual(s.go().envoyes, 1); c, k = s.posts[0]; s.assertEqual(json.loads(k["recipient"]), {"comment_id": "1"}); s.assertIn(s.prives()[0]["text"], [x.format(mot="SEMAINE") for x in E.TEXTES["inviter"]]); s.assertIn(s.publics()[0], E.ECRIT); s.assertNotIn("u9", s.sortie.getvalue())
     def rate(s): s.assertEqual(len(s.publics()), 1); s.assertIn(s.publics()[0], [x.format(mot="SEMAINE") for x in E.TEXTES["rate"]])
     def test_robot(s): s.C = [com("1", "SEMAINE, c'est un robot ?")]; s.go(); s.assertEqual(s.posts, [])
     def test_simulation(s): s.C = [com("1", "SEMAINE")]; s.go(False); s.assertEqual(s.posts, []); s.assertFalse(E.TENTES.exists())
     def test_ignores(s):
         s.C = [com("1", "Magnifique !"), com("2", "SEMAINE", "2", rep=[NOUS]), com("3", "SEMAINE", "2"), com("4", "SEMAINE", E.ACCOUNT), com("5", "SEMAINE", "5", h=24 * 8)]; s.go(); s.assertEqual(s.posts, [])
     def test_reponse_d_un_autre(s): s.C = [com("1", "SEMAINE", rep=[dict(id="4", username="x")])]; s.assertEqual(s.go().envoyes, 1)
-    def test_phrase_sous_la_publication(s): s.C = [com("1", "Je veux bien le programme d'une semaine pour mes parents en mars")]; s.assertEqual(s.go().envoyes, 1)
+    def test_juste_le_mot(s):
+        """Propriétaire, 30/12/2026 : « on envoie que si le commentaire est Semaine ou SEMAINE ou semaine !! juste le mot !!! »"""
+        for x in ["SEMAINE", "Semaine", "semaine", "SEMAINE !", "« semaine »", "Semaine 😍", " semaine\n"]: s.assertEqual((E.demande_commentaire(x, s.G) or {}).get("mot"), "SEMAINE", x)
+        for x in ["On vient une semaine en mars, trop hâte", "Une semaine", "semaine svp", "je veux le guide SEMAINE", "SEMAINE SEMAINE", "@ami semaine", "SEMAINNE", "semaines", "semaine نعم", "😍", "🇹🇳", "Trop beau !", "moi", "1", "...", "", "C'est cher le taxi ?", "SEMAINE in english please"]: s.assertIsNone(E.demande_commentaire(x, s.G), x)
+        s.C = [com("1", "Je veux bien le programme d'une semaine pour mes parents en mars")]; s.go(); s.assertEqual(s.posts, [])
     def test_autre_guide(s): s.C = [com("1", "FAMILLE")]; s.go(); s.assertIn("FAMILLE", s.prives()[0]["text"])
     def test_une_fois_par_personne(s): s.C = [com("1", "SEMAINE", h=1.05), com("2", "semaine")]; s.assertEqual(s.go().envoyes, 1); s.go(); s.assertEqual(len(s.prives()), 1)
     def test_deux_commentaires_espaces(s): s.C = [com("1", "SEMAINE", h=3, rep=[NOUS]), com("2", "semaine")]; s.assertEqual(s.go().envoyes, 1); s.assertEqual([c for c, _ in s.posts if c.endswith("replies")], ["2/replies"])
-    def test_emoji(s):
-        s.P[0]["caption"] = "Commente SEMAINE ou un emoji"; s.C = [com("1", "😍", "1"), com("2", "👍🏽❤️", "2"), com("3", "😡", "3"), com("4", "😍 combien ?", "4")]; s.go(); s.assertEqual(len(s.publics()), 3)
-        s.C.append(com("5", "On arrive en mai", "1")); s.go(); s.assertEqual(len(s.publics()), 3)
+    def test_emoji(s): s.P[0]["caption"] = "Commente SEMAINE ou un emoji"; s.C = [com("1", "😍", "1"), com("2", "On arrive en mai", "2")]; s.go(); s.assertEqual(s.posts, [])
     def test_emoji_ancienne_publication(s): s.C = [com("1", "😍")]; s.go(); s.assertEqual(s.posts, [])
     def test_autre_publication(s): s.P[0]["caption"] = "Une semaine à Djerba"; s.C = [com("1", "SEMAINE")]; s.go(); s.assertEqual(s.posts, [])
     def test_publication_ancienne(s): s.P[0]["timestamp"] = T(24 * 31); s.C = [com("1", "SEMAINE")]; s.go(); s.assertEqual(s.posts, [])
@@ -152,7 +154,7 @@ class Anglais(Base):
         for k, v in (("mot", "SEMAINE"), ("mot", "DEUX MOTS"), ("fr", "INCONNU"), ("fr", ""), ("phrase", ""), ("pdf", "../x.pdf"), ("fin", "2030-01-01")): s.ecrire([{**s.EN[0], k: v}]); s.assertRaises(ValueError, E.guides)   # fin : il faut le guide anglais de FAQ
         s.ecrire([s.EN[0], {**s.EN[1], "fr": "SEMAINE"}]); s.assertRaises(ValueError, E.guides)
     def test_commentaire(s):
-        s.C = [com("1", "WEEK please"), com("2", "SEMAINE", "2")]; E.commentaires(s.G, True, N); a, b = s.prives(); s.assertIn(a["text"], [x.format(mot="WEEK") for x in E.TEXTES["en"]["inviter"]]); s.assertEqual(a["quick_replies"], [dict(content_type="text", title="Done ✅", payload="WEEK")]); s.assertIn(s.publics()[0], E.TEXTES["en"]["ecrit"]); s.assertEqual(b["quick_replies"][0]["title"], E.BOUTON)
+        s.C = [com("1", "WEEK"), com("2", "SEMAINE", "2")]; E.commentaires(s.G, True, N); a, b = s.prives(); s.assertIn(a["text"], [x.format(mot="WEEK") for x in E.TEXTES["en"]["inviter"]]); s.assertEqual(a["quick_replies"], [dict(content_type="text", title="Done ✅", payload="WEEK")]); s.assertIn(s.publics()[0], E.TEXTES["en"]["ecrit"]); s.assertEqual(b["quick_replies"][0]["title"], E.BOUTON)
     def test_clic(s):
         s.conv = [[msg("1", E.TEXTES["en"]["inviter"][0].format(mot="WEEK"), "nous"), msg("2", "Done ✅")]]; s.assertEqual(E.messages(s.G, True), 1); s.assertTrue(s.prives()[0]["text"].startswith("Here you go, WEEK")); s.assertEqual(s.prives()[1]["attachment"]["payload"]["url"], E.PDFS + "en/Visit-Djerba-WEEK.pdf")
 class Pdf(unittest.TestCase):

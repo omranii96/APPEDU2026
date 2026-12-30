@@ -58,7 +58,7 @@ export function seul(texte, G) {
   const g = L.length > 9 || new Set(reste).size !== 1 ? null : cherche(reste, G);
   return en ? enAnglais(g, G) : g;   // « SEMAINE in English please »
 }
-// « Commente FAMILLE, un emoji ou ce que tu veux » : sous ces publications seulement, tout commentaire vaut le mot (proprietaire, 27/12/2026). Sauf : question « robot ? » et emoji fache, qu'une personne lit.
+// « Commente FAMILLE, un emoji ou ce que tu veux » : ces legendes ne declenchent plus rien d'autre que le mot seul (proprietaire, 30/12/2026) ; elles servent encore a signaler questions, reclamations et emoji fache a une personne.
 const OUVERT = /\b(?:(?:un|n importe quel|l) emojis?|n importe quels? (?:emojis?|mots?|commentaires?)|n importe quoi|(?:tu|vous) (?:veux|voulez))\b/;
 export const ouvert = legende => { const L = mots(legende); return L.some((m, i) => (m === "commente" || m === "commentez") && OUVERT.test(L.slice(i + 1, i + 14).join(" "))); };
 export const queEmojis = t => /\p{So}/u.test(t || "") && !/[\p{L}\p{N}]/u.test(t);
@@ -66,11 +66,10 @@ export const fache = t => queEmojis(t) && /[😠😡🤬👎🤮🤢💩🖕]/u.
 // Reclamation sous une publication ouverte a tout commentaire : une personne repond, jamais l'automate.
 const PLAINTE = /\b(?:arnaques?|arnaqueurs?|escrocs?|escroqueries?|scam|spam|menteurs?|mensonges?|voleurs?|rembours\w*|plaintes?|reclamations?|honte|honteux|(?<!pas )decue?s?|(?:pas|rien|jamais)(?: \w+)? recu|(?:marche|fonctionne|ouvre|repond\w*) (?:pas|plus|jamais)|est nul|liars?|fraud|refunds?|complaints?|(?:never|not|didn t|haven t)(?: \w+)? (?:received?|got|get|gotten|working)|(?:doesn|does|can|won|don|isn)(?: not|not| t) (?:work|open|working)|broken|(?<!not )disappointed|rip off|shame)\b/;
 export const plainte = t => PLAINTE.test(mots(t).join(" "));
-export function demande(texte, g, G, libre = false) {
-  if (robot(texte) || fache(texte) || libre && plainte(texte)) return null;
-  const L = colle(mots(texte), G), dit = g => g && L.some(m => proche(m, g.cle) && (m === g.cle || !a(G, m))), e = enAnglais(g, G);
-  if (e && L.some(m => LANGUE.has(m)) && (dit(g) || L.every(m => LANGUE.has(m) || POLI.has(m) || m === "in" || m === "en"))) return e;   // « the guide in English please »
-  return dit(g) ? g : dit(e) ? e : seul(texte, G) || (libre ? g : null);
+/** Commentaire : le mot du guide et rien d'autre, « Semaine », « SEMAINE ! », « semaine 😍 » (proprietaire, 30/12/2026 : « juste le mot !!! »). Une phrase qui contient le mot, une faute, un emoji seul : rien ne part. */
+export function demande(texte, G) {
+  const L = colle(mots(texte), G);
+  return L.length === 1 && a(G, L[0]) && !/[^\x00-\x7f]/.test((texte || "").toLowerCase().replaceAll("œ", "oe").normalize("NFD").replace(/[^\p{L}\p{N}]/gu, "")) ? G[L[0]] : null;
 }
 export const ditOui = t => { const L = mots(t); return L.length > 0 && L.length <= 6 && L.some(m => OUI.has(m)) && L.every(m => AVEC_OUI.has(m)); };
 export const nous = o => (o.from || {}).id === COMPTE || o.username === NOM || (o.from || {}).username === NOM;

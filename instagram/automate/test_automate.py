@@ -5,7 +5,7 @@ from unittest import mock
 ICI = Path(__file__).resolve().parent; sys.path[:0] = [str(ICI), str(ICI.parent)]
 import envois as E, preparer
 JS = """import * as R from "./regles.mjs"; import fs from "node:fs"; const {D,jour,T,C}=JSON.parse(fs.readFileSync(0)); const G=R.guides(D,jour), k=g=>g?g.cle:null;
-console.log(JSON.stringify({G:Object.fromEntries(Object.entries(G).map(([c,g])=>[c,[g.mot,g.reponse,g.phrase,g.langue||null]])),T:T.map(t=>[R.mots(t),k(R.annonce(t,G)),k(R.seul(t,G)),k(R.demande(t,G.semaine,G)),R.ditOui(t),R.ouvert(t),R.queEmojis(t),R.fache(t),R.plainte(t),k(R.demande(t,G.semaine,G,true))]),C:C.map(c=>{const r=R.analyse(c,G);return r?[r.g.cle,r.avecTexte,R.confiance(c,G)]:null})}))"""
+console.log(JSON.stringify({G:Object.fromEntries(Object.entries(G).map(([c,g])=>[c,[g.mot,g.reponse,g.phrase,g.langue||null]])),T:T.map(t=>[R.mots(t),k(R.annonce(t,G)),k(R.seul(t,G)),k(R.demande(t,G)),R.ditOui(t),R.ouvert(t),R.queEmojis(t),R.fache(t),R.plainte(t)]),C:C.map(c=>{const r=R.analyse(c,G);return r?[r.g.cle,r.avecTexte,R.confiance(c,G)]:null})}))"""
 class Parite(unittest.TestCase):
     def test_donnees_a_jour(s): s.assertEqual(json.loads((ICI / "donnees.json").read_text("utf-8")), preparer.donnees())
     def test_textes(s):
@@ -32,7 +32,7 @@ class Parite(unittest.TestCase):
         D = preparer.donnees(); jour = str((datetime.now(timezone.utc) + timedelta(hours=1)).date())
         q = subprocess.run(["node", "--input-type=module", "-e", JS], cwd=ICI, input=json.dumps(dict(D=D, jour=jour, T=T, C=C)), capture_output=True, text=True); s.assertEqual(q.returncode, 0, q.stderr[-800:]); J = json.loads(q.stdout)
         s.assertEqual(J["G"], {c: [g["mot"], g["reponse"], g["phrase"], g.get("langue")] for c, g in G.items()})
-        for t, j in zip(T, J["T"], strict=True): s.assertEqual(j, [E.mots(t), k(E.annonce(t, G)), k(E.seul(t, G)), k(E.demande_commentaire(t, G["semaine"], G)), E.dit_oui(t), E.ouvert(t), E.que_emojis(t), E.fache(t), E.plainte(t), k(E.demande_commentaire(t, G["semaine"], G, True))], t)
+        for t, j in zip(T, J["T"], strict=True): s.assertEqual(j, [E.mots(t), k(E.annonce(t, G)), k(E.seul(t, G)), k(E.demande_commentaire(t, G)), E.dit_oui(t), E.ouvert(t), E.que_emojis(t), E.fache(t), E.plainte(t)], t)
         P = [(a := E.analyse(c, G)) and [a[0]["cle"], a[1], E.confiance(c, G)] for c in C]
         for c, j, p in zip(C, J["C"], P, strict=True): s.assertEqual(j, p, c)
         s.assertGreater(sum(p is not None for p in P), 800)
