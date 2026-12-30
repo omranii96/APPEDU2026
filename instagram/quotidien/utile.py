@@ -181,13 +181,15 @@ def main(voulues=()):
     n = datetime.now(Q.TUNIS); N = list(voulues) or prevues(n)
     out = ICI / "sortie" / f"{n.date()}-stories"; out.mkdir(parents=True, exist_ok=True)
     for x in N: (out / f"utile-{x}.jpg").unlink(missing_ok=True)
+    P = {}
     with tempfile.TemporaryDirectory() as t:
         F = 0
         for x in N:
-            try: Path(t, f"utile-{x}.html").write_text(R[x](n), "utf-8"); F += 1
+            try: h_ = R[x](n); Path(t, f"utile-{x}.html").write_text(h_, "utf-8"); P[f"utile-{x}"] = h_; F += 1
             except Exception as k: print("  sautée :", x, "—", k)
         if F: subprocess.run(["node", str(ICI / "rendu.js"), t, str(out)], check=True)
-    sys.path.append(str(ICI.parent)); from publier import sceller; sceller([out / f"utile-{x}.jpg" for x in N], n, {f"utile-{x}": FICHES.get(x) for x in N}); print("Stories utiles :", *[str(f) for x in N if (f := out / f"utile-{x}.jpg").exists()] or ["aucune maintenant"]); return 0
+    import vivant; I = vivant.finir(out, P, {f"utile-{x}": FICHES.get(x) for x in N})
+    sys.path.append(str(ICI.parent)); from publier import sceller; sceller([out / f"utile-{x}.jpg" for x in N], n, I); print("Stories utiles :", *[str(f) for x in N if (f := out / f"utile-{x}.jpg").exists()] or ["aucune maintenant"]); return 0
 if __name__ == "__main__":
     if set(sys.argv[1:]) - set(R): sys.exit("nom inconnu : " + " ".join(sys.argv[1:]))
     sys.exit(main(sys.argv[1:]))

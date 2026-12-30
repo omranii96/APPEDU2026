@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from unittest import mock
 import publier as P; ICI = P.ICI
+VIVRE = P.vivre; P.vivre = lambda p: p   # ici, de fausses images : la musique est verifiee par quotidien/test_vivant.py
 T0 = datetime(2027, 1, 4, 15, tzinfo=P.TUNIS); iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%S%z")
 class Meta:
     """coupe : la reponse se perd apres acceptation. refuse : la demande se perd avant. muet : Meta ne sait pas dire ou il en est."""

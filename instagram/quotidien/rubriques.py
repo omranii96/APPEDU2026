@@ -52,7 +52,7 @@ def r_meteo(n, d=None, plus=0):
         f'<div class=f style="display:flex;gap:30px;padding:16px 0 15px">{"".join(case(*x) for x in L)}</div>{mer}<div class=f style="display:flex;justify-content:space-between;padding-top:16px">{"".join(ville(v, *x) for v, x in d["ailleurs"].items())}</div>')
     fr, en = ("Demain", "Tomorrow’s weather") if plus else ("Météo", "Weather today"); f = F.du_jour(ciel("meteo-demain" if plus else "meteo", m["ciel"]), j)
     # la photo garde ses couleurs partout ; seule la bande du bas est assombrie, au-dessus des boutons d'Instagram
-    return Y.page(Y.photo(f, "50% 50%") + f'<div class=a style="left:0;right:0;top:0;height:620px;background:linear-gradient({Y.N}C8,{Y.N}80 60%,{Y.N}00)"></div><div class=a style="inset:0;-webkit-mask-image:linear-gradient(#0000 880px,#000 1120px)"><div class=a style="inset:-50px;background:url(file://{f}) 50% 50%/cover;filter:blur(18px) saturate(1.3)"></div><div class=a style="inset:0;background:{Y.N}C2"></div></div><style>.g,.t,.s,b,span,div{{text-shadow:0 1px 10px #051F2FB0}}</style>'
+    return Y.page(Y.photo(f, "50% 50%") + f'<div class=a style="left:0;right:0;top:0;height:620px;background:linear-gradient({Y.N}9C,{Y.N}58 60%,{Y.N}00)"></div><div class=a style="inset:0;-webkit-mask-image:linear-gradient(#0000 880px,#000 1120px)"><div class=a style="inset:-50px;background:url(file://{f}) 50% 50%/cover;filter:blur(18px) saturate(1.3)"></div><div class=a style="inset:0;background:{Y.N}C2"></div></div><style>.g,.t,.s,b,span,div{{text-shadow:0 1px 10px #051F2FB0}}</style>'
         + H_.tete(fr, en) + mascotte(Y.pose_meteo(m["ciel"], m["max"], int(vent.split()[0])), "right:44px;top:742px;-webkit-mask-image:linear-gradient(#000 84%,#0000)", 268)
         + U.bloc(f'<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px"><span class=g style="font-size:60px">Djerba</span></div><span class=g dir=rtl style="position:absolute;left:230px;top:-6px;font-size:62px;color:{Y.J}">جربة</span>{bande}', f"left:60px;right:60px;bottom:318px;color:{Y.I}"), Y.N)
 def r_semaine(n, S=None):
@@ -60,7 +60,7 @@ def r_semaine(n, S=None):
     j = n.date(); S = S or Q.semaine(j)
     if len(S) != 7 or S[0][0] != j: raise Absente("semaine incomplète")
     un = lambda i, x, c, t: f'<div {"class=f" if i else ""} style="display:flex;align-items:center;gap:26px;height:122px"><div style="width:270px"><b class=v style="display:block;font-size:35px;letter-spacing:.04em">{M.JOURS[x.weekday()].capitalize()}</b><span style="font-size:28px;line-height:1.3;display:block;margin-top:5px">{JOURS_EN[x.weekday()]}</span></div><div style="position:relative;width:88px;height:88px">{Y.ciel(c, 84, "left:0;top:4px", Y.I)}</div><div style="flex:1"><b style="display:block;font-weight:600;font-size:34px;line-height:1.1">{e(M.MOTS[c])}</b><span style="font-size:28px">{e(CIEL_EN[c])}</span></div><b style="font-weight:700;font-size:66px;color:{Y.J}">{t}°</b></div>'
-    return gabarit("La semaine", "Weather, next 7 days", j, "".join(un(i, *x) for i, x in enumerate(S)), 1440, ciel("meteo-semaine", S[0][1]), "montre", mw=226)
+    return gabarit("La semaine", "Weather, next 7 days", j, "".join(un(i, *x) for i, x in enumerate(S)), 1440, ciel("sept-jours", S[0][1]), "montre", mw=226)
 # --- vols ------------------------------------------------------------------------------------------------------
 def tableau(arr, dep, haut):
     """Une seule image, autant de colonnes qu'il faut. Aucun vol n'est laisse de cote : trop de vols pour rester lisible, la story ne sort pas."""
@@ -197,16 +197,17 @@ OACA, METEO = "https://www.oaca.nat.tn/vols/api/flight/filter", "https://api.met
 SOURCES = {"meteo": METEO, "meteo-semaine": METEO, "meteo-demain": METEO, "vols-djerba": OACA, "vols-tunis": OACA, "pharmacies": C.NUIT, "garde": C.GARDE, "devises": X.SITE, "euros": X.SITE, "ce-soir": "veille/agenda.csv, https://www.lagoradjerba.tn/seances", "week-end": "veille/agenda.csv"}
 def nom(x, n): return f"utile-alerte-{U.vigilance(n)['niveau'].lower()}" if x == "alerte" else f"utile-{x}"   # une alerte qui monte d'un niveau ressort, la meme jamais deux fois
 def main(N):
-    n = datetime.now(Q.TUNIS); out = ICI / "sortie" / f"{n.date()}-stories"; out.mkdir(parents=True, exist_ok=True); F = []; I = {}
+    n = datetime.now(Q.TUNIS); out = ICI / "sortie" / f"{n.date()}-stories"; out.mkdir(parents=True, exist_ok=True); F = []; I = {}; P = {}
     with tempfile.TemporaryDirectory() as t:
         for x in N:
             for f in out.glob(f"utile-{x}*.jpg"):
-                if f.stem[6:] not in set(R) - {x}: f.unlink()   # meteo n'efface pas meteo-semaine
+                if f.stem[6:] not in set(R) - {x}: f.unlink(); f.with_suffix(".mp4").unlink(missing_ok=True)   # meteo n'efface pas meteo-semaine
             try:
                 Q.VUES.clear(); h = R[x](n); f = nom(x, n); o = Q.observe(); i = {**dict(source=SOURCES.get(x, "")), **U.FICHES.get(x, {})}; i.update(o, **({"fin": min(o["fin"], i["fin"])} if o and i.get("fin") else {}))
-                for g, page in ({f"{f}-{k}": v for k, v in h.items()} if isinstance(h, dict) else {f: h}).items(): Path(t, g + ".html").write_text(page, "utf-8"); F.append(out / f"{g}.jpg"); I[g] = i
+                for g, page in ({f"{f}-{k}": v for k, v in h.items()} if isinstance(h, dict) else {f: h}).items(): Path(t, g + ".html").write_text(page, "utf-8"); P[g] = page; F.append(out / f"{g}.jpg"); I[g] = i
             except Exception as k: print("  sautée :", x, "—", k)
         if F: subprocess.run(["node", str(ICI / "rendu.js"), t, str(out)], check=True)
+    import vivant; vivant.finir(out, P, I)
     sys.path.append(str(ICI.parent)); from publier import sceller; sceller(F, n, I); print("Stories :", *(F or ["aucune maintenant"])); return 0
 if __name__ == "__main__":
     if not sys.argv[1:] or set(sys.argv[1:]) - set(R): sys.exit("rubriques : " + " ".join(R))

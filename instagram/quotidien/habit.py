@@ -8,10 +8,11 @@ CSS = f"""<style>.t{{font:640 80px/1 A;font-stretch:125%;letter-spacing:.09em;ma
 .v{{font:640 40px/1 A;font-stretch:125%;letter-spacing:.07em;text-transform:uppercase}}.p{{background:{J};color:{N};border-radius:10px;font-weight:700;text-shadow:none!important}}.f{{border-top:1.5px solid {I}42}}.n{{font-variant-numeric:tabular-nums}}</style>"""
 def decor(f, fin=1300, cadre="50% 50%"):
     """Sous le texte, la photo devient un ciel de nuit : floue et bleutee. Sous « fin », elle reprend toute sa nettete et ses couleurs. Jamais un aplat."""
-    a, b = max(300, fin - 160), fin + 190; cl = F.clarte(f); o = [min(.95, x + max(0, cl - 95) / 700) for x in (.76, .64, .54)]; h = lambda x: f"{round(x * 255):02X}"
-    return (Y.photo(f, cadre) + f'<div class=a style="inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 {a}px,#0000 {b}px)"><div class=a style="inset:-60px;background:url(file://{f}) {cadre}/cover;filter:blur(20px) saturate(1.6)"></div></div>'
+    a, b = max(300, fin - 160), fin + 190; cl = F.clarte(f); o = [min(.95, x + max(0, cl - 95) / 700) for x in ((.62, .5, .42) if '/v-' in str(f) else (.76, .64, .54))]; h = lambda x: f"{round(x * 255):02X}"
+    nom = str(f).rsplit('/', 1)[-1][:-4]; z = 7 if nom.startswith('v-') else 20; lieu = '<div class="a s" style="left:0;right:0;top:600px;text-align:center;font-size:19px;color:#F7F7F2">Le Sahara · In the Sahara</div>' if nom in F.SAHARA else ''   # un film doit rester lisible sous le texte
+    return (Y.photo(f, cadre) + f'<div class=a style="inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 {a}px,#0000 {b}px)"><div class=a style="inset:-60px;background:url(file://{f}) {cadre}/cover;filter:blur({z}px) saturate(1.6)"></div></div>'
         f'<div class=a style="inset:0;background:linear-gradient({N}{h(o[0])},{N}{h(o[1])} {a // 2}px,{N}{h(o[2])} {a}px,{N}00 {b + 60}px)"></div><div class=a style="left:0;right:0;bottom:0;height:620px;background:linear-gradient({N}00,{N}99 45%,{N}B8)"></div>'
-        "<style>.g,.k,.t,.s,.v,b,span,div{text-shadow:0 1px 8px #051F2F99}</style>")
+        + lieu + "<style>.g,.k,.t,.s,.v,b,span,div{text-shadow:0 1px 8px #051F2F99}</style>")
 def tete(fr, en, date="", y=236):
     """Logo, titre espace, anglais, date en pastille : tout au centre."""
     z = min(88, int(930 / (.90 * len(fr))))

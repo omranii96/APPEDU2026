@@ -62,12 +62,14 @@ def fiche(f, duree):
     try: d = json.loads(f.with_suffix(".json").read_text("utf-8")); lu = datetime.fromisoformat(d["lu"]); fin = min(lu + duree, datetime.fromisoformat(d["fin"]) if d.get("fin") else lu + duree)
     except (OSError, ValueError, KeyError): return None
     if f.stem in DATEES and not d.get("observe"): return None
-    return dict(lu=d["lu"], observe=d.get("observe", "non donnée par la source"), source=d.get("source", ""), fin=fin, pages=d.get("pages") or {}) if d.get("somme") == somme(f) else None
+    v = f.with_suffix(".mp4")
+    if d.get("video") and not (v.exists() and somme(v) == d["video"]): return None   # la video part, l'image n'est que son apercu : l'une sans l'autre ne vaut rien
+    return dict(lu=d["lu"], observe=d.get("observe", "non donnée par la source"), source=d.get("source", ""), fin=fin, pages=d.get("pages") or {}, tags=d.get("tags") or {}, video=v if d.get("video") else None) if d.get("somme") == somme(f) else None
 def du_jour(now, f, duree, i):
     """L'element a publier, ou None s'il est perime. Une donnee lue a l'instant mais observee il y a longtemps est perimee aussi."""
     d = fiche(f, duree)
     if not d or not datetime.fromisoformat(d["lu"]) <= now < d["fin"]: return None
-    return dict(id=i, format="Story", legende="", fichiers=[f], alt="", vu=f.stem, fin=d["fin"], **({"pages": d["pages"]} if d["pages"] else {}), preuve={k: d[k] for k in ("lu", "observe", "source")})
+    return dict(id=i, format="Story", legende="", fichiers=[d["video"] or f], alt="", vu=f.stem, apercu=f, fin=d["fin"], **({"pages": d["pages"]} if d["pages"] else {}), **({"tags": sorted(d["tags"])} if d["tags"] else {}), preuve={k: d[k] for k in ("lu", "observe", "source")})
 def git(*c): return subprocess.run(["git", "-C", str(ICI), *c], check=True, capture_output=True, text=True).stdout.strip()
 def journal(): return json.loads(JOURNAL.read_text("utf-8")) if JOURNAL.exists() else {}
 def machine():
@@ -233,10 +235,31 @@ def assez_long(p):
     if p["format"] != "Reel": return
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p["fichiers"][0])], capture_output=True, text=True).stdout.strip() or 0)
     if d < REEL_COURT: raise Stop(f"{p['id']} : {d:.0f} s, trop court pour un Reel ({REEL_COURT} s au moins) : le monter avec v3/annee/longs.py")
+sys.path.append(str(ICI / "quotidien"))
+def vivre(p):
+    """« plus de story sans musique » (proprietaire, 30/12/2026), sauf les infos pratiques (vivant.INFO). Une story du stock encore muette recoit ici un morceau de ses videos ; sans musique possible, elle ne part pas."""
+    if p["format"] != "Story" or not p["fichiers"]: return p
+    import vivant as V; f = p["fichiers"][0]
+    if V.info(p["id"]) or f.suffix == ".mp4" and V.a_du_son(f): return p
+    o = Path(tempfile.mkdtemp(prefix="visitdjerba-")) / f"{f.stem}.mp4"
+    try: son = V.sonoriser(f, p["id"], o)
+    except (V.Muette, OSError, subprocess.SubprocessError) as x: raise Stop(f"{p['id']} : pas de musique, la story ne part pas ({str(x)[:160]})")
+    return {**p, "fichiers": [o], "musique": son}
+def mentions(p):
+    """« identifier à chaque fois les pages, sans afficher le nom sur la story » (proprietaire, 30/12/2026). Meta accepte user_tags sur une story : la page est prevenue, rien ne s'affiche."""
+    T = list(p.get("tags") or ()); f = ICI / "veille/pages-stories.csv"
+    if f.exists(): T += [r["compte"] for r in csv.DictReader(f.open(encoding="utf-8"), delimiter=";") if r["story"] == p["id"]]
+    return list(dict.fromkeys(T))[:20]
+def story(m, u, T):
+    a = dict(media_type="STORIES", **{"video_url" if u.endswith(".mp4") else "image_url": u})
+    if T:
+        try: return call(m, post=True, user_tags=json.dumps([{"username": t} for t in T]), **a)["id"]
+        except RuntimeError as x: print("SANS MENTION :", ", ".join(T), "refusé par Meta :", str(x)[:160])   # un conteneur refuse n'existe pas : rien ne part deux fois
+    return call(m, post=True, **a)["id"]
 def conteneur(p, U):
     m = f"{ACCOUNT}/media"
     if p["format"] == "Reel": return call(m, post=True, media_type="REELS", video_url=U[0], caption=p["legende"], share_to_feed="true", thumb_offset="1200", audio_configuration=musique(p["id"]), **(ESSAI if CHOIX["reels_essai"] else {}))["id"]
-    if p["format"] == "Story": return call(m, post=True, media_type="STORIES", **{"video_url" if U[0].endswith(".mp4") else "image_url": U[0]})["id"]
+    if p["format"] == "Story": return story(m, U[0], mentions(p))
     if len(U) == 1: return call(m, post=True, image_url=U[0], caption=p["legende"], alt_text=p["alt"])["id"]
     # photos et videos peuvent se melanger dans un carrousel ; la premiere, une photo, donne le format 4:5
     K = [call(m, post=True, is_carousel_item="true", **(dict(media_type="VIDEO", video_url=u) if u.endswith(".mp4") else dict(image_url=u, alt_text=p["alt"])))["id"] for u in U]
@@ -410,7 +433,9 @@ def envoyer(L, now, apply, vus, quoi=None, attendu=None):
     ligne = {norm(m.get("caption")) for m in tout("media", "caption")}
     for p in L:
         if p["id"] in J or p["legende"] and norm(p["legende"]) in ligne: print("DÉJÀ PUBLIÉ ", p["id"]); continue
-        original = p["fichiers"][:1]; p = figer(p)
+        original = [p.get("apercu") or (p["fichiers"] or [""])[0]]
+        try: p = figer(vivre(p))
+        except Stop as e: print("ÉCHEC ", e); code = 1; continue
         try:
             s = f"{p['vu']}={sceau(p)}" if p.get("vu") else ""
             if not apply: print("SIMULATION ", p["id"], p["format"], [f.name for f in p["fichiers"]], "|", p["legende"][:90].replace("\n", " ") + (f"si l'image est bonne : --vu {s}" if s else f" | accord à noter dans accords.txt, sceau {sceau(p)}" if p["id"] in SOUS_ACCORD else "")); continue

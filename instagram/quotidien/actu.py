@@ -92,8 +92,9 @@ def main(j, sortie=ICI / "sortie"):
         controle(d, j); deja(d, j, sortie)
     except Refus as x: print("Pas de story d'actualite :", x); return 1
     image.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as t: Path(t, "actu.html").write_text(dessin(d), "utf-8"); subprocess.run(["node", str(ICI / "rendu.js"), t, str(image.parent)], check=True)
-    sys.path.append(str(ICI.parent)); from publier import TUNIS, sceller; sceller([image], datetime.now(TUNIS)); print("Story :", image); return 0
+    with tempfile.TemporaryDirectory() as t: h = dessin(d); Path(t, "actu.html").write_text(h, "utf-8"); subprocess.run(["node", str(ICI / "rendu.js"), t, str(image.parent)], check=True)
+    import vivant; I = vivant.finir(image.parent, {"actu": h})
+    sys.path.append(str(ICI.parent)); from publier import TUNIS, sceller; sceller([image], datetime.now(TUNIS), I); print("Story :", image); return 0
 if __name__ == "__main__":
     import sources as Q
     j = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.now(Q.TUNIS).date(); sys.exit(main(j))
