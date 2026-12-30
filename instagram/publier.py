@@ -222,6 +222,12 @@ def musique(i):
     except RuntimeError as x: raise Stop(f"{i} : la musique « {r['titre']} » n'est plus proposée par Instagram, en choisir une autre (python3 musique.py) : {str(x)[:120]}")
     if not ok: raise Stop(f"{i} : musique « {r['titre']} » introuvable, en choisir une autre (python3 musique.py)")
     return json.dumps(dict(audio_id=r["audio_id"], audio_volume=100, video_volume=int(r["son_video"])))
+REEL_COURT = 20
+def assez_long(p):
+    """« les reels sont TROP courts.. ça passe en story mais jamais en réel » (proprietaire, 30/12/2026) : v3/annee/longs.py monte les versions longues."""
+    if p["format"] != "Reel": return
+    d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p["fichiers"][0])], capture_output=True, text=True).stdout.strip() or 0)
+    if d < REEL_COURT: raise Stop(f"{p['id']} : {d:.0f} s, trop court pour un Reel ({REEL_COURT} s au moins) : le monter avec v3/annee/longs.py")
 def conteneur(p, U):
     m = f"{ACCOUNT}/media"
     if p["format"] == "Reel": return call(m, post=True, media_type="REELS", video_url=U[0], caption=p["legende"], share_to_feed="true", thumb_offset="1200", audio_configuration=musique(p["id"]), **(ESSAI if CHOIX["reels_essai"] else {}))["id"]
@@ -293,6 +299,7 @@ def feu_vert(p):
 def publier(p, now=None):
     p = p if "sommes" in p else figer(p); i = p["id"]; c = reprendre(i)
     if i in journal(): return journal()[i].get("lien", "")
+    assez_long(p)
     if c and reservations()[i].get("sceau") != sceau(p): c = None   # image, legende, format, texte alternatif ou essai change : l'ancien conteneur n'est jamais parti, on n'y revient pas
     d = DIFF / i; parti = False
     try:

@@ -35,7 +35,7 @@ W7
 P | WM-235 | | Mets tes lunettes, il y a du pollen et du soleil.
 C | 253=Goûte avant de choisir.; 259; 180; 187 | | Tu voulais juste du cumin.
 R | 180:2.6 182 183:2.6 184:2.6 | Ce soir, on grille. | Celui qui surveille la braise mange le premier. C'est la règle.
-R | 104:6 | | Rentre. Ils t'attendent pour manger.
+R | 104:6 | Chut, ça commence. | Rentre. Ils t'attendent pour manger.
 W8
 P | 223 | | Elle n'a rien demandé à personne. Elle a poussé.
 C | 204=Le soir, ça repart.; WM-413; 063 | | Après le repas, tout le monde ressort.

@@ -75,6 +75,14 @@ class T_(unittest.TestCase):
         d = s.d / "quotidien/sortie" / f"{now.date()}-carrousel"; d.mkdir(parents=True, exist_ok=True); (d / "legende.txt").write_text("a")
         for i in range(n): f = d / f"0{i+1}.jpg"; f.write_bytes(b"x"); x = (now - timedelta(hours=age)).timestamp(); os.utime(f, (x, x))
         with mock.patch.object(P, "ICI", s.d): return P.midi(now)
+    def test_reel_trop_court(s):
+        """Propriétaire, 30/12/2026 : « les reels sont TROP courts »"""
+        import subprocess, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            for t in (10, 25): subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"color=s=64x64:r=5:d={t}", f"{d}/{t}.mp4"], check=True)
+            with s.assertRaises(P.Stop): P.assez_long(dict(id="x", format="Reel", fichiers=[f"{d}/10.mp4"]))
+            P.assez_long(dict(id="x", format="Reel", fichiers=[f"{d}/25.mp4"])); P.assez_long(dict(id="x", format="Story", fichiers=[f"{d}/10.mp4"]))
+            with s.assertRaises(P.Stop): P.assez_long(dict(id="x", format="Reel", fichiers=[f"{d}/absent.mp4"]))
     def test_musique_obligatoire(s):
         """Propriétaire, 30/12/2026 : « pour tous les reels je veux systématiquement des chansons / musiques d'autres réels »"""
         import json

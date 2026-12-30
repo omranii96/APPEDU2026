@@ -33,10 +33,12 @@ def monter(m, R, D, d):
         k = 0.01 if s == "num" else 0.35; E += ["-framerate", "2", "-loop", "1", "-t", f"{duree}", "-i", str(d / f"{m['id']}-{i}.png")]
         F.append(f"[{n+i}:v]format=rgba,fps=30" + ("" if s == "num" else f",fade=in:st={a}:d={k}:alpha=1,fade=out:st={b-k}:d={k}:alpha=1") + f"[t{i}]")
         F.append(f"[c{i}][t{i}]overlay=enable='between(t,{a},{b-.02})':shortest=0:eof_action=pass[c{i+1}]")
-    k = len(m["textes"]); t = 0; mots = max([x[3] for x in m["textes"]], default=0); T = {True: [(0, mots)] if mots else [], False: []}   # sous les mots, le degrade est sombre
+    k = len(m["textes"]); t = 0; T = {True: [], False: []}   # sous les mots, le degrade est sombre
     for (v, a, b, *o), g in zip(m["plans"], F):
         z = d / f"{m['id']}-z.png"; sh("ffmpeg", "-y", "-v", "error", "-ss", str((a + b) / 2), "-i", str(R / f"{v}.mp4"), "-vf", g.split("]", 1)[1].split(",eq=")[0], "-frames:v", "1", str(z)); q = [int(c * (W, H)[i % 2]) for i, c in enumerate(K.ZONE)]
-        fin = t + (b - a) * (3 if o and o[0].get("boomerang") else 1); T[K.ImageStat.Stat(K.Image.open(z).convert("L").crop(q)).mean[0] < 135].append((max(t, mots), fin)); t = fin; z.unlink()
+        fin = t + (b - a) * (3 if o and o[0].get("boomerang") else 1); clair = K.ImageStat.Stat(K.Image.open(z).convert("L").crop(q)).mean[0] < 135; B = sorted({t, fin} | {y for x in m["textes"] for y in x[2:4] if t < y < fin})
+        for p, q in zip(B, B[1:]): T[clair or any(x[2] <= (p + q) / 2 < x[3] for x in m["textes"])].append((p, q))
+        t = fin; z.unlink()
     for j, x in enumerate((True, False)):
         E += ["-framerate", "2", "-loop", "1", "-t", f"{duree}", "-i", str(d / f"logo-{int(x)}.png")]; F.append(f"[{n+k+j}:v]format=rgba,fps=30[lg{j}]"); quand = "+".join(f"gte(t,{p:.2f})*lt(t,{q:.2f})" for p, q in T[x] if q > p) or "0"
         F.append(f"[{f'c{k}' if j == 0 else 'l0'}][lg{j}]overlay=enable='{quand}':shortest=0:eof_action=pass[{'l0' if j == 0 else 'sig'}]")
