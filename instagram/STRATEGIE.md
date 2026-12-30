@@ -18,6 +18,8 @@ Depuis la reprise : « Djerba en chiffres » 25 j'aime, les autres entre 0 et 12
 
 ## Les vraies statistiques (30 décembre 2026)
 Sur 28 jours : 2 577 personnes touchées pour 25 551 abonnés, 281 interactions, 66 arrivées et 81 départs.
+
+**À lire avec prudence** (propriétaire, 30/12/2026) : le compte ne publiait plus depuis un moment. Ces 28 jours mesurent donc surtout un compte à l'arrêt. Le 97 % de portée récente « due à la reprise » est mécanique : ce n'est pas une preuve que les nouveaux contenus marchent. On compte à partir du 26/12/2026, et on compare avec les mois où le compte était actif, comme mars 2026.
 | Constat | Chiffre | Décision |
 |---|---|---|
 | Ce qui fait connaître le compte : le Reel complice sur l'envie de partir, une phrase et une image d'avion ou de mer | « Quand la date de ton prochain voyage approche » : 329 102 personnes, 12 367 partages. Deuxième, « Et maintenant tu aimerais voyager où ? » : 17 049 | Un Reel de cette famille par semaine, **toujours ancré à Djerba** (image et phrase) : en mars, 151 267 personnes touchées en 30 jours mais 118 arrivées et 127 départs. Sans Djerba, des vues et aucun abonné. Situation drôle ou tendre que l'on envoie à quelqu'un. Jamais de guerre ni d'actualité grave |
