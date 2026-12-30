@@ -14,6 +14,8 @@ class T_(unittest.TestCase):
         s.assertEqual([p["id"] for p in P.annee(T("2027-01-10T19:10"), s.d)], ["0110R"]); s.assertEqual([p["id"] for p in P.annee(T("2027-08-02T07:50"), s.d)], ["0802P"]); s.assertEqual(P.annee(T("2027-08-02T19:00"), s.d), [])
     def test_avancees(s):
         s.assertEqual([p["id"] for p in P.annee(T("2026-12-27T18:50"), s.d)], ["0108R"]); s.assertEqual([p["id"] for p in P.annee(T("2027-01-08T19:05"), s.d)], ["0307R"])
+    def test_ajout_quoi_faire(s):   # programme par le proprietaire le 30/12/2026
+        [(s.d / f"0107I-{i}.jpg").write_bytes(b"x") for i in range(1, 8)]; p, = P.annee(T("2027-01-07T14:50"), s.d); s.assertEqual((p["id"], p["format"], len(p["fichiers"])), ("0107I", "Carrousel", 7)); s.assertLess(len(p["legende"]), 2200); s.assertEqual([P.annee(T(x), s.d) for x in ("2027-01-06T14:20", "2027-01-07T13:00", "2027-01-08T10:00")], [[]] * 3)
     def test_retiree(s): s.assertEqual(P.annee(T("2027-01-10T15:00"), s.d, ["0106C"]), [])
     def annee_reelle(s):
         import csv
