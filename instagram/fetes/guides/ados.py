@@ -32,7 +32,7 @@ PAGES = [
   c("Baba Slim Burger", "Corniche de Houmt Souk", "Le pain et les steaks sont faits sur place.", "slim", "babaslim619"),
   c("Good Times et Chicky’s", "Bourgo Mall", "Pizza ou poulet, à côté du cinéma et des terrains.", "bourgo", "bourgomall"),
   c("Gaïa", "Midoun", "Tiramisu, burgers, et des jeunes d’ici. Prends une table un peu plus loin.", "gaia", "gaia_stylish_fd"),
-  c("ZigZag", "Houmt Souk", "La gaufre à bulles, à manger en marchant.", "zig")], "Une heure et un point de rendez-vous, et tu les laisses tranquilles.", legende="Le centre de Midoun"),
+  c("Fresco Gelato", "Houmt Souk", "Une glace maison, à manger en marchant.", "fresco")], "Une heure et un point de rendez-vous, et tu les laisses tranquilles.", legende="Le centre de Midoun"),
  p("soir", "k:bateau-pirate-06@50,60", "Le soir,", "Ils veulent sortir", [
   c("Un film", "L’Agora, au Bourgo Mall", "Regarde la langue avant : [[site:lagoradjerba.tn]].", "agora"),
   c("La place de Djerba Explore", "Midoun", "Pas de voitures, des terrasses, et ils peuvent faire un tour seuls. Ça ferme à 22 h.", "explore"),

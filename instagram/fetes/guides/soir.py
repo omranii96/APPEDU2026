@@ -3,7 +3,7 @@ Chaque adresse dit pourquoi y aller, avec sa carte et son compte Instagram quand
 Q = {   # recherche Google Maps de chaque lieu
  "jmour": "33.8314,10.7481", "ajim": "Port d'Ajim, Djerba", "port": "Port de Houmt Souk, Djerba", "hsouk": "Houmt Souk centre, Djerba", "erriadh": "Djerbahood, Erriadh, Djerba", "explore": "Djerba Explore, Midoun", "zone": "Zone touristique, Midoun, Djerba", "midoun": "Midoun, Djerba", "mezraya": "Plage Sidi Mehrez, Djerba", "aghir": "Aghir, Djerba", "guellala": "Guellala, Djerba",
  "essofra": "Restaurant Essofra, Houmt Souk, Djerba", "hassine": "Restaurant Dar Hassine, Houmt Souk, Djerba", "baccar": "Restaurant Baccar, Houmt Souk, Djerba", "fatroucha": "Restaurant Fatroucha, Midoun, Djerba",
- "dhiafa": "Dar Dhiafa, Erriadh, Djerba", "fondouk": "El Fondouk, Houmt Souk, Djerba", "azur": "Villa Azur Djerba, Sidi Mehrez", "haroun": "Restaurant Haroun, Houmt Souk, Djerba", "dreams": "Dreams restaurant, Guellala, Djerba", "marin": "Le Petit Marin, Sidi Jmour, Djerba", "hadhria": "Restaurant Lella Hadhria, Djerba", "sealounge": "Plaza Sea Lounge, Djerba Plaza",
+ "dhiafa": "Dar Dhiafa, Erriadh, Djerba", "fondouk": "El Fondouk, Houmt Souk, Djerba", "azur": "Villa Azur Djerba, Sidi Mehrez", "haroun": "Restaurant Haroun, Houmt Souk, Djerba", "dreams": "Café restaurant El Ahlem, Guellala, Djerba", "marin": "Le Petit Marin, Sidi Jmour, Djerba", "hadhria": "Restaurant Lella Hadhria, Djerba", "sealounge": "Plaza Sea Lounge, Djerba Plaza",
  "golf": "Djerba Golf Club, Midoun", "vega": "Vega Bar Festif, Djerba", "casino": "Grand Casino de Djerba", "slim": "Baba Slim Burger, Houmt Souk, Djerba", "kuge": "Le Kugé Pizzeria, Midoun, Djerba", "pappa": "Pappagallo, Houmt Souk, Djerba", "crousty": "Crousty Street Djerba, Bourgo Mall", "number": "Café Restaurant Number One, Midoun, Djerba",
  "gaia": "Gaïa Stylish Coffee & Food, Midoun, Djerba", "diva": "La Diva Coffee Lounge, Midoun, Djerba", "fresco": "Fresco Gelato, Houmt Souk, Djerba", "zig": "ZigZag Djerba, avenue Abdelhamid El Kadhi, Houmt Souk", "finesse": "Pâtisserie Finesse de l'île, Djerba",
  "chich": "Chichkhan, Djerba", "majless": "El Majless, Midoun, Djerba", "plaza": "Djerba Plaza Thalasso & Spa", "tavla": "Jardins de Toumana, Midoun, Djerba", "sunset": "Sunset Beach Bar, Sidi Mehrez, Djerba", "radisson": "Radisson Blu Palace Resort, Djerba", "boho": "Boho Beach Djerba, Aghir", "muja": "Mùja Beach, hôtel Palm Beach, Djerba",
@@ -12,7 +12,7 @@ def c(nom, ou, texte, carte, insta="", saison=False): return dict(nom=nom, ou=ou
 def p(cle, photo, a, b, cartes, conseil="", nuit=False, legende="", intro=""): return (photo, a, b, dict(cle=cle, cartes=cartes, conseil=conseil, nuit=nuit, legende=legende, intro=intro))
 ENVIES = [
  ("Voir le soleil se coucher", "Sidi Jmour", "couchers"), ("Une promenade", "Houmt Souk ou Erriadh", "promenade"), ("Un dîner tunisien", "Essofra ou Baccar", "tunisien"),
- ("Un dîner à deux", "Dar Dhiafa ou El Fondouk", "adeux"), ("Manger au bord de l’eau", "Lella Hadhria ou Haroun", "mer"), ("Un dîner festif", "Golf Club ou Vega", "festif"),
+ ("Un dîner à deux", "Dar Dhiafa ou El Fondouk", "adeux"), ("Manger au bord de l’eau", "Haroun ou Dreams", "mer"), ("Un dîner festif", "Golf Club ou Vega", "festif"),
  ("Un burger, une pizza", "Baba Slim ou Le Kugé", "pouce"), ("Un café et un dessert", "Gaïa ou La Diva", "cafe"), ("Une glace", "Fresco Gelato", "cafe"),
  ("Un thé, décor oriental", "Chichkhan ou El Majless", "the"), ("Un verre en hauteur", "Rooftop Plaza ou La Tavla", "rooftop"), ("Un verre sur la plage", "Sunset ou BluWhite", "plage"),
  ("Une fête sur la plage", "Boho ou Mùja", "plage"), ("Une soirée pub", "Djerba Irish Pub", "bars"), ("Danser", "The Moon ou Osiris", "danser"), ("Un film", "L’Agora", "spectacle"), ("Sortir avec les enfants", "Bourgo Mall", "enfants")]
@@ -48,10 +48,8 @@ PAGES = [
   c("Villa Azur", "Sidi Mehrez", "Une terrasse face à la mer, du poisson et des fruits de mer. Bien pour un anniversaire de couple sans aller jusqu’à Houmt Souk.", "azur", "hotelvillaazur")],
   "Dis que c’est pour une occasion, et demande la table la plus calme.", nuit=True),
  p("mer", "l:dreams-plage@50,60", "Une table,", "Au bord de l’eau", [
-  c("Lella Hadhria", "À la plage", "Du poisson, des fruits de mer et des plats tunisiens, les pieds presque dans le sable.", "hadhria"),
   c("Haroun", "Port de Houmt Souk", "Ouvert depuis 1971. Le soir, demande une table sur le bateau : c’est pour ça qu’on y va. Pêche du jour, poulpe, langouste.", "haroun"),
   c("Dreams", "Guellala", "Poisson du jour et recettes d’ici, servis dans la vaisselle en argile du village. Tu vois la mer et le golfe de Boughrara.", "dreams", "reves.guellala"),
-  c("Le Petit Marin", "Sidi Jmour", "Des tables en bois à quelques mètres de l’eau et du poisson grillé. Arrive avant le coucher du soleil.", "marin"),
   c("Plaza Sea Lounge", "Djerba Plaza", "Fruits de mer et cuisine d’ici, sur la plage de l’hôtel. L’ambiance reste calme.", "sealounge", "djerbaplaza", True)],
   "Hors saison, demande si la cuisine sert le soir avant de prendre la route.", legende="La plage de Dreams, à Guellala"),
  p("festif", "l:daroomi-buffet@50,45", "Un dîner,", "Et la soirée continue", [
@@ -62,14 +60,12 @@ PAGES = [
  p("pouce", "", "Vite et bon,", "Burgers, pizzas, poulet", [
   c("Baba Slim Burger", "Corniche de Houmt Souk", "Le pain est fait sur place, les steaks aussi. Si tu veux un seul burger pendant ton séjour, commence par là.", "slim", "babaslim619"),
   c("Le Kugé", "Midoun, route du Phare", "Des pizzas napolitaines au feu de bois et des panuozzi, de gros sandwichs en pâte à pizza.", "kuge"),
-  c("Pappagallo", "Houmt Souk et Midoun", "Une table italienne connue sur l’île, bien quand chacun veut un plat différent. Vérifie que c’est ouvert avant d’y aller.", "pappa", "il_pappagallo_houmt_souk"),
   c("Crousty Street", "Bourgo Mall", "Du poulet croustillant, bien chaud, juste avant ou après le cinéma.", "crousty", "croustystreetdjerba"),
   c("Number One", "Midoun", "Du poulet mariné et grillé, rapide et sans chichi, pour les jours où tu as juste faim.", "number")], nuit=True),
  p("cafe", "194@50,72", "Un café, un dessert,", "Et pas d’alcool", [
   c("Gaïa", "Midoun, rond-point Rendez-vous", "Tu viens pour un café et tu repars après un tiramisu ou un burger. Moderne, animé, et les Djerbiens y vont aussi.", "gaia", "gaia_stylish_fd"),
   c("La Diva", "Midoun, face à Djerba Explore", "Un salon sans alcool, chic et familial. Le bon choix pour un dessert tranquille ou un anniversaire à trois générations.", "diva", "diva.coffee.lounge.restaurant"),
   c("Fresco Gelato", "Houmt Souk et Midoun", "Des glaces faites maison, pas trop sucrées, et des yaourts glacés. Goûte le parfum mojito.", "fresco"),
-  c("ZigZag", "Houmt Souk", "La gaufre à bulles garnie de glace, les crêpes et les milk-shakes. Les enfants vont adorer.", "zig"),
   c("Finesse de l’île", "Midoun", "Un chef passé par le Cordon Bleu : gâteaux tunisiens, macarons, glaces à l’italienne. Prends une boîte pour l’hôtel.", "finesse")]),
  p("the", "242@50,62", "Thé, chicha,", "Et on s’installe", [
   c("Chichkhan", "À côté du Bourgo Mall", "Des lanternes, des boiseries, des coins différents où s’asseoir. Thé à la menthe, café turc, chicha, et parfois de la musique orientale en live. On y va aussi en famille.", "chich"),
@@ -107,7 +103,7 @@ PAGES = [
   c("Twin Park", "Bourgo Mall", "Cabanes, trampolines, piscine à balles et jeux vidéo. Vas-y avant le dîner, ça ferme tôt. Prends des chaussettes.", "twin"),
   c("Bourgo Mall", "Ouled Amor", "Jeux, burgers et cinéma au même endroit, à l’abri. Notre premier choix quand il pleut ou qu’il y a du vent.", "bourgo", "bourgomall"),
   c("Djerba Explore", "Route touristique de Midoun", "Une grande place sans voitures : ils courent, toi tu bois ton café assis. Fermé le lundi.", "explore"),
-  c("Une glace à Houmt Souk", "Fresco ou ZigZag", "Une gaufre à bulles, puis un tour de la vieille ville. Simple, et ils s’en souviennent.", "zig")],
+  c("Une glace à Houmt Souk", "Fresco", "Une glace maison, puis un tour de la vieille ville. Simple, et ils s’en souviennent.", "fresco")],
   "L’été, ici, les enfants se couchent tard : tu ne seras pas les seuls dehors.", legende="La place de Djerba Explore"),
  ("", "Ta soirée,", "Déjà prête", dict(cle="prog1", modele="programmes", progs=[
   ("En amoureux", ["Sidi Jmour pour le coucher du soleil", "Dîner à Dar Dhiafa", "Un tour dans les rues de Djerbahood", "Un dernier verre à La Tavla"]),

@@ -1,7 +1,7 @@
 """Guide FAMILLE : textes, sur la base du texte fourni par le proprietaire (27/12/2026). Mise en page dans magazine.py. Memes regles que soir.py : aucun montant, aucune annee, aucun evenement ponctuel.
 Deux telephones, donnes par le proprietaire : la Ferme de Lotos et Valera Farm, a appeler avant de venir. Sources : FAMILLE-SOURCES.md"""
 Q = {
- "explore": "Djerba Explore Park, Midoun", "lotos": "La Ferme de Lotos, Temlel, Djerba", "valera": "Valera Farm, Oued Zbib, Ajim, Djerba", "twin": "Twin Park, Bourgo Mall, Djerba", "jump": "Jump Zone, Djerba Mall, Midoun", "pirate": "Aqua Park Le Pirate, Midoun, Djerba",
+ "explore": "Djerba Explore Park, Midoun", "lotos": "La Ferme de Lotos, Temlel, Djerba", "valera": "Valera Farm, Oued Zbib, Ajim, Djerba", "twin": "Twin Park, Bourgo Mall, Djerba", "jump": "Jump Zone, Djerba Mall, Midoun", "bahbah": "Bah-Bah, Houmt Souk, Djerba", "pirate": "Aqua Park Le Pirate, Midoun, Djerba",
  "agora": "L'Agora Djerba, cinéma", "arena": "Bourgo Arena, Djerba", "bourgo": "Bourgo Mall, Djerba", "erriadh": "Djerbahood, Erriadh, Djerba", "guellala": "Guellala, Djerba", "musee": "Musée de Guellala, Djerba", "mjahed": "Poterie Mjahed Faouzi, Guellala, Djerba", "port": "Port de Houmt Souk, Djerba",
  "hsouk": "Houmt Souk centre, Djerba", "marche": "Marché central, Houmt Souk, Djerba", "fort": "Borj El Kebir, Houmt Souk, Djerba", "benayed": "Ksar Ben Ayed, Djerba", "fsili": "Huilerie souterraine Fsili, Midoun, Djerba", "jmour": "33.8314,10.7481",
  "mahrez": "Plage Sidi Mehrez, Djerba", "yati": "Plage Sidi Yati, Djerba", "seguia": "Plage de la Séguia, Djerba", "aghir": "Plage d'Aghir, Djerba", "midoun": "Midoun, Djerba",
@@ -12,10 +12,10 @@ Q = {
 def c(nom, ou, texte, carte="", insta="", saison=False): return dict(nom=nom, ou=ou, texte=texte, carte=carte, insta=insta, saison=saison)
 def p(cle, photo, a, b, cartes, conseil="", nuit=False, legende=""): return (photo, a, b, dict(cle=cle, cartes=cartes, conseil=conseil, nuit=nuit, legende=legende))
 ENVIES = [
- ("Voir des crocodiles", "Djerba Explore", "explore"), ("Voir des animaux", "Lotos ou Valera Farm", "fermes"), ("Sauter, courir", "Twin Park ou Jump Zone", "jeux"), ("Faire des toboggans", "Aqua Park Le Pirate", "mer"),
+ ("Voir des crocodiles", "Djerba Explore", "explore"), ("Voir des animaux", "Lotos ou Valera Farm", "fermes"), ("Sauter, courir", "Twin Park ou Jump Zone", "jeux"), ("Monter sur un manège", "Bah-Bah, à Houmt Souk", "jeux"), ("Faire des toboggans", "Aqua Park Le Pirate", "mer"),
  ("Regarder un film", "L’Agora", "jeux"), ("Faire du sport", "Bourgo Arena", "jeux"), ("Fabriquer un bol", "Un potier de Guellala", "guellala"), ("Une chasse au trésor", "Djerbahood ou Houmt Souk", "chasse"),
  ("Jouer aux pirates", "Le bateau pour Ras Rmel", "mer"), ("Chercher les dauphins", "Une sortie en mer", "mer"), ("Monter à cheval", "Aghir ou Sidi Jmour", "balades"), ("Aller à la plage", "Sidi Mehrez ou Aghir", "plages"),
- ("Manger un burger", "Baba Slim ou Chicky’s", "manger"), ("Manger une glace", "Fresco ou ZigZag", "manger"), ("Sortir après le dîner", "Houmt Souk ou Midoun", "soir"), ("Gagner un diplôme", "Le passeport", "passeport"), ("Rester à l’abri de la pluie", "Bourgo Mall", "pluie"), ("Se mettre au frais", "L’huilerie sous terre", "chaud")]
+ ("Manger un burger", "Baba Slim ou Chicky’s", "manger"), ("Manger une glace", "Fresco, à Houmt Souk", "manger"), ("Sortir après le dîner", "Houmt Souk ou Midoun", "soir"), ("Gagner un diplôme", "Le passeport", "passeport"), ("Rester à l’abri de la pluie", "Bourgo Mall", "pluie"), ("Se mettre au frais", "L’huilerie sous terre", "chaud")]
 PAGES = [
  ("", "On va où ?", "La carte des sorties", dict(cle="carte", modele="carte", zones=[
   ("Houmt Souk", 235, 42, "hsouk", "Fort, port, glaces", "o"), ("Sidi Mehrez", 414, 42, "mahrez", "Grande plage", "n"), ("Djerba Explore", 521, 150, "explore", "Crocodiles", "e"),
@@ -68,12 +68,13 @@ PAGES = [
   c("La Ferme de Lotos", "Temlel, route de Tezdaïne", "Des animaux, des oiseaux, de vieux objets, et une collection de voitures et de motos anciennes. Les enfants regardent les animaux, et toi les moteurs. Appelle avant de venir : +216 23 221 206.", "lotos"),
   c("Valera Farm", "Oued Zbib, près d’Ajim", "Une ferme en permaculture, c’est-à-dire cultivée en suivant la nature. Bien pour un enfant qui demande d’où vient ce qu’il mange. Demande si vous pouvez visiter et ce qu’ils pourront faire : +216 29 846 856.", "valera", "valera_farm")],
   "Attends leur réponse avant d’en parler aux enfants. Sinon, il reste Djerba Explore."),
- p("jeux", "l:arena-padel@50,50", "Ils ont encore", "De l’énergie ?", [
-  c("Twin Park", "Bourgo Mall", "Trampolines, piscine à balles, labyrinthe et jeux vidéo. Vas-y avant le dîner : ça ferme à 20 h.", "twin"),
-  c("Jump Zone", "Djerba Mall, à Midoun", "Le grand parc de trampolines, pour ceux qui veulent sauter pendant une heure. Chaussettes obligatoires. Vérifie qu’il est ouvert avant de partir.", "jump"),
+ p("jeux", "l:arena-padel@50,50", "Parcs de jeux,", "Trampolines et manèges", [
+  c("Twin Park", "Bourgo Mall", "Une grande aire de jeux couverte : trampolines, piscine à balles, labyrinthe et jeux vidéo. Vas-y avant le dîner.", "twin"),
+  c("Bah-Bah", "Houmt Souk", "Un petit parc pour les plus jeunes : des manèges, des petites voitures et des trampolines. Vas-y plutôt en fin de journée.", "bahbah"),
+  c("Jump Zone", "Djerba Mall, à Midoun", "Le grand parc de trampolines, pour ceux qui veulent sauter pendant une heure. Chaussettes obligatoires.", "jump"),
   c("Bourgo Arena", "À côté du Bourgo Mall", "Foot, padel, basket, à l’intérieur et au frais. Réserve ton terrain.", "arena", "bourgo_arena_djerba"),
   c("L’Agora", "Le cinéma du Bourgo Mall", "Regarde la langue du film avant de les emmener : [[site:lagoradjerba.tn]].", "agora")],
-  "", nuit=True, legende="Bourgo Arena"),
+  "Les horaires changent souvent : vérifie avant de partir.", nuit=True, legende="Bourgo Arena"),
  ("l:hood-fresque-phare@50,45", "La chasse au trésor", "De Djerbahood", dict(cle="chasse", modele="chasse", intro="Tu donnes le téléphone aux enfants. Ils ont une heure pour tout photographier.",
   liste=["Une porte bleue", "Un animal peint", "Un visage géant", "Une fresque autour d’une fenêtre", "Une fleur", "Un personnage inventé", "Un dessin qui fait rire", "Ta fresque préférée"], carte="erriadh",
   conseil="Pour finir|Chacun montre ses photos et on vote. Celui qui gagne choisit le goûter.")),
@@ -107,9 +108,8 @@ PAGES = [
  p("manger", "k:table-djerbienne-02@50,60", "On mange où ?", "Chacun son plat", [
   c("Baba Slim Burger", "Corniche de Houmt Souk", "Le pain et les steaks sont faits sur place. Même les parents en reprennent.", "slim", "babaslim619"),
   c("Good Times et Chicky’s", "Bourgo Mall", "Pizza pour l’un, poulet croustillant pour l’autre, et les jeux à côté.", "bourgo", "bourgomall"),
-  c("Pappagallo", "Houmt Souk et Midoun", "Des pâtes et des pizzas généreuses. Vérifie que c’est ouvert avant d’y aller.", "pappa", "il_pappagallo_houmt_souk"),
   c("Essofra", "Houmt Souk", "Pour leur faire goûter le couscous et la brik dans une petite adresse de famille.", "essofra"),
-  c("Fresco, ZigZag ou Finesse", "Pour le goûter", "Des glaces maison chez Fresco, la gaufre à bulles chez ZigZag, et une boîte de gâteaux de Finesse pour la plage.", "fresco")],
+  c("Fresco ou Finesse", "Pour le goûter", "Des glaces maison chez Fresco, et une boîte de gâteaux de Finesse pour la plage.", "fresco")],
   "Dis « sans harissa » en commandant. En tunisien : « mouch harr », pas piquant."),
  p("dormir", "179@50,60", "On dort où", "Avec des enfants ?", [
   c("Club Med La Douce", "Avec un bébé", "Des clubs dès 4 mois. Les plus grands ont aussi le leur.", "clubmed"),
@@ -142,7 +142,7 @@ PAGES = [
   ("Jour 5 : la mer", "Le bateau pirate, si le vent est d’accord. Rien d’autre ce jour-là."), ("Jour 6 : une ferme ou les jeux", "Lotos ou Valera si elles t’ont répondu. Sinon, Twin Park et un film."),
   ("Jour 7 : on recommence", "La sortie préférée des enfants. Puis les poteries à récupérer."), ("Seulement trois jours ?", "Garde le jour 3, le jour 4 et une journée de plage.")])),
  p("soir", "204@50,2", "Après le dîner,", "On sort encore ?", [
-  c("Une glace à Houmt Souk", "Fresco ou ZigZag", "Un tour dans la vieille ville, une glace, et on rentre. L’été, les petits Djerbiens sont dehors tard aussi.", "zig"),
+  c("Une glace à Houmt Souk", "Fresco", "Un tour dans la vieille ville, une glace, et on rentre. L’été, les petits Djerbiens sont dehors tard aussi.", "fresco"),
   c("La place de Djerba Explore", "Midoun", "Pas de voitures : ils courent, tu bois ton café. Le village ferme à 22 h.", "explore"),
   c("Le coucher du soleil", "Sidi Jmour", "Des rochers, de l’eau peu profonde et le soleil qui descend dans la mer. Prends un pique-nique et un pull.", "jmour"),
   c("Un film à L’Agora", "Bourgo Mall", "Burger d’abord, film ensuite.", "agora")],
@@ -156,4 +156,4 @@ PAGES = [
   ("Une photo utile", "L’entrée de ton hôtel, avec son nom. Si tu te perds, tu la montres au taxi."), ("Une allergie", "Fais-la écrire en arabe et montre-la en cuisine. On peut t’aider : écris-nous.")]))]
 ENV = dict(contact=("Vos enfants", "Ont aimé quoi ?", "Dis-nous leur âge et leur endroit préféré : ça aidera d’autres parents. Une info a changé ? Dis-le-nous aussi.", ["Ce soir, on fait quoi ?", "Toutes les activités à Djerba", "Djerba avec un bébé", "Djerba avec tes ados", "Trois jours à Djerba", "Tout Djerba, dans un seul guide"]),
  envies_titre=("Aujourd’hui,", "Ils ont envie de quoi ?"))
-CHAPITRES = [("", "De 0 à 17 ans,", "Quoi faire à chaque âge"), ("", "Crocodiles, fermes,", "Et chevaux"), ("", "Jeux, trampolines,", "Et cinéma"), ("", "Deux chasses au trésor,", "Et un diplôme"), ("", "Les plages,", "Et le bateau pirate"), ("", "Où manger,", "Et où dormir"), ("", "Pluie ou chaleur,", "Les solutions"), ("", "Une semaine,", "Déjà organisée")]
+CHAPITRES = [("", "De 0 à 17 ans,", "Quoi faire à chaque âge"), ("", "Crocodiles, fermes,", "Et chevaux"), ("", "Parcs de jeux, manèges,", "Et cinéma"), ("", "Deux chasses au trésor,", "Et un diplôme"), ("", "Les plages,", "Et le bateau pirate"), ("", "Où manger,", "Et où dormir"), ("", "Pluie ou chaleur,", "Les solutions"), ("", "Une semaine,", "Déjà organisée")]

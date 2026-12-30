@@ -2,10 +2,11 @@
 CH[mot] = (phrase de couverture, [(etiquette, [noms])]) ; {0}, {1}... dans la phrase = les nombres, dans l'ordre."""
 import re, subprocess, unicodedata
 CH = {
- "FAMILLE": ("{0} activités, {1} endroits pour jouer, {2} adresses où manger", [
+ "FAMILLE": ("{0} endroits où les emmener", [
+  ("endroits où les emmener", ["Djerba Explore", "La Ferme de Lotos", "Valera Farm", "Twin Park", "Bah-Bah", "Jump Zone", "Bourgo Arena", "L’Agora", "Djerbahood", "Mjahed Faouzi", "Le café du musée", "Sidi Mehrez", "La Séguia", "Sidi Yati", "Aghir", "Aqua Park Le Pirate", "Ranch Adada", "Galops du Sud", "L’huilerie Fsili", "Sidi Jmour"]),
   ("activités, avec l’âge pour chacune", ["Bateau pirate", "Dauphins", "Dromadaire", "Calèche", "Poterie", "Kayak à deux", "Poney", "Cheval", "Calligraphie", "Cuisine", "Bouée tractée", "Baptême de plongée", "Kitesurf", "Quad, jet-ski"]),
-  ("endroits pour sauter et jouer", ["Twin Park", "Jump Zone", "Bourgo Arena"]),
-  ("adresses où ils vont bien manger", ["Baba Slim Burger", "Good Times", "Chicky’s", "Pappagallo", "Essofra", "Fresco", "ZigZag", "Finesse", "Gaïa"]),
+  ("parcs et aires de jeux", ["Twin Park", "Bah-Bah", "Jump Zone", "Aqua Park Le Pirate", "Djerba Explore"]),
+  ("adresses où ils vont bien manger", ["Baba Slim Burger", "Good Times", "Chicky’s", "Essofra", "Fresco", "Finesse", "Gaïa"]),
   ("hôtels avec des jeux ou un club", ["Club Med La Douce", "Iberostar Waves Mehari", "Djerba Aqua Resort", "Fiesta Beach", "Djerba Plaza"]),
   ("chasses au trésor prêtes à jouer", ["Une porte bleue", "Une porte à clous"])]),
  "ACTIVITES": ("{0} activités, dont {1} en mer, avec l’âge et la durée", [
@@ -16,15 +17,15 @@ CH = {
   ("jours déjà organisés", [f"Jour {k}" for k in range(1, 8)])]),
  "SOIR": ("{1} tables, {2} cafés, {3} bars et {4} endroits où danser", [
   ("endroits pour le coucher du soleil", ["Sidi Jmour", "Le port d’Ajim", "Le port de Houmt Souk"]),
-  ("tables pour bien dîner", ["Essofra", "Dar Hassine", "Baccar", "Fatroucha", "Dar Dhiafa", "El Fondouk", "Villa Azur", "Lella Hadhria", "Haroun", "Dreams", "Le Petit Marin", "Plaza Sea Lounge"]),
-  ("adresses pour un café ou une glace", ["Gaïa", "La Diva", "Fresco Gelato", "ZigZag", "Finesse de l’île", "Chichkhan", "El Majless", "La Doukkana"]),
+  ("tables pour bien dîner", ["Essofra", "Dar Hassine", "Baccar", "Fatroucha", "Dar Dhiafa", "El Fondouk", "Villa Azur", "Haroun", "Dreams", "Plaza Sea Lounge"]),
+  ("adresses pour un café ou une glace", ["Gaïa", "La Diva", "Fresco Gelato", "Finesse de l’île", "Chichkhan", "El Majless", "La Doukkana"]),
   ("bars, rooftops et plages en fête", ["Rooftop Plaza", "La Tavla", "Le Corail", "Sunset Beach", "BluWhite", "Boho Beach", "Mùja Beach", "Djerba Irish Pub", "La Taverne", "Flamingo Lounge"]),
   ("endroits où danser", ["The Moon", "Osiris", "Boléro", "L’Écume"])]),
  "ADOS": ("{0} activités, {2} défis photo, {3} adresses pour manger", [
   ("activités, avec l’âge pour chacune", ["Kitesurf", "Plongée", "Bouée tractée", "Paddle", "Jet-ski", "Quad, buggy", "Cheval", "Padel, foot", "Cuisine", "Calligraphie"]),
   ("décors de la Guerre des étoiles", ["L’hôtel Sidi Driss", "Ksar Hadada", "Ajim, sans quitter l’île"]),
   ("photos à réussir à Djerbahood", ["Une fresque avec quelqu’un devant", "La même, sans personne", "Une photo prise du sol", "Un détail plus petit que ta main", "Trois couleurs, pas une de plus", "Une ombre", "Une porte et son dessin", "Celle que tu publierais"]),
-  ("adresses où manger sans toi", ["Baba Slim Burger", "Good Times", "Chicky’s", "Gaïa", "ZigZag"]),
+  ("adresses où manger sans toi", ["Baba Slim Burger", "Good Times", "Chicky’s", "Gaïa", "Fresco Gelato"]),
   ("idées pour le soir", ["Un film", "La place de Djerba Explore", "Houmt Souk après le dîner", "Le soleil à Sidi Jmour"])]),
  "BEBE": ("{0} plages, {1} petites sorties, et la valise à cocher", [
   ("plages simples avec un bébé", ["Sidi Mehrez", "La Séguia", "Aghir"]),
