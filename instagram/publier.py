@@ -248,7 +248,7 @@ def vivre(p):
 def mentions(p):
     """« identifier à chaque fois les pages, sans afficher le nom sur la story » (proprietaire, 30/12/2026). Meta accepte user_tags sur une story : la page est prevenue, rien ne s'affiche."""
     T = list(p.get("tags") or ()); f = ICI / "veille/pages-stories.csv"
-    if f.exists(): T += [r["compte"] for r in csv.DictReader(f.open(encoding="utf-8"), delimiter=";") if r["story"] == p["id"]]
+    if f.exists(): T += [r["compte"] for r in csv.DictReader(f.open(encoding="utf-8"), delimiter=";") if r["story"] == p.get("id")]
     return list(dict.fromkeys(T))[:20]
 def story(m, u, T):
     a = dict(media_type="STORIES", **{"video_url" if u.endswith(".mp4") else "image_url": u})

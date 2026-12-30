@@ -27,7 +27,8 @@ class Meta:
 class Base(unittest.TestCase):
     def setUp(s):
         t = tempfile.TemporaryDirectory(); s.addCleanup(t.cleanup); s.d = Path(t.name); s.t = T0; s.f = s.d / "x.jpg"; s.f.write_bytes(b"x"); s.meta = Meta(s); s.o = io.StringIO()
-        for k, v in dict(JOURNAL=s.d / "journal.json", ENCOURS=s.d / "en-cours.json", PAUSE=s.d / "PAUSE", ACCORDS=s.d / "accords.txt", VERROU=s.d / "v", DIFF=s.d / "diff", FILE=s.d / "file.json", MACHINE=s.d / "machine", fusionner=lambda: None, pousser=lambda m, bail=None: "sha", url_exists=lambda u: True, wait_ready=lambda *a, **k: None, horloge=lambda: s.t, call=s.meta).items():
+        for k, v in dict(JOURNAL=s.d / "journal.json", ENCOURS=s.d / "en-cours.json", PAUSE=s.d / "PAUSE", ACCORDS=s.d / "accords.txt", VERROU=s.d / "v", DIFF=s.d / "diff", FILE=s.d / "file.json", MACHINE=s.d / "machine", fusionner=lambda: None, pousser=lambda m, bail=None: "sha", url_exists=lambda u: True, wait_ready=lambda *a, **k: None, horloge=lambda: s.t, call=s.meta,
+                         musique=lambda i: "{}", assez_long=lambda p: None).items():
             m = mock.patch.object(P, k, v); m.start(); s.addCleanup(m.stop)
     def p(s, i, l="", f="Story", **k): return dict(id=i, format=f, legende=l, fichiers=[s.f], alt="", **k)
     def va(s, *L, vus=(), apply=True, apres=0, quoi=None):
@@ -210,10 +211,11 @@ class Garde(Base):
     def test_statistique_impossible(s):
         import bilan as B
         with mock.patch.object(B, "call", return_value={"data": [{"name": "reach", "values": [{"value": -1}]}, {"name": "views", "values": [{"value": 0}]}]}): s.assertEqual(B.mesures("1", "reach,views"), {"views": 0})
-    def test_aucune_invitation_ajoutee(s):   # une legende part telle qu'elle est ecrite
+    def test_invitation_seulement_sur_les_reels(s):   # choix du 30/12/2026 : « Contacte-nous » sous les Reels ; une autre legende part telle qu'elle est ecrite
         import csv
         r = next(x for x in csv.DictReader((P.ICI / "v3/annee/calendrier-2027.csv").open(encoding="utf-8-sig"), delimiter=";") if x["id"] == "0802P"); (s.d / "0802P-1.jpg").write_bytes(b"x")
-        p, = P.annee(datetime(2027, 8, 2, 7, 50, tzinfo=P.TUNIS), s.d); s.assertEqual(p["legende"], r["legende"]); s.assertFalse(hasattr(P, "contact"))
+        p, = P.annee(datetime(2027, 8, 2, 7, 50, tzinfo=P.TUNIS), s.d); s.assertEqual((p["format"], p["legende"]), ("Photo", r["legende"])); s.assertNotIn(P.CONTACT, p["legende"])
+        (s.d / "0110R.mp4").write_bytes(b"x"); q, = P.annee(datetime(2027, 1, 10, 19, 10, tzinfo=P.TUNIS), s.d); s.assertEqual((q["format"], q["legende"].count(P.CONTACT)), ("Reel", 1))
 class DeuxMachines(unittest.TestCase):
     """Deux vrais clones d'un vrai depot : GitHub est l'arbitre."""
     def setUp(s):

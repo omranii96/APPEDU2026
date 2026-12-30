@@ -34,7 +34,7 @@ class T(unittest.TestCase):
     def test_fonds_filmes(s):
         S = {l.split()[1] for l in (F.ICI / "fonds.sha256").read_text().splitlines()}
         for n in {x for v in F.P.values() for x in v}: s.assertIn(n + ".jpg", S); s.assertTrue(not n.startswith("v-") or n + ".mp4" in S, n)
-        s.assertEqual({k for k, v in F.P.items() if set(v) & set(F.SAHARA)}, {"sept-jours", "week-end"})   # ailleurs, personne n'ecrit « Le Sahara » sur l'image : on ne montre que Djerba
+        s.assertEqual({k for k, v in F.P.items() if set(v) & set(F.SAHARA)}, {"sept-jours"})   # ailleurs, personne n'ecrit « Le Sahara » sur l'image : on ne montre que Djerba
         import habit as H
         with mock.patch.object(F, "clarte", return_value=90): s.assertIn("Le Sahara", H.decor("/x/v-dunes.jpg")); s.assertNotIn("Le Sahara", H.decor("/x/v-plage.jpg"))
     def test_rendu_rate(s):
