@@ -7,7 +7,7 @@ import publier as P; ICI = P.ICI
 T0 = datetime(2027, 1, 4, 15, tzinfo=P.TUNIS); iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%S%z")
 class Meta:
     """coupe : la reponse se perd apres acceptation. refuse : la demande se perd avant. muet : Meta ne sait pas dire ou il en est."""
-    def __init__(s, monde): s.m, s.C, s.ligne, s.appels, s.coupe, s.refuse, s.muet, s.lent = monde, {}, [], [], 0, 0, False, 0
+    def __init__(s, monde): s.m, s.C, s.ligne, s.appels, s.coupe, s.refuse, s.muet, s.lent, s.partis = monde, {}, [], [], 0, 0, False, 0, []
     def __call__(s, chemin, post=False, **k):
         s.appels.append(chemin); f = chemin.rsplit("/", 1)[-1]
         if f == "media" and post: i = f"c{len(s.C)}"; s.C[i] = dict(etat="FINISHED", story=k.get("media_type") == "STORIES", caption=k.get("caption", "")); return {"id": i}
@@ -15,7 +15,7 @@ class Meta:
             c = s.C[k["creation_id"]]; time.sleep(s.lent)
             if s.refuse: s.refuse -= 1; raise RuntimeError("coupure avant acceptation")
             assert c["etat"] == "FINISHED", "conteneur deja utilise"
-            c["etat"] = "PUBLISHED"; s.ligne.append(dict(id=f"m{len(s.ligne)}", timestamp=iso(s.m.t), story=c["story"], caption=c["caption"]))
+            c["etat"] = "PUBLISHED"; s.partis.append(k["creation_id"]); s.ligne.append(dict(id=f"m{len(s.ligne)}", timestamp=iso(s.m.t), story=c["story"], caption=c["caption"]))
             if s.coupe: s.coupe -= 1; raise RuntimeError("delai depasse apres acceptation")
             return {"id": s.ligne[-1]["id"]}
         if f in ("media", "stories"): return {"data": [m for m in s.ligne if m["story"] == (f == "stories")]}
@@ -154,13 +154,52 @@ class Garde(Base):
         """Une image toute neuve, dessinee avec des donnees vieilles, ne part pas ; une image sans fiche ou modifiee non plus."""
         d = s.d / "quotidien/sortie/2027-01-04-stories"; d.mkdir(parents=True); F = {n: d / f"utile-{n}.jpg" for n in ("bac", "devises", "nue", "changee", "demain")}
         for f in F.values(): f.write_bytes(b"x")
-        P.sceller([F["bac"]], s.t - timedelta(minutes=25)); P.sceller([F["devises"], F["changee"]], s.t - timedelta(minutes=30)); P.sceller([F["demain"]], s.t + timedelta(hours=2)); F["changee"].write_bytes(b"z")
+        P.sceller([F["bac"]], s.t - timedelta(minutes=25)); P.sceller([F["devises"], F["changee"]], s.t - timedelta(minutes=30), {"utile-devises": dict(observe=s.t - timedelta(hours=15))}); P.sceller([F["demain"]], s.t + timedelta(hours=2)); F["changee"].write_bytes(b"z")
         with mock.patch.object(P, "ICI", s.d): s.assertEqual([p["vu"] for p in P.utile(s.t)], ["utile-devises"])
     def test_heure_d_observation(s):
         """Lue a l'instant, mais observee il y a longtemps ou plus valable : ne part pas. Bac, garde d'hier, alerte levee."""
         d = s.d / "quotidien/sortie/2027-01-04-stories"; d.mkdir(parents=True); m = lambda n: timedelta(minutes=n)
         for n, fin in (("bac", m(-1)), ("pharmacies", m(-600)), ("alerte-orange", m(-5)), ("alerte-rouge", m(30))): f = d / f"utile-{n}.jpg"; f.write_bytes(b"x"); P.sceller([f], s.t, {f.stem: dict(observe=s.t - m(40), fin=s.t + fin, source="https://x")})
         with mock.patch.object(P, "ICI", s.d): p, = P.utile(s.t); s.assertEqual(p["vu"], "utile-alerte-rouge"); s.assertEqual(p["preuve"]["observe"], "2027-01-04T14:20:00+01:00")
+    def test_validite_depuis_l_observation(s):
+        """La limite vient de l'heure de la donnee chez la source, meme si nous venons de la lire. Une source qui date ses donnees et n'a pas de date : rien."""
+        d = s.d / "quotidien/sortie/2027-01-04-stories"; d.mkdir(parents=True); h = lambda n: timedelta(hours=n)
+        for n, obs, vie in (("meteo", 1, 12), ("meteo-demain", 13, 12), ("pharmacies", 23.5, 24), ("devises", 200, 120)): f = d / f"utile-{n}.jpg"; f.write_bytes(b"x"); P.sceller([f], s.t, {f.stem: dict(observe=s.t - h(obs), fin=s.t - h(obs) + h(vie))})
+        f = d / "utile-meteo-semaine.jpg"; f.write_bytes(b"x"); P.sceller([f], s.t)
+        with mock.patch.object(P, "ICI", s.d): L = {p["vu"]: p for p in P.utile(s.t)}
+        s.assertEqual(set(L), {"utile-meteo", "utile-pharmacies"}); s.assertEqual(L["utile-pharmacies"]["fin"], s.t + timedelta(minutes=30)); s.assertEqual(L["utile-meteo"]["fin"], s.t + timedelta(minutes=90))
+    def test_source_sans_heure(s):   # les vols : la source ne date rien, la preuve le dit au lieu d'inventer
+        d = s.d / "quotidien/sortie/2027-01-04-stories"; d.mkdir(parents=True); f = d / "utile-vols-djerba.jpg"; f.write_bytes(b"x"); P.sceller([f], s.t)
+        with mock.patch.object(P, "ICI", s.d): p, = P.utile(s.t)
+        s.assertEqual(p["preuve"]["observe"], "non donnée par la source")
+    def soiree(s, i="fete-a-reveillon-x-story"): return {**s.p(i), "fin": s.t + timedelta(hours=2), "pages": {"https://x/a": "bon"}}
+    def test_soiree_relue_juste_avant(s):
+        """Changee, annulee ou illisible chez l'organisateur : elle ne part pas, et rien ne reste reserve."""
+        for etat in ("autre", None):
+            with mock.patch.object(P, "page", lambda u: etat): s.va(s.soiree())
+            s.assertEqual((s.meta.ligne, P.reservations()), ([], {}))
+        with mock.patch.object(P, "page", mock.Mock(side_effect=["bon", "autre"])): s.va(s.soiree())   # annulee pendant la preparation
+        s.assertEqual(s.meta.ligne, [])
+        with mock.patch.object(P, "page", lambda u: "bon"): s.va(s.soiree())
+        s.assertEqual(len(s.meta.ligne), 1)
+    def test_soiree_reportee_relue(s):
+        """Bonne a 15 h, trop proche d'une autre story, annulee avant la relance : la file la relit aussi."""
+        b = s.soiree(); etat = ["bon"]
+        with mock.patch.object(P, "liste", lambda q, n, k=None: [b]), mock.patch.object(P, "page", lambda u: etat[0]):
+            s.va(s.p("a")); s.va(b, quoi="fetes", apres=5); s.assertEqual(P.file()[b["id"]]["etat"], "attend")
+            etat[0] = "annulée"; s.va(quoi="file", apres=22); s.assertEqual(list(P.journal()), ["a"]); s.assertEqual(P.file()[b["id"]]["etat"], "attend")
+            etat[0] = "bon"; s.va(quoi="file", apres=5); s.assertIn(b["id"], P.journal())
+    def test_reveillon_toujours_relu(s):   # chaque soiree a venir du programme a sa page et son empreinte
+        import csv
+        L = [r["fichier"][:-4] for r in csv.DictReader((P.ICI / "fetes/publication.csv").open(encoding="utf-8"), delimiter=";") if "-reveillon-" in r["fichier"] and r["date"] >= "2026-12-30" and "12-31" not in r["date"]]
+        s.assertEqual(len(L), 8); C = P.controles(); [s.assertRegex(C["fete-" + i][0], r"^https://") for i in L]
+    def test_reprise_meme_image_autre_contenu(s):
+        """Un envoi coupe garde un conteneur pret. Meme image, mais legende, format ou essai change : on repart de zero."""
+        for k, (f1, plus) in enumerate((("Photo", dict(legende="corrigée")), ("Reel", dict(essai=True)), ("Photo", dict(alt="autre")), ("Photo", dict(format="Story", legende="")))):
+            i = f"r{k}"; s.meta.refuse = 1; s.va(s.p(i, f"faute {k}", f1), apres=1500); avant = P.reservations()[i]["conteneur"]; q = {**s.p(i, f"faute {k}", f1), **plus}; essai = q.pop("essai", None)
+            with mock.patch.dict(P.CHOIX, {"reels_essai": not P.CHOIX["reels_essai"]} if essai else {}): s.va(q, apres=3)
+            s.assertIn(i, P.journal()); s.assertNotEqual(s.meta.partis[-1], avant, k)
+            if k == 0: s.assertEqual(s.meta.ligne[-1]["caption"], "corrigée")
     def test_pdf(s):
         s.assertEqual(P.pages_pdf(b"%PDF-1.7 x %%EOF"), 0); s.assertEqual(P.pages_pdf(b"<html>"), 0); s.assertEqual(P.pages_pdf((P.ICI / "guides/pdf/Visit-Djerba-FAMILLE.pdf").read_bytes()), 32); s.assertEqual(P.pages_pdf((P.ICI / "guides/pdf/en/Visit-Djerba-FAMILY.pdf").read_bytes()), 32)
     def test_statistique_impossible(s):

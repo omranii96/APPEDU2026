@@ -55,17 +55,19 @@ def ecrire(f, d):
 def sceller(F, lu, infos=None):
     """Appele par les scripts qui dessinent. lu : quand la source a ete lue. infos : {nom: dict(observe=, fin=, source=)}, quand la donnee a ete observee et jusqu'a quand elle vaut."""
     for f in map(Path, F):
-        if f.exists(): ecrire(f.with_suffix(".json"), dict(lu=lu.isoformat(timespec="seconds"), somme=somme(f), **{k: v.isoformat(timespec="seconds") if isinstance(v, datetime) else str(v) for k, v in ((infos or {}).get(f.stem) or {}).items()}))
+        if f.exists(): ecrire(f.with_suffix(".json"), dict(lu=lu.isoformat(timespec="seconds"), somme=somme(f), **{k: v.isoformat(timespec="seconds") if isinstance(v, datetime) else v if isinstance(v, dict) else str(v) for k, v in ((infos or {}).get(f.stem) or {}).items()}))
+DATEES = {"utile-" + x for x in ("meteo", "meteo-demain", "meteo-semaine", "pharmacies", "garde", "devises", "euros", "bac", "bac-soir")}   # la source donne l'heure de la donnee : sans elle, rien ne part
 def fiche(f, duree):
     """lu, observe, source et fin (la plus proche entre la duree maximale et la validite de la donnee). None : sans fiche, ou image changee depuis."""
     try: d = json.loads(f.with_suffix(".json").read_text("utf-8")); lu = datetime.fromisoformat(d["lu"]); fin = min(lu + duree, datetime.fromisoformat(d["fin"]) if d.get("fin") else lu + duree)
     except (OSError, ValueError, KeyError): return None
-    return dict(lu=d["lu"], observe=d.get("observe", d["lu"]), source=d.get("source", ""), fin=fin) if d.get("somme") == somme(f) else None
+    if f.stem in DATEES and not d.get("observe"): return None
+    return dict(lu=d["lu"], observe=d.get("observe", "non donnée par la source"), source=d.get("source", ""), fin=fin, pages=d.get("pages") or {}) if d.get("somme") == somme(f) else None
 def du_jour(now, f, duree, i):
     """L'element a publier, ou None s'il est perime. Une donnee lue a l'instant mais observee il y a longtemps est perimee aussi."""
     d = fiche(f, duree)
     if not d or not datetime.fromisoformat(d["lu"]) <= now < d["fin"]: return None
-    return dict(id=i, format="Story", legende="", fichiers=[f], alt="", vu=f.stem, fin=d["fin"], preuve={k: d[k] for k in ("lu", "observe", "source")})
+    return dict(id=i, format="Story", legende="", fichiers=[f], alt="", vu=f.stem, fin=d["fin"], **({"pages": d["pages"]} if d["pages"] else {}), preuve={k: d[k] for k in ("lu", "observe", "source")})
 def git(*c): return subprocess.run(["git", "-C", str(ICI), *c], check=True, capture_output=True, text=True).stdout.strip()
 def journal(): return json.loads(JOURNAL.read_text("utf-8")) if JOURNAL.exists() else {}
 def machine():
@@ -192,14 +194,25 @@ def guides(now, dossier=None):
             associer_ou_stop(g["mot"])
         L.append(dict(id=f"guide-{g['mot']}", format="Carrousel" if len(F) > 1 else "Photo", legende=en_anglais(g["mot"], g["legende"]), fichiers=F, alt=g["alt"][:900], guide=g["mot"], fin=t + RETARD))
     return L
+def controles():
+    """fetes/controles.csv : pour chaque soiree, la page qui l'annonce et l'empreinte de ce qu'elle disait quand on l'a lue."""
+    f = ICI / "fetes/controles.csv"; return {c[0]: c[1:] for l in f.read_text("utf-8").splitlines()[1:] if len(c := l.split(";")) == 4} if f.exists() else {}
+def page(u):
+    sys.path.append(str(ICI / "veille")); import soirees; return soirees.cle(u)
+def soiree_sure(p):
+    """Relit la page de chaque soiree, a chaque essai et juste avant l'envoi, reportee ou non. Un mot change : quelqu'un doit la relire (python3 veille/soirees.py relu ID)."""
+    for u, c in (p.get("pages") or {}).items():
+        n = page(u)
+        if not n: raise Stop(f"la page de la soirée est illisible, à réessayer : {u}")
+        if n != c: raise Stop(f"la page de la soirée a changé, à relire avant de publier : {u}")
 def fetes(now, stock=None):
     """Seulement les dates fixes : Ramadan, Aid, Hegire et Mouled attendent l'annonce officielle et ne sont pas dans la liste."""
-    L = []
+    L = []; C = controles()
     for r in csv.DictReader((ICI / "fetes/publication.csv").open(encoding="utf-8"), delimiter=";"):
         n = r["fichier"]; t = datetime.fromisoformat(f"{r['date']}T{r['heure']}").replace(tzinfo=TUNIS); post = n.endswith("-post.jpg")
         if not t - AVANCE <= now < t + (RETARD if post else timedelta(hours=2)): continue
         N = [n] + ([n.replace("-post.jpg", "-legende.txt")] if post else []); d = Path(stock) if stock else rapatrier(N, "fetes", "fetes/fetes.sha256")
-        L.append(dict(id=f"fete-{Path(n).stem}", format="Photo" if post else "Story", legende=(d / N[1]).read_text("utf-8").strip() if post else "", fichiers=[d / n], alt=f"Visit Djerba, {r['fete']}" if post else "", fin=t + (RETARD if post else timedelta(hours=2))))
+        L.append(dict(id=f"fete-{Path(n).stem}", format="Photo" if post else "Story", legende=(d / N[1]).read_text("utf-8").strip() if post else "", fichiers=[d / n], alt=f"Visit Djerba, {r['fete']}" if post else "", fin=t + (RETARD if post else timedelta(hours=2)), **({"pages": {C[i][0]: C[i][1]}} if (i := f"fete-{Path(n).stem}") in C else {})))
     return L
 ESSAI = dict(trial_params=json.dumps({"graduation_strategy": "SS_PERFORMANCE"}))   # Reel d'essai : non-abonnes d'abord. choix.json dit si le proprietaire veut des essais ou des Reels normaux ; un essai refuse est un echec, jamais un Reel ordinaire a la place
 def conteneur(p, U):
@@ -266,14 +279,14 @@ def feu_vert(p):
     if [somme(f) for f in p["fichiers"]] != p["sommes"] or r.get("sceau") != sceau(p): raise Stop("l'image a changé pendant la préparation")
     if r.get("qui") != machine() or ailleurs(reservations()): raise Stop("la réservation est passée à une autre machine")
     if not autorise(p): raise Stop("accord absent ou retiré")
-    trop_tot(p)
+    trop_tot(p); soiree_sure(p)
     if horloge() - datetime.fromisoformat(r["a"]) > timedelta(minutes=2): raise Stop("trop de temps depuis la réservation")
     if p.get("fin") and horloge() >= p["fin"]: raise Stop("l'information a expiré pendant la préparation")
     arret()
 def publier(p, now=None):
     p = p if "sommes" in p else figer(p); i = p["id"]; c = reprendre(i)
     if i in journal(): return journal()[i].get("lien", "")
-    if c and reservations()[i]["sommes"] != p["sommes"]: c = None   # l'image a change : l'ancien conteneur n'est jamais parti, on n'y revient pas
+    if c and reservations()[i].get("sceau") != sceau(p): c = None   # image, legende, format, texte alternatif ou essai change : l'ancien conteneur n'est jamais parti, on n'y revient pas
     d = DIFF / i; parti = False
     try:
         d.mkdir(parents=True, exist_ok=True); [shutil.copy(f, d / f.name) for f in p["fichiers"]]
@@ -350,7 +363,7 @@ def autorise(p):
     return False
 def sceau(p):
     """Tout ce qui part : images dans l'ordre, legende, texte alternatif, heure de lecture et d'observation, limite de validite. Un mot change, le sceau change."""
-    return hashlib.sha256(json.dumps([p["id"], p["format"], p["legende"], p["alt"], p.get("guide"), p["fin"].isoformat() if p.get("fin") else None, p.get("preuve"), p.get("sommes") or [somme(f) for f in p["fichiers"]]], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    return hashlib.sha256(json.dumps([p["id"], p["format"], p["legende"], p["alt"], p.get("guide"), p["fin"].isoformat() if p.get("fin") else None, p.get("preuve"), p.get("sommes") or [somme(f) for f in p["fichiers"]]] + ([CHOIX["reels_essai"]] if p["format"] == "Reel" else []), ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 def lancer(L, now, apply, vus=(), quoi=None):
     """vus : « nom=sceau » des images du jour regardees une par une. Une image refusee n'a pas de sceau donne, donc ne part jamais, meme encore fraiche."""
     if not apply: return envoyer(L, now, False, vus, quoi)
@@ -385,7 +398,7 @@ def envoyer(L, now, apply, vus, quoi=None, attendu=None):
             if not autorise(p): print("BLOQUÉ ", p["id"], ": il faut une ligne complète et à jour dans accords.txt (annonce officielle ou relecture)"); code = 1; continue
             if s and s not in vus: print("PAS REGARDÉE ", p["id"], f": ouvre {original[0]}, puis relance avec --vu {s}" if not any(v.startswith(p["vu"] + "=") for v in vus) else ": l'image ou ses données ont changé depuis, regarde-la à nouveau"); code = 1; continue
             if attendu and attendu != sceau(p): print("ABANDONNÉ ", p["id"], ": le contenu reporté a changé"); code = 1; continue
-            trop_tot(p); print("PUBLIÉ ", p["id"], publier(p, now))
+            trop_tot(p); soiree_sure(p); print("PUBLIÉ ", p["id"], publier(p, now))
         except Tot as e:
             if quoi: print("TROP TÔT ", p["id"], ":", e, f"(pas un échec : gardé dans la file, relance « python3 publier.py file --apply » à partir de {e.quand:%H:%M}, une seule fois)" if reporter(p, quoi, e) else "(abandonné : l'information ne sera plus à jour)")
             else: print("TROP TÔT ", p["id"], ":", e, f"(pas un échec : relance à partir de {e.quand:%H:%M})")

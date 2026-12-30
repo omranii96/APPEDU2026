@@ -6,6 +6,14 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 ICI = Path(__file__).parent; TUNIS = ZoneInfo("Africa/Tunis"); LAT, LON = 33.8752, 10.8574  # Houmt Souk
 VILLES = {"Tunis": (36.8065, 10.1815), "Tozeur": (33.9197, 8.1335), "Douz": (33.4664, 9.0203)}   # avec Djerba (proprietaire, 29/12/2026)
+VUES = []   # (heure de la donnee chez la source, jusqu'a quand elle vaut) de tout ce qui a ete lu pour la rubrique en cours. Seule la plus ancienne et la plus courte comptent.
+PREVISION = timedelta(hours=12)   # age maximal d'une prevision meteo depuis son calcul
+def observer(t, vie): VUES.append((t, t + vie))
+def observe(): return dict(observe=min(a for a, _ in VUES), fin=min(b for _, b in VUES)) if VUES else {}
+def previsions(d):
+    """L'heure de calcul que MET Norway ecrit dans sa reponse."""
+    u = d["properties"].get("meta", {}).get("updated_at")
+    if u: observer(datetime.fromisoformat(u.replace("Z", "+00:00")).astimezone(TUNIS), PREVISION)
 class Absente(Exception): "Rubrique non publiable aujourd'hui ; le message dit pourquoi."
 def lire(url, **tetes):
     r = urllib.request.Request(url, headers={"User-Agent": os.environ.get("METEO_UA", "visit-media-search/1.0"), **tetes})
@@ -31,7 +39,7 @@ def genre(code):
     return {"clearsky": "soleil", "fair": "soleil", "partlycloudy": "eclaircies", "fog": "brouillard"}.get(c, "nuages")
 def rose(a): return "nord,nord-est,est,sud-est,sud,sud-ouest,ouest,nord-ouest".split(",")[round(a / 45) % 8]
 def meteo(j, brut=None, ou=(LAT, LON)):
-    d = json.loads(brut or lire(f"https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={ou[0]}&lon={ou[1]}"))
+    d = json.loads(brut or lire(f"https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={ou[0]}&lon={ou[1]}")); previsions(d)
     H = {}
     for t in d["properties"]["timeseries"]:
         q = datetime.fromisoformat(t["time"].replace("Z", "+00:00")).astimezone(TUNIS)

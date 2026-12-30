@@ -45,14 +45,14 @@ def mer(j, lire=lire):
         for x in d.get("0") or []:
             if x.get("datePrevision", "")[:10] != str(j) or (x.get("zonemarine") or {}).get("intituleFr") != "Djerba": raise Absente("bulletin marin d'une autre date ou d'une autre zone")
             maj = datetime.fromisoformat(d["updatedDateCote"]).replace(tzinfo=Q.TUNIS)
-            if datetime.now(Q.TUNIS) - maj > PEREMPTION["mer"] and j == datetime.now(Q.TUNIS).date(): raise Absente(f"bulletin marin du {maj:%d/%m à %H:%M}")
+            if datetime.now(Q.TUNIS) - maj > PEREMPTION["mer"] and j >= datetime.now(Q.TUNIS).date(): raise Absente(f"bulletin marin du {maj:%d/%m à %H:%M}")
             V.append(x)
     if not V: raise Absente("pas de bulletin marin pour Djerba")
     E = [x[k]["intituleFr"].strip().capitalize() for x in V for k in ("mer_etat_1", "mer_etat_2") if x.get(k)]
     if not E or set(E) - set(MER_RANG): raise Absente(f"état de la mer inconnu : {E}")
     H = [float(x[k]) for x in V for k in ("vague_h_siginificatif_1", "vague_h_siginificatif_2") if x.get(k)]
     if not H: raise Absente("hauteur des vagues absente")
-    return dict(etat=max(E, key=MER_RANG.index), vagues=max(H), avis=sorted({x["status"] for x in V if (x.get("status") or "Neant").lower() not in ("neant", "néant")}))
+    Q.observer(maj, PEREMPTION["mer"]); return dict(etat=max(E, key=MER_RANG.index), vagues=max(H), avis=sorted({x["status"] for x in V if (x.get("status") or "Neant").lower() not in ("neant", "néant")}))
 def vigilance(n, brut=None):
     """Couleur de Medenine, dont depend Djerba. None si vert. La duree de validite publiee fait foi."""
     t = brut or lire("https://www.meteo.tn/fr/vigilance-meterologique"); L = " ".join(texte(t)); m = re.search(r"Validité (\d{4}-\d\d-\d\d \d\d:\d\d)", L); s = re.search(r'(?s)drupal-settings-json">(.*?)</script>', t)

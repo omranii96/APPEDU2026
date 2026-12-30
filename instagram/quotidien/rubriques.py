@@ -104,9 +104,21 @@ def r_garde(n):
     return r_pharma(n, "jour")
 # --- sorties ---------------------------------------------------------------------------------------------------
 AILLEURS = ("douz", "sabria", "tozeur", "tataouine", "tunis", "matmata", "ksar", "sahara", "zarzis", "sfax", "sousse", "france")
+def relire(A, P):
+    """Chaque soiree est relue maintenant, sur la page qui l'annonce : illisible, complete ou annulee, sa ligne saute. P recoit {page: empreinte}, comparee encore juste avant l'envoi."""
+    sys.path.append(str(ICI.parent / "veille")); import soirees as V
+    from concurrent.futures import ThreadPoolExecutor
+    def un(r):
+        u = (r.get("sources") or "").split(" | ")[0].strip()
+        if not u.startswith("http"): return True
+        h = V.lire(u); c = V.cle(u, h)
+        if not c or V.alertee(u, h): print("  soirée sautée, page", "complète ou annulée :" if c else "illisible :", r["lieu"]); return False
+        P[u] = c; return True
+    with ThreadPoolExecutor(4) as E: return list(E.map(un, A))
 def sorties(a, b, depuis="00:00"):
     """[(jour, heure, titre, lieu)] : l'agenda verifie, puis les films du cinema. Djerba seulement."""
-    R = [(r["jour"], r["heure"], r["titre"], r["lieu"]) for r in U.agenda(a, b) if not any(x in r["lieu"].lower().split(",")[0].split() for x in AILLEURS)]
+    A = [r for r in U.agenda(a, b) if not any(x in r["lieu"].lower().split(",")[0].split() for x in AILLEURS)]; P = {}
+    R = [(r["jour"], r["heure"], r["titre"], r["lieu"]) for r, ok in zip(A, relire(A, P)) if ok]; U.FICHES["ce-soir"] = U.FICHES["week-end"] = dict(source=SOURCES["ce-soir"], pages=P)
     for k in range((b - a).days + 1):
         P = {}
         try:
@@ -131,9 +143,10 @@ def r_weekend(n):
 # --- devises ---------------------------------------------------------------------------------------------------
 def nb(v): return f"{v:.3f}".replace(".", ",")
 TENDANCE = {"hausse": ("L’euro monte", "The euro is up"), "baisse": ("L’euro baisse", "The euro is down"), "stable": ("L’euro ne bouge pas", "The euro is steady")}
+def date_cours(T): d = T[0]["jour"]; Q.observer(datetime(d.year, d.month, d.day, tzinfo=Q.TUNIS), X.AGE + timedelta(days=1))
 def r_devises(n, T=None, t=0):
     """Devise, achat, vente. Une seule date sur l'image, celle des cours : le week-end, ce sont les derniers cours affiches."""
-    T = T or X.tableau(n.date()); t = X.tendance(T[0]["jour"], T[0]["achat"]) if t == 0 else t; z = min(76, 780 // len(T)); col = "display:grid;grid-template-columns:58px 1fr 190px 190px;align-items:center"
+    T = T or X.tableau(n.date()); date_cours(T); t = X.tendance(T[0]["jour"], T[0]["achat"]) if t == 0 else t; z = min(76, 780 // len(T)); col = "display:grid;grid-template-columns:58px 1fr 190px 190px;align-items:center"
     tete = f'<div style="{col};align-items:end;padding-bottom:12px;font-size:31px;font-weight:700;line-height:1.1"><span style="grid-column:1/3">Devise<br><i>Currency</i></span><span style="text-align:right;color:{Y.J}">Achat<br><i>Buy</i></span><span style="text-align:right">Vente<br><i>Sell</i></span></div>'
     L = "".join(f'<div style="{col};height:{z}px;border-top:2px solid {Y.I}30"><img src="file://{U.DRAPEAUX}/{r["drapeau"]}.svg" style="width:42px;height:42px"><span style="font-size:33px;white-space:nowrap"><b style="font-weight:700">{f"{r['unite']:,}".replace(",", " ")} {r["code"]}</b> <span style="font-size:27px">{e(r["nom"])}</span></span><b class=n style="color:{Y.J}">{nb(r["achat"])}</b><b class=n>{nb(r["vente"])}</b></div>' for r in T)
     bas = f'<div style="margin-top:14px;font-size:27px">En dinars tunisiens · In Tunisian dinars{" · " + U.h(f"{n:%H:%M}") if T[0]["jour"] == n.date() else ""}</div>' + (f'<div style="margin-top:16px;font-size:36px;font-weight:700;color:{Y.J}">{TENDANCE[t[0]][0]} depuis {M.JOURS[t[1].weekday()]}<br><i style="font-size:28px">{TENDANCE[t[0]][1]} since {JOURS_EN[t[1].weekday()]}</i></div>' if t else "")
@@ -141,7 +154,7 @@ def r_devises(n, T=None, t=0):
 def r_euros(n, T=None):
     """Mardi et samedi : ce que valent quelques billets, au cours d'achat du jour, arrondi au dinar."""
     if not T and n.weekday() not in (1, 5): raise Absente("seulement le mardi et le samedi")
-    T = T or X.tableau(n.date()); a = T[0]["achat"]
+    T = T or X.tableau(n.date()); date_cours(T); a = T[0]["achat"]
     L = "".join(f'<div style="display:grid;grid-template-columns:260px 1fr auto;align-items:center;height:136px;border-top:2px solid {Y.I}30"><b style="font-weight:700;font-size:58px">{m} €</b><span style="font-size:30px">environ · about</span><b style="font-weight:700;font-size:62px;color:{Y.J}">{f"{round(m * a):,}".replace(",", " ")} dinars</b></div>' for m in (10, 20, 50, 100, 200, 500))
     return gabarit("Tes euros en dinars", "What are your euros worth?", T[0]["jour"], L, 500, rub="euros", masc="echange", mw=350, pied=("Garde ton reçu de change jusqu’au départ.", "Keep your exchange receipt until you leave."))
 # --- alerte ----------------------------------------------------------------------------------------------------
@@ -167,8 +180,8 @@ def main(N):
             for f in out.glob(f"utile-{x}*.jpg"):
                 if f.stem[6:] not in set(R) - {x}: f.unlink()   # meteo n'efface pas meteo-semaine
             try:
-                h = R[x](n); f = nom(x, n)
-                for g, page in ({f"{f}-{k}": v for k, v in h.items()} if isinstance(h, dict) else {f: h}).items(): Path(t, g + ".html").write_text(page, "utf-8"); F.append(out / f"{g}.jpg"); I[g] = U.FICHES.get(x) or dict(source=SOURCES.get(x, ""))
+                Q.VUES.clear(); h = R[x](n); f = nom(x, n); o = Q.observe(); i = {**dict(source=SOURCES.get(x, "")), **U.FICHES.get(x, {})}; i.update(o, **({"fin": min(o["fin"], i["fin"])} if o and i.get("fin") else {}))
+                for g, page in ({f"{f}-{k}": v for k, v in h.items()} if isinstance(h, dict) else {f: h}).items(): Path(t, g + ".html").write_text(page, "utf-8"); F.append(out / f"{g}.jpg"); I[g] = i
             except Exception as k: print("  sautée :", x, "—", k)
         if F: subprocess.run(["node", str(ICI / "rendu.js"), t, str(out)], check=True)
     sys.path.append(str(ICI.parent)); from publier import sceller; sceller(F, n, I); print("Stories :", *(F or ["aucune maintenant"])); return 0

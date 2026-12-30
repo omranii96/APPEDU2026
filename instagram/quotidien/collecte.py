@@ -5,7 +5,7 @@ import csv, html, io, json, math, re, ssl, sys, unicodedata, urllib.parse, urlli
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from sources import Absente, ICI, TUNIS
+from sources import Absente, ICI, TUNIS, observer
 DON = ICI / "donnees"; AGENT = {"User-Agent": "visit-media-search/1.0"}
 OACA = "https://www.oaca.nat.tn/vols/api/flight/filter"; NUIT = "https://www.pharmaciedegarde.tn/medenine/"; GARDE = "https://djerba.com.tn/fr/services/health/pharmacies"; HOTELS = "https://djerba.com.tn/fr/hotels"
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
@@ -70,7 +70,7 @@ def page_du_jour(h, j):
     except (TypeError, ValueError) as x: raise Absente("pharmaciedegarde.tn : date illisible") from x
     if jour != j: raise Absente(f"pharmaciedegarde.tn affiche le {jour:%d/%m}, pas le {j:%d/%m} : à lancer le jour même")
     if not timedelta(0) <= maintenant() - rel + timedelta(minutes=10) <= timedelta(hours=24): raise Absente(f"pharmaciedegarde.tn : dernier relevé trop ancien ({rel:%d/%m %H:%M})")
-    return rel
+    observer(rel, timedelta(hours=24)); return rel
 def lire_local(h, j, zone):
     """Page d'une localite : la liste « Pharmacies de nuit » y est des le matin, avec la date du jour. Le nombre annonce doit etre lu en entier."""
     page_du_jour(h, j); d = re.search(r'<details[^>]* id="nuit">(.*?)</details>', h, re.S)
