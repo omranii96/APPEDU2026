@@ -1,0 +1,123 @@
+[
+ {
+  "code": "EUR",
+  "drapeau": "eu",
+  "nom": "Euro",
+  "en": "Euro",
+  "unite": 1,
+  "achat": 3.265,
+  "vente": 3.357,
+  "jour": "2026-12-30",
+  "banques": 9
+ },
+ {
+  "code": "USD",
+  "drapeau": "us",
+  "nom": "Dollar américain",
+  "en": "US dollar",
+  "unite": 1,
+  "achat": 3.08,
+  "vente": 3.15,
+  "jour": "2026-12-30",
+  "banques": 9
+ },
+ {
+  "code": "GBP",
+  "drapeau": "gb",
+  "nom": "Livre sterling",
+  "en": "Pound sterling",
+  "unite": 1,
+  "achat": 3.883,
+  "vente": 4.018,
+  "jour": "2026-12-30",
+  "banques": 9
+ },
+ {
+  "code": "CHF",
+  "drapeau": "ch",
+  "nom": "Franc suisse",
+  "en": "Swiss franc",
+  "unite": 10,
+  "achat": 35.178,
+  "vente": 36.396,
+  "jour": "2026-12-30",
+  "banques": 9
+ },
+ {
+  "code": "CAD",
+  "drapeau": "ca",
+  "nom": "Dollar canadien",
+  "en": "Canadian dollar",
+  "unite": 1,
+  "achat": 2.117,
+  "vente": 2.19,
+  "jour": "2026-12-30",
+  "banques": 9
+ },
+ {
+  "code": "LYD",
+  "drapeau": "ly",
+  "nom": "Dinar libyen",
+  "en": "Libyan dinar",
+  "unite": 1,
+  "achat": 0.464,
+  "vente": 0.486,
+  "jour": "2026-12-30",
+  "banques": 5
+ },
+ {
+  "code": "SAR",
+  "drapeau": "sa",
+  "nom": "Riyal saoudien",
+  "en": "Saudi riyal",
+  "unite": 10,
+  "achat": 8.182,
+  "vente": 8.478,
+  "jour": "2026-12-30",
+  "banques": 9
+ },
+ {
+  "code": "AED",
+  "drapeau": "ae",
+  "nom": "Dirham des Émirats",
+  "en": "UAE dirham",
+  "unite": 10,
+  "achat": 8.302,
+  "vente": 8.624,
+  "jour": "2026-12-30",
+  "banques": 9
+ },
+ {
+  "code": "QAR",
+  "drapeau": "qa",
+  "nom": "Riyal du Qatar",
+  "en": "Qatari riyal",
+  "unite": 10,
+  "achat": 8.339,
+  "vente": 8.65,
+  "jour": "2026-12-30",
+  "banques": 8
+ },
+ {
+  "code": "KWD",
+  "drapeau": "kw",
+  "nom": "Dinar koweïtien",
+  "en": "Kuwaiti dinar",
+  "unite": 1,
+  "achat": 9.714,
+  "vente": 10.135,
+  "jour": "2026-12-30",
+  "banques": 9
+ },
+ {
+  "code": "JPY",
+  "drapeau": "jp",
+  "nom": "Yen japonais",
+  "en": "Japanese yen",
+  "unite": 1000,
+  "achat": 18.741,
+  "vente": 19.447,
+  "jour": "2026-12-30",
+  "banques": 9
+ }
+]

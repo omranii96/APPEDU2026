@@ -189,9 +189,8 @@ def guides(now, dossier=None):
         F = [d / "images" / n for n in g["post"]]
         if abs_ := [n for n in g["post"] if not (d / "images" / n).exists()]: raise Stop(f"guide {g['mot']} : images absentes {abs_}")
         if not g.get("pdf") or not (d / "pdf" / g["pdf"]).is_file() or not pages_pdf((d / "pdf" / g["pdf"]).read_bytes()) or not 0 < len(g["reponse"].encode()) <= 700: raise Stop(f"guide {g['mot']} : rien de complet a envoyer")
-        if f"Commente {g['mot']}" not in g["legende"]:   # accroche libre : D1 dit quel guide envoyer, la legende dit ce que le commentaire declenche
-            if manque := [m for m in ("comment", "guide", "gratuit", "abonn") if m not in g["legende"].lower()]: raise Stop(f"guide {g['mot']} : la legende doit dire que commenter envoie le guide gratuit aux abonnes, il manque {manque}")
-            associer_ou_stop(g["mot"])
+        if f"Commente {g['mot']}" not in g["legende"] or re.search(r"(?i)un emoji|ce que tu veux", g["legende"]):   # « juste le mot !!! » (proprietaire, 30/12/2026) : la legende doit le demander, lui seul
+            raise Stop(f"guide {g['mot']} : la legende doit demander exactement « Commente {g['mot']} », sans autre choix")
         L.append(dict(id=f"guide-{g['mot']}", format="Carrousel" if len(F) > 1 else "Photo", legende=en_anglais(g["mot"], g["legende"]), fichiers=F, alt=g["alt"][:900], guide=g["mot"], fin=t + RETARD))
     return L
 def controles():

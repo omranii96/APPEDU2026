@@ -1,4 +1,4 @@
-"""Associe une publication a un guide dans D1 (Cloudflare, offre gratuite) : la legende n'a plus besoin de contenir le mot, tout commentaire vaut le guide.
+"""Associe une publication a un guide dans D1 (Cloudflare, offre gratuite) : l'automate y attend le mot d'un guide, seul (proprietaire, 30/12/2026).
   python3 automate/associer.py                         la liste
   python3 automate/associer.py ID_PUBLICATION MOT      associe ou corrige
 publier.py le fait seul apres chaque publication de guide. L'acces Cloudflare est ajoute par le reseau, jamais lu ici."""

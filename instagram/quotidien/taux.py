@@ -1,7 +1,7 @@
 """Cours de change du jour : devise, achat, vente. Le cours affiche est celui de la banque du milieu (mediane basse) parmi celles qui ont publie a la derniere date.
 Une devise sort seulement si au moins quatre banques l'affichent, si l'achat est sous la vente et si les deux encadrent le cours de reference. Sinon sa ligne saute.
 Demande du proprietaire, 29/12/2026 : il a l'accord pour reprendre ces cours ; aucune source n'est jamais citee dans les contenus publics."""
-import re, statistics
+import json, re, statistics
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from pathlib import Path
@@ -43,3 +43,26 @@ def tableau(j, lire=None):
     with ThreadPoolExecutor(3) as P: R = [r for r in P.map(un, DEVISES) if r]
     if not R or R[0]["code"] != "EUR" or len(R) < 5: raise Absente("moins de cinq devises sûres, ou pas d'euro")
     return [r for r in R if r["jour"] == R[0]["jour"]]   # une seule date sur l'image
+RELEVE = Path(__file__).resolve().parent / "donnees" / "taux-releve.json"
+def releve(j, f=None):
+    """Le tableau complet garde la veille. Rien s'il est absent, illisible, trop vieux ou date du futur."""
+    try: R = [{**r, "jour": date.fromisoformat(r["jour"])} for r in json.loads((f or RELEVE).read_text("utf-8"))]
+    except (OSError, ValueError, KeyError, TypeError): return None
+    return R if len(R) >= 5 and R[0]["code"] == "EUR" and all(timedelta(0) <= j - r["jour"] <= AGE and 0 < r["achat"] < r["vente"] for r in R) else None
+def relever(j, f=None, lire=None):
+    """Garde le tableau en ligne s'il est complet : les banques effacent les cours de la veille avant que ceux du jour soient publies. Le plus recent reste, puis celui qui compte le plus de banques."""
+    f = f or RELEVE; T = (lire or tableau)(j); V = releve(j, f); rang = lambda R: (R[0]["jour"], R[0]["banques"])
+    if not V or rang(T) >= rang(V): f.write_text(json.dumps([{**r, "jour": str(r["jour"])} for r in T], ensure_ascii=False, indent=1) + "\n", "utf-8")
+    return releve(j, f)
+def du_matin(j, f=None, lire=None):
+    """Proprietaire, 30/12/2026 : la story reste a 8 h 30, avec les cours de la veille. Le tableau complet le plus recent, avec sa date sur l'image."""
+    V = releve(j, f)
+    try: T = (lire or tableau)(j)
+    except Absente:
+        if V: return V
+        raise
+    return V if V and V[0]["jour"] > T[0]["jour"] else T
+if __name__ == "__main__":
+    from datetime import datetime
+    try: T = relever(datetime.now(Q.TUNIS).date()); print(f"Relevé gardé : cours du {T[0]['jour']:%d/%m}, {len(T)} devises, {T[0]['banques']} banques")
+    except Absente as k: print("Pas de relevé :", k)

@@ -136,12 +136,10 @@ class Guides(unittest.TestCase):
     def test_incomplet(s):
         for x in (dict(post=["B-1.jpg"]), dict(pdf=""), dict(pdf="B.pdf"), dict(pdf="F.pdf"), dict(reponse=""), dict(reponse="é" * 351), dict(legende="Regarde")):
             with s.assertRaises(P.Stop): s.faire("2026-12-29T18:50", **x)
-    def test_accroche_libre(s):
-        from unittest import mock
-        L = "Tu pars avec combien d'enfants ? Ton commentaire déclenche l'envoi du guide gratuit à nos abonnés"
-        with mock.patch.object(P, "associer_ou_stop") as a: s.assertEqual(s.faire("2026-12-29T18:50", legende=L), ["guide-A"]); a.assert_called_once_with("A")
-        with mock.patch.object(P, "associer_ou_stop", side_effect=P.Stop("D1")), s.assertRaises(P.Stop): s.faire("2026-12-29T18:50", legende=L)
-        with mock.patch.object(P, "associer_ou_stop"), s.assertRaises(P.Stop): s.faire("2026-12-29T18:50", legende="Tu viens quand à Djerba ?")
+    def test_legende_demande_le_mot_seul(s):
+        for L in ("Ton commentaire déclenche l'envoi du guide gratuit à nos abonnés", "Commente A ou un emoji", "Commente A ou ce que tu veux"):
+            with s.assertRaises(P.Stop, msg=L): s.faire("2026-12-29T18:50", legende=L)
+        s.assertEqual(s.faire("2026-12-29T18:50", legende="Tu le veux ? Commente A"), ["guide-A"])
     def test_association_reprise(s):
         import json
         from unittest import mock
