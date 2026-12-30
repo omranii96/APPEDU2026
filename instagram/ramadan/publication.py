@@ -45,6 +45,7 @@ def adhan(now, S, apply):
     try:
         with P.verrou(120):
             for i in reste: C[i] = P.reprendre(i)   # coupure : Meta dit ce qui est deja parti ; dans le doute, tout s'arrete
+            if [i for i in I if P.journal().get(i, {}).get("a_confirmer") == []]: raise P.Stop("une story de l'adhan est partie mais n'est pas visible : on n'envoie pas la suite")
             reste = [i for i in reste if i not in P.journal()]; preparer(reste, C, D, S, d)
         return enchainer(reste, C, t, fin)
     finally: shutil.rmtree(D, ignore_errors=True); P.pousser(f"Journal ramadan-{d}")

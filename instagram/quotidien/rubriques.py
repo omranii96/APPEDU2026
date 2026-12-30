@@ -89,7 +89,8 @@ def seul(V, coul, haut):
     return '<div style="display:flex;gap:28px">' + "".join(f'<div style="flex:1;min-width:0">{"".join(map(un, V[i * p:(i + 1) * p]))}</div>' for i in range(3)) + "</div>"
 # --- pharmacies ------------------------------------------------------------------------------------------------
 def r_pharma(n, garde):
-    j = n.date(); S = [p for p in C.pharmacies(j)["liste"] if p["garde"] == garde][:6]
+    j = n.date(); S = [p for p in C.pharmacies(j)["liste"] if p["garde"] == garde][:6]; matin = datetime(j.year, j.month, j.day, 8, 30, tzinfo=Q.TUNIS)
+    U.FICHES["pharmacies" if garde == "nuit" else "garde"] = dict(source=C.NUIT if garde == "nuit" else C.GARDE, fin=matin + timedelta(days=1) if garde == "nuit" and n >= matin else matin if garde == "nuit" else matin.replace(hour=19))
     if not S: raise Absente("aucune pharmacie confirmée")
     lig = "".join(Y.ligne(f'<b style="font-weight:700;font-size:46px;line-height:1.1;display:block">{e(p["zone"])}</b><span style="font-size:30px;line-height:1.22;display:block;margin-top:3px">{e(p["nom"])}<br>{e(p["adresse"])}</span>', e(p["tel"]), 165, 54) for p in S)
     nuit = garde == "nuit"
@@ -149,25 +150,28 @@ QUOI_EN = {"vent": "Wind", "pluie": "Rain", "orages": "Storms", "orage": "Storms
 def r_alerte(n):
     v = U.vigilance(n)
     if not v: raise Absente("pas d'alerte pour Djerba")
+    U.FICHES["alerte"] = dict(fin=v["fin"], source="https://www.meteo.tn/fr/vigilance-meterologique")
     q = next((x for k, x in QUOI_EN.items() if k in v["quoi"].lower()), "")
     L = [rang(f"Vigilance {v['niveau'].lower()}", f"{NIV_EN[v['niveau']]} weather warning", v["quoi"] + (f" · {q}" if q else "")), rang("Jusqu’au", "Until", f"{date_fr(v['fin'].date())}, {U.h(f'{v['fin']:%H:%M}')}", 40)]
     try: m = U.mer(n.date()); L.append(rang(f"Mer : {m['etat'].lower()}", f"Sea: {MER_EN[m['etat']].lower()}", f"{m['vagues']:.1f} m".replace(".", ",")))
     except Exception as x: print("  mer sautée :", x)
     return gabarit("Alerte", "Weather warning", n.date(), "".join(L), 860, rub="gris", tete=596, masc="attention", mw=330, pied=("Bac et sorties en mer : demande avant de partir.", "Ferry and boat trips: ask before you go."))
 R = {"meteo": r_meteo, "meteo-semaine": r_semaine, "meteo-demain": lambda n: r_meteo(n, plus=1), "vols-djerba": lambda n: r_vols(n, "DJERBA", "Vols Djerba", "Djerba flights today"), "vols-tunis": lambda n: r_vols(n, "TUNIS", "Vols Tunis", "Tunis-Carthage flights"), "garde": r_garde, "ce-soir": r_cesoir, "week-end": r_weekend, "devises": r_devises, "euros": r_euros, "pharmacies": lambda n: r_pharma(n, "nuit"), "alerte": r_alerte}
+OACA, METEO = "https://www.oaca.nat.tn/vols/api/flight/filter", "https://api.met.no/weatherapi/locationforecast/2.0"
+SOURCES = {"meteo": METEO, "meteo-semaine": METEO, "meteo-demain": METEO, "vols-djerba": OACA, "vols-tunis": OACA, "pharmacies": C.NUIT, "garde": C.GARDE, "devises": X.SITE, "euros": X.SITE, "ce-soir": "veille/agenda.csv, https://www.lagoradjerba.tn/seances", "week-end": "veille/agenda.csv"}
 def nom(x, n): return f"utile-alerte-{U.vigilance(n)['niveau'].lower()}" if x == "alerte" else f"utile-{x}"   # une alerte qui monte d'un niveau ressort, la meme jamais deux fois
 def main(N):
-    n = datetime.now(Q.TUNIS); out = ICI / "sortie" / f"{n.date()}-stories"; out.mkdir(parents=True, exist_ok=True); F = []
+    n = datetime.now(Q.TUNIS); out = ICI / "sortie" / f"{n.date()}-stories"; out.mkdir(parents=True, exist_ok=True); F = []; I = {}
     with tempfile.TemporaryDirectory() as t:
         for x in N:
             for f in out.glob(f"utile-{x}*.jpg"):
                 if f.stem[6:] not in set(R) - {x}: f.unlink()   # meteo n'efface pas meteo-semaine
             try:
                 h = R[x](n); f = nom(x, n)
-                for g, page in ({f"{f}-{k}": v for k, v in h.items()} if isinstance(h, dict) else {f: h}).items(): Path(t, g + ".html").write_text(page, "utf-8"); F.append(out / f"{g}.jpg")
+                for g, page in ({f"{f}-{k}": v for k, v in h.items()} if isinstance(h, dict) else {f: h}).items(): Path(t, g + ".html").write_text(page, "utf-8"); F.append(out / f"{g}.jpg"); I[g] = U.FICHES.get(x) or dict(source=SOURCES.get(x, ""))
             except Exception as k: print("  sautée :", x, "—", k)
         if F: subprocess.run(["node", str(ICI / "rendu.js"), t, str(out)], check=True)
-    sys.path.append(str(ICI.parent)); from publier import sceller; sceller(F, n); print("Stories :", *(F or ["aucune maintenant"])); return 0
+    sys.path.append(str(ICI.parent)); from publier import sceller; sceller(F, n, I); print("Stories :", *(F or ["aucune maintenant"])); return 0
 if __name__ == "__main__":
     if not sys.argv[1:] or set(sys.argv[1:]) - set(R): sys.exit("rubriques : " + " ".join(R))
     sys.exit(main(sys.argv[1:]))

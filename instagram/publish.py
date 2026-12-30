@@ -124,5 +124,7 @@ if __name__ == "__main__":
     o = a.parse_args()
     if o.now and o.apply:
         a.error("--now est réservé à la simulation")
+    if o.apply:
+        a.error("ancien outil, sans les protections : tout envoi passe par publier.py")
     now = datetime.fromisoformat(o.now).replace(tzinfo=PARIS) if o.now else datetime.now(PARIS)
     sys.exit(run(json.loads((HERE / "calendar.json").read_text()), now, o.apply, o.branch))

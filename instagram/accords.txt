@@ -1,1 +1,3 @@
-# Une ligne par publication sensible : identifiant;preuve (annonce officielle datee, relecture d'un expert). Sans preuve, publier.py refuse 0208P, 0310C, 0517P, 0802P et guide-ECLIPSE.
+# Une ligne par publication sensible (0208P, 0310C, 0517P, 0802P, guide-ECLIPSE). Six champs, sinon rien ne part :
+# identifiant;accord donne le;adresse https de l'annonce officielle ou de la relecture;valable du;valable au;sceau affiche par la simulation
+# Exemple : 0208P;2027-02-07;https://www.exemple.tn/annonce;2027-02-08;2027-02-08;sceau

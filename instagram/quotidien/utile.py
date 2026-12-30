@@ -10,6 +10,7 @@ from modeles import JOURS, MOIS, bloc, date_fr, e
 ICI = Path(__file__).resolve().parent; Absente = Q.Absente; PH = ICI / "photos-libres"; LIEUX = ICI.parents[2] / "media/prive/sources-2027/lieux"   # photos des lieux, depot prive
 PEREMPTION = dict(bac=timedelta(minutes=30), mer=timedelta(hours=24), euro=timedelta(days=5))   # age maximal de l'observation au moment du dessin
 HEURES = {11: ("semaine", "idees", "question", "pepite", "bac-soir"), 14: ("bac-soir",)}   # meteo, alertes, devises, sorties et pharmacies : rubriques.py, a heure fixe
+FICHES = {}   # {rubrique: dict(observe=, fin=, source=)} : quand la donnee a ete observee, jusqu'a quand elle vaut. publier.py s'en sert ; jamais ecrit sur l'image
 def h(x): return re.sub(r"^0?(\d+):(\d\d)$", lambda m: m[1] + " h" + ("" if m[2] == "00" else " " + m[2]), x)
 def texte(brut): return [x.strip() for x in html.unescape(re.sub("<[^>]+>", "\n", re.sub(r"(?s)<(script|style|head|svg).*?</\1>", " ", brut))).split("\n") if x.strip()]
 def lire(url):
@@ -104,7 +105,7 @@ def carte(ph, petit, grand, lignes, pied="", pose=""):
         + f'<div class=a style="left:68px;right:68px;bottom:312px;color:{Y.I}"><div class=g style="font-size:72px;text-shadow:0 0 26px {Y.N}">{Y.virgule(e(petit), Y.R, 72)}</div><div class=k style="font-size:{s2}px;color:{Y.J};margin-top:4px;line-height:.95">{e(grand)}</div><div style="margin-top:34px;border-bottom:2px solid {Y.I}38">{"".join(lignes)}</div>'
         + (f'<p style="margin:26px 0 0;font-size:35px;line-height:1.3;text-wrap:pretty">{e(pied)}</p>' if pied else "") + "</div>", Y.N)
 def r_bac(n):
-    B = bac(n); vu = min(b["vu"] for b in B)
+    B = bac(n); vu = min(b["vu"] for b in B); FICHES["bac"] = FICHES["bac-soir"] = dict(observe=vu, fin=vu + PEREMPTION["bac"], source="https://api2.rntt.tn/bac")
     return carte((str(F.du_jour("bac", n.date())), "50% 50%"), "Le bac d’Ajim,", f"à {h(f'{vu:%H:%M}')}", [ligne(b["nom"], f'{b["sens"]}, {b["voitures"]} voiture{"s" if b["voitures"] > 1 else ""} en attente', duree(b["minutes"]), 72 if b["minutes"] >= 5 else 46, 40) for b in B], "Attente estimée d’après les voyageurs sur place. Elle change vite : regarde l’heure en haut avant de prendre la route.")
 def r_aujourdhui(n):
     j = n.date(); w = j.weekday(); L = []
@@ -117,7 +118,7 @@ def r_aujourdhui(n):
     if len(L) < 3: raise Absente("pas assez d'informations sûres")
     return carte((("c047.jpg", "50% 60%"), ("c046.jpg", "50% 55%"), ("c056.jpg", "50% 60%"), ("c145.jpg", "50% 55%"))[j.toordinal() % 4], "Djerba,", "aujourd’hui", L, f"{date_fr(j).capitalize()}.")
 def r_alerte(n):
-    v = vigilance(n); L = []
+    v = vigilance(n); L = []; FICHES["alerte"] = dict(source="https://www.meteo.tn/fr/vigilance-meterologique", **({"fin": v["fin"]} if v else {}))
     try: m = mer(n.date())
     except Exception as x: print("  mer sautée :", x); m = None
     if not v and not (m and m["avis"]): raise Absente("pas d'alerte pour Djerba : rien à dire")
@@ -184,7 +185,7 @@ def main(voulues=()):
             try: Path(t, f"utile-{x}.html").write_text(R[x](n), "utf-8"); F += 1
             except Exception as k: print("  sautée :", x, "—", k)
         if F: subprocess.run(["node", str(ICI / "rendu.js"), t, str(out)], check=True)
-    sys.path.append(str(ICI.parent)); from publier import sceller; sceller([out / f"utile-{x}.jpg" for x in N], n); print("Stories utiles :", *[str(f) for x in N if (f := out / f"utile-{x}.jpg").exists()] or ["aucune maintenant"]); return 0
+    sys.path.append(str(ICI.parent)); from publier import sceller; sceller([out / f"utile-{x}.jpg" for x in N], n, {f"utile-{x}": FICHES.get(x) for x in N}); print("Stories utiles :", *[str(f) for x in N if (f := out / f"utile-{x}.jpg").exists()] or ["aucune maintenant"]); return 0
 if __name__ == "__main__":
     if set(sys.argv[1:]) - set(R): sys.exit("nom inconnu : " + " ".join(sys.argv[1:]))
     sys.exit(main(sys.argv[1:]))

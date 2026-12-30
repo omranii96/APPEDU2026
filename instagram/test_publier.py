@@ -85,13 +85,13 @@ class T_(unittest.TestCase):
         with s.assertRaises(P.Stop): s.midi(T("2027-01-05T03:00"))
     def test_doublon(s):
         p = dict(id="x", format="Photo", legende="Salut  toi", fichiers=[], alt="")
-        with mock.patch.object(P, "call", return_value={"data": [{"caption": "Salut toi"}]}), mock.patch.object(P, "journal", return_value={}), mock.patch.object(P, "publier") as q: P.lancer([p], T("2027-01-05T11:50"), True); q.assert_not_called()
+        with mock.patch.multiple(P, fusionner=mock.DEFAULT, pousser=mock.DEFAULT, reservations=lambda: {}, file=lambda: {}), mock.patch.object(P, "call", return_value={"data": [{"caption": "Salut toi"}]}), mock.patch.object(P, "journal", return_value={}), mock.patch.object(P, "publier") as q: P.lancer([p], T("2027-01-05T11:50"), True); q.assert_not_called()
     def test_journal(s):
         p = dict(id="x", format="Photo", legende="A", fichiers=[], alt="")
-        with mock.patch.object(P, "call", return_value={"data": []}), mock.patch.object(P, "journal", return_value={"x": {}}), mock.patch.object(P, "publier") as q: P.lancer([p], T("2027-01-05T11:50"), True); q.assert_not_called()
+        with mock.patch.multiple(P, fusionner=mock.DEFAULT, pousser=mock.DEFAULT, reservations=lambda: {}, file=lambda: {}), mock.patch.object(P, "call", return_value={"data": []}), mock.patch.object(P, "journal", return_value={"x": {}}), mock.patch.object(P, "publier") as q: P.lancer([p], T("2027-01-05T11:50"), True); q.assert_not_called()
     def test_simulation(s):
         p = dict(id="x", format="Photo", legende="A", fichiers=[], alt="")
-        with mock.patch.object(P, "call", return_value={"data": []}), mock.patch.object(P, "journal", return_value={}), mock.patch.object(P, "publier") as q: P.lancer([p], T("2027-01-05T11:50"), False); q.assert_not_called()
+        with mock.patch.multiple(P, fusionner=mock.DEFAULT, pousser=mock.DEFAULT, reservations=lambda: {}, file=lambda: {}), mock.patch.object(P, "call", return_value={"data": []}), mock.patch.object(P, "journal", return_value={}), mock.patch.object(P, "publier") as q: P.lancer([p], T("2027-01-05T11:50"), False); q.assert_not_called()
 class Jeux(unittest.TestCase):
     def ids(s, now, J={}):
         with mock.patch.object(P, "journal", return_value=J): return [p["id"] for p in P.jeux(T(now), "/tmp")]

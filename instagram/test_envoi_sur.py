@@ -1,9 +1,9 @@
 """Envois surs (30/12/2026) : un faux Instagram qui coupe, ralentit ou garde un envoi en suspens. Rien ne part pour de vrai."""
-import contextlib, io, json, os, subprocess, tempfile, threading, time, unittest
+import contextlib, io, json, os, subprocess, sys, tempfile, threading, time, unittest
 from datetime import datetime, timedelta
 from pathlib import Path
 from unittest import mock
-import publier as P
+import publier as P; ICI = P.ICI
 T0 = datetime(2027, 1, 4, 15, tzinfo=P.TUNIS); iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%S%z")
 class Meta:
     """coupe : la reponse se perd apres acceptation. refuse : la demande se perd avant. muet : Meta ne sait pas dire ou il en est."""
@@ -22,16 +22,16 @@ class Meta:
         if f in s.C:
             if s.muet: raise RuntimeError("Meta 500")
             return {"status_code": s.C[f]["etat"]}
-        return {"permalink": "lien"}
+        return {"permalink": "lien", **{"timestamp": m["timestamp"] for m in s.ligne if m["id"] == f}}
 class Base(unittest.TestCase):
     def setUp(s):
         t = tempfile.TemporaryDirectory(); s.addCleanup(t.cleanup); s.d = Path(t.name); s.t = T0; s.f = s.d / "x.jpg"; s.f.write_bytes(b"x"); s.meta = Meta(s); s.o = io.StringIO()
-        for k, v in dict(JOURNAL=s.d / "journal.json", ENCOURS=s.d / "en-cours.json", PAUSE=s.d / "PAUSE", ACCORDS=s.d / "accords.txt", VERROU=s.d / "v", DIFF=s.d / "diff", pousser=lambda m: "sha", url_exists=lambda u: True, wait_ready=lambda *a, **k: None, horloge=lambda: s.t, call=s.meta).items():
+        for k, v in dict(JOURNAL=s.d / "journal.json", ENCOURS=s.d / "en-cours.json", PAUSE=s.d / "PAUSE", ACCORDS=s.d / "accords.txt", VERROU=s.d / "v", DIFF=s.d / "diff", FILE=s.d / "file.json", MACHINE=s.d / "machine", fusionner=lambda: None, pousser=lambda m, bail=None: "sha", url_exists=lambda u: True, wait_ready=lambda *a, **k: None, horloge=lambda: s.t, call=s.meta).items():
             m = mock.patch.object(P, k, v); m.start(); s.addCleanup(m.stop)
     def p(s, i, l="", f="Story", **k): return dict(id=i, format=f, legende=l, fichiers=[s.f], alt="", **k)
-    def va(s, *L, vus=(), apply=True, apres=0):
+    def va(s, *L, vus=(), apply=True, apres=0, quoi=None):
         s.t += timedelta(minutes=apres)
-        with contextlib.redirect_stdout(s.o): return P.lancer(list(L), s.t, apply, vus)
+        with contextlib.redirect_stdout(s.o): return P.lancer(list(L), s.t, apply, vus, quoi)
 class Envois(Base):
     def test_deux_fois_de_suite(s): s.va(s.p("a")); s.va(s.p("a"), apres=60); s.assertEqual(len(s.meta.ligne), 1)
     def test_au_meme_instant(s):
@@ -42,7 +42,7 @@ class Envois(Base):
         """Le cas grave : la story est en ligne, nous ne le savons pas. La relance la retrouve et n'envoie rien."""
         for i, (l, f) in enumerate((("", "Story"), ("une légende", "Photo"))):
             s.meta.coupe = 1; s.assertEqual(s.va(s.p(f"a{i}", l, f)), 1); s.assertNotIn(f"a{i}", P.journal())
-            s.va(s.p(f"a{i}", l, f), apres=3); s.assertEqual(len(s.meta.ligne), i + 1); s.assertEqual(P.journal()[f"a{i}"]["media"], f"m{i}"); s.assertEqual(P.reservations(), {})
+            s.va(s.p(f"a{i}", l, f), apres=3); s.assertEqual(len(s.meta.ligne), i + 1); s.assertEqual(P.journal()[f"a{i}"]["media"], f"m{i}" if l else None); s.assertEqual(P.reservations(), {})
     def test_coupure_retrouvee_meme_plus_tard(s):   # la fenetre de la story est passee : le passage suivant la note quand meme
         s.meta.coupe = 1; s.va(s.p("a")); s.va(apres=300); s.assertIn("a", P.journal())
     def test_coupure_avant_acceptation(s):   # jamais partie : le meme conteneur repart, une seule fois
@@ -52,11 +52,46 @@ class Envois(Base):
         for _ in range(3): s.assertEqual(s.va(s.p("a"), apres=5), 1)
         s.assertEqual(len(s.meta.ligne), 1); s.assertIn("INCERTAIN", s.o.getvalue())
     def test_trop_vite(s): s.meta.coupe = 1; s.va(s.p("a")); s.va(s.p("a"), apres=1); s.assertEqual(len(s.meta.ligne), 1); s.assertNotIn("a", P.journal())
-    def test_deux_medias_possibles(s):   # une story faite a la main au meme moment : on ne devine pas
-        s.meta.coupe = 1; s.va(s.p("a")); s.meta.ligne.append(dict(id="main", timestamp=iso(s.t), story=True, caption="")); s.assertEqual(s.va(s.p("a"), apres=3), 1); s.assertNotIn("a", P.journal()); s.assertEqual(len(s.meta.ligne), 2)
+    def test_deux_medias_possibles(s):   # une story faite a la main au meme moment : partie, c'est sur ; laquelle, on ne devine pas
+        s.meta.coupe = 1; s.va(s.p("a")); s.meta.ligne.append(dict(id="main", timestamp=iso(s.t), story=True, caption="")); s.va(s.p("a"), apres=3); j = P.journal()["a"]; s.assertIsNone(j["media"]); s.assertEqual(j["a_confirmer"], ["m0", "main"]); s.assertEqual(len(s.meta.ligne), 2)
+    def test_la_story_partie_n_est_plus_listee(s):   # seule une story a la main, plus tard, est visible : elle n'est jamais prise pour la notre
+        s.meta.coupe = 1; s.va(s.p("a")); s.meta.ligne[:] = [dict(id="main", timestamp=iso(s.t + timedelta(minutes=40)), story=True, caption="")]; s.va(apres=60); j = P.journal()["a"]; s.assertEqual((j["media"], j["a_confirmer"]), (None, []))
+    def test_publication_partie_mais_absente(s):   # le fil : sans la legende sous les yeux, rien n'est note ni renvoye
+        s.meta.coupe = 1; s.va(s.p("a", "un", "Photo")); s.meta.ligne.clear()
+        for k in range(3): s.assertEqual(s.va(s.p("a", "un", "Photo"), apres=30), 1)
+        s.assertEqual(s.meta.ligne, []); s.assertIn("a", P.reservations()); s.assertNotIn("a", P.journal())
+    def test_etats(s):
+        """Seuls ERROR et EXPIRED, dits par Meta, liberent la place. En cours, inconnu ou muet : on attend."""
+        for etat, renvoi in (("IN_PROGRESS", 0), ("NOUVEAU_MOT", 0), (None, 0), ("ERROR", 1), ("EXPIRED", 1), ("FINISHED", 1)):
+            for f in (P.JOURNAL, P.ENCOURS): f.unlink(missing_ok=True)
+            s.meta.ligne.clear(); s.meta.refuse = 1; s.va(s.p("a"), apres=600); s.meta.C[P.reservations()["a"]["conteneur"]]["etat"] = etat; s.va(s.p("a"), apres=30); s.assertEqual((etat, len(s.meta.ligne)), (etat, renvoi))
+    def test_doute_gele_les_voisines(s):   # a est peut-etre en ligne : b attend 25 minutes, puis part
+        s.meta.refuse = 1; s.va(s.p("a")); s.meta.muet = True; s.va(s.p("b"), apres=5); s.assertEqual(s.meta.ligne, []); s.va(s.p("b"), apres=25); s.assertEqual(list(P.journal()), ["b"])
+    def test_coupure_a_chaque_etape(s):
+        """Le programme meurt a chaque ecriture, tour a tour. Apres reprise : une story en ligne, une au journal, aucune place bloquee."""
+        class Mort(BaseException): pass
+        for n in range(1, 14):
+            for f in (P.JOURNAL, P.ENCOURS): f.unlink(missing_ok=True)
+            s.meta.ligne.clear(); s.t += timedelta(hours=5); k = [0]; vrai, pousse = P.ecrire, P.pousser
+            def compte(g):
+                def w(*a, **q):
+                    k[0] += 1
+                    if k[0] >= n: raise Mort
+                    return g(*a, **q)
+                return w
+            with mock.patch.object(P, "ecrire", compte(vrai)), mock.patch.object(P, "pousser", compte(pousse)):
+                try: s.va(s.p("a"))
+                except Mort: pass
+            s.va(s.p("a"), apres=20); s.va(s.p("a"), apres=20); s.assertEqual((n, len(s.meta.ligne), list(P.journal()), P.reservations()), (n, 1, ["a"], {}))
+    def test_heure_de_meta(s):
+        vrai = P.call
+        def lent(c, **k): r = vrai(c, **k); s.t += timedelta(minutes=2 * c.endswith("media_publish")); return r
+        with mock.patch.object(P, "call", lent): s.va(s.p("a"))
+        s.assertEqual(P.journal()["a"]["a"], "2027-01-04T15:00+01:00"); s.t = T0
+        s.meta.coupe = 1; s.va(s.p("b", "deux", "Photo"), apres=60); s.va(apres=90); j = P.journal()["b"]; s.assertEqual((j["a"][:16], j["retrouve"][:16]), ("2027-01-04T16:00", "2027-01-04T17:30"))
 class Rythme(Base):
     def test_ecart(s):
-        s.va(s.p("a")); s.assertEqual(s.va(s.p("b"), apres=10), 1); s.assertIn("relance à partir de 15:26", s.o.getvalue()); s.assertEqual(len(s.meta.ligne), 1); s.va(s.p("b"), apres=16); s.assertEqual(len(s.meta.ligne), 2)
+        s.va(s.p("a")); s.assertEqual(s.va(s.p("b"), apres=10), 1); s.assertIn("relance à partir de 15:26", s.o.getvalue().replace("de 15:26,", "de 15:26")); s.assertEqual(len(s.meta.ligne), 1); s.va(s.p("b"), apres=16); s.assertEqual(len(s.meta.ligne), 2)
     def test_deux_dans_la_meme_commande(s): s.va(s.p("a"), s.p("b")); s.assertEqual(len(s.meta.ligne), 1)
     def test_story_faite_a_la_main(s): s.meta.ligne.append(dict(id="main", timestamp=iso(s.t), story=True, caption="")); s.va(s.p("a"), apres=5); s.assertEqual(len(s.meta.ligne), 1)
     def test_suites_permises(s):
@@ -65,7 +100,39 @@ class Rythme(Base):
     def test_fil(s):
         s.va(s.p("a", "un", "Photo")); s.va(s.p("b", "deux", "Reel"), apres=60); s.assertEqual(len(s.meta.ligne), 1); s.va(s.p("b", "deux", "Reel"), apres=180); s.assertEqual(len(s.meta.ligne), 2); s.va(s.p("c", "trois", "Photo"), apres=200); s.assertEqual(len(s.meta.ligne), 2)
     def test_fil_a_la_main(s): s.meta.ligne.append(dict(id="main", timestamp=iso(s.t), story=False, caption="moi")); s.va(s.p("a", "un", "Photo"), apres=60); s.assertEqual(len(s.meta.ligne), 1)
+    def test_file(s):
+        """b, trop proche, attend dans la file avec son sceau, part a la relance, une seule fois ; perimee ou changee, elle est abandonnee."""
+        b = {**s.p("b", vu="v"), "fin": s.t + timedelta(minutes=90)}; vu = ["v=" + P.sceau(b)]; L = [b]
+        with mock.patch.object(P, "liste", lambda q, n, k=None: [p for p in L if n < p["fin"]] if q == "utile" else []):
+            s.va(s.p("a")); s.va(b, vus=vu, quoi="utile", apres=5); s.assertEqual((P.file()["b"]["etat"], P.file()["b"]["prochain"][11:16]), ("attend", "15:26"))
+            s.va(quoi="file", apres=10); s.assertEqual(len(s.meta.ligne), 1); s.va(quoi="file", apres=11); s.assertEqual(list(P.journal()), ["a", "b"]); s.assertEqual(P.file()["b"]["etat"], "publié"); s.va(quoi="file", apres=30); s.assertEqual(len(s.meta.ligne), 2)
+            for i, abime in (("c", False), ("d", True)):
+                L[:] = [{**b, "id": i, "fin": s.t + timedelta(minutes=70)}]; s.va(s.p("x" + i), apres=30); s.va(L[0], vus=["v=" + P.sceau(L[0])], quoi="utile", apres=1)
+                if abime: s.f.write_bytes(b"autre")
+                s.va(quoi="file", apres=26 if abime else 80); s.assertNotIn(i, P.journal())
+            s.assertEqual(P.file()["c"]["etat"], "abandonné : expiré")
+    def test_file_trop_tard(s): s.va(s.p("a")); s.va({**s.p("b"), "fin": s.t + timedelta(minutes=20)}, quoi="fetes", apres=5); s.assertEqual(P.file()["b"]["etat"], "abandonné : trop tard")
+    def test_file_priorite(s): s.assertEqual(sorted(["jeu-x", "fete-x-story", "story-x-utile-meteo", "story-x-utile-alerte-rouge"], key=P.urgence), ["story-x-utile-alerte-rouge", "story-x-utile-meteo", "fete-x-story", "jeu-x"])
+    def test_story_a_la_main_pendant_la_preparation(s):
+        with mock.patch.object(P, "wait_ready", lambda *a, **k: s.meta.ligne.append(dict(id="main", timestamp=iso(s.t), story=True, caption=""))): s.va(s.p("a"))
+        s.assertEqual([m["id"] for m in s.meta.ligne], ["main"]); s.assertEqual(P.reservations(), {})
 class Garde(Base):
+    def pendant(s, f, p=None):
+        """Execute f au dernier moment : pendant la derniere poussee vers GitHub, juste avant l'envoi."""
+        p = p or s.p("a")
+        with mock.patch.object(P, "pousser", lambda m, bail=None: f() if m.startswith("Envoi ") else "sha"): s.va(p, vus=[f"{p.get('vu')}={P.sceau(p)}"])
+        s.assertEqual(s.meta.ligne, []); s.assertEqual(P.reservations(), {})
+    def test_pause_a_la_derniere_seconde(s): s.pendant(lambda: P.PAUSE.write_text("stop")); P.PAUSE.unlink(); s.va(s.p("a")); s.assertEqual(len(s.meta.ligne), 1)
+    def test_perimee_pendant_la_preparation(s): s.pendant(lambda: setattr(s, "t", s.t + timedelta(minutes=1)), {**s.p("a", vu="v"), "fin": s.t + timedelta(seconds=50)})
+    def test_image_changee_apres_validation(s):
+        """L'original change entre la validation et l'envoi : c'est la copie validee qui part, jamais la nouvelle."""
+        p = s.p("a", vu="v"); vu = "v=" + P.sceau(p); envoye = []; vrai = P.figer
+        def fige(q): r = vrai(q); s.f.write_bytes(b"refusee"); return r
+        with mock.patch.object(P, "figer", fige), mock.patch.object(P, "pousser", lambda m, bail=None: envoye.extend(f.read_bytes() for f in (s.d / "diff").rglob("*.jpg")) or "sha"): s.va(p, vus=[vu])
+        s.assertEqual(set(envoye), {b"x"}); s.assertEqual(len(s.meta.ligne), 1)
+    def test_sceau_complet(s):
+        p = {**s.p("a", "texte", vu="v"), "fin": T0, "preuve": {"lu": "1"}}; g = s.d / "y.jpg"; g.write_bytes(b"y"); p["fichiers"] = [s.f, g]; n = P.sceau(p); s.assertEqual(len(n), 64)
+        for k, v in dict(id="b", format="Photo", legende="Texte", alt="z", fin=T0 + timedelta(1), preuve={"lu": "2"}, fichiers=[g, s.f]).items(): s.assertNotEqual(P.sceau({**p, k: v}), n, k)
     def test_pause(s):   # aucun appel, pas meme une lecture ; et la reprise ne perd rien
         P.PAUSE.write_text("deuil"); s.assertEqual(s.va(s.p("a")), 1); s.assertEqual(s.meta.appels, []); s.assertIn("deuil", s.o.getvalue()); P.PAUSE.unlink(); s.va(s.p("a")); s.assertEqual(len(s.meta.ligne), 1)
     def test_pause_pendant_l_envoi(s):
@@ -78,13 +145,22 @@ class Garde(Base):
         g = s.d / "y.jpg"; g.write_bytes(b"y"); a, b = s.p("a", vu="utile-devises"), {**s.p("b", vu="utile-ce-soir"), "fichiers": [g]}; s.va(a, b, vus=["utile-ce-soir=" + P.sceau(b)]); s.assertEqual(list(P.journal()), ["b"])
     def test_religion_et_eclipse(s):
         for i in ("0208P", "0802P", "guide-ECLIPSE"): s.va(s.p(i, i, "Photo"), apres=300)
-        s.assertEqual(s.meta.ligne, []); P.ACCORDS.write_text("0802P;\n0208P;annonce officielle du 7 février\n"); s.va(s.p("0802P", "x", "Photo"), s.p("0208P", "y", "Photo")); s.assertEqual(list(P.journal()), ["0208P"])
+        s.assertEqual(s.meta.ligne, []); p = s.p("0208P", "y", "Photo"); bon = ["0208P", "2027-01-05", "https://www.exemple.tn/annonce", "2027-01-05", "2027-01-05", P.sceau(p)]; s.t = T0 + timedelta(days=1)
+        for k, v in ((1, ""), (1, "2027-01-06"), (2, "annonce officielle"), (3, "2027-01-06"), (4, "2027-01-04"), (5, "0" * 64)): P.ACCORDS.write_text(";".join(bon[:k] + [v] + bon[k + 1:])); s.va(p); s.assertEqual(P.journal(), {}, (k, v))
+        P.ACCORDS.write_text(";".join(bon)); s.va({**p, "legende": "autre texte"}); s.assertEqual(P.journal(), {})
+        with mock.patch.object(P, "wait_ready", lambda *a, **k: P.ACCORDS.write_text("")): s.va(p)
+        s.assertEqual(P.journal(), {}); P.ACCORDS.write_text(";".join(bon)); s.va(p); s.assertEqual(list(P.journal()), ["0208P"])
     def test_heure_de_lecture(s):
         """Une image toute neuve, dessinee avec des donnees vieilles, ne part pas ; une image sans fiche ou modifiee non plus."""
         d = s.d / "quotidien/sortie/2027-01-04-stories"; d.mkdir(parents=True); F = {n: d / f"utile-{n}.jpg" for n in ("bac", "devises", "nue", "changee", "demain")}
         for f in F.values(): f.write_bytes(b"x")
         P.sceller([F["bac"]], s.t - timedelta(minutes=25)); P.sceller([F["devises"], F["changee"]], s.t - timedelta(minutes=30)); P.sceller([F["demain"]], s.t + timedelta(hours=2)); F["changee"].write_bytes(b"z")
         with mock.patch.object(P, "ICI", s.d): s.assertEqual([p["vu"] for p in P.utile(s.t)], ["utile-devises"])
+    def test_heure_d_observation(s):
+        """Lue a l'instant, mais observee il y a longtemps ou plus valable : ne part pas. Bac, garde d'hier, alerte levee."""
+        d = s.d / "quotidien/sortie/2027-01-04-stories"; d.mkdir(parents=True); m = lambda n: timedelta(minutes=n)
+        for n, fin in (("bac", m(-1)), ("pharmacies", m(-600)), ("alerte-orange", m(-5)), ("alerte-rouge", m(30))): f = d / f"utile-{n}.jpg"; f.write_bytes(b"x"); P.sceller([f], s.t, {f.stem: dict(observe=s.t - m(40), fin=s.t + fin, source="https://x")})
+        with mock.patch.object(P, "ICI", s.d): p, = P.utile(s.t); s.assertEqual(p["vu"], "utile-alerte-rouge"); s.assertEqual(p["preuve"]["observe"], "2027-01-04T14:20:00+01:00")
     def test_pdf(s):
         s.assertEqual(P.pages_pdf(b"%PDF-1.7 x %%EOF"), 0); s.assertEqual(P.pages_pdf(b"<html>"), 0); s.assertEqual(P.pages_pdf((P.ICI / "guides/pdf/Visit-Djerba-FAMILLE.pdf").read_bytes()), 32); s.assertEqual(P.pages_pdf((P.ICI / "guides/pdf/en/Visit-Djerba-FAMILY.pdf").read_bytes()), 32)
     def test_statistique_impossible(s):
@@ -94,4 +170,46 @@ class Garde(Base):
         import csv
         r = next(x for x in csv.DictReader((P.ICI / "v3/annee/calendrier-2027.csv").open(encoding="utf-8-sig"), delimiter=";") if x["id"] == "0802P"); (s.d / "0802P-1.jpg").write_bytes(b"x")
         p, = P.annee(datetime(2027, 8, 2, 7, 50, tzinfo=P.TUNIS), s.d); s.assertEqual(p["legende"], r["legende"]); s.assertFalse(hasattr(P, "contact"))
+class DeuxMachines(unittest.TestCase):
+    """Deux vrais clones d'un vrai depot : GitHub est l'arbitre."""
+    def setUp(s):
+        t = tempfile.TemporaryDirectory(); s.addCleanup(t.cleanup); s.d = Path(t.name); s.g("init", "-q", "--bare", "-b", "main", str(s.d / "o"), d=s.d); s.meta = Meta(s); s.t = T0
+        for m in "ab":
+            s.g("clone", "-q", str(s.d / "o"), str(s.d / m), d=s.d); s.g("config", "user.email", "t@t", d=s.d / m); s.g("config", "user.name", m, d=s.d / m)
+            if m == "a": (s.d / "a/instagram").mkdir(); (s.d / "a/instagram/journal.json").write_text("{}"); s.g("add", "-A", d=s.d / "a"); s.g("commit", "-qm", "0", d=s.d / "a"); s.g("push", "-q", "origin", "HEAD:main", d=s.d / "a")
+        s.f = s.d / "x.jpg"; s.f.write_bytes(b"x")
+    def g(s, *c, d): return subprocess.run(["git", "-C", str(d), *c], check=True, capture_output=True, text=True).stdout.strip()
+    def sur(s, m, **plus):
+        I = s.d / m / "instagram"; (s.d / f"id-{m}").write_text(m)
+        return mock.patch.multiple(P, ICI=I, BRANCHE="main", MACHINE=s.d / f"id-{m}", VERROU=s.d / f"v-{m}", **{n: I / f for n, f in dict(JOURNAL="journal.json", ENCOURS="en-cours.json", FILE="file.json", PAUSE="PAUSE", ACCORDS="accords.txt", DIFF="diffusion").items()}, horloge=lambda: s.t, call=s.meta, url_exists=lambda u: True, **{"wait_ready": lambda *a, **k: None, **plus})
+    def p(s, i): return dict(id=i, format="Story", legende="", fichiers=[s.f], alt="")
+    def va(s, m, i, **plus):
+        with s.sur(m, **plus), mock.patch.object(P.time, "sleep"), contextlib.redirect_stdout(io.StringIO()) as o: P.lancer([s.p(i)], s.t, True); return o.getvalue()
+    def croise(s, i, j):
+        """b tente sa publication pendant que a prepare la sienne, au pire moment."""
+        s.g("pull", "-q", "origin", "main", d=s.d / "b"); R = []
+        def milieu(*a, **k):
+            if not R: R.append(subprocess.run([sys.executable, "-c", ENFANT, str(s.d), j], capture_output=True, text=True, cwd=ICI))
+        o = s.va("a", i, wait_ready=milieu); return o, R[0]
+    def test_meme_envoi(s):
+        o, r = s.croise("a1", "a1"); s.assertIn("PUBLIÉ", o); s.assertIn("une autre machine publie déjà", r.stdout, r.stderr); s.assertEqual(len(s.meta.ligne), 1); s.va("b", "a1"); s.assertEqual(len(s.meta.ligne), 1)
+    def test_deux_envois_differents(s):
+        o, r = s.croise("a1", "b1"); s.assertIn("une autre machine publie déjà", r.stdout, r.stderr); s.assertEqual(len(s.meta.ligne), 1); s.assertIn("TROP TÔT", s.va("b", "b1")); s.t += timedelta(minutes=30); s.va("b", "b1"); s.assertEqual(len(s.meta.ligne), 2)
+    def test_course_a_la_poussee(s):
+        """Les deux ont lu « personne » avant de reserver : GitHub n'accepte que la premiere."""
+        with s.sur("a"): P.reserver("a1", a=s.t.isoformat(), format="Story", legende="", sommes=[]); P.pousser("Diffusion a1", bail="a1")
+        with s.sur("b", fusionner=lambda: None), mock.patch.object(P.time, "sleep"), contextlib.redirect_stdout(io.StringIO()) as o: P.lancer([s.p("b1")], s.t, True)
+        s.assertIn("une autre machine publie déjà (a1)", o.getvalue()); s.assertEqual(s.meta.ligne, [])
+    def test_machine_arretee(s):   # l'autre est morte en preparant : sa place se libere apres un quart d'heure, pas avant
+        with s.sur("a"): P.reserver("a1", a=s.t.isoformat(), format="Story", legende="", sommes=[]); P.pousser("Diffusion a1", bail="a1")
+        s.t += timedelta(minutes=14); s.va("b", "a1"); s.assertEqual(s.meta.ligne, []); s.t += timedelta(minutes=2); s.va("b", "a1"); s.assertEqual(len(s.meta.ligne), 1)
+    def test_pause_poussee_par_une_autre_machine(s):
+        def pause(*a, **k): (s.d / "b/instagram/PAUSE").write_text("stop"); s.g("add", "-A", d=s.d / "b"); s.g("commit", "-qm", "pause", d=s.d / "b"); s.g("push", "-q", "origin", "HEAD:main", d=s.d / "b")
+        s.g("pull", "-q", "origin", "main", d=s.d / "b")
+        def milieu(*a, **k): s.g("pull", "-q", "--no-edit", "origin", "main", d=s.d / "b"); pause()
+        s.assertIn("PAUSE générale", s.va("a", "a1", wait_ready=milieu)); s.assertEqual(s.meta.ligne, [])
+ENFANT = """
+import sys, contextlib; from unittest import mock; from pathlib import Path; import test_envoi_sur as T, publier as P
+s = T.DeuxMachines(); s.d = Path(sys.argv[1]); s.t = T.T0; s.meta = T.Meta(s); s.f = s.d / "x.jpg"; print(s.va("b", sys.argv[2])); sys.exit(len(s.meta.ligne))
+"""
 if __name__ == "__main__": unittest.main()
