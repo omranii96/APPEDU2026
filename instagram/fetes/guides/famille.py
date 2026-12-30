@@ -5,7 +5,7 @@ Q = {
  "agora": "L'Agora Djerba, cinéma", "arena": "Bourgo Arena, Djerba", "bourgo": "Bourgo Mall, Djerba", "erriadh": "Djerbahood, Erriadh, Djerba", "guellala": "Guellala, Djerba", "musee": "Musée de Guellala, Djerba", "mjahed": "Poterie Mjahed Faouzi, Guellala, Djerba", "port": "Port de Houmt Souk, Djerba",
  "hsouk": "Houmt Souk centre, Djerba", "marche": "Marché central, Houmt Souk, Djerba", "fort": "Borj El Kebir, Houmt Souk, Djerba", "benayed": "Ksar Ben Ayed, Djerba", "fsili": "Huilerie souterraine Fsili, Midoun, Djerba", "jmour": "33.8314,10.7481",
  "mahrez": "Plage Sidi Mehrez, Djerba", "yati": "Plage Sidi Yati, Djerba", "seguia": "Plage de la Séguia, Djerba", "aghir": "Plage d'Aghir, Djerba", "midoun": "Midoun, Djerba",
- "adada": "Ranch Adada, Aghir, Djerba", "galops": "Les Galops du Sud, Sidi Jmour, Djerba", "kite": "Djerbakite, Djerba",
+ "adada": "Ranch Adada, Aghir, Djerba", "galops": "Les Galops du Sud, Sidi Jmour, Djerba", "kite": "École de kitesurf, Djerba",
  "essofra": "Restaurant Essofra, Houmt Souk, Djerba", "fondouk": "El Fondouk, Houmt Souk, Djerba", "slim": "Baba Slim Burger, Houmt Souk, Djerba", "gaia": "Gaïa Stylish Coffee & Food, Midoun, Djerba", "pappa": "Pappagallo, Houmt Souk, Djerba",
  "fresco": "Fresco Gelato, Houmt Souk, Djerba", "zig": "ZigZag Djerba, avenue Abdelhamid El Kadhi, Houmt Souk", "finesse": "Pâtisserie Finesse de l'île, Djerba",
  "ibero": "Iberostar Waves Mehari Djerba", "clubmed": "Club Med Djerba La Douce", "aqua": "Djerba Aqua Resort", "fiesta": "Fiesta Beach Djerba", "plaza": "Djerba Plaza Thalasso & Spa"}
