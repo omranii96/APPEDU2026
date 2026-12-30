@@ -107,7 +107,7 @@ PAGES = [
  p("manger", "k:table-djerbienne-02@50,60", "On mange où ?", "Chacun son plat", [
   c("Baba Slim Burger", "Corniche de Houmt Souk", "Le pain et les steaks sont faits sur place. Même les parents en reprennent.", "slim", "babaslim619"),
   c("Good Times et Chicky’s", "Bourgo Mall", "Pizza pour l’un, poulet croustillant pour l’autre, et les jeux à côté.", "bourgo", "bourgomall"),
-  c("Pappagallo", "Houmt Souk et Midoun", "Des pâtes et des pizzas généreuses. Personne ne discute.", "pappa", "il_pappagallo_houmt_souk"),
+  c("Pappagallo", "Houmt Souk et Midoun", "Des pâtes et des pizzas généreuses. Vérifie que c’est ouvert avant d’y aller.", "pappa", "il_pappagallo_houmt_souk"),
   c("Essofra", "Houmt Souk", "Pour leur faire goûter le couscous et la brik dans une petite adresse de famille.", "essofra"),
   c("Fresco, ZigZag ou Finesse", "Pour le goûter", "Des glaces maison chez Fresco, la gaufre à bulles chez ZigZag, et une boîte de gâteaux de Finesse pour la plage.", "fresco")],
   "Dis « sans harissa » en commandant. En tunisien : « mouch harr », pas piquant."),
@@ -154,6 +154,6 @@ PAGES = [
   ("Le siège auto", "Les taxis n’en ont pas, en général. Apporte le tien, ou demande-le par écrit à ton chauffeur ou au loueur."), ("Le sac du matin", "De l’eau, un chapeau, de la crème solaire, un change, des chaussettes pour les trampolines."),
   ("La pharmacie", "Il y en a une de garde la nuit. Demande à la réception laquelle, et appelle avant d’y aller."), ("Les urgences", "SAMU : 190. Police : 197. Pompiers : 198."),
   ("Une photo utile", "L’entrée de ton hôtel, avec son nom. Si tu te perds, tu la montres au taxi."), ("Une allergie", "Fais-la écrire en arabe et montre-la en cuisine. On peut t’aider : écris-nous.")]))]
-ENV = dict(contact=("Vos enfants", "Ont aimé quoi ?", "Dis-nous leur âge et leur endroit préféré : ça aidera d’autres parents. Et pour réserver une sortie, on est là.", ["Ce soir, on fait quoi ?", "Toutes les activités à Djerba", "Djerba avec un bébé", "Djerba avec tes ados", "Trois jours à Djerba", "Tout Djerba, dans un seul guide"]),
+ENV = dict(contact=("Vos enfants", "Ont aimé quoi ?", "Dis-nous leur âge et leur endroit préféré : ça aidera d’autres parents. Une info a changé ? Dis-le-nous aussi.", ["Ce soir, on fait quoi ?", "Toutes les activités à Djerba", "Djerba avec un bébé", "Djerba avec tes ados", "Trois jours à Djerba", "Tout Djerba, dans un seul guide"]),
  envies_titre=("Aujourd’hui,", "Ils ont envie de quoi ?"))
 CHAPITRES = [("", "De 0 à 17 ans,", "Quoi faire à chaque âge"), ("", "Crocodiles, fermes,", "Et chevaux"), ("", "Jeux, trampolines,", "Et cinéma"), ("", "Deux chasses au trésor,", "Et un diplôme"), ("", "Les plages,", "Et le bateau pirate"), ("", "Où manger,", "Et où dormir"), ("", "Pluie ou chaleur,", "Les solutions"), ("", "Une semaine,", "Déjà organisée")]

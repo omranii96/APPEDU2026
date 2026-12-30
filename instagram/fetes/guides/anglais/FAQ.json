@@ -9,7 +9,7 @@
 "Uber, Bolt ?": "Uber, Bolt?",
 "Non, aucun des deux ne roule à Djerba.": "No, neither of them runs in Djerba.",
 "Louer ?": "Renting?",
-"Dès 90 dinars par jour, plus l’essence. Deux ou trois jours peuvent suffire.": "From 90 dinars a day, plus fuel. Two or three days may be enough.",
+"Demande le prix total : assurance, caution, essence. Deux ou trois jours peuvent suffire.": "Ask for the total price: insurance, deposit, fuel. Two or three days may be enough.",
 "Demande toujours que le compteur soit allumé. S’il est « en panne », prends le taxi suivant.": "Always ask for the meter to be on. If it’s “broken”, take the next taxi.",
 "Arriver,": "Arriving,",
 "Les papiers et le trajet": "Papers and transfers",
@@ -68,5 +68,7 @@
 "En voiture, la vitesse est limitée à 70 km/h sur l’île, et on évite de rouler la nuit hors des grands axes.": "If you drive, the speed limit is 70 km/h on the island, and it’s best not to drive at night off the main roads.",
 "Garde le reçu du bureau de change : il est demandé pour rechanger tes dinars.": "Keep the exchange office receipt: you need it to change your dinars back.",
 "Djerba en 24 réponses : taxi au compteur (environ 0,58 dinar par km), pas d’Uber ni de Bolt, passeport obligatoire pour les Français, baignade de juin à octobre, trois jours pour voir l’île. Dans le guide : l’argent, la plage, la pluie, le désert et la santé.": "Djerba in 24 answers: metered taxis (about 0.58 dinar per km), no Uber or Bolt, swimming from June to October, three days to see the island. In the guide: money, the beach, rain, the desert and health.",
-"Tiens, ta réponse est sûrement dedans": "Here you go, your answer is probably in there"
+"Tiens, ta réponse est sûrement dedans": "Here you go, your answer is probably in there",
+"Au compteur, et moitié en plus la nuit.": "By the meter, and half as much again at night.",
+"Oui, pour les villages. Deux ou trois jours peuvent suffire.": "Yes, for the villages. Two or three days may be enough."
 }

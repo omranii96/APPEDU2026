@@ -30,7 +30,7 @@ PAGES = [
   ("l:holiday-cavaliere-coucher@50,60", "À cheval", "Au pas sur le sable, à Sidi Jmour. Possible si tu n’es jamais monté : dis ton niveau avant."),
   ("l:holiday-catamaran-coucher@50,60", "En catamaran, en saison", "Le soleil descend et tu le regardes depuis le pont, au milieu de la mer. Prends un pull."),
   ("258@50,70", "En quad", "Des pistes entre les palmiers, puis une pause face au ciel orange. Le plus amusant entre amis."),
-  ("l:holiday-bateau-coucher@50,45", "En bateau", "Une balade en mer sur un grand bateau en bois. Facile avec des enfants.")], conseil="On t’aide à réserver|Écris-nous sur [[ig:visitedjerba]] avec ta date et ton hôtel. Les sorties dépendent du vent.")),
+  ("l:holiday-bateau-coucher@50,45", "En bateau", "Une balade en mer sur un grand bateau en bois. Facile avec des enfants.")], conseil="Regarde le vent|Les sorties en mer en dépendent. Appelle la veille.")),
  p("promenade", "204@50,2", "On marche un peu,", "Sans programme", [
   c("Houmt Souk", "La vieille ville", "C’est là que les Djerbiens sortent le soir. Tu passes sous les arcades, tu choisis une place, tu commandes un thé et tu regardes les gens passer.", "hsouk"),
   c("Erriadh", "Le village de Djerbahood", "Des fresques à chaque coin de rue, et le calme qui revient en fin de journée. Viens avant la nuit pour bien les voir, puis reste pour un thé.", "erriadh"),
@@ -62,7 +62,7 @@ PAGES = [
  p("pouce", "", "Vite et bon,", "Burgers, pizzas, poulet", [
   c("Baba Slim Burger", "Corniche de Houmt Souk", "Le pain est fait sur place, les steaks aussi. Si tu veux un seul burger pendant ton séjour, commence par là.", "slim", "babaslim619"),
   c("Le Kugé", "Midoun, route du Phare", "Des pizzas napolitaines au feu de bois et des panuozzi, de gros sandwichs en pâte à pizza.", "kuge"),
-  c("Pappagallo", "Houmt Souk et Midoun", "La table italienne la plus connue de l’île. Des portions généreuses et de vrais produits italiens, bien quand chacun veut un plat différent.", "pappa", "il_pappagallo_houmt_souk"),
+  c("Pappagallo", "Houmt Souk et Midoun", "Une table italienne connue sur l’île, bien quand chacun veut un plat différent. Vérifie que c’est ouvert avant d’y aller.", "pappa", "il_pappagallo_houmt_souk"),
   c("Crousty Street", "Bourgo Mall", "Du poulet croustillant, bien chaud, juste avant ou après le cinéma.", "crousty", "croustystreetdjerba"),
   c("Number One", "Midoun", "Du poulet mariné et grillé, rapide et sans chichi, pour les jours où tu as juste faim.", "number")], nuit=True),
  p("cafe", "194@50,72", "Un café, un dessert,", "Et pas d’alcool", [
@@ -125,5 +125,5 @@ PAGES = [
   ("L’heure", "On dîne vers 20 h, plus tard l’été. Les bars se remplissent après 22 h, les clubs après minuit."), ("Le taxi", "Demande le compteur, ou fixe le prix avant de monter. Pour rentrer tard, garde le contact du chauffeur ou demande au restaurant d’en appeler un."),
   ("La saison", "Hors été, des plages, des rooftops et des clubs ferment ou ouvrent moins souvent. L’hiver, compte sur Houmt Souk et les bars d’hôtel. Regarde leur story du jour, ou contacte-nous."), ("La tenue", "Une veste, même au printemps : au bord de l’eau, il fait vite frais. Chaussures fermées pour les clubs."),
   ("En sécurité", "Si tu bois, tu ne conduis pas. La nuit, évite les plages désertes.")]))]
-ENV = dict(contact=("Une table,", "Une sortie ?", "On t’aide à réserver. Écris-nous ta date, ton hôtel et combien vous êtes.", ["Djerba, en famille", "Toutes les activités à Djerba", "Trois jours à Djerba", "Djerba en hiver", "Où dormir à Djerba", "Tout Djerba, dans un seul guide"]))
+ENV = dict(contact=("Une table,", "Une sortie ?", "Dis-nous où tu es sorti et ce que tu as aimé. Une info a changé ? Dis-le-nous aussi.", ["Djerba, en famille", "Toutes les activités à Djerba", "Trois jours à Djerba", "Djerba en hiver", "Où dormir à Djerba", "Tout Djerba, dans un seul guide"]))
 CHAPITRES = [("", "Coucher du soleil,", "Et promenades"), ("", "Dîner,", "Tunisien, à deux, au bord de l’eau"), ("", "Vite et bon,", "Burgers, pizzas, glaces"), ("", "Cafés,", "Thé et chicha"), ("", "Rooftops,", "Bars et plages"), ("", "Clubs,", "Cabaret et cinéma"), ("", "Avec les enfants,", "Et sans alcool"), ("", "Six soirées,", "Déjà prêtes")]
