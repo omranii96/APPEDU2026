@@ -21,6 +21,7 @@
 ## Créneaux déplacés pendant le Ramadan (validé)
 
 Pharmacie de nuit : 18 h → 19 h, pour laisser la place au maghrib (vers 18 h). Météo du lendemain : au moins 25 minutes après l'annonce, les deux soirs d'annonce seulement.
+Une seule publication par jour (choix du propriétaire) : les 7 et 8 février et les 8, 9 et 10 mars 2027 restent sans autre publication, pour laisser la place aux vœux.
 L'annonce de la veille remplace les publications 0208P et 0310C : `publier.py annee` les saute alors toute seule.
 
 ## Lancer

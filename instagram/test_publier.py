@@ -47,6 +47,8 @@ class T_(unittest.TestCase):
         """Choix du proprietaire du 30/12/2026 : une seule publication par jour, jamais plus de trois jours sans rien."""
         D = [d for d, _ in s.jours()]; s.assertEqual(P.MAX_FIL, 1); s.assertEqual(sorted(D), sorted(set(D))); J = [datetime.fromisoformat(d) for d in D if d < "2028"]; s.assertLessEqual(max((b - a).days for a, b in zip(J, J[1:])), 3); s.assertEqual((D[0], D[-1] >= "2027-12-31"), ("2027-01-01", True))
         s.assertEqual([i for d, i in s.jours() if d <= "2027-01-31"], "2027-01-01-voeux-post.jpg guide-FAMILLE 0221R 0117S 0106Q 0307R 0106C guide-BUDGET 0308S 0725R 0116Q 0118I 0120I guide-HIVER 0124R 0126Q 0128I 0129R 0131I".split())
+    def test_soirs_d_annonce_libres(s):   # une publication par jour : la veille possible du Ramadan et de l'Aid reste libre pour les voeux de 20 h
+        D = [d for d, i in s.jours() if i not in P.SOUS_ACCORD]; s.assertFalse({"2027-02-07", "2027-02-08", "2027-03-08", "2027-03-09", "2027-03-10"} & set(D))
     def test_sorties_en_story(s):   # le guide reste envoye en message, sans publication
         s.assertEqual(P.guides(T("2026-12-31T14:50")), []); import json; s.assertIn("SORTIES", [g["mot"] for g in json.loads((P.ICI / "automate/donnees.json").read_text("utf-8"))]); s.assertIn("2026-12-31-1310.jpg", (P.ICI / "quotidien/jeux.sha256").read_text())
     def test_calendrier_sans_doublon(s):
