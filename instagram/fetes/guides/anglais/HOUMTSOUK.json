@@ -10,7 +10,7 @@
 "De 10 h 30 à midi,": "From 10.30 am to noon,",
 "L’église, puis le fort": "The church, then the fort",
 "L’église Saint-Nicolas, bâtie en 1890 pour les pêcheurs d’éponges grecs. Gratuit. [[eglise]]": "Saint-Nicolas church, built in 1890 for the Greek sponge fishermen. Free. [[eglise]]",
-"Le fort Ghazi Mustapha, face à la mer. 8 dinars. L’hiver, de 9 h 30 à 16 h 30. [[fort]]": "The Ghazi Mustapha fort, facing the sea. 8 dinars. In winter, 9.30 am to 4.30 pm. [[fort]]",
+"Le fort Ghazi Mustapha, face à la mer. L’hiver, de 9 h 30 à 16 h 30. [[fort]]": "The Ghazi Mustapha fort, facing the sea. In winter, 9.30 am to 4.30 pm. [[fort]]",
 "Midi": "Noon",
 "Le port de pêche, juste à côté.": "The fishing harbour, right next door.",
 "Le fort et le musée sont fermés le vendredi.": "The fort and the museum are closed on Fridays.",
@@ -27,7 +27,7 @@
 "L’après-midi,": "In the afternoon,",
 "Si tu as le temps": "If you have time",
 "Le musée": "The museum",
-"Le musée du patrimoine : 8 dinars, une à deux heures. [[musee]]": "The heritage museum: 8 dinars, one to two hours. [[musee]]",
+"Le musée du patrimoine : une à deux heures. [[musee]]": "The heritage museum: one to two hours. [[musee]]",
 "Les artisans": "The craftsmen",
 "Le village artisanal, avenue Habib Thameur, pour le tissage. [[village]]": "The craft village, Avenue Habib Thameur, for weaving. [[village]]",
 "Les paniers": "The baskets",
@@ -47,6 +47,6 @@
 "Le sol de la criée est mouillé : chaussures fermées.": "The floor at the fish auction is wet: wear closed shoes.",
 "Les mosquées où l’on prie se regardent de l’extérieur.": "Mosques used for prayer are seen from the outside.",
 "Demande avant de photographier un commerçant.": "Ask before you photograph a shopkeeper.",
-"Voilà ta matinée à Houmt Souk : la criée vers 9 h, les souks et les fondouks, l’église Saint-Nicolas, le fort (8 dinars, fermé le vendredi), le port, puis un poisson grillé. Dans le guide : les cartes, trois tables et quoi faire l’après-midi.": "Here’s your morning in Houmt Souk: the fish auction around 9 am, the souks and fondouks, Saint-Nicolas church, the fort (8 dinars, closed on Fridays), the harbour, then grilled fish. In the guide: the maps, three tables and what to do in the afternoon.",
+"Voilà ta matinée à Houmt Souk : la criée vers 9 h, les souks et les fondouks, l’église Saint-Nicolas, le fort (fermé le vendredi), le port, puis un poisson grillé. Dans le guide : les cartes, trois tables et quoi faire l’après-midi.": "Here’s your morning in Houmt Souk: the fish auction around 9 am, the souks and fondouks, Saint-Nicolas church, the fort (closed on Fridays), the harbour, then grilled fish. In the guide: the maps, three tables and what to do in the afternoon.",
 "Tiens, commence par la criée": "Here you go, start with the fish auction"
 }
