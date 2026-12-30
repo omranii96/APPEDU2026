@@ -19,6 +19,9 @@ class Essais(unittest.TestCase):
     def test_vigilance(s):
         s.assertIsNone(U.vigilance(N, carte("#63bb2c"))); s.assertEqual([U.vigilance(N, carte(c))["niveau"] for c in ("#ffff3f", "#f7a600", "#e2001a")], ["Jaune", "Orange", "Rouge"])
         s.assertRaises(U.Absente, U.vigilance, N, carte("#ffff3f", "2026-12-28 07:00"))
+        sans = lambda c, d: carte(c).replace("Validité 2026-12-29 07:00", f"Diffusion {d}")   # carte sans durée de validité, lue le 30/12/2026
+        h = f"{N - timedelta(hours=5):%Y-%m-%d %H:%M}"; s.assertIsNone(U.vigilance(N, sans("#63bb2c", h)))
+        for c, d in (("#f7a600", h), ("#63bb2c", f"{N - timedelta(hours=25):%Y-%m-%d %H:%M}")): s.assertRaises(U.Absente, U.vigilance, N, sans(c, d))
     def test_euro(s):
         t = "COURS MOYENS DES DEVISES  24/12/2026 USD: 1 3,1400 EUR: 1 3,3263 LYD"; s.assertEqual(U.euro(date(2026, 12, 28), t)["valeur"], "3,33"); s.assertRaises(U.Absente, U.euro, date(2026, 12, 31), t)
     def test_mer(s):

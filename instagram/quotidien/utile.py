@@ -54,15 +54,16 @@ def mer(j, lire=lire):
     if not H: raise Absente("hauteur des vagues absente")
     Q.observer(maj, PEREMPTION["mer"]); return dict(etat=max(E, key=MER_RANG.index), vagues=max(H), avis=sorted({x["status"] for x in V if (x.get("status") or "Neant").lower() not in ("neant", "néant")}))
 def vigilance(n, brut=None):
-    """Couleur de Medenine, dont depend Djerba. None si vert. La duree de validite publiee fait foi."""
-    t = brut or lire("https://www.meteo.tn/fr/vigilance-meterologique"); L = " ".join(texte(t)); m = re.search(r"Validité (\d{4}-\d\d-\d\d \d\d:\d\d)", L); s = re.search(r'(?s)drupal-settings-json">(.*?)</script>', t)
-    if not m or not s: raise Absente("carte de vigilance illisible")
-    fin = datetime.fromisoformat(m[1]).replace(tzinfo=Q.TUNIS)
+    """Couleur de Medenine, dont depend Djerba. None si vert. La duree de validite publiee fait foi. Toute verte, la carte n'affiche que son heure de diffusion : bonne un jour ; une couleur sans validite reste illisible."""
+    t = brut or lire("https://www.meteo.tn/fr/vigilance-meterologique"); L = " ".join(texte(t)); m = re.search(r"Validité (\d{4}-\d\d-\d\d \d\d:\d\d)", L); s = re.search(r'(?s)drupal-settings-json">(.*?)</script>', t); d = re.search(r"Diffusion (\d{4}-\d\d-\d\d \d\d:\d\d)", L)
+    if not (m or d) or not s: raise Absente("carte de vigilance illisible")
+    fin = datetime.fromisoformat(m[1]).replace(tzinfo=Q.TUNIS) if m else datetime.fromisoformat(d[1]).replace(tzinfo=Q.TUNIS) + timedelta(days=1)
     if fin <= n: raise Absente("carte de vigilance expirée")
     Z = [z for z in json.loads(json.loads(s[1])["vigilance"]["libraryscripts"]["states"]).values() if isinstance(z, dict) and z.get("url", "").endswith("/222")]
     if len(Z) != 1: raise Absente("Médenine absente de la carte de vigilance")
     c = Z[0]["color"].lstrip("#"); r, v, b = (int(c[i:i + 2], 16) for i in (0, 2, 4))
     if v > r: return None
+    if not m: raise Absente("vigilance sans durée de validité")
     import base64; p = Z[0].get("pictogramme") or ""; k = re.search(r"<title>(.*?)</title>", base64.b64decode(p.split(",", 1)[1] + "==").decode("utf-8", "replace")) if "," in p else None
     return dict(niveau="Jaune" if v >= 200 else "Orange" if v >= 90 else "Rouge", quoi=k[1].strip().capitalize() if k else "", fin=fin)
 def euro(j, brut=None):
