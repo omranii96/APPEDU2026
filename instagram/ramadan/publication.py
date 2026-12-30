@@ -40,26 +40,39 @@ def adhan(now, S, apply):
     if not reste: print("DÉJÀ PUBLIÉ ", d); return 0
     if not t - timedelta(minutes=AVANT) <= now < fin: raise P.Stop(f"l'adhan part à {t:%H:%M}, pas maintenant")
     controle(d, p); base = P.rapatrier([f"adhan-{k}.mp4" for k in (1, 2, 3)], "ramadan", "ramadan/films.sha256"); R.rendre({"calque": R.maghrib(T, p, d)}, S, png=True); F.jour(base, S / "calque.png", S)
-    if apply: P.arret()
     if not apply: print(f"SIMULATION  {t:%H:%M}", reste, [f"{(S / f'maghrib-{k}.mp4').stat().st_size / 1e6:.0f} Mo" for k in (1, 2, 3)]); return 0
-    D = P.DIFF / f"ramadan-{d}"; D.mkdir(parents=True, exist_ok=True)
+    P.arret(); D = P.DIFF / f"ramadan-{d}"; C = {}
     try:
-        for i in reste: shutil.copy(S / f"maghrib-{i[-1]}.mp4", D / f"{i}.mp4")
-        sha = P.pousser(f"Diffusion ramadan-{d}"); C = {}
-        for i in reste:
+        with P.verrou(120):
+            for i in reste: C[i] = P.reprendre(i)   # coupure : Meta dit ce qui est deja parti ; dans le doute, tout s'arrete
+            reste = [i for i in reste if i not in P.journal()]; preparer(reste, C, D, S, d)
+        return enchainer(reste, C, t, fin)
+    finally: shutil.rmtree(D, ignore_errors=True); P.pousser(f"Journal ramadan-{d}")
+def preparer(reste, C, D, S, d):
+    """Televerse ce qui manque, attend que Meta soit pret, puis reserve et pousse : une coupure laisse une trace."""
+    if neuf := [i for i in reste if not C[i]]:
+        D.mkdir(parents=True, exist_ok=True)
+        for i in neuf: shutil.copy(S / f"maghrib-{i[-1]}.mp4", D / f"{i}.mp4")
+        sha = P.pousser(f"Diffusion ramadan-{d}")
+        for i in neuf:
             u = P.BRUT.format(sha=sha, f=f"ramadan-{d}/{i}.mp4")
             if not any(P.url_exists(u) or time.sleep(3) for _ in range(6)): raise P.Stop("fichier pas encore lisible : " + u)
             C[i] = P.conteneur(dict(format="Story"), [u])
-        for i in reste: P.wait_ready(C[i], tries=60, pause=8)
-        return enchainer(reste, C, t, fin)
-    finally: shutil.rmtree(D, ignore_errors=True); P.pousser(f"Journal ramadan-{d}")
+    for i in reste: P.wait_ready(C[i], tries=60, pause=8); reserver(i, C[i])
+    P.pousser(f"Envoi ramadan-{d}")
+def reserver(i, c): P.reserver(i, a=maintenant().isoformat(timespec="seconds"), sommes=[], format="Story", legende="", conteneur=c)
 def enchainer(I, C, t, fin):
     """Dans l'ordre, sans trou. Un echec arrete la suite : jamais la fin de l'adhan sans son debut."""
     while (s := (t - maintenant()).total_seconds()) > 0: time.sleep(min(s, 30))
-    for i in I:
-        if maintenant() >= fin: raise P.Stop("trop tard après le maghrib, on n'envoie pas la suite")
-        with P.verrou(20): P.arret(); m = P.call(f"{P.ACCOUNT}/media_publish", post=True, creation_id=C[i])["id"]
-        J = P.journal(); J[i] = dict(media=m, a=maintenant().isoformat(timespec="minutes")); P.JOURNAL.write_text(json.dumps(J, ensure_ascii=False, indent=1), "utf-8"); print("PUBLIÉ ", i)
+    with P.verrou(60):
+        for i in I:
+            P.arret()
+            if maintenant() >= fin: raise P.Stop("trop tard après le maghrib, on n'envoie pas la suite")
+            reserver(i, C[i]); m = P.call(f"{P.ACCOUNT}/media_publish", post=True, creation_id=C[i])["id"]
+            try: P.noter(i, m, {})
+            except OSError:   # le lien n'a pas pu etre lu : la story est deja au journal, la suite de l'adhan n'attend pas
+                if i not in P.journal(): raise
+            print("PUBLIÉ ", i)
     return 0
 def main():
     a = argparse.ArgumentParser(); a.add_argument("quoi", choices=["midi", "adhan", "veille"]); a.add_argument("medias"); a.add_argument("--apply", action="store_true"); a.add_argument("--now", help="simulation seulement"); a.add_argument("--sortie", help="garder les images ici"); a = a.parse_args()

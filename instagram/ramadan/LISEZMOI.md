@@ -29,4 +29,5 @@ Publier : `python3 publication.py midi|adhan|veille MOSQUEES [--apply]`, voir l'
 
 `python3 ramadan.py MOSQUEES SORTIE --exemple` : exemples sur les horaires de 2026, marqués EXEMPLE.
 `python3 ramadan.py MOSQUEES SORTIE` : ce qui sort aujourd'hui. `python3 horaires.py --releve` : relevé du jour. `python3 test_ramadan.py` : tests.
+Coupure pendant l’adhan : attendre deux minutes et relancer la même commande ; Meta dit ce qui est déjà parti, jamais de double. `INCERTAIN` ou doute : rien ne repart.
 Films de l'adhan sans texte : dépôt privé, `ramadan/`. Il faut `pdftotext`, `ffmpeg`, `opencv`.
