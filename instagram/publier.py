@@ -185,7 +185,7 @@ def guides(now, dossier=None):
     d = Path(dossier) if dossier else ICI / "guides"; L = []
     for g in json.loads((d / "guides.json").read_text("utf-8")):
         t = datetime.fromisoformat(f"{g['date']}T{g['heure']}").replace(tzinfo=TUNIS)
-        if not t - AVANCE <= now < t + RETARD: continue
+        if g.get("canal") == "story" or not t - AVANCE <= now < t + RETARD: continue   # canal story : le guide part en message, annonce par une story, sans publication
         F = [d / "images" / n for n in g["post"]]
         if abs_ := [n for n in g["post"] if not (d / "images" / n).exists()]: raise Stop(f"guide {g['mot']} : images absentes {abs_}")
         if not g.get("pdf") or not (d / "pdf" / g["pdf"]).is_file() or not pages_pdf((d / "pdf" / g["pdf"]).read_bytes()) or not 0 < len(g["reponse"].encode()) <= 700: raise Stop(f"guide {g['mot']} : rien de complet a envoyer")
@@ -232,7 +232,7 @@ def reserver(i, **k):
     ecrire(ENCOURS, R) if R else ENCOURS.unlink(missing_ok=True)
 def noter(i, media, r, **plus):
     """a : l'heure de Meta. retrouve : l'heure ou l'on a compris qu'un envoi coupe etait parti. media vide : parti pour de bon, mais lequel est-ce sur le compte ? A confirmer a l'oeil."""
-    J = journal(); J[i] = dict(media=media, a=(datetime.fromisoformat(r["a"]) if plus and r.get("a") else horloge()).isoformat(timespec="minutes"), **plus, **{k: r[k] for k in ("sceau", "preuve") if r.get(k)}, **({"guide": r["guide"], "libre": r["libre"]} if r.get("guide") else {})); ecrire(JOURNAL, J); reserver(i)
+    J = journal(); J[i] = dict(media=media, a=(datetime.fromisoformat(r["a"]) if plus and r.get("a") else horloge()).isoformat(timespec="minutes"), **plus, **{k: r[k] for k in ("sceau", "preuve") if r.get(k)}, **({"essai": r["essai"]} if "essai" in r else {}), **({"guide": r["guide"], "libre": r["libre"]} if r.get("guide") else {})); ecrire(JOURNAL, J); reserver(i)
     try:
         d = call(media, fields="permalink,timestamp") if media else {}
         if d.get("permalink"): J[i]["lien"] = d["permalink"]
@@ -290,7 +290,7 @@ def publier(p, now=None):
     d = DIFF / i; parti = False
     try:
         d.mkdir(parents=True, exist_ok=True); [shutil.copy(f, d / f.name) for f in p["fichiers"]]
-        reserver(i, a=horloge().isoformat(timespec="seconds"), sommes=p["sommes"], sceau=sceau(p), preuve=p.get("preuve"), format=p["format"], legende=p["legende"], conteneur=c, **({"guide": p["guide"], "libre": f"Commente {p['guide']}" not in p["legende"]} if p.get("guide") else {}))
+        reserver(i, a=horloge().isoformat(timespec="seconds"), sommes=p["sommes"], sceau=sceau(p), preuve=p.get("preuve"), format=p["format"], legende=p["legende"], conteneur=c, **({"essai": CHOIX["reels_essai"]} if p["format"] == "Reel" else {}), **({"guide": p["guide"], "libre": f"Commente {p['guide']}" not in p["legende"]} if p.get("guide") else {}))
         sha = pousser(f"Diffusion {i}", bail=i)
         if i in journal(): raise Stop("déjà publié par une autre machine")
         if not c:

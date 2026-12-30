@@ -131,3 +131,4 @@ Le propriétaire : « AUCUN crédit sur les images, j'ai l'accord pour tout. » 
 
 ## 29 décembre 2026, 22 h : carte blanche sur la stratégie
 Voir `STRATEGIE.md`. Carrousel de midi arrêté, guides réordonnés selon les vacances et les réservations, essai 21 h du 12 janvier au 31 mars, neuf publications de jours fériés retirées (leurs stories restent), bilan automatique le lundi.
+- 30/12/2026, 2 h 35, propriétaire : « Valider les trois choix ». Reels en version normale par défaut (`choix.json`, remplace « toujours en TEST » du 27/12) ; SORTIES du 31 décembre en story, plus de publication ; une seule publication par jour au maximum. Un jour à deux publications garde le guide ou la fête, sinon le Reel (le 10 janvier garde 0106C) ; l'autre va en réserve dans `v3/annee/retirees.txt`.

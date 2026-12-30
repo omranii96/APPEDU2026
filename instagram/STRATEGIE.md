@@ -40,7 +40,7 @@ Heures en ligne : Meta les donne à l'heure du Pacifique, converties ici (le cre
 4. **Djerba me manque** : retour au pays, photos d'avant, « on compte les jours » (meilleure publication de l'histoire du compte : 8 356 j'aime).
 
 ## Rythme
-- **Une publication tous les deux jours**, plus un ou deux Reels d'essai (vendredi et dimanche, 19 h). Une participative sur cinq. Un guide « Commente MOT » tous les dix jours.
+- **Une seule publication par jour au maximum, trois ou quatre par semaine** (propriétaire, 30 décembre 2026) : un jour sur deux à 15 h, le Reel du vendredi ou du dimanche à 19 h prend sa place, il ne s'ajoute pas. Les Reels partent en version normale. Le guide SORTIES du 31 décembre est annoncé en story seulement. Ce qui est en trop attend dans `v3/annee/retirees.txt`. Une participative sur cinq. Un guide « Commente MOT » tous les dix jours.
 - **Heure** : 15 h (choix du propriétaire). Du 12 janvier au 31 mars, 7 publications sur 16 passent à 21 h pour comparer. Décision le 1er avril ; sans écart net, on garde 15 h.
 - **Carrousel météo et vols de midi : arrêté** le 29 décembre. Tout est déjà en story, et il repoussait les vraies publications.
 - **Stories du jour** : horaires du propriétaire inchangés. À juger avec `stories.csv` : portée, réponses, sorties. Jamais avec les « j'aime » de l'API.

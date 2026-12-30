@@ -7,7 +7,7 @@ class T(unittest.TestCase):
         X = B.conseils([r(k, "photo", 1) for k in range(10, 15)] + [r(k, "guide", 9) for k in range(15, 21)]); s.assertEqual(X["arreter"], ["photo"])
     def test_trop_peu(s): s.assertEqual(B.conseils([r(10, "photo", 1), r(11, "guide", 50)])["arreter"], [])
     def test_trop_recent(s): s.assertEqual(B.conseils([r(10, "photo", 1, age=0)])["familles"], {})
-    def test_familles(s): s.assertEqual([B.famille(i, p) for i, p in (("0104S", "FEED"), ("guide-ZERO", "FEED"), ("0108R", "REELS"), ("", "FEED"))], ["infographie", "guide", "reel d'essai", "hors calendrier"])
+    def test_familles(s): s.assertEqual([B.famille(i, p) for i, p in (("0104S", "FEED"), ("guide-ZERO", "FEED"), ("0108R", "REELS"), ("", "FEED"))], ["infographie", "guide", "reel d'essai", "hors calendrier"]); s.assertEqual(B.famille("0221R", "REELS", False), "reel")
     def test_score(s): s.assertEqual(B.score(10, 1, 1, 1), 22)
     def test_stories(s):
         from datetime import datetime

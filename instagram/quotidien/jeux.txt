@@ -26,6 +26,7 @@
 2026-12-29 21 liste 1041 | Ton prénom, / ta mission | A B C = tu choisis la plage; D E F = tu paies le thé; G H I = tu conduis; J K L = tu fais les photos; M N O = tu choisis le restaurant; P Q R S = tu négocies au souk; T U V = tu réveilles tout le monde; W X Y Z = tu te reposes
 2026-12-30 10 mot 1299@60,0 | Une semaine ici, / on fait quoi ? | SEMAINE | On t’envoie le programme, jour par jour.
 2026-12-31 10 q 810@72,50 | Ton plus beau / souvenir 2026 ? | Une phrase suffit.
+2026-12-31 13 mot 1313@50,50 | Ce week-end, / on fait quoi ? | SORTIES | On t’envoie le programme du 1er au 3 janvier, en message.
 2026-12-31 21 q 956@15,50 | Tu passes en 2027 / avec qui ? | Envoie-lui cette story.
 2027-01-01 8 q 897@60,50 | Jour férié, / ici et en France | On va marcher sur la plage ? Envoie-la à la personne qui dort encore.
 2027-01-01 10 q 370 | Bonjour, / 2027 | Tu nous souhaites quoi ?

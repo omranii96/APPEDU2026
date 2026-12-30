@@ -97,8 +97,12 @@ class Rythme(Base):
     def test_suites_permises(s):
         V = "story-2027-01-04-utile-vols-"; s.va(s.p(V + "tunis-arrivees"), s.p(V + "tunis-departs")); s.assertEqual(len(s.meta.ligne), 2); s.va(s.p(V + "djerba")); s.assertEqual(len(s.meta.ligne), 2)
         s.va(s.p("story-2027-01-04-utile-alerte-rouge")); s.assertEqual(len(s.meta.ligne), 3)
-    def test_fil(s):
-        s.va(s.p("a", "un", "Photo")); s.va(s.p("b", "deux", "Reel"), apres=60); s.assertEqual(len(s.meta.ligne), 1); s.va(s.p("b", "deux", "Reel"), apres=180); s.assertEqual(len(s.meta.ligne), 2); s.va(s.p("c", "trois", "Photo"), apres=200); s.assertEqual(len(s.meta.ligne), 2)
+    def test_fil(s):   # une seule par jour, choix du proprietaire du 30/12/2026
+        n = lambda k: s.assertEqual(len(s.meta.ligne), k); s.va(s.p("a", "un", "Photo")); s.va(s.p("b", "deux", "Reel"), apres=300); n(1); s.va(s.p("b", "deux", "Reel"), apres=1140); n(2)
+    def test_fil_a_deux(s):   # le reglage peut remonter : trois heures d'ecart
+        with mock.patch.object(P, "MAX_FIL", 2):
+            s.va(s.p("a", "un", "Photo")); s.va(s.p("b", "deux", "Reel"), apres=60); s.assertEqual(len(s.meta.ligne), 1); s.va(s.p("b", "deux", "Reel"), apres=180); s.assertEqual(len(s.meta.ligne), 2); s.va(s.p("c", "trois", "Photo"), apres=200); s.assertEqual(len(s.meta.ligne), 2)
+    def test_reel_note_au_journal(s): s.va(s.p("r", "un", "Reel")); s.assertIs(P.journal()["r"]["essai"], False)
     def test_fil_a_la_main(s): s.meta.ligne.append(dict(id="main", timestamp=iso(s.t), story=False, caption="moi")); s.va(s.p("a", "un", "Photo"), apres=60); s.assertEqual(len(s.meta.ligne), 1)
     def test_file(s):
         """b, trop proche, attend dans la file avec son sceau, part a la relance, une seule fois ; perimee ou changee, elle est abandonnee."""

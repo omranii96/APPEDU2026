@@ -35,10 +35,22 @@ class T_(unittest.TestCase):
                 s.assertEqual((A[r["remplace"]]["date"], A[r["remplace"]]["heure"]), (r["date"], "15:00")); L = P.annee(datetime.fromisoformat(r["date"] + "T14:43").replace(tzinfo=P.TUNIS)); s.assertEqual([x["id"] for x in L], [r["id"]])
                 for n in vus[-1]: s.assertIn("  " + n, S)
         s.assertIn(["0108I-1.jpg", "0108I-2.mp4", "0108I-3.jpg", "0108I-4.mp4", "0108I-5.jpg", "0108I-6.jpg"], vus)
-    def test_quinze_heures_un_jour_sur_deux(s):
-        """15 h, ou 21 h pour l'essai du 12 janvier au 31 mars 2027 : une seule publication, un jour sur deux, sans trou jusqu'a fin decembre 2027 ; jamais deux fois le meme visuel."""
-        A, Q, G = s.annee_reelle(); D = [r["date"] for r in A + Q + G if r["heure"] in ("15:00", "21:00") and r["date"] < "2028"]; J = [datetime.fromisoformat(x) for x in sorted(D)]
-        s.assertEqual(len(D), len(set(D))); s.assertEqual((min(D), max(D)), ("2026-12-31", "2027-12-31")); s.assertLessEqual({(b - a).days for a, b in zip(J, J[1:])}, {2, 3}); s.assertEqual(len(A), len({r["id"] for r in A}))
+    def jours(s):
+        """Toutes les publications a venir, comme publier.py les voit : calendrier, guides et fetes, sans les reserves."""
+        import csv, json
+        lire = lambda f: list(csv.DictReader((P.ICI / f).open(encoding="utf-8-sig"), delimiter=";")); X = lambda f: lire(f"v3/annee/{f}.csv"); A = {r["id"]: r for r in X("avances")}
+        R = [r for f in ("carrousels-photo", "savoir", "motion", "participatif", "idees") for r in X(f)]; pris = {r["remplace"] for r in R if r["remplace"] and r["id"] not in A}; ret = (P.ICI / "v3/annee/retirees.txt").read_text().split()
+        D = [({**r, **A.get(r["id"], {})}["date"], r["id"]) for r in [r for r in X("calendrier-2027") if r["id"] not in pris] + R if r["id"] not in ret]
+        D += [(g["date"], "guide-" + g["mot"]) for g in json.loads((P.ICI / "guides/guides.json").read_text("utf-8")) if g.get("canal") != "story"] + [(r["date"], r["fichier"]) for r in lire("fetes/publication.csv") if r["fichier"].endswith("-post.jpg")]
+        return sorted(x for x in D if x[0] >= "2026-12-31")
+    def test_une_publication_par_jour_au_plus(s):
+        """Choix du proprietaire du 30/12/2026 : une seule publication par jour, jamais plus de trois jours sans rien."""
+        D = [d for d, _ in s.jours()]; s.assertEqual(P.MAX_FIL, 1); s.assertEqual(sorted(D), sorted(set(D))); J = [datetime.fromisoformat(d) for d in D if d < "2028"]; s.assertLessEqual(max((b - a).days for a, b in zip(J, J[1:])), 3); s.assertEqual((D[0], D[-1] >= "2027-12-31"), ("2027-01-01", True))
+        s.assertEqual([i for d, i in s.jours() if d <= "2027-01-31"], "2027-01-01-voeux-post.jpg guide-FAMILLE 0221R 0117S 0106Q 0307R 0106C guide-BUDGET 0308S 0725R 0116Q 0118I 0120I guide-HIVER 0124R 0126Q 0128I 0129R 0131I".split())
+    def test_sorties_en_story(s):   # le guide reste envoye en message, sans publication
+        s.assertEqual(P.guides(T("2026-12-31T14:50")), []); import json; s.assertIn("SORTIES", [g["mot"] for g in json.loads((P.ICI / "automate/donnees.json").read_text("utf-8"))]); s.assertIn("2026-12-31-1310.jpg", (P.ICI / "quotidien/jeux.sha256").read_text())
+    def test_calendrier_sans_doublon(s):
+        A, Q, G = s.annee_reelle(); s.assertEqual(len(A), len({r["id"] for r in A}))
         E = {r["id"]: r["date"] for r in A}; s.assertEqual([E[k] for k in ("0208P", "0310C", "0517P", "0728C", "1229C")], ["2027-02-08", "2027-03-10", "2027-05-17", "2027-07-28", "2027-12-29"]); s.assertNotIn("0802P", E)
     def test_essai_du_soir(s):   # 21 h : seulement pendant l'essai, jamais un jour de Reel (vendredi, dimanche)
         A, Q, G = s.annee_reelle(); V = [r for r in A + Q + G if r["heure"] == "21:00"]; s.assertEqual(len(V), 7)
@@ -61,9 +73,10 @@ class T_(unittest.TestCase):
         d = s.d / "quotidien/sortie" / f"{now.date()}-carrousel"; d.mkdir(parents=True, exist_ok=True); (d / "legende.txt").write_text("a")
         for i in range(n): f = d / f"0{i+1}.jpg"; f.write_bytes(b"x"); x = (now - timedelta(hours=age)).timestamp(); os.utime(f, (x, x))
         with mock.patch.object(P, "ICI", s.d): return P.midi(now)
-    def test_reel_toujours_a_l_essai(s):
+    def test_reel_normal_ou_essai(s):   # choix.json decide ; normal depuis le 30/12/2026
         with mock.patch.object(P, "call", return_value={"id": "1"}) as c:
-            P.conteneur(dict(format="Reel", legende="a"), ["https://x/a.mp4"]); s.assertEqual(c.call_args.kwargs["trial_params"], '{"graduation_strategy": "SS_PERFORMANCE"}')
+            s.assertFalse(P.CHOIX["reels_essai"]); P.conteneur(dict(format="Reel", legende="a"), ["https://x/a.mp4"]); s.assertNotIn("trial_params", c.call_args.kwargs); s.assertEqual(c.call_args.kwargs["share_to_feed"], "true")
+            with mock.patch.dict(P.CHOIX, {"reels_essai": True}): P.conteneur(dict(format="Reel", legende="a"), ["https://x/a.mp4"]); s.assertEqual(c.call_args.kwargs["trial_params"], '{"graduation_strategy": "SS_PERFORMANCE"}')
             P.conteneur(dict(format="Story", legende=""), ["https://x/a.mp4"]); s.assertNotIn("trial_params", c.call_args.kwargs)
         with mock.patch.object(P, "call", side_effect=RuntimeError("refus")) as c:
             with s.assertRaises(RuntimeError): P.conteneur(dict(format="Reel", legende="a"), ["https://x/a.mp4"])

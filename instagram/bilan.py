@@ -36,21 +36,21 @@ def bilan_stories(L, now):
         t = datetime.strptime(r["date"] + " " + r["heure"], "%Y-%m-%d %H:%M"); a = (datetime.strptime(r["releve"], "%Y-%m-%d %H:%M") - t).total_seconds() / 3600
         if a >= 10 and now.replace(tzinfo=None) - t < timedelta(days=8): F.setdefault("reveillon" if "reveillon" in r["id"] else rubrique(r["id"]), []).append(r)
     return {k: (len(G), S.median([int(r["portee"]) for r in G]), sum(int(r["reponses"] or 0) for r in G)) for k, G in F.items()}
-def famille(i, produit):
+def famille(i, produit, essai=True):   # sans mention au journal : un Reel d'avant le 30/12/2026, donc d'essai
     if i.startswith("guide-"): return "guide"
     if i.startswith("midi-"): return "infos du jour"
     if i.startswith("fete-"): return "fete"
-    if produit == "REELS": return "reel d'essai"
+    if produit == "REELS": return "reel d'essai" if essai else "reel"
     return {"S": "infographie", "Q": "participatif", "I": "idee", "C": "carrousel photo", "P": "photo"}.get(i[-1:], "autre") if i else "hors calendrier"
 def lire(now):
-    J = {str(v.get("media")): k for k, v in journal().items()}; R, suite = [], {}
+    J = {str(v.get("media")): k for k, v in journal().items()}; K, R, suite = journal(), [], {}
     while True:
         r = call(f"{ACCOUNT}/media", fields="id,timestamp,permalink,media_product_type,like_count,comments_count", limit=50, **suite)
         for m in r["data"]:
             t = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
             if t < max(DEBUT, now - timedelta(days=90)): return R
             i = J.get(m["id"], ""); l, c = m.get("like_count", 0), m.get("comments_count", 0); x = mesures(m["id"], "reach,views,shares,saved" + (",ig_reels_avg_watch_time" if m.get("media_product_type") == "REELS" else ",follows")); e, p = x.get("saved", 0), x.get("shares", 0); t = t.astimezone(TUNIS)
-            R.append(dict(date=f"{t:%Y-%m-%d}", heure=f"{t:%H:%M}", id=i, famille=famille(i, m.get("media_product_type")), jaime=l, commentaires=c, score=score(l, c, e, p), portee=x.get("reach", ""), vues=x.get("views", ""), partages=x.get("shares", ""), enregistrements=x.get("saved", ""), abonnements=x.get("follows", ""), secondes=round(x["ig_reels_avg_watch_time"] / 1000, 1) if "ig_reels_avg_watch_time" in x else "", age=(now - t).days, lien=m["permalink"]))
+            R.append(dict(date=f"{t:%Y-%m-%d}", heure=f"{t:%H:%M}", id=i, famille=famille(i, m.get("media_product_type"), K.get(i, {}).get("essai", True)), jaime=l, commentaires=c, score=score(l, c, e, p), portee=x.get("reach", ""), vues=x.get("views", ""), partages=x.get("shares", ""), enregistrements=x.get("saved", ""), abonnements=x.get("follows", ""), secondes=round(x["ig_reels_avg_watch_time"] / 1000, 1) if "ig_reels_avg_watch_time" in x else "", age=(now - t).days, lien=m["permalink"]))
         a = r.get("paging", {}).get("cursors", {}).get("after")
         if not a or not r["paging"].get("next"): return R
         suite = {"after": a}
