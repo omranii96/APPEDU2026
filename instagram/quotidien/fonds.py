@@ -20,7 +20,7 @@ P = {
  "bac": "bac-d-ajim-02 bac-d-ajim-01 bac-d-ajim-07 bac-d-ajim-06",
  "euros": "poterie-de-guellala-22 portes-07 souks-et-marches-13",
  "ce-soir": "v-soiree v-ponton v-ciel-rose",
- "week-end": "v-plage v-barques"}
+ "week-end": "v-cavalier v-plage v-barques v-couchant"}
 P = {k: v.split() for k, v in P.items()}   # « v-... » : un fond filme (« la météo sur un fond de vidéos aussi, mer, plage, coucher de soleil, désert, drone », proprietaire, 30/12/2026) ; le .jpg est une de ses images
 SAHARA = ("v-dromadaire", "v-dunes")   # ecrit sur l'image : jamais un autre lieu pris pour Djerba
 def film(nom):
