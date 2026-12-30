@@ -365,5 +365,16 @@
   "a": "2026-12-30T15:11+01:00",
   "sceau": "74049726cc1f715a5bc3dec420e1f9d40833e1523ade08ef71dede3600b24312",
   "lien": "https://www.instagram.com/stories/visitedjerba/4063608380006395699"
+ },
+ "story-2026-12-30-utile-ce-soir": {
+  "media": "18144179782718772",
+  "a": "2026-12-30T16:27+01:00",
+  "sceau": "10dcfd84ce8d9b0400ade76d8998370b5f594f306fbc866a930c29d0ad63c031",
+  "preuve": {
+   "lu": "2026-12-30T16:26:24+01:00",
+   "observe": "non donnée par la source",
+   "source": "veille/agenda.csv, https://www.lagoradjerba.tn/seances"
+  },
+  "lien": "https://www.instagram.com/stories/visitedjerba/4063646350873088860"
  }
 }
