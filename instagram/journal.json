@@ -461,5 +461,16 @@
    "source": "https://www.oaca.nat.tn/vols/api/flight/filter"
   },
   "lien": "https://www.instagram.com/stories/visitedjerba/4063895011417641870"
+ },
+ "story-2026-12-31-utile-meteo": {
+  "media": "17972243322247536",
+  "a": "2026-12-31T06:59+01:00",
+  "sceau": "c27fde4f02838d98d9c35426ba89e36d67a03c2198f20fe90713fd8299038ce3",
+  "preuve": {
+   "lu": "2026-12-31T06:57:43+01:00",
+   "observe": "2026-12-30T14:34:00+01:00",
+   "source": "https://api.met.no/weatherapi/locationforecast/2.0"
+  },
+  "lien": "https://www.instagram.com/stories/visitedjerba/4064085128807655905"
  }
 }
