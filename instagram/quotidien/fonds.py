@@ -10,7 +10,7 @@ P = {
  "vols-djerba": "lagune-et-ras-rmel-09 lagune-et-ras-rmel-08 lagune-et-ras-rmel-04 lagune-et-ras-rmel-07 vue-du-ciel-01",
  "vols-tunis": "tunis-07 tunis-10 carthage-09 tunis-09",
  "meteo": "v-plage v-lagon lagune-et-ras-rmel-03 v-survol",
- "meteo-semaine": "v-lagon v-cavalier v-survol v-barques",
+ "meteo-semaine": "v-cavalier v-survol v-barques v-lagon",
  "sept-jours": "v-dromadaire v-lagon v-dunes v-survol",
  "meteo-demain": "v-couchant v-barques v-ponton",
  "gris": "cheval-et-caleche-06 mosquees-30 cheval-et-caleche-05 dromadaires-13 mosquees-17",
