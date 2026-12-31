@@ -1,0 +1,18 @@
+{
+ "story-2026-12-31-utile-meteo": {
+  "a": "2026-12-31T06:58:33+01:00",
+  "sommes": [
+   "edb5a5ab1a56988048c2e0107d5f6f7521fd1575f1777e72670508dbcbfe8e6a"
+  ],
+  "sceau": "c27fde4f02838d98d9c35426ba89e36d67a03c2198f20fe90713fd8299038ce3",
+  "preuve": {
+   "lu": "2026-12-31T06:57:43+01:00",
+   "observe": "2026-12-30T14:34:00+01:00",
+   "source": "https://api.met.no/weatherapi/locationforecast/2.0"
+  },
+  "format": "Story",
+  "legende": "",
+  "conteneur": null,
+  "qui": "925cae81fc644befb47ec61970fa8143"
+ }
+}
