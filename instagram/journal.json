@@ -483,5 +483,16 @@
    "source": "https://www.dinartunisien.com/fr/devise/"
   },
   "lien": "https://www.instagram.com/stories/visitedjerba/4064130020899288936"
+ },
+ "story-2026-12-31-utile-meteo-semaine": {
+  "media": "18136018291898357",
+  "a": "2026-12-31T08:58+01:00",
+  "sceau": "30da11dbba4b0b6d308dc499efb7d4351e122d254ca3ad71ab835f6343818c25",
+  "preuve": {
+   "lu": "2026-12-31T08:57:39+01:00",
+   "observe": "2026-12-31T08:16:49+01:00",
+   "source": "https://api.met.no/weatherapi/locationforecast/2.0"
+  },
+  "lien": "https://www.instagram.com/stories/visitedjerba/4064145399966285723"
  }
 }
