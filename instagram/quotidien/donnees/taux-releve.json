@@ -5,10 +5,10 @@
   "nom": "Euro",
   "en": "Euro",
   "unite": 1,
-  "achat": 3.265,
-  "vente": 3.36,
-  "jour": "2026-12-30",
-  "banques": 12
+  "achat": 3.273,
+  "vente": 3.358,
+  "jour": "2026-12-31",
+  "banques": 9
  },
  {
   "code": "USD",
@@ -16,10 +16,10 @@
   "nom": "Dollar américain",
   "en": "US dollar",
   "unite": 1,
-  "achat": 3.074,
-  "vente": 3.154,
-  "jour": "2026-12-30",
-  "banques": 12
+  "achat": 3.088,
+  "vente": 3.173,
+  "jour": "2026-12-31",
+  "banques": 9
  },
  {
   "code": "GBP",
@@ -27,10 +27,10 @@
   "nom": "Livre sterling",
   "en": "Pound sterling",
   "unite": 1,
-  "achat": 3.883,
-  "vente": 4.017,
-  "jour": "2026-12-30",
-  "banques": 12
+  "achat": 3.894,
+  "vente": 4.028,
+  "jour": "2026-12-31",
+  "banques": 9
  },
  {
   "code": "CHF",
@@ -38,10 +38,10 @@
   "nom": "Franc suisse",
   "en": "Swiss franc",
   "unite": 10,
-  "achat": 35.178,
-  "vente": 36.34,
-  "jour": "2026-12-30",
-  "banques": 12
+  "achat": 35.151,
+  "vente": 36.456,
+  "jour": "2026-12-31",
+  "banques": 9
  },
  {
   "code": "CAD",
@@ -49,10 +49,10 @@
   "nom": "Dollar canadien",
   "en": "Canadian dollar",
   "unite": 1,
-  "achat": 2.117,
-  "vente": 2.196,
-  "jour": "2026-12-30",
-  "banques": 12
+  "achat": 2.126,
+  "vente": 2.206,
+  "jour": "2026-12-31",
+  "banques": 9
  },
  {
   "code": "LYD",
@@ -60,10 +60,10 @@
   "nom": "Dinar libyen",
   "en": "Libyan dinar",
   "unite": 1,
-  "achat": 0.464,
-  "vente": 0.484,
-  "jour": "2026-12-30",
-  "banques": 7
+  "achat": 0.449,
+  "vente": 0.486,
+  "jour": "2026-12-31",
+  "banques": 6
  },
  {
   "code": "SAR",
@@ -71,10 +71,10 @@
   "nom": "Riyal saoudien",
   "en": "Saudi riyal",
   "unite": 10,
-  "achat": 8.182,
-  "vente": 8.463,
-  "jour": "2026-12-30",
-  "banques": 12
+  "achat": 8.204,
+  "vente": 8.485,
+  "jour": "2026-12-31",
+  "banques": 9
  },
  {
   "code": "AED",
@@ -82,10 +82,10 @@
   "nom": "Dirham des Émirats",
   "en": "UAE dirham",
   "unite": 10,
-  "achat": 8.302,
-  "vente": 8.611,
-  "jour": "2026-12-30",
-  "banques": 12
+  "achat": 8.347,
+  "vente": 8.668,
+  "jour": "2026-12-31",
+  "banques": 9
  },
  {
   "code": "QAR",
@@ -93,10 +93,10 @@
   "nom": "Riyal du Qatar",
   "en": "Qatari riyal",
   "unite": 10,
-  "achat": 8.369,
-  "vente": 8.69,
-  "jour": "2026-12-30",
-  "banques": 11
+  "achat": 8.411,
+  "vente": 8.735,
+  "jour": "2026-12-31",
+  "banques": 9
  },
  {
   "code": "KWD",
@@ -104,10 +104,10 @@
   "nom": "Dinar koweïtien",
   "en": "Kuwaiti dinar",
   "unite": 1,
-  "achat": 9.714,
-  "vente": 10.092,
-  "jour": "2026-12-30",
-  "banques": 12
+  "achat": 9.806,
+  "vente": 10.206,
+  "jour": "2026-12-31",
+  "banques": 9
  },
  {
   "code": "JPY",
@@ -115,9 +115,9 @@
   "nom": "Yen japonais",
   "en": "Japanese yen",
   "unite": 1000,
-  "achat": 18.706,
-  "vente": 19.447,
-  "jour": "2026-12-30",
-  "banques": 12
+  "achat": 18.797,
+  "vente": 19.577,
+  "jour": "2026-12-31",
+  "banques": 9
  }
 ]
