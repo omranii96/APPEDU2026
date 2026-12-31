@@ -8,7 +8,7 @@ ICI = Path(__file__).resolve().parent; CACHE = ICI / ".fonds"; SECOURS = ICI / "
 D, T = "djerba/", "tunisie/"
 P = {
  "vols-djerba": "lagune-et-ras-rmel-09 lagune-et-ras-rmel-08 lagune-et-ras-rmel-04 lagune-et-ras-rmel-07 vue-du-ciel-01",
- "vols-tunis": "tunis-07 carthage-04 tunis-08",
+ "vols-tunis": "tunis-07 tunis-10 carthage-09 tunis-09",
  "meteo": "v-plage v-lagon lagune-et-ras-rmel-03 v-survol",
  "meteo-semaine": "v-lagon v-cavalier v-survol v-barques",
  "sept-jours": "v-dromadaire v-lagon v-dunes v-survol",
@@ -22,6 +22,7 @@ P = {
  "ce-soir": "v-soiree v-ponton v-ciel-rose",
  "week-end": "v-cavalier v-plage v-barques v-couchant"}
 P = {k: v.split() for k, v in P.items()}   # « v-... » : un fond filme (« la météo sur un fond de vidéos aussi, mer, plage, coucher de soleil, désert, drone », proprietaire, 30/12/2026) ; le .jpg est une de ses images
+CENTRE = {"tunis-09": .17, "tunis-10": .28, "carthage-09": .24}   # sujet hors du milieu : ou couper, de 0 (gauche) a 1 (droite)
 SAHARA = ("v-dromadaire", "v-dunes")   # ecrit sur l'image : jamais un autre lieu pris pour Djerba
 def film(nom):
     """La video a cote de son image. Absente ou abimee : la photo avance doucement a la place."""
@@ -59,6 +60,6 @@ def main(packs, dest):
     from PIL import Image, ImageOps
     dest = Path(dest); dest.mkdir(parents=True, exist_ok=True); L = []
     for n in sorted({x for v in P.values() for x in v if not x.startswith("v-")}):
-        s = next(Path(packs, "photos").rglob(n + ".jpg")); im = ImageOps.exif_transpose(Image.open(s)).convert("RGB"); ImageOps.fit(im, (1080, 1920), Image.LANCZOS).save(dest / f"{n}.jpg", quality=88, optimize=True); L.append(f"{hashlib.sha256((dest / f'{n}.jpg').read_bytes()).hexdigest()}  {n}.jpg")
+        s = next(Path(packs, "photos").rglob(n + ".jpg")); im = ImageOps.exif_transpose(Image.open(s)).convert("RGB"); ImageOps.fit(im, (1080, 1920), Image.LANCZOS, centering=(CENTRE.get(n, .5), .5)).save(dest / f"{n}.jpg", quality=88, optimize=True); L.append(f"{hashlib.sha256((dest / f'{n}.jpg').read_bytes()).hexdigest()}  {n}.jpg")
     L += [l for l in (ICI / "fonds.sha256").read_text().splitlines() if "  v-" in l]; (ICI / "fonds.sha256").write_text("\n".join(L) + "\n"); print(len(L), "fonds")
 if __name__ == "__main__": main(*sys.argv[1:])
