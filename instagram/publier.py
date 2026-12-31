@@ -27,6 +27,7 @@ AVANCE, RETARD, AGE_MIDI = timedelta(minutes=25), timedelta(hours=4), timedelta(
 PAUSE, ENCOURS, ACCORDS, VERROU = ICI / "PAUSE", ICI / "en-cours.json", ICI / "accords.txt", Path(tempfile.gettempdir()) / "visitdjerba-envoi.lock"
 FILE, MACHINE, BAIL = ICI / "file.json", Path(tempfile.gettempdir()) / "visitdjerba-machine", timedelta(minutes=15)   # BAIL : au-dela, l'autre machine est consideree arretee
 CHOIX = json.loads((ICI / "choix.json").read_text("utf-8")); ECART, ECART_FIL, MAX_FIL = timedelta(minutes=25), timedelta(hours=3), CHOIX["publications_par_jour"]
+EXCEPTIONS = CHOIX.get("exceptions", {})   # jours ou le proprietaire en a permis davantage, toujours a trois heures d'ecart
 SUIVIS = ("journal.json", "diffusion", "en-cours.json", "file.json", "quotidien/taux-historique.csv")
 SOUS_ACCORD = {"0208P", "0310C", "0517P", "0802P", "guide-ECLIPSE"}   # fetes lunaires et eclipse : rien sans une ligne dans accords.txt (annonce officielle, relecture d'un expert)
 class Stop(Exception): pass
@@ -363,7 +364,7 @@ def trop_tot(p):
         if a and t - a < ECART: raise Tot(f"une story est partie à {a:%H:%M}", (a + ECART + timedelta(minutes=1)).replace(second=0, microsecond=0))
         return
     F = [x for x, i, f in V if f == "Fil"]; n = sum(x.date() == t.date() for x in F)
-    if n >= MAX_FIL: raise Tot(f"déjà {n} publication(s) aujourd'hui", datetime.combine(t.date() + timedelta(days=1), datetime.min.time(), TUNIS))
+    if n >= EXCEPTIONS.get(t.date().isoformat(), MAX_FIL): raise Tot(f"déjà {n} publication(s) aujourd'hui", datetime.combine(t.date() + timedelta(days=1), datetime.min.time(), TUNIS))
     if F and t - max(F) < ECART_FIL: raise Tot(f"une publication est partie à {max(F):%H:%M}, il faut trois heures", max(F) + ECART_FIL)
 def en_ligne():
     J = journal(); N = {str(v.get("media")): k for k, v in J.items()}; h = lambda x: (d if (d := datetime.fromisoformat(x)).tzinfo else d.replace(tzinfo=TUNIS))

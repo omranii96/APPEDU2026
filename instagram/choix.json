@@ -1,4 +1,8 @@
 {
  "reels_essai": false,
- "publications_par_jour": 1
+ "publications_par_jour": 1,
+ "exceptions": {
+  "2026-12-31": 3,
+  "2027-01-01": 2
+ }
 }

@@ -104,6 +104,9 @@ class Rythme(Base):
     def test_fil_a_deux(s):   # le reglage peut remonter : trois heures d'ecart
         with mock.patch.object(P, "MAX_FIL", 2):
             s.va(s.p("a", "un", "Photo")); s.va(s.p("b", "deux", "Reel"), apres=60); s.assertEqual(len(s.meta.ligne), 1); s.va(s.p("b", "deux", "Reel"), apres=180); s.assertEqual(len(s.meta.ligne), 2); s.va(s.p("c", "trois", "Photo"), apres=200); s.assertEqual(len(s.meta.ligne), 2)
+    def test_fil_exception(s):   # jours permis par le proprietaire : le plafond du jour seulement, trois heures d'ecart toujours
+        with mock.patch.object(P, "EXCEPTIONS", {"2027-01-04": 2}):
+            n = lambda k: s.assertEqual(len(s.meta.ligne), k); s.va(s.p("a", "un", "Photo")); s.va(s.p("b", "deux", "Photo"), apres=60); n(1); s.va(s.p("b", "deux", "Photo"), apres=125); n(2); s.va(s.p("c", "trois", "Photo"), apres=190); n(2)
     def test_reel_note_au_journal(s): s.va(s.p("r", "un", "Reel")); s.assertIs(P.journal()["r"]["essai"], False)
     def test_fil_a_la_main(s): s.meta.ligne.append(dict(id="main", timestamp=iso(s.t), story=False, caption="moi")); s.va(s.p("a", "un", "Photo"), apres=60); s.assertEqual(len(s.meta.ligne), 1)
     def test_file(s):
