@@ -16,5 +16,14 @@
   "fin": "2026-12-31T15:10+01:00",
   "essais": 2,
   "etat": "publié"
+ },
+ "story-2027-01-01-utile-vols-djerba": {
+  "quoi": "utile",
+  "vu": "utile-vols-djerba",
+  "sceau": "1f0f534178b83ee88a7719cfc4eedb686b7a61279ffa11f32d3a456a3014fdf5",
+  "prochain": "2027-01-01T00:30+01:00",
+  "fin": "2027-01-01T00:47+01:00",
+  "essais": 1,
+  "etat": "attend"
  }
 }
