@@ -1,0 +1,18 @@
+{
+ "story-2026-12-31-utile-ce-soir": {
+  "a": "2026-12-31T16:27:39+01:00",
+  "sommes": [
+   "76fedba43465f919efaba9f0ad3d7f744d05efe4c13277650a2fd67bd93cd8ca"
+  ],
+  "sceau": "49c6f1d2b8b9405f54d4fc18890c763b65c2a824e294703e4f44d9764285198d",
+  "preuve": {
+   "lu": "2026-12-31T16:26:23+01:00",
+   "observe": "non donnée par la source",
+   "source": "veille/agenda.csv, https://www.lagoradjerba.tn/seances"
+  },
+  "format": "Story",
+  "legende": "",
+  "conteneur": null,
+  "qui": "925cae81fc644befb47ec61970fa8143"
+ }
+}
