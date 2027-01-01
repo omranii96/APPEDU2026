@@ -52,5 +52,14 @@
   "fin": "2027-01-01T09:57+01:00",
   "essais": 1,
   "etat": "publié"
+ },
+ "story-2027-01-01-utile-meteo-semaine": {
+  "quoi": "utile",
+  "vu": "utile-meteo-semaine",
+  "sceau": "f267c798c76fa045edd4d160fe41e94c68b7acfc15f01897ed63529cc0ab601f",
+  "prochain": "2027-01-01T09:04+01:00",
+  "fin": "2027-01-01T10:27+01:00",
+  "essais": 1,
+  "etat": "attend"
  }
 }
