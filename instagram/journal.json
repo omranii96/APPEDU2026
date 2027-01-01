@@ -636,5 +636,16 @@
   "a": "2027-01-01T08:12+01:00",
   "sceau": "df9b436fadf6e1df4559c6b88f9d91e46a3ed3e1a141c9bf19db7cb6540fc834",
   "lien": "https://www.instagram.com/stories/visitedjerba/4064846637400510853"
+ },
+ "story-2027-01-01-utile-devises": {
+  "media": "18124527373975506",
+  "a": "2027-01-01T08:38+01:00",
+  "sceau": "85e41c1307083af788bc01f9b61189bb4be52c43a73855c43845417f7145cac1",
+  "preuve": {
+   "lu": "2027-01-01T08:27:32+01:00",
+   "observe": "2026-12-31T00:00:00+01:00",
+   "source": "https://www.dinartunisien.com/fr/devise/"
+  },
+  "lien": "https://www.instagram.com/stories/visitedjerba/4064860092050065146"
  }
 }
