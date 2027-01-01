@@ -33,7 +33,7 @@
   "prochain": "2027-01-01T00:59+01:00",
   "fin": "2027-01-01T01:21+01:00",
   "essais": 1,
-  "etat": "attend"
+  "etat": "publié"
  },
  "story-2027-01-01-utile-vols-tunis-departs": {
   "quoi": "utile",
@@ -42,6 +42,6 @@
   "prochain": "2027-01-01T00:59+01:00",
   "fin": "2027-01-01T01:21+01:00",
   "essais": 1,
-  "etat": "attend"
+  "etat": "publié"
  }
 }
