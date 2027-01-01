@@ -608,5 +608,16 @@
    "source": "https://www.oaca.nat.tn/vols/api/flight/filter"
   },
   "lien": "https://www.instagram.com/stories/visitedjerba/4064629291718403876"
+ },
+ "story-2027-01-01-utile-vols-tunis-departs": {
+  "media": "17903919915405820",
+  "a": "2027-01-01T01:01+01:00",
+  "sceau": "208a6074fc2d48590a7c03702fa3720a4d7a22bf89368d1496aac87b129a0808",
+  "preuve": {
+   "lu": "2027-01-01T00:36:28+01:00",
+   "observe": "non donnée par la source",
+   "source": "https://www.oaca.nat.tn/vols/api/flight/filter"
+  },
+  "lien": "https://www.instagram.com/stories/visitedjerba/4064629693989326920"
  }
 }
