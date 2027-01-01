@@ -1,0 +1,18 @@
+{
+ "story-2027-01-01-utile-meteo-semaine": {
+  "a": "2027-01-01T09:04:17+01:00",
+  "sommes": [
+   "c46efa03e5d6228a6645bfc6af6e40442294326e4b498a815eed1a8239c9ea8a"
+  ],
+  "sceau": "f267c798c76fa045edd4d160fe41e94c68b7acfc15f01897ed63529cc0ab601f",
+  "preuve": {
+   "lu": "2027-01-01T08:57:27+01:00",
+   "observe": "2027-01-01T08:18:52+01:00",
+   "source": "https://api.met.no/weatherapi/locationforecast/2.0"
+  },
+  "format": "Story",
+  "legende": "",
+  "conteneur": null,
+  "qui": "925cae81fc644befb47ec61970fa8143"
+ }
+}
