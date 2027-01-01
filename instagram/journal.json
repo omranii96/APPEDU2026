@@ -704,5 +704,16 @@
    "source": "https://www.pharmaciedegarde.tn/medenine/"
   },
   "lien": "https://www.instagram.com/stories/visitedjerba/4065141890683350353"
+ },
+ "story-2027-01-01-utile-meteo-demain": {
+  "media": "18000071142113609",
+  "a": "2027-01-01T20:22+01:00",
+  "sceau": "8a745d8a3e4200625c73c430d59f3c7e0068aad6cbb34bc0e82872b1a02ea5a4",
+  "preuve": {
+   "lu": "2027-01-01T20:20:11+01:00",
+   "observe": "2027-01-01T18:19:28+01:00",
+   "source": "https://api.met.no/weatherapi/locationforecast/2.0"
+  },
+  "lien": "https://www.instagram.com/stories/visitedjerba/4065214071273910192"
  }
 }
