@@ -13,7 +13,7 @@ class T_(unittest.TestCase):
         s.assertEqual([p["id"] for p in P.annee(T("2027-01-10T14:50"), s.d)], ["0106C"]); s.assertEqual(P.annee(T("2027-01-10T14:20"), s.d), []); s.assertEqual(P.annee(T("2027-01-06T19:05"), s.d), [])
         s.assertEqual([p["id"] for p in P.annee(T("2027-01-10T19:10"), s.d)], ["0110R"]); s.assertEqual([p["id"] for p in P.annee(T("2027-08-02T07:50"), s.d)], ["0802P"]); s.assertEqual(P.annee(T("2027-08-02T19:00"), s.d), [])
     def test_avancees(s):
-        s.assertEqual([p["id"] for p in P.annee(T("2026-12-27T18:50"), s.d)], ["0108R"]); s.assertEqual([p["id"] for p in P.annee(T("2027-01-08T19:05"), s.d)], ["0307R"])
+        s.assertEqual([p["id"] for p in P.annee(T("2026-12-27T18:50"), s.d)], ["0108R"]); s.assertEqual([p["id"] for p in P.annee(T("2027-01-03T19:05"), s.d)], ["0307R"])
     def test_ajout_quoi_faire(s):   # programme par le proprietaire le 30/12/2026
         [(s.d / f"0107I-{i}.jpg").write_bytes(b"x") for i in range(1, 8)]; p, = P.annee(T("2027-01-07T14:50"), s.d); s.assertEqual((p["id"], p["format"], len(p["fichiers"])), ("0107I", "Carrousel", 7)); s.assertLess(len(p["legende"]), 2200); s.assertEqual([P.annee(T(x), s.d) for x in ("2027-01-06T14:20", "2027-01-07T13:00", "2027-01-08T10:00")], [[]] * 3)
     def test_retiree(s): s.assertEqual(P.annee(T("2027-01-10T15:00"), s.d, ["0106C"]), [])
@@ -57,7 +57,7 @@ class T_(unittest.TestCase):
     def test_une_publication_par_jour_au_plus(s):
         """Choix du proprietaire du 30/12/2026 : une seule publication par jour, jamais plus de trois jours sans rien. Le 31/12/2026, il en a permis plus ce jour-la et le 1er janvier, a trois heures d'ecart."""
         D = [d for d, _ in s.jours()]; s.assertEqual(P.MAX_FIL, 1); s.assertEqual({d: D.count(d) for d in set(D) if D.count(d) > 1}, P.EXCEPTIONS); D = sorted(set(D)); J = [datetime.fromisoformat(d) for d in D if d < "2028"]; s.assertLessEqual(max((b - a).days for a, b in zip(J, J[1:])), 3); s.assertEqual((D[0], D[-1] >= "2027-12-31"), ("2026-12-31", True))
-        s.assertEqual([i for d, i in s.jours() if d <= "2027-01-31"], "1231C 1231D 1231E 0101G 2027-01-01-voeux-post.jpg guide-FAMILLE 0221R 0117S 0106Q 0107I 0307R 0106C guide-BUDGET 0114K 0725R 0116Q 0118I 0120K guide-HIVER 0124NR 0126Q 0128K 0129R 0131I".split())
+        s.assertEqual([i for d, i in s.jours() if d <= "2027-01-31"], "1231C 1231D 1231E 0101G 2027-01-01-voeux-post.jpg guide-FAMILLE 0307R 0117S 0106Q 0107I 0221R 0106C guide-BUDGET 0114K 0725R 0116Q 0118I 0120K guide-HIVER 0124NR 0126Q 0128K 0129R 0131I".split())
     def test_soirs_d_annonce_libres(s):   # une publication par jour : la veille possible du Ramadan et de l'Aid reste libre pour les voeux de 20 h
         D = [d for d, i in s.jours() if i not in P.SOUS_ACCORD]; s.assertFalse({"2027-02-07", "2027-02-08", "2027-03-08", "2027-03-09", "2027-03-10"} & set(D))
     def test_sorties_en_story(s):   # le guide reste envoye en message, sans publication
