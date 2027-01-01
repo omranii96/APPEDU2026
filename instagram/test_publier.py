@@ -9,20 +9,21 @@ class T_(unittest.TestCase):
         s.t = tempfile.TemporaryDirectory(); s.d = Path(s.t.name); s.addCleanup(s.t.cleanup)
         for n in ("0106C-1", "0106C-2", "0106C-3", "0106C-4", "0106C-5", "0802P-1"): (s.d / f"{n}.jpg").write_bytes(b"x")
         [(s.d / f"{n}.mp4").write_bytes(b"x") for n in ("0108R", "0110R", "0307R")]
+        [(s.d / f"0110K-{i}.{'mp4' if i in (2, 3, 4, 6) else 'jpg'}").write_bytes(b"x") for i in range(1, 8)]
     def test_heures(s):
-        s.assertEqual([p["id"] for p in P.annee(T("2027-01-10T14:50"), s.d)], ["0106C"]); s.assertEqual(P.annee(T("2027-01-10T14:20"), s.d), []); s.assertEqual(P.annee(T("2027-01-06T19:05"), s.d), [])
+        s.assertEqual([p["id"] for p in P.annee(T("2027-01-10T14:50"), s.d, ["0106C"])], ["0110K"]); s.assertEqual(P.annee(T("2027-01-10T14:20"), s.d), []); s.assertEqual(P.annee(T("2027-01-06T19:05"), s.d), [])
         s.assertEqual([p["id"] for p in P.annee(T("2027-01-10T19:10"), s.d)], ["0110R"]); s.assertEqual([p["id"] for p in P.annee(T("2027-08-02T07:50"), s.d)], ["0802P"]); s.assertEqual(P.annee(T("2027-08-02T19:00"), s.d), [])
     def test_avancees(s):
         s.assertEqual([p["id"] for p in P.annee(T("2026-12-27T18:50"), s.d)], ["0108R"]); s.assertEqual([p["id"] for p in P.annee(T("2027-01-03T19:05"), s.d)], ["0307R"])
     def test_ajout_quoi_faire(s):   # programme par le proprietaire le 30/12/2026
         [(s.d / f"0107I-{i}.jpg").write_bytes(b"x") for i in range(1, 8)]; p, = P.annee(T("2027-01-07T14:50"), s.d); s.assertEqual((p["id"], p["format"], len(p["fichiers"])), ("0107I", "Carrousel", 7)); s.assertLess(len(p["legende"]), 2200); s.assertEqual([P.annee(T(x), s.d) for x in ("2027-01-06T14:20", "2027-01-07T13:00", "2027-01-08T10:00")], [[]] * 3)
-    def test_retiree(s): s.assertEqual(P.annee(T("2027-01-10T15:00"), s.d, ["0106C"]), [])
+    def test_retiree(s): s.assertEqual(P.annee(T("2027-01-10T15:00"), s.d, ["0106C", "0110K"]), [])
     def annee_reelle(s):
         import csv
         lire = lambda f: list(csv.DictReader((P.ICI / f).open(encoding="utf-8-sig"), delimiter=";")); return lire("v3/annee/avances.csv"), lire("v3/annee/participatif.csv"), lire("guides/programme.csv")
     def test_le_mois_de_la_legende_suit(s):
         for n in range(1, 7): (s.d / f"0131C-{n}.jpg").write_bytes(b"x")
-        p, = P.annee(T("2027-02-16T14:50"), s.d); s.assertEqual(p["id"], "0131C"); s.assertIn("Djerba en février,", p["legende"]); s.assertNotIn("Djerba en janvier,", p["legende"])
+        p, = P.annee(T("2027-02-16T14:50"), s.d, ["0216K"]); s.assertEqual(p["id"], "0131C"); s.assertIn("Djerba en février,", p["legende"]); s.assertNotIn("Djerba en janvier,", p["legende"])
     def test_carrousel_photos_et_videos(s):
         with mock.patch.object(P, "call", return_value={"id": "1"}) as c, mock.patch.object(P, "wait_ready"):
             P.conteneur(dict(format="Carrousel", legende="a", alt="t"), ["https://x/1.jpg", "https://x/2.mp4"]); k = [x.kwargs for x in c.call_args_list]
@@ -57,7 +58,7 @@ class T_(unittest.TestCase):
     def test_une_publication_par_jour_au_plus(s):
         """Choix du proprietaire du 30/12/2026 : une seule publication par jour, jamais plus de trois jours sans rien. Le 31/12/2026, il en a permis plus ce jour-la et le 1er janvier, a trois heures d'ecart."""
         D = [d for d, _ in s.jours()]; s.assertEqual(P.MAX_FIL, 1); s.assertEqual({d: D.count(d) for d in set(D) if D.count(d) > 1}, P.EXCEPTIONS); D = sorted(set(D)); J = [datetime.fromisoformat(d) for d in D if d < "2028"]; s.assertLessEqual(max((b - a).days for a, b in zip(J, J[1:])), 3); s.assertEqual((D[0], D[-1] >= "2027-12-31"), ("2026-12-31", True))
-        s.assertEqual([i for d, i in s.jours() if d <= "2027-01-31"], "1231C 1231D 1231E 0101G 2027-01-01-voeux-post.jpg guide-FAMILLE 0307R 0117S 0106Q 0107I 0221R 0106C guide-BUDGET 0114K 0725R 0116Q 0118I 0120K guide-HIVER 0124NR 0126Q 0128K 0129R 0131I".split())
+        s.assertEqual([i for d, i in s.jours() if d <= "2027-01-31"], "1231C 1231D 1231E 0101G 2027-01-01-voeux-post.jpg guide-FAMILLE 0307R 0117S 0106Q 0107I 0221R 0110K guide-BUDGET 0114K 0725R 0116Q 0118I 0120K guide-HIVER 0124NR 0126Q 0128K 0129R 0131I".split())
     def test_soirs_d_annonce_libres(s):   # une publication par jour : la veille possible du Ramadan et de l'Aid reste libre pour les voeux de 20 h
         D = [d for d, i in s.jours() if i not in P.SOUS_ACCORD]; s.assertFalse({"2027-02-07", "2027-02-08", "2027-03-08", "2027-03-09", "2027-03-10"} & set(D))
     def test_sorties_en_story(s):   # le guide reste envoye en message, sans publication
@@ -80,7 +81,7 @@ class T_(unittest.TestCase):
         for r in Q:
             (s.d / f"{r['id']}-1.jpg").write_bytes(b"x"); s.assertEqual([(p["id"], p["format"]) for p in P.annee(T(r["date"] + "T14:43"), s.d)], [(r["id"], "Photo")]); s.assertNotRegex(r["legende"], r"(?i)\bcommentez?\b")
     def test_absente(s):
-        (s.d / "0106C-3.jpg").unlink()
+        (s.d / "0110K-5.jpg").unlink()
         with s.assertRaises(P.Stop): P.annee(T("2027-01-10T15:00"), s.d)
     def midi(s, now, n=7, age=0):
         d = s.d / "quotidien/sortie" / f"{now.date()}-carrousel"; d.mkdir(parents=True, exist_ok=True); (d / "legende.txt").write_text("a")

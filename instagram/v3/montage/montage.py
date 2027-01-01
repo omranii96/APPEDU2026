@@ -22,11 +22,11 @@ def monter(m, R, D, d):
     E, F = [], []; n = len(m["plans"])
     for i, (v, a, b, *o) in enumerate(m["plans"]):
         o = o[0] if o else {}; src = str(R / f"{v}.mp4"); w, h = map(int, sh("ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", src).strip().strip(",").split(",")[:2])
-        E += ["-ss", str(a), "-t", str(round(b - a, 3)), "-i", src]
+        z = o.get("lent", 1); E += ["-ss", str(a), "-t", str(round((b - a) * z + .2, 3) if z < 1 else round(b - a, 3)), "-i", src]   # lent : .7 = ralenti a 70 %, images melangees
         L = []   # un ancien texte incruste se coupe au cadrage (haut, bas) : l'effacer laisse des trainees
         y0, y1 = o.get("haut", 0) * h, o.get("bas", 1) * h; hh = y1 - y0; ww = hh * W / H
         if ww > w: ww = w; hh2 = w * H / W; y0 += (hh - hh2) / 2; hh = hh2
-        L += [f"crop={int(ww)//2*2}:{int(hh)//2*2}:{int((w-ww)*o.get('x',.5))}:{int(y0)}", f"scale={W}:{H}:flags=lanczos", f"eq=saturation={o.get('sat', 1)}:brightness={o.get('lum', 0)}:contrast={1 + 1.5 * o.get('lum', 0)}", "unsharp=5:5:0.35", "fps=30", "setsar=1", "format=yuv420p", "settb=AVTB,setpts=PTS-STARTPTS"]
+        L += [f"crop={int(ww)//2*2}:{int(hh)//2*2}:{int((w-ww)*o.get('x',.5))}:{int(y0)}", f"scale={W}:{H}:flags=lanczos", f"eq=saturation={o.get('sat', 1)}:brightness={o.get('lum', 0)}:contrast={1 + 1.5 * o.get('lum', 0)}", "unsharp=5:5:0.35", *([f"setpts=PTS/{z}", "minterpolate=fps=30:mi_mode=blend", f"trim=duration={b - a:.3f}"] if z < 1 else ["fps=30"]), "setsar=1", "format=yuv420p", "settb=AVTB,setpts=PTS-STARTPTS"]
         F.append(f"[{i}:v]" + ",".join(L) + (f",split=3[x{i}][y{i}][z{i}];[y{i}]reverse,setpts=PTS-STARTPTS[r{i}];[x{i}][r{i}][z{i}]concat=n=3:v=1:a=0" if o.get("boomerang") else "") + f"[p{i}]")
     F.append("".join(f"[p{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[c0]"); duree = sum((p[2] - p[1]) * (3 if len(p) > 3 and p[3].get("boomerang") else 1) for p in m["plans"])
     for i, (s, t, a, b) in enumerate(m["textes"]):

@@ -234,7 +234,7 @@
 0124R | street | Une balade à pied dans les ruelles du village d'Erriadh, à Djerba, un matin presque sans personne.
 0125P | oiseaux | Des cormorans perchés sur l'épave d'un vieux bateau échoué, au bord de la mer à Djerba.
 0127C | street | Djerbahood, au village d'Erriadh : des fresques de street art à chaque coin de rue, sur les murs blancs de Djerba.
-0129R | fort | Le fort Borj Ghazi Mustapha à Houmt Souk : l'entrée en pierre, les voûtes et les longs couloirs, à Djerba.
+0129R | fort | Le fort Borj Ghazi Mustapha à Houmt Souk, et le port de pêche juste à côté, à Djerba.
 0131P | nature | Une piste de sable entre les palmiers, dans la campagne de Djerba, sous la lumière d'hiver.
 0201P | flamants | Des flamants roses dans l'eau peu profonde, serrés les uns contre les autres. À Djerba, l'hiver est leur saison.
 0203C | poterie | Les mains du potier, le tour et le four : la poterie de Guellala, au sud de Djerba, encore faite à la main.
@@ -254,7 +254,7 @@
 0228P | archives | La cueillette des dattes à Djerba en 1959 : un homme en haut du palmier, et toute la palmeraie autour.
 0301P | maison | Une tour blanche à la porte bleue, au musée de Guellala, sous le ciel de Djerba.
 0303C | fort | Le fort de Houmt Souk à Djerba, Borj Ghazi Mustapha : ses remparts, ses palmiers et la mer juste derrière.
-0305R | maison | L'architecture d'une maison de Djerba : une entrée voûtée, des arcades blanches et la cour au soleil.
+0305R | maison | L'architecture des maisons de Djerba : entrées voûtées, arcades blanches et cours au soleil.
 0307R | bateau | Djerba vue du ciel : des eaux turquoise, un catamaran, des chevaux dans la mer, des dauphins et des plages de sable clair.
 0308P | maison | Un salon traditionnel à Djerba : murs blancs, arcades bleues, coussins, tapis et masques de terre cuite.
 0310C | aid | Une grande table de fête à Djerba : couscous, poisson grillé, salades et plats en céramique.
@@ -270,7 +270,7 @@
 0328P | route | Une vieille voiture orange découverte devant les maisons blanches, au centre d'un village de Djerba.
 0329P | peche | Un pêcheur de Djerba prépare ses filets dans sa barque bleue et blanche.
 0331C | peche | Les barques de pêche colorées de Djerba, dans la lagune et au mouillage.
-0402R | peche | Les filets et les barques au port de pêche de Houmt Souk, à Djerba.
+0402R | peche | Retour de la mer vers le port de pêche de Houmt Souk, à Djerba.
 0404R | route | La route vers la mer, vue de la voiture, avec les taxis jaunes de Djerba.
 0405P | nature | Une arche en pierre ouverte sur une palmeraie de Djerba.
 0407C | souk | Céramiques, jarres, couffins et tapis dans les boutiques du souk de Djerba : des idées de souvenirs.
@@ -295,7 +295,7 @@
 0510P | street | Une ruelle d'Erriadh couverte de fresques et de bougainvilliers : bienvenue à Djerbahood.
 0512C | midoun | Midoun, à Djerba : une calèche, des couffins et les étals de fruits et légumes du marché.
 0514R | plage | Une mer transparente et de petites vagues sur une plage de sable à Djerba.
-0516R | street | Le street art de Djerbahood à Erriadh : fresques, vélo accroché au mur et ruelles blanches.
+0516R | street | Les ruelles de Djerba : portes, murs blancs et fresques, d'Erriadh à Houmt Souk.
 0517P | aid | La porte bleue d'une mosquée blanche de Djerba, pour souhaiter une bonne fête de l'Aïd.
 0519C | henne | Des mains décorées au henné : fleurs, lignes fines, tradition des fêtes et des mariages à Djerba.
 0521R | bateau | Une sortie en bateau à moteur sur l'eau turquoise de Djerba.
@@ -338,7 +338,7 @@
 0725R | resto | Une table dressée les pieds dans l'eau, avec la braise et le coucher du soleil, à Djerba.
 0726P | kite | Un saut en kitesurf au-dessus du lagon de Djerba.
 0728C | eclipse | L'éclipse totale de soleil du lundi 2 août 2027, vue depuis Djerba.
-0730R | beignet | Des beignets tunisiens frits et dorés, préparés sur place à Djerba.
+0730R | souk | Le souk et les boutiques de Houmt Souk, à Djerba : poteries, tissus et paniers.
 0801P | peche | Une barque seule sur une mer toute plate, devant les rochers, à Djerba.
 0802P | eclipse | Le soleil se lève sur la mer à Djerba, le jour de l'éclipse totale du 2 août 2027.
 0804C | dromadaire | Les dromadaires de la plage de Djerba, de tout près, avec un petit et sa mère.
@@ -378,7 +378,7 @@
 1003R | ghriba | La cour blanche et bleue de la Ghriba, à Erriadh, au centre de Djerba.
 1004P | souk | Une boutique à la porte bleue avec ses tissus, et un vélo posé devant, à Djerba.
 1006C | ghriba | La synagogue de la Ghriba à Djerba : la cour, les arcades, le bois et les carreaux bleus.
-1008R | bateau | Borj El Agreb, un rocher entouré par la mer, à Djerba.
+1008R | bateau | Borj El Agreb entouré par l'eau, et les bateaux au large de Djerba.
 1010P | street | Une fresque de Djerbahood : un minaret, un chapeau djerbien et beaucoup de couleurs.
 1011P | oiseaux | Un flamant rose passe devant deux pêcheurs dans leur barque, à Djerba.
 1013C | quad | Une sortie en buggy à Djerba : les pistes, les palmiers et la plage au coucher du soleil.

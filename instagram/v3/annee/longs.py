@@ -1,7 +1,7 @@
 """Reels longs (propriétaire, 30/12/2026 : « les reels sont TROP courts.. ça passe en story mais jamais en réel »).
 Chaque plan dure un nombre entier de temps de la chanson : la coupe tombe toujours sur le rythme.
   python3 longs.py --rushes DOSSIER_DES_VIDEOS --dest DOSSIER [ID ...]
-longs.json : plans [video, debut, temps, {haut, bas, x}] ; textes [mots, premier plan, plan de fin] ; temps = secondes de chaque temps de la chanson (musiques.csv)."""
+longs.json : plans [video, debut, temps, {haut, bas, x, lent}] ; textes [mots, premier plan, plan de fin] ; temps = secondes de chaque temps de la chanson (musiques.csv)."""
 import argparse, json, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
