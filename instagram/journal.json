@@ -682,5 +682,16 @@
   "a": "2027-01-01T14:46+01:00",
   "sceau": "392aefd5fd81acda0d4ec2d56bad71564204392550504c44ffaee0e4b7350954",
   "lien": "https://www.instagram.com/p/Dhp8UohDQNK/"
+ },
+ "story-2027-01-01-utile-ce-soir": {
+  "media": "18130617008006268",
+  "a": "2027-01-01T16:27+01:00",
+  "sceau": "c12f6f9d7b29fc49294e5e4dbff6c00a8526a6d15140838cca71c5d4d8983367",
+  "preuve": {
+   "lu": "2027-01-01T16:26:23+01:00",
+   "observe": "non donnée par la source",
+   "source": "veille/agenda.csv, https://www.lagoradjerba.tn/seances"
+  },
+  "lien": "https://www.instagram.com/stories/visitedjerba/4065096022769275292"
  }
 }
