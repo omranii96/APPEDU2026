@@ -43,5 +43,14 @@
   "fin": "2027-01-01T01:21+01:00",
   "essais": 1,
   "etat": "publié"
+ },
+ "story-2027-01-01-utile-devises": {
+  "quoi": "utile",
+  "vu": "utile-devises",
+  "sceau": "85e41c1307083af788bc01f9b61189bb4be52c43a73855c43845417f7145cac1",
+  "prochain": "2027-01-01T08:38+01:00",
+  "fin": "2027-01-01T09:57+01:00",
+  "essais": 1,
+  "etat": "attend"
  }
 }
