@@ -423,7 +423,7 @@
 1220P | street | Une pieuvre géante peinte sur une petite maison d'Erriadh, à Djerbahood.
 1222C | coucher | Quatre couchers de soleil à Djerba : sous les parasols, en quad, près d'un palmier et sur la mer.
 1224R | coucher | La côte de Djerba en hiver, entre les murs blancs et la mer à marée basse.
-1226R | coucher | Sept couchers de soleil de Djerba, à la suite.
+1226R | coucher | Huit couchers de soleil de Djerba, à la suite.
 1227P | portes | Une grande porte en bois fermée, sous une arche en pierre, à Djerba.
 1229C | sejour | L'année 2027 à Djerba en cinq photos : ruelles, flamants roses, poisson grillé, pêcheurs et caravane.
 1231R | bateau | Une année de sorties à Djerba : bateau, mer turquoise, plage et couchers de soleil.
