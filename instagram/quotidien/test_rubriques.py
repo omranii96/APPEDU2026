@@ -73,6 +73,11 @@ class T(unittest.TestCase):
         with patch.object(U, "cinema", return_value=cine), patch.object(U, "agenda", return_value=ag):
             h = S.r_cesoir(a(17, 28)); self.assertIn("18 h<br>21 h 30", h); self.assertNotIn("15 h", h); self.assertIn("Concert", h); self.assertNotIn("Bivouac", h); self.assertIn(">Ce soir</b>", h)
         with patch.object(U, "cinema", side_effect=Q.Absente("x")), patch.object(U, "agenda", return_value=[]), self.assertRaises(Q.Absente): S.r_cesoir(a(17))
+    def test_fini_avant_le_soir(self):
+        """Un brunch de 11 h a 15 h n'est pas une sortie du soir ; une fete qui finit plus tard reste."""
+        ag = [dict(jour=J, heure="11:00-15:00", titre="Brunch", lieu="Midoun"), dict(jour=J, heure="15:00-22:00", titre="Fête", lieu="Midoun")]
+        with patch.object(U, "cinema", return_value=[]), patch.object(U, "agenda", return_value=ag): h = S.r_cesoir(a(16, 28))
+        self.assertNotIn("Brunch", h); self.assertIn("Fête", h)
     def test_week_end(self):
         jeu = date(2027, 1, 7); vu = []
         def ag(x, y): vu.append((x, y)); return [dict(jour=x, heure="", titre=t, lieu="Midoun") for t in ("Un", "Deux")]

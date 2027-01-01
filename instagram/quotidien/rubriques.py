@@ -127,7 +127,8 @@ def relire(A, P):
     with ThreadPoolExecutor(4) as E: return list(E.map(un, A))
 def sorties(a, b, depuis="00:00"):
     """[(jour, heure, titre, lieu)] : l'agenda verifie, puis les films du cinema. Djerba seulement."""
-    A = [r for r in U.agenda(a, b) if not any(x in r["lieu"].lower().split(",")[0].split() for x in AILLEURS)]; P = {}
+    fini = lambda r: r["jour"] == a and (m := K.re.fullmatch(r"\d\d:\d\d-(\d\d:\d\d)", r["heure"])) and m[1] <= depuis   # un brunch termine a 15 h n'est pas une sortie du soir
+    A = [r for r in U.agenda(a, b) if not fini(r) and not any(x in r["lieu"].lower().split(",")[0].split() for x in AILLEURS)]; P = {}
     R = [(r["jour"], r["heure"], r["titre"], r["lieu"]) for r, ok in zip(A, relire(A, P)) if ok]; U.FICHES["ce-soir"] = U.FICHES["week-end"] = dict(source=SOURCES["ce-soir"], pages=P)
     for k in range((b - a).days + 1):
         P = {}
