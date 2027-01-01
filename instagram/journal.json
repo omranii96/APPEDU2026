@@ -619,5 +619,16 @@
    "source": "https://www.oaca.nat.tn/vols/api/flight/filter"
   },
   "lien": "https://www.instagram.com/stories/visitedjerba/4064629693989326920"
+ },
+ "story-2027-01-01-utile-meteo": {
+  "media": "18123428260814739",
+  "a": "2027-01-01T07:01+01:00",
+  "sceau": "f38d34d6b5a33b30210a888594e3825a975c57499456ab98411bbfabd5e387fe",
+  "preuve": {
+   "lu": "2027-01-01T06:59:16+01:00",
+   "observe": "2027-01-01T06:19:54+01:00",
+   "source": "https://api.met.no/weatherapi/locationforecast/2.0"
+  },
+  "lien": "https://www.instagram.com/stories/visitedjerba/4064810943798823675"
  }
 }
