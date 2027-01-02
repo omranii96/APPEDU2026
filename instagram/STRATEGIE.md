@@ -99,9 +99,9 @@ Score d'une publication : j'aime + 3 par commentaire + 4 par enregistrement + 5 
 
 ## Série photo + vidéo 2027 (propriétaire, 2 janvier 2027 : « Fabrique et programme »)
 
-- 110 carrousels ajoutés, un par jour libre, à 15 h, du 27 janvier au 30 décembre 2027. Identifiants `MMJJN`. Rien n'est remplacé.
+- 112 carrousels ajoutés, un par jour libre, à 15 h, du 27 janvier au 30 décembre 2027. Identifiants `MMJJN`. Rien n'est remplacé.
 - Six modèles au lieu d'un : sous-titre, documentaire, carte, avant/après, mur d'images, guide. Peu de texte, sauf pour les documentaires. Français et anglais sur chaque page.
 - Couverture en photo fixe, puis photos et vidéos mêlées. Toutes les vidéos viennent de la banque du propriétaire.
 - Le moteur, les textes et les faits vérifiés sont privés : `idees/fabrique/`.
-- Le 15 juin et le 15 juillet restent libres pour l'éclipse, en attente de l'accord du propriétaire.
+- L'éclipse du 2 août : 15 juin et 15 juillet, accord du propriétaire le 2 janvier 2027 (« Programmer l'éclipse »). Le guide ECLIPSE et la photo du 2 août au matin restent bloqués par `accords.txt`.
 - Un fait sans preuve n'est pas écarté en silence : il est posé au propriétaire.

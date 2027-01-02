@@ -51,11 +51,11 @@ class T_(unittest.TestCase):
     def test_serie_photo_video_2027(s):
         """Carrousels demandes le 02/01/2027 : un jour libre chacun, rien de remplace, couverture en photo, une video au moins, tous les fichiers ont une empreinte."""
         import csv
-        N = [r for r in csv.DictReader((P.ICI / "v3/annee/ajouts.csv").open(encoding="utf-8-sig"), delimiter=";") if r["id"].endswith("N")]; S = (P.ICI / "v3/annee/2027.sha256").read_text(); D = [d for d, _ in s.jours()]; ret = (P.ICI / "v3/annee/retirees.txt").read_text().split(); s.assertEqual(len(N), 110)
+        N = [r for r in csv.DictReader((P.ICI / "v3/annee/ajouts.csv").open(encoding="utf-8-sig"), delimiter=";") if r["id"].endswith("N")]; S = (P.ICI / "v3/annee/2027.sha256").read_text(); D = [d for d, _ in s.jours()]; ret = (P.ICI / "v3/annee/retirees.txt").read_text().split(); s.assertEqual(len(N), 112); s.assertLessEqual({("2027-06-15", "0615N"), ("2027-07-15", "0715N")}, {(r["date"], r["id"]) for r in N})   # eclipse : accord du proprietaire le 02/01/2027
         with mock.patch.object(P, "rapatrier", return_value=Path("/")), mock.patch.object(Path, "exists", return_value=True):
             for r in N:
                 p, = P.annee(T(r["date"] + "T14:50"), retires=ret); F = [f.name for f in p["fichiers"]]; s.assertEqual((p["id"], r["remplace"], D.count(r["date"])), (r["id"], "", 1)); s.assertTrue(F[0].endswith("-1.jpg")); s.assertTrue([f for f in F if f.endswith(".mp4")])
-                [s.assertIn("  " + f, S) for f in F]; s.assertIn("🇬🇧", p["legende"]); s.assertLess(len(p["legende"]), 2200); s.assertNotIn(r["date"], ("2027-06-15", "2027-07-15"))   # gardes pour l'eclipse
+                [s.assertIn("  " + f, S) for f in F]; s.assertIn("🇬🇧", p["legende"]); s.assertLess(len(p["legende"]), 2200)
     def jours(s):
         """Toutes les publications a venir, comme publier.py les voit : calendrier, guides et fetes, sans les reserves."""
         import csv, json
