@@ -1,0 +1,18 @@
+{
+ "story-2027-01-02-utile-ce-soir": {
+  "a": "2027-01-02T16:27:42+01:00",
+  "sommes": [
+   "f009c36b9c6dc43e7797ef20e405df4828b2719a4c3390fb269b061ff6821a70"
+  ],
+  "sceau": "1468f359f0190e7285e9cba6af8528ef4a09ffa45b5205d62ca6bad92783e9d5",
+  "preuve": {
+   "lu": "2027-01-02T16:26:31+01:00",
+   "observe": "non donnée par la source",
+   "source": "veille/agenda.csv, https://www.lagoradjerba.tn/seances"
+  },
+  "format": "Story",
+  "legende": "",
+  "conteneur": null,
+  "qui": "925cae81fc644befb47ec61970fa8143"
+ }
+}
