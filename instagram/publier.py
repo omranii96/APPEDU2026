@@ -155,7 +155,7 @@ def annee(now, stock=None, retires=()):
         N = [f"{r['id']}.mp4"] if r["format"] == "Reel" else [f"{r['id']}-{i+1}." + ("mp4" if str(i + 1) in (r.get("videos") or "").split(",") else "jpg") for i in range(int(r["images"]))]
         s = Path(stock) if stock else rapatrier(N); F = [s / n for n in N]
         if abs_ := [f.name for f in F if not f.exists()]: raise Stop(f"{r['id']} : fichiers absents {abs_}")
-        L.append(dict(id=r["id"], format=r["format"], legende=contact(r["legende"]) if r["format"] == "Reel" else r["legende"], fichiers=F, fin=t + limite, alt=(r.get("texte_alternatif") or "Djerba. " + r["mots_a_l_image"]).strip()[:900]))
+        L.append(dict(id=r["id"], format=r["format"], legende=emotion(r["id"], r["legende"]) if r["format"] == "Reel" else r["legende"], fichiers=F, fin=t + limite, alt=(r.get("texte_alternatif") or "Djerba. " + r["mots_a_l_image"]).strip()[:900]))
     return L
 def associer_ou_stop(mot, media=None):
     """Sans media : D1 repond et le guide existe. Avec : ecrit l'association et la relit."""
@@ -226,11 +226,15 @@ def musique(i):
     if not ok: raise Stop(f"{i} : musique « {r['titre']} » introuvable, en choisir une autre (python3 musique.py)")
     return json.dumps(dict(audio_id=r["audio_id"], audio_volume=100, video_volume=int(r["son_video"])))
 REEL_COURT = 30   # « les reels de moins de 30 secondes uniquement en story ! » (proprietaire, 30/12/2026)
-CONTACT = "📩 Envie de venir ? Contacte-nous en message privé."
-def contact(legende):
-    """« ajouter mention pour dire contactez nous » (proprietaire, 30/12/2026) : dans la legende de chaque Reel, juste avant les hashtags."""
-    if CONTACT in legende: return legende
-    corps, sep, tags = legende.rpartition("\n\n#"); return f"{corps}\n\n{CONTACT}{sep}{tags}" if sep else f"{legende}\n\n{CONTACT}"
+SCENES = ICI / "v3/annee/longs.json"
+def emotion(i, legende):
+    """« sur les reels jamais de contactez nous […] fait pour être partagé au maximum » (proprietaire, 02/01/2027) : la legende reprend la scene du Reel,
+    dit a qui l'envoyer, puis garde la description, une reponse utile et les mots de recherche."""
+    S = next((r["scene"] for r in json.loads(SCENES.read_text("utf-8")) if r["id"] == i), None)
+    if not S: return legende
+    P = [p for p in legende.replace("\r", "").split("\n\n") if p.strip()]; utile = next((p for p in P[1:] if "?\n" in p), ""); mots = P[-1]
+    F, E = ([x[k].replace("<br>", " ") for x in S] for k in (0, 1))
+    return "\n\n".join(x for x in ("\n".join(F[:-1]), F[-1] + " 🤍", P[1], utile, "🇬🇧 " + " ".join(E), mots) if x)
 def assez_long(p):
     """« les reels sont TROP courts.. ça passe en story mais jamais en réel » (proprietaire, 30/12/2026) : v3/annee/longs.py monte les versions longues."""
     if p["format"] != "Reel": return
