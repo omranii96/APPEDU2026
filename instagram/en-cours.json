@@ -1,0 +1,18 @@
+{
+ "story-2027-01-02-utile-pharmacies": {
+  "a": "2027-01-02T17:58:22+01:00",
+  "sommes": [
+   "6cf625c86d02a896d8823ccd05e1ad1e3a9ca62910e6e039f2d32ef7e1fcaf61"
+  ],
+  "sceau": "148d7e5cb93807374aaea8133ae67d1d3106fd47c09806b7b4d3fd91f2ceb298",
+  "preuve": {
+   "lu": "2027-01-02T17:57:27+01:00",
+   "observe": "2027-01-02T02:00:00+01:00",
+   "source": "https://www.pharmaciedegarde.tn/medenine/"
+  },
+  "format": "Story",
+  "legende": "",
+  "conteneur": null,
+  "qui": "925cae81fc644befb47ec61970fa8143"
+ }
+}
