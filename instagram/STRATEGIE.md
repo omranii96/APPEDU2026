@@ -76,3 +76,16 @@ Score d'une publication : j'aime + 3 par commentaire + 4 par enregistrement + 5 
 - Cinq publications de suite d'un format sous la médiane : le format s'arrête.
 - Moins de cinq publications : aucune conclusion.
 - Points d'étape : 1er février, 1er avril (fin de l'essai d'heure), 1er juillet, 1er octobre.
+
+## Règles du propriétaire (2 janvier 2027)
+
+« Chaque contenu VISIT DJERBA doit avoir une véritable résonance émotionnelle. Avant de valider une création, demande-toi ce que la personne va ressentir, à qui elle va penser, quel souvenir elle va retrouver et pourquoi elle aurait spontanément envie de partager ce contenu. Travaille la nostalgie, l'identification, la projection, la complicité, l'humour, le manque, l'amour, les souvenirs d'enfance, les parents qui vieillissent, les amis qui s'éloignent, ceux qui vivent à l'étranger et ceux qui attendent leur retour. Recherche ces petites vérités de la vie que tout le monde ressent et que peu de gens savent exprimer. Une belle image attire le regard. Une phrase juste peut donner envie de l'envoyer immédiatement à quelqu'un. »
+
+- **Une raison d'exister.** Chaque contenu provoque une réaction identifiable. On alterne les émotions.
+- **Dix notes sur 10 avant de valider :** accroche ; résonance émotionnelle ; identification ; envie de partager en privé ; en story ; d'enregistrer ; de commenter ; esthétique ; cohérence texte, images et musique ; originalité et authenticité.
+- **Reels :** faits pour être partagés et remis en story. Jamais « contactez-nous » ni « réserver », ni à l'image ni en légende. Plus de 30 secondes ; en dessous, c'est une story.
+- **Se reconnaître :** voyageurs, Tunisiens, Tunisiens de l'étranger, Djerbiens.
+- **Mélange visé :** 30 % découverte et culture, 25 % émotion, 20 % guides pratiques, 15 % immersion et cuisine, 10 % Tunisie. Les stories de service sont à part.
+- **Images :** une photo ou une vidéo ne sert qu'une fois tant qu'il en reste d'autres. Les dernières reçues passent en premier.
+- **Nouvelle matière sur un sujet déjà prévu :** comparer, puis enrichir ou refaire ce qui est au calendrier au lieu d'ajouter un doublon.
+- **Chiffres :** chacun avec sa source vérifiée, sa date et son lieu précis, gardés en interne. Pas vérifié, pas publié.
