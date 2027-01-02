@@ -61,5 +61,14 @@
   "fin": "2027-01-01T10:27+01:00",
   "essais": 1,
   "etat": "publié"
+ },
+ "fete-2027-01-02-casino-benchikha-story": {
+  "quoi": "fetes",
+  "vu": "",
+  "sceau": "50161a3ab2c767ff3b47502e4f39d0821b5d60cd0cfa23cb758428f3e9e125be",
+  "prochain": "2027-01-02T18:45+01:00",
+  "fin": "2027-01-02T20:35+01:00",
+  "essais": 1,
+  "etat": "attend"
  }
 }
