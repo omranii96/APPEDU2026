@@ -1,0 +1,18 @@
+{
+ "story-2027-01-02-utile-devises": {
+  "a": "2027-01-02T08:28:07+01:00",
+  "sommes": [
+   "ae2c1bed61f1f298c845fff202d16e9e0ecdd186f789f065802e5a54bc26b40d"
+  ],
+  "sceau": "e6be5a345e269e910f2be131d966b84f649e204e2b23ecb96b0365c7b2a37fe7",
+  "preuve": {
+   "lu": "2027-01-02T08:27:26+01:00",
+   "observe": "2026-12-31T00:00:00+01:00",
+   "source": "https://www.dinartunisien.com/fr/devise/"
+  },
+  "format": "Story",
+  "legende": "",
+  "conteneur": null,
+  "qui": "925cae81fc644befb47ec61970fa8143"
+ }
+}
