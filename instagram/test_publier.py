@@ -48,6 +48,14 @@ class T_(unittest.TestCase):
             for d, i, n in (("14", "0114K", 6), ("20", "0120K", 7), ("28", "0128K", 6)):
                 p, = P.annee(T(f"2027-01-{d}T14:50"), retires=ret); N = [f.name for f in p["fichiers"]]
                 s.assertEqual((p["id"], N), (i, [f"{i}-{k}." + ("jpg" if k % 2 else "mp4") for k in range(1, n + 1)])); [s.assertIn("  " + x, S) for x in N]; s.assertIn("Contacte-nous en message", p["legende"]); s.assertLess(len(p["legende"]), 2200)
+    def test_serie_photo_video_2027(s):
+        """Carrousels demandes le 02/01/2027 : un jour libre chacun, rien de remplace, couverture en photo, une video au moins, tous les fichiers ont une empreinte."""
+        import csv
+        N = [r for r in csv.DictReader((P.ICI / "v3/annee/ajouts.csv").open(encoding="utf-8-sig"), delimiter=";") if r["id"].endswith("N")]; S = (P.ICI / "v3/annee/2027.sha256").read_text(); D = [d for d, _ in s.jours()]; ret = (P.ICI / "v3/annee/retirees.txt").read_text().split(); s.assertEqual(len(N), 110)
+        with mock.patch.object(P, "rapatrier", return_value=Path("/")), mock.patch.object(Path, "exists", return_value=True):
+            for r in N:
+                p, = P.annee(T(r["date"] + "T14:50"), retires=ret); F = [f.name for f in p["fichiers"]]; s.assertEqual((p["id"], r["remplace"], D.count(r["date"])), (r["id"], "", 1)); s.assertTrue(F[0].endswith("-1.jpg")); s.assertTrue([f for f in F if f.endswith(".mp4")])
+                [s.assertIn("  " + f, S) for f in F]; s.assertIn("🇬🇧", p["legende"]); s.assertLess(len(p["legende"]), 2200); s.assertNotIn(r["date"], ("2027-06-15", "2027-07-15"))   # gardes pour l'eclipse
     def jours(s):
         """Toutes les publications a venir, comme publier.py les voit : calendrier, guides et fetes, sans les reserves."""
         import csv, json
@@ -59,7 +67,7 @@ class T_(unittest.TestCase):
     def test_une_publication_par_jour_au_plus(s):
         """Choix du proprietaire du 30/12/2026 : une seule publication par jour, jamais plus de trois jours sans rien. Le 31/12/2026, il en a permis plus ce jour-la et le 1er janvier, a trois heures d'ecart."""
         D = [d for d, _ in s.jours()]; s.assertEqual(P.MAX_FIL, 1); s.assertEqual({d: D.count(d) for d in set(D) if D.count(d) > 1}, P.EXCEPTIONS); D = sorted(set(D)); J = [datetime.fromisoformat(d) for d in D if d < "2028"]; s.assertLessEqual(max((b - a).days for a, b in zip(J, J[1:])), 3); s.assertEqual((D[0], D[-1] >= "2027-12-31"), ("2026-12-31", True))
-        s.assertEqual([i for d, i in s.jours() if d <= "2027-01-31"], "1231C 1231D 1231E 0101G 2027-01-01-voeux-post.jpg guide-FAMILLE 0307R 0117S 0105K 0106Q 0107I 0221R 0109K 0110K 0111E guide-BUDGET 0113K 0114K 0725R 0116Q 0117K 0118K 0119K 0120K 0121K guide-HIVER 0123K 0124NR 0125K 0126E 0128K 0129R 0130E 0131I".split())
+        s.assertEqual([i for d, i in s.jours() if d <= "2027-01-31"], "1231C 1231D 1231E 0101G 2027-01-01-voeux-post.jpg guide-FAMILLE 0307R 0117S 0105K 0106Q 0107I 0221R 0109K 0110K 0111E guide-BUDGET 0113K 0114K 0725R 0116Q 0117K 0118K 0119K 0120K 0121K guide-HIVER 0123K 0124NR 0125K 0126E 0127N 0128K 0129R 0130E 0131I".split())
     def test_soirs_d_annonce_libres(s):   # une publication par jour : la veille possible du Ramadan et de l'Aid reste libre pour les voeux de 20 h
         D = [d for d, i in s.jours() if i not in P.SOUS_ACCORD]; s.assertFalse({"2027-02-07", "2027-02-08", "2027-03-08", "2027-03-09", "2027-03-10"} & set(D))
     def test_sorties_en_story(s):   # le guide reste envoye en message, sans publication

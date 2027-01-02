@@ -94,5 +94,14 @@ Score d'une publication : j'aime + 3 par commentaire + 4 par enregistrement + 5 
 
 « Pas de sujets qui remplacent d'autres, mais on ajoute ! » Un sujet neuf prend un jour libre et ne retire rien. La limite reste d'une publication par jour. Cette règle passe avant les anciennes consignes de remplacement écrites plus haut.
 - **Ton :** découverte façon grand reportage, explication simple et rapide, infos utiles de voyage, humour et émotion. Une blague douce ou une phrase qui touche sur chaque carrousel.
-- **Programme de l'année :** privé, `idees/programme.txt` ; `idees/programme.py` refait le tableau. Les sujets des cinq prochaines semaines se fabriquent en premier.
+- **Programme de l'année :** privé, `idees/programme.txt` ; `idees/programme.py` refait le tableau. Les sujets des cinq prochaines semaines se fabriquent en premier. Depuis le 2 janvier 2027, il ne reste dans ce fichier que ce qui n'est pas encore au calendrier.
 - **Enquêtes (« le plus ancien », « le premier ») :** seulement avec une preuve. Sans preuve, le sujet attend.
+
+## Série photo + vidéo 2027 (propriétaire, 2 janvier 2027 : « Fabrique et programme »)
+
+- 110 carrousels ajoutés, un par jour libre, à 15 h, du 27 janvier au 30 décembre 2027. Identifiants `MMJJN`. Rien n'est remplacé.
+- Six modèles au lieu d'un : sous-titre, documentaire, carte, avant/après, mur d'images, guide. Peu de texte, sauf pour les documentaires. Français et anglais sur chaque page.
+- Couverture en photo fixe, puis photos et vidéos mêlées. Toutes les vidéos viennent de la banque du propriétaire.
+- Le moteur, les textes et les faits vérifiés sont privés : `idees/fabrique/`.
+- Le 15 juin et le 15 juillet restent libres pour l'éclipse, en attente de l'accord du propriétaire.
+- Un fait sans preuve n'est pas écarté en silence : il est posé au propriétaire.
