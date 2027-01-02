@@ -218,7 +218,7 @@ class Garde(Base):
         import csv
         r = next(x for x in csv.DictReader((P.ICI / "v3/annee/calendrier-2027.csv").open(encoding="utf-8-sig"), delimiter=";") if x["id"] == "0802P"); (s.d / "0802P-1.jpg").write_bytes(b"x")
         p, = P.annee(datetime(2027, 8, 2, 7, 50, tzinfo=P.TUNIS), s.d); s.assertEqual((p["format"], p["legende"]), ("Photo", r["legende"])); s.assertNotRegex(p["legende"], "(?i)contacte-nous|réserve")
-        (s.d / "0110R.mp4").write_bytes(b"x"); q, = P.annee(datetime(2027, 1, 10, 19, 10, tzinfo=P.TUNIS), s.d); s.assertEqual(q["format"], "Reel"); s.assertRegex(q["legende"], "[Ee]nvoie|envoyer|reçois|en story"); s.assertNotRegex(q["legende"], "(?i)contacte-nous|réserve")
+        (s.d / "0307R.mp4").write_bytes(b"x"); q, = P.annee(datetime(2027, 1, 3, 19, 10, tzinfo=P.TUNIS), s.d); s.assertEqual(q["format"], "Reel"); s.assertRegex(q["legende"], "[Ee]nvoie|envoyer|reçois|en story"); s.assertNotRegex(q["legende"], "(?i)contacte-nous|réserve")
 class DeuxMachines(unittest.TestCase):
     """Deux vrais clones d'un vrai depot : GitHub est l'arbitre."""
     def setUp(s):
