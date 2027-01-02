@@ -33,10 +33,11 @@ class T_(unittest.TestCase):
         import csv
         """Chaque idee part a 15 h a la place d'une photo seule, avec ses videos, et tous ses fichiers ont une empreinte."""
         lire = lambda f: list(csv.DictReader((P.ICI / f).open(encoding="utf-8-sig"), delimiter=";")); S = (P.ICI / "v3/annee/2027.sha256").read_text(); A = {a["id"]: a for a in lire("v3/annee/avances.csv")}; vus = []; ret = (P.ICI / "v3/annee/retirees.txt").read_text().split()
+        D = {a["date"]: a["id"] for a in lire("v3/annee/ajouts.csv") if a["id"] not in ret and a["heure"] == "15:00"}; K = {r["id"]: D[r["date"]] for r in lire("v3/annee/idees.csv") if r["id"] in ret and r["date"] in D}   # une nouvelle version a pris la place
         with mock.patch.object(P, "rapatrier", side_effect=lambda N, *a: (vus.append(N), Path("/"))[1]), mock.patch.object(Path, "exists", return_value=True):
             for r in lire("v3/annee/idees.csv"):
                 s.assertEqual((A[r["remplace"]]["date"], A[r["remplace"]]["heure"]), (r["date"], "15:00")); q = datetime.fromisoformat(r["date"] + "T14:43").replace(tzinfo=P.TUNIS)
-                s.assertEqual([x["id"] for x in P.annee(q, retires=set(ret) & {r["id"]})], [] if r["id"] in ret else [r["id"]]) if r["id"] not in ("0118I", "0120I", "0128I") else s.assertEqual([x["id"] for x in P.annee(q, retires=ret)], [r["id"][:4] + "K"])   # en reserve : la collection a pris leur place
+                s.assertEqual([x["id"] for x in P.annee(q, retires=set(ret) & {r["id"]})], [] if r["id"] in ret else [r["id"]]) if r["id"] not in K else s.assertEqual([x["id"] for x in P.annee(q, retires=ret)], [K[r["id"]]])
                 s.assertIn(r["id"], [x["id"] for x in P.annee(q)]); V = [N for N in vus if N[0].startswith(r["id"])]
                 for n in V[-1]: s.assertIn("  " + n, S)
         s.assertIn(["0108I-1.jpg", "0108I-2.mp4", "0108I-3.jpg", "0108I-4.mp4", "0108I-5.jpg", "0108I-6.jpg"], vus)
@@ -58,7 +59,7 @@ class T_(unittest.TestCase):
     def test_une_publication_par_jour_au_plus(s):
         """Choix du proprietaire du 30/12/2026 : une seule publication par jour, jamais plus de trois jours sans rien. Le 31/12/2026, il en a permis plus ce jour-la et le 1er janvier, a trois heures d'ecart."""
         D = [d for d, _ in s.jours()]; s.assertEqual(P.MAX_FIL, 1); s.assertEqual({d: D.count(d) for d in set(D) if D.count(d) > 1}, P.EXCEPTIONS); D = sorted(set(D)); J = [datetime.fromisoformat(d) for d in D if d < "2028"]; s.assertLessEqual(max((b - a).days for a, b in zip(J, J[1:])), 3); s.assertEqual((D[0], D[-1] >= "2027-12-31"), ("2026-12-31", True))
-        s.assertEqual([i for d, i in s.jours() if d <= "2027-01-31"], "1231C 1231D 1231E 0101G 2027-01-01-voeux-post.jpg guide-FAMILLE 0307R 0117S 0106Q 0107I 0221R 0110K guide-BUDGET 0114K 0725R 0116Q 0118K 0120K guide-HIVER 0124NR 0126Q 0128K 0129R 0131I".split())
+        s.assertEqual([i for d, i in s.jours() if d <= "2027-01-31"], "1231C 1231D 1231E 0101G 2027-01-01-voeux-post.jpg guide-FAMILLE 0307R 0117S 0106Q 0107I 0221R 0110K guide-BUDGET 0114K 0725R 0116Q 0118K 0120K guide-HIVER 0124NR 0126E 0128K 0129R 0131I".split())
     def test_soirs_d_annonce_libres(s):   # une publication par jour : la veille possible du Ramadan et de l'Aid reste libre pour les voeux de 20 h
         D = [d for d, i in s.jours() if i not in P.SOUS_ACCORD]; s.assertFalse({"2027-02-07", "2027-02-08", "2027-03-08", "2027-03-09", "2027-03-10"} & set(D))
     def test_sorties_en_story(s):   # le guide reste envoye en message, sans publication
@@ -78,7 +79,9 @@ class T_(unittest.TestCase):
         X = [r | E.get(r["id"], {}) for r in C]; s.assertEqual({r["id"] for r in X if r["heure"] == "19:00" and r["format"] != "Reel"}, {"0102P"}); s.assertLessEqual({datetime.fromisoformat(r["date"]).weekday() for r in X if r["heure"] == "19:00" and r["date"] > "2026-12-30"}, {4, 6})
     def test_participatif(s):   # une sur cinq, aucun guide promis
         A, Q, G = s.annee_reelle(); D = sorted(["2026-12-29"] + [r["date"] for r in A + Q + G if r["heure"] in ("15:00", "21:00")]); s.assertEqual([D[i] for i in (4, 9, 14, 19)], [r["date"] for r in Q])
+        ret = (P.ICI / "v3/annee/retirees.txt").read_text().split()
         for r in Q:
+            if r["id"] in ret: continue   # remplacee le 02/01/2027 par un carrousel du proprietaire
             (s.d / f"{r['id']}-1.jpg").write_bytes(b"x"); s.assertEqual([(p["id"], p["format"]) for p in P.annee(T(r["date"] + "T14:43"), s.d)], [(r["id"], "Photo")]); s.assertNotRegex(r["legende"], r"(?i)\bcommentez?\b")
     def test_absente(s):
         (s.d / "0110K-5.jpg").unlink()
