@@ -59,7 +59,7 @@ class T_(unittest.TestCase):
     def test_une_publication_par_jour_au_plus(s):
         """Choix du proprietaire du 30/12/2026 : une seule publication par jour, jamais plus de trois jours sans rien. Le 31/12/2026, il en a permis plus ce jour-la et le 1er janvier, a trois heures d'ecart."""
         D = [d for d, _ in s.jours()]; s.assertEqual(P.MAX_FIL, 1); s.assertEqual({d: D.count(d) for d in set(D) if D.count(d) > 1}, P.EXCEPTIONS); D = sorted(set(D)); J = [datetime.fromisoformat(d) for d in D if d < "2028"]; s.assertLessEqual(max((b - a).days for a, b in zip(J, J[1:])), 3); s.assertEqual((D[0], D[-1] >= "2027-12-31"), ("2026-12-31", True))
-        s.assertEqual([i for d, i in s.jours() if d <= "2027-01-31"], "1231C 1231D 1231E 0101G 2027-01-01-voeux-post.jpg guide-FAMILLE 0307R 0117S 0105K 0106Q 0107I 0221R 0109K 0110K 0111E guide-BUDGET 0113K 0114K 0725R 0116Q 0117K 0118K 0119K 0120K guide-HIVER 0124NR 0126E 0128K 0129R 0131I".split())
+        s.assertEqual([i for d, i in s.jours() if d <= "2027-01-31"], "1231C 1231D 1231E 0101G 2027-01-01-voeux-post.jpg guide-FAMILLE 0307R 0117S 0105K 0106Q 0107I 0221R 0109K 0110K 0111E guide-BUDGET 0113K 0114K 0725R 0116Q 0117K 0118K 0119K 0120K 0121K guide-HIVER 0123K 0124NR 0125K 0126E 0128K 0129R 0130E 0131I".split())
     def test_soirs_d_annonce_libres(s):   # une publication par jour : la veille possible du Ramadan et de l'Aid reste libre pour les voeux de 20 h
         D = [d for d, i in s.jours() if i not in P.SOUS_ACCORD]; s.assertFalse({"2027-02-07", "2027-02-08", "2027-03-08", "2027-03-09", "2027-03-10"} & set(D))
     def test_sorties_en_story(s):   # le guide reste envoye en message, sans publication

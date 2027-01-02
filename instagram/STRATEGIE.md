@@ -89,3 +89,10 @@ Score d'une publication : j'aime + 3 par commentaire + 4 par enregistrement + 5 
 - **Images :** une photo ou une vidéo ne sert qu'une fois tant qu'il en reste d'autres. Les dernières reçues passent en premier.
 - **Nouvelle matière sur un sujet déjà prévu :** comparer, puis enrichir ou refaire ce qui est au calendrier au lieu d'ajouter un doublon.
 - **Chiffres :** chacun avec sa source vérifiée, sa date et son lieu précis, gardés en interne. Pas vérifié, pas publié.
+
+## Ajouter, ne plus remplacer (propriétaire, 2 janvier 2027)
+
+« Pas de sujets qui remplacent d'autres, mais on ajoute ! » Un sujet neuf prend un jour libre et ne retire rien. La limite reste d'une publication par jour. Cette règle passe avant les anciennes consignes de remplacement écrites plus haut.
+- **Ton :** découverte façon grand reportage, explication simple et rapide, infos utiles de voyage, humour et émotion. Une blague douce ou une phrase qui touche sur chaque carrousel.
+- **Programme de l'année :** privé, `idees/programme.txt` ; `idees/programme.py` refait le tableau. Les sujets des cinq prochaines semaines se fabriquent en premier.
+- **Enquêtes (« le plus ancien », « le premier ») :** seulement avec une preuve. Sans preuve, le sujet attend.
