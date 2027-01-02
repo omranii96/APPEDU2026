@@ -1,0 +1,18 @@
+{
+ "story-2027-01-02-utile-meteo": {
+  "a": "2027-01-02T07:00:28+01:00",
+  "sommes": [
+   "bf47eb07860db16fbda3771208f6985b0d13fa893ada864e9690720b3641fa91"
+  ],
+  "sceau": "f2875289e48070068e377294e7e8a266dde88a107793f5dd7260d13e3fa518ca",
+  "preuve": {
+   "lu": "2027-01-02T06:59:20+01:00",
+   "observe": "2027-01-02T06:20:05+01:00",
+   "source": "https://api.met.no/weatherapi/locationforecast/2.0"
+  },
+  "format": "Story",
+  "legende": "",
+  "conteneur": null,
+  "qui": "925cae81fc644befb47ec61970fa8143"
+ }
+}
