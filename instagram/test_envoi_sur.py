@@ -214,11 +214,11 @@ class Garde(Base):
     def test_statistique_impossible(s):
         import bilan as B
         with mock.patch.object(B, "call", return_value={"data": [{"name": "reach", "values": [{"value": -1}]}, {"name": "views", "values": [{"value": 0}]}]}): s.assertEqual(B.mesures("1", "reach,views"), {"views": 0})
-    def test_invitation_seulement_sur_les_reels(s):   # choix du 30/12/2026 : « Contacte-nous » sous les Reels ; une autre legende part telle qu'elle est ecrite
+    def test_invitation_seulement_sur_les_reels(s):   # choix du 02/01/2027 : jamais « Contacte-nous » sous les Reels, une invitation a partager ; une autre legende part telle qu'elle est ecrite
         import csv
         r = next(x for x in csv.DictReader((P.ICI / "v3/annee/calendrier-2027.csv").open(encoding="utf-8-sig"), delimiter=";") if x["id"] == "0802P"); (s.d / "0802P-1.jpg").write_bytes(b"x")
-        p, = P.annee(datetime(2027, 8, 2, 7, 50, tzinfo=P.TUNIS), s.d); s.assertEqual((p["format"], p["legende"]), ("Photo", r["legende"])); s.assertNotIn(P.CONTACT, p["legende"])
-        (s.d / "0110R.mp4").write_bytes(b"x"); q, = P.annee(datetime(2027, 1, 10, 19, 10, tzinfo=P.TUNIS), s.d); s.assertEqual((q["format"], q["legende"].count(P.CONTACT)), ("Reel", 1))
+        p, = P.annee(datetime(2027, 8, 2, 7, 50, tzinfo=P.TUNIS), s.d); s.assertEqual((p["format"], p["legende"]), ("Photo", r["legende"])); s.assertNotRegex(p["legende"], "(?i)contacte-nous|réserve")
+        (s.d / "0110R.mp4").write_bytes(b"x"); q, = P.annee(datetime(2027, 1, 10, 19, 10, tzinfo=P.TUNIS), s.d); s.assertEqual(q["format"], "Reel"); s.assertRegex(q["legende"], "[Ee]nvoie|envoyer|reçois|en story"); s.assertNotRegex(q["legende"], "(?i)contacte-nous|réserve")
 class DeuxMachines(unittest.TestCase):
     """Deux vrais clones d'un vrai depot : GitHub est l'arbitre."""
     def setUp(s):

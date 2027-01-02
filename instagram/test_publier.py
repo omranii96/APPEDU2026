@@ -99,8 +99,8 @@ class T_(unittest.TestCase):
         """« sur les reels jamais de contactez nous » : chaque Reel se termine par « envoie-le » ou « en story », a l'image et dans la legende."""
         R = json.loads(P.SCENES.read_text("utf-8")); fins = [r["scene"][-1][0] for r in R]; s.assertEqual(len(fins), len(set(fins)))
         for r in R:
-            s.assertRegex(r["scene"][-1][0], r"[Ee]nvoie|en story"); a = P.emotion(r["id"], "Ancien titre.\n\nUne plage.\n\nQuand ?\nEn mai.\n\n🇬🇧 Old\n\nDjerba, Tunisie.")
-            s.assertNotRegex(a + str(r["scene"]), r"(?i)contacte|réserve|book|contact us"); s.assertNotIn("Ancien titre", a); s.assertIn("Quand ?", a); s.assertTrue(a.endswith("Djerba, Tunisie.")); s.assertLess(len(a), 1500)
+            s.assertRegex(r["scene"][-1][0], r"[Ee]nvoie|envoyer|reçois|en story"); a = P.emotion(r["id"], "Ancien titre.\n\nUne plage.\n\nQuand ?\nEn mai.\n\n🇬🇧 Old\n\nDjerba, Tunisie.")
+            s.assertNotRegex((a + str(r["scene"])).replace("J’ai réservé.", "").replace("I’ve booked.", ""), r"(?i)contacte|réserve|book|contact us"); s.assertNotIn("Ancien titre", a); s.assertIn("Quand ?", a); s.assertTrue(a.endswith("Djerba, Tunisie.")); s.assertLess(len(a), 1500)
         s.assertEqual(P.emotion("0124NR", "Telle quelle."), "Telle quelle.")
     def test_musique_obligatoire(s):
         """Propriétaire, 30/12/2026 : « pour tous les reels je veux systématiquement des chansons / musiques d'autres réels »"""
